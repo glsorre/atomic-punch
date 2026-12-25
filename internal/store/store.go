@@ -3,6 +3,8 @@
 //	<root>/packages/<name>/<version>/  one directory per version
 //	<root>/packages/<name>/current     link to the active version
 //	<root>/bin/<command>               link to the active version's command
+//	<root>/share/                      links to the active versions' man pages and
+//	                                   completions (see share.go)
 //	<root>/staging/                    work in progress, emptied by each install
 //
 // Each version directory has a .punch directory with a link to every command
@@ -11,7 +13,7 @@
 //
 // A version directory only ever appears complete and verified. The current link
 // is the only record of which version is active, and switching it switches all
-// of a Package's commands at once.
+// of a Package's commands, man pages and completions at once.
 package store
 
 import (
@@ -27,12 +29,17 @@ import (
 	"slices"
 	"strings"
 	"syscall"
+
+	"github.com/glsorre/atomic-punch/internal/recipe"
 )
 
 // Store is a directory of installed Packages, normally ~/.punch. It is created
 // on demand.
 type Store struct {
 	Root string
+	// Warn tells the user about a problem that does not stop an Install, which
+	// needs it set.
+	Warn func(message string)
 }
 
 // PackageVersion is one version of a Package.
@@ -48,6 +55,10 @@ type Release struct {
 	FileName string // tells an archive from a bare executable
 	SHA256   string
 	Commands map[string]string // each command's path within the Package
+	// The rest is as in recipe.Recipe.
+	Man                 []string
+	Completions         map[string]map[recipe.Shell]string
+	GenerateCompletions map[string][]string
 }
 
 // BinDir is the directory that belongs on the user's PATH.
@@ -147,7 +158,7 @@ func (s Store) add(ctx context.Context, r Release, download func() (io.ReadClose
 	if err := checkCommandsRun(tree, r.Commands); err != nil {
 		return err
 	}
-	if err := writeMetadata(tree, r); err != nil {
+	if err := s.writeMetadata(ctx, tree, r); err != nil {
 		return err
 	}
 
@@ -212,7 +223,14 @@ func (s Store) activate(r Release) error {
 	if err := s.link(r.Version, s.currentLink(r.Name)); err != nil {
 		return err
 	}
-	return s.unlinkDroppedCommands(r)
+	if err := s.unlinkDroppedCommands(r); err != nil {
+		return err
+	}
+	// The switch is done, so this is too late to fail.
+	if err := s.linkShared(r.PackageVersion); err != nil {
+		s.Warn(fmt.Sprintf("not all man pages and completions of %s are linked: %v", r.Name, err))
+	}
+	return nil
 }
 
 // link makes path a symlink to target, replacing any earlier link in one step.
@@ -233,7 +251,7 @@ func (s Store) unlinkDroppedCommands(r Release) error {
 	}
 	for _, entry := range entries {
 		command := entry.Name()
-		owner, ok := s.linkedPackage(command)
+		owner, ok := s.linkedPackage(filepath.Join(s.BinDir(), command))
 		if _, provided := r.Commands[command]; !ok || owner != r.Name || provided {
 			continue
 		}
@@ -248,47 +266,61 @@ func (s Store) unlinkDroppedCommands(r Release) error {
 // this Store did not install, occupies one of r's commands.
 func (s Store) checkCommandsAreFree(r Release) error {
 	for _, command := range slices.Sorted(maps.Keys(r.Commands)) {
-		path := filepath.Join(s.BinDir(), command)
-		if _, err := os.Lstat(path); errors.Is(err, fs.ErrNotExist) {
-			continue
-		}
-		owner, ok := s.linkedPackage(command)
-		if !ok {
-			return fmt.Errorf("%s exists but was not installed by punch; move it away first", path)
-		}
-		if owner == r.Name {
-			continue
-		}
-		// The link alone proves nothing: it may be left from an install that did
-		// not finish or a Package whose files are gone. What counts is whether
-		// the owner's active version provides the command, even if damaged.
-		provided := filepath.Join(s.BinDir(), commandTarget(owner, command))
-		if _, err := os.Lstat(provided); err == nil {
-			return fmt.Errorf("the command %s already belongs to the Package %s", command, owner)
+		if err := s.checkIsFree(filepath.Join(s.BinDir(), command), "command "+command, r.Name); err != nil {
+			return err
 		}
 	}
 	return nil
 }
 
-// linksToPackages starts the target of every command link this Store makes.
-// Targets are relative, so that the Store can be moved.
-const linksToPackages = "../packages/"
-
-func commandTarget(name, command string) string {
-	return linksToPackages + filepath.Join(name, currentName, commandsDir, command)
+// checkIsFree reports an error if the Package called name must not put a link
+// at path, which holds what the text calls subject.
+func (s Store) checkIsFree(path, subject, name string) error {
+	if _, err := os.Lstat(path); errors.Is(err, fs.ErrNotExist) {
+		return nil
+	}
+	owner, ok := s.linkedPackage(path)
+	if !ok {
+		return fmt.Errorf("%s exists but was not installed by punch; move it away first", path)
+	}
+	if owner != name && isProvided(path) {
+		return fmt.Errorf("the %s already belongs to the Package %s", subject, owner)
+	}
+	return nil
 }
 
-// linkedPackage returns the name of the Package that a command links to.
-func (s Store) linkedPackage(command string) (name string, ok bool) {
-	target, err := os.Readlink(filepath.Join(s.BinDir(), command))
+// isProvided reports whether the active version of the Package that path links
+// to still has what the link is for, even if damaged. The link alone proves
+// nothing: it may be left from an install that did not finish or a Package
+// whose files are gone.
+func isProvided(path string) bool {
+	target, err := os.Readlink(path)
 	if err != nil {
+		return false
+	}
+	_, err = os.Lstat(filepath.Join(filepath.Dir(path), target))
+	return err == nil
+}
+
+// commandTarget is where the link in bin for a command leads. Like every
+// target it is relative, so that the Store can be moved.
+func commandTarget(name, command string) string {
+	return filepath.Join("..", "packages", name, currentName, commandsDir, command)
+}
+
+// linkedPackage returns the name of the Package that the link at path, which is
+// in bin or share, leads to.
+func (s Store) linkedPackage(path string) (name string, ok bool) {
+	target, err := os.Readlink(path)
+	if err != nil || filepath.IsAbs(target) {
 		return "", false
 	}
-	inPackages, ok := strings.CutPrefix(target, linksToPackages)
+	inPackages, ok := strings.CutPrefix(
+		filepath.Join(filepath.Dir(path), target), s.packagesDir()+string(filepath.Separator))
 	if !ok {
 		return "", false
 	}
-	name, _, ok = strings.Cut(inPackages, "/")
+	name, _, ok = strings.Cut(inPackages, string(filepath.Separator))
 	return name, ok
 }
 

@@ -1,6 +1,7 @@
 package store
 
 import (
+	"context"
 	"crypto/sha256"
 	"fmt"
 	"io"
@@ -12,6 +13,7 @@ import (
 // metadataDir is what punch adds to each version directory:
 //
 //	.punch/commands/<command>  link to the command within the Package
+//	.punch/share/              man pages and completions, laid out as in <root>/share
 //	.punch/receipt             the directory's fingerprint when it was installed
 //
 // The receipt shows whether a Package is still intact without downloading it
@@ -20,10 +22,11 @@ const metadataDir = ".punch"
 
 var (
 	commandsDir = filepath.Join(metadataDir, "commands")
+	shareDir    = filepath.Join(metadataDir, "share")
 	receiptFile = filepath.Join(metadataDir, "receipt")
 )
 
-func writeMetadata(tree string, r Release) error {
+func (s Store) writeMetadata(ctx context.Context, tree string, r Release) error {
 	// This fails if the Package has a file of that name.
 	if err := os.Mkdir(filepath.Join(tree, metadataDir), 0o755); err != nil {
 		return err
@@ -37,6 +40,9 @@ func writeMetadata(tree string, r Release) error {
 			return err
 		}
 	}
+	if err := s.addShared(ctx, tree, r); err != nil {
+		return err
+	}
 	receipt, err := fingerprint(tree, r)
 	if err != nil {
 		return err
@@ -45,7 +51,7 @@ func writeMetadata(tree string, r Release) error {
 }
 
 // isIntact reports whether r is on disk just as it was installed, from the same
-// download and with the same commands.
+// download and with the same instructions from the Recipe.
 func (s Store) isIntact(r Release) bool {
 	dir := s.versionDir(r.PackageVersion)
 	want, err := os.ReadFile(filepath.Join(dir, receiptFile))
@@ -56,11 +62,11 @@ func (s Store) isIntact(r Release) bool {
 	return err == nil && got == string(want)
 }
 
-// fingerprint is a hash over r's checksum and commands, and the path, mode and
-// content of everything in tree but the receipt.
+// fingerprint is a hash over r's checksum and Recipe instructions, and the
+// path, mode and content of everything in tree but the receipt.
 func fingerprint(tree string, r Release) (string, error) {
 	hash := sha256.New()
-	fmt.Fprintf(hash, "%s %q\n", r.SHA256, r.Commands) // maps print in key order
+	fmt.Fprintf(hash, "%s %q %q %q %q\n", r.SHA256, r.Commands, r.Man, r.Completions, r.GenerateCompletions) // maps print in key order
 	err := filepath.WalkDir(tree, func(path string, entry fs.DirEntry, err error) error {
 		if err != nil {
 			return err

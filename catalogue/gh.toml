@@ -1,3 +1,5 @@
+man = ["share/man/man1/*.1"]
+
 [github]
 repo = "cli/cli"
 tag = "v{version}"
@@ -9,3 +11,6 @@ linux-arm64 = "gh_{version}_linux_arm64.tar.gz"
 
 [commands]
 gh = "bin/gh"
+
+[generate-completions]
+gh = ["completion", "--shell", "{shell}"]

@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"os"
 	"path/filepath"
 	"slices"
 	"text/tabwriter"
@@ -25,6 +26,19 @@ const usage = `Usage:
   punch list             List installed Packages
 
 ` + CatalogueVariable + ` must name a Catalogue directory of TOML Recipes.
+`
+
+// shellSetup explains how to have man pages and completions found. Its
+// argument is the Store's share directory.
+const shellSetup = `Man pages and shell completions are linked in %[1]s.
+  man:  finds them through your PATH; only if you set MANPATH, add %[1]s/man to it
+  bash: install bash-completion 2 and add this to ~/.bashrc:
+          export XDG_DATA_DIRS="%[1]s:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+  zsh:  add this to ~/.zshrc, before any other use of compinit:
+          fpath=("%[1]s/zsh/site-functions" $fpath)
+          autoload -Uz compinit && compinit
+  fish: add this to ~/.config/fish/config.fish:
+          set -a fish_complete_path "%[1]s/fish/vendor_completions.d"
 `
 
 // App is the punch command and its surroundings.
@@ -52,7 +66,8 @@ func (a App) Run(ctx context.Context, args []string) int {
 	case command == "list" && len(args) == 1:
 		err = a.list()
 	case command == "help" || command == "--help" || command == "-h":
-		fmt.Fprint(a.Stdout, usage)
+		fmt.Fprint(a.Stdout, usage+"\n")
+		fmt.Fprintf(a.Stdout, shellSetup, store.Store{Root: a.Home}.ShareDir())
 	default:
 		fmt.Fprint(a.Stderr, usage)
 		return 2
@@ -76,12 +91,18 @@ func (a App) install(ctx context.Context, name string) error {
 	if err != nil {
 		return err
 	}
-	s := store.Store{Root: a.Home}
+	s := store.Store{Root: a.Home, Warn: func(message string) {
+		fmt.Fprintf(a.Stderr, "Warning: %s\n", message)
+	}}
+	hadShare := exists(s.ShareDir())
 	err = s.Install(ctx, store.Release{
-		PackageVersion: store.PackageVersion{Name: r.Name, Version: version},
-		FileName:       file.Name,
-		SHA256:         file.SHA256,
-		Commands:       r.Commands,
+		PackageVersion:      store.PackageVersion{Name: r.Name, Version: version},
+		FileName:            file.Name,
+		SHA256:              file.SHA256,
+		Commands:            r.Commands,
+		Man:                 r.Man,
+		Completions:         r.Completions,
+		GenerateCompletions: r.GenerateCompletions,
 	}, func() (io.ReadCloser, error) {
 		fmt.Fprintf(a.Stderr, "Downloading %s\n", file.URL)
 		return download(ctx, file.URL)
@@ -96,7 +117,16 @@ func (a App) install(ctx context.Context, name string) error {
 	if !onPath {
 		fmt.Fprintf(a.Stderr, "%[1]s is not on your PATH. Add this to your shell's startup file:\n  export PATH=\"%[1]s:$PATH\"\n", s.BinDir())
 	}
+	// Once is enough: help repeats it.
+	if !hadShare && exists(s.ShareDir()) {
+		fmt.Fprintf(a.Stderr, shellSetup, s.ShareDir())
+	}
 	return nil
+}
+
+func exists(path string) bool {
+	_, err := os.Stat(path)
+	return err == nil
 }
 
 // newest finds the newest version of a Package and its file for this platform.

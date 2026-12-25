@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"io/fs"
 	"os"
+	"path"
 	"path/filepath"
 	"regexp"
 	"runtime"
@@ -57,7 +58,31 @@ type Recipe struct {
 	// and a bare executable's path is the Package's name. If a Recipe has no
 	// commands, the Package provides one with its own name at that path.
 	Commands map[string]string `toml:"commands"`
+	// Man holds the man pages' paths within the Package, as path.Match
+	// patterns. Each ends in the manual section, such as "doc/*.1".
+	Man []string `toml:"man"`
+	// Completions maps a command to its bundled completion file for each shell.
+	Completions map[string]map[Shell]string `toml:"completions"`
+	// GenerateCompletions is for commands with no bundled completions. It maps
+	// a command to the arguments, containing ShellPlaceholder, that make it
+	// print them. This is the only thing that a Recipe can run.
+	GenerateCompletions map[string][]string `toml:"generate-completions"`
 }
+
+// ShellPlaceholder stands for the Shell in arguments that generate completions.
+const ShellPlaceholder = "{shell}"
+
+// Shell names a shell that commands can have completions for.
+type Shell string
+
+const (
+	Bash Shell = "bash"
+	Zsh  Shell = "zsh"
+	Fish Shell = "fish"
+)
+
+// Shells lists every supported Shell.
+var Shells = []Shell{Bash, Zsh, Fish}
 
 // GitHub locates an Upstream that publishes on GitHub Releases.
 type GitHub struct {
@@ -68,6 +93,7 @@ type GitHub struct {
 var (
 	repoPattern    = regexp.MustCompile(`^[\w.-]+/[\w.-]+$`)
 	commandPattern = regexp.MustCompile(`^\w[\w.+-]*$`)
+	manPattern     = regexp.MustCompile(`\.[1-9](\.gz)?$`)
 )
 
 // Parse reads the Recipe for the Package called name.
@@ -111,11 +137,47 @@ func (r Recipe) validate() error {
 		if !commandPattern.MatchString(command) {
 			return fmt.Errorf("commands has an invalid command name %q", command)
 		}
-		if !filepath.IsLocal(path) || filepath.Clean(path) == "." {
+		if !isWithinPackage(path) {
 			return fmt.Errorf("commands.%s must be a path within the Package, got %q", command, path)
 		}
 	}
+	for _, pattern := range r.Man {
+		if _, err := path.Match(pattern, ""); err != nil {
+			return fmt.Errorf("man has an invalid pattern %q", pattern)
+		}
+		if !isWithinPackage(pattern) || !manPattern.MatchString(pattern) {
+			return fmt.Errorf("man must have paths within the Package that end in a section such as \".1\", got %q", pattern)
+		}
+	}
+	for command, files := range r.Completions {
+		if _, ok := r.Commands[command]; !ok {
+			return fmt.Errorf("completions.%s is not for one of the Recipe's commands", command)
+		}
+		for shell, path := range files {
+			if !slices.Contains(Shells, shell) {
+				return fmt.Errorf("completions.%s names an unsupported shell %q", command, shell)
+			}
+			if !isWithinPackage(path) {
+				return fmt.Errorf("completions.%s.%s must be a path within the Package, got %q", command, shell, path)
+			}
+		}
+	}
+	for command, args := range r.GenerateCompletions {
+		if _, ok := r.Commands[command]; !ok {
+			return fmt.Errorf("generate-completions.%s is not one of the Recipe's commands", command)
+		}
+		if _, ok := r.Completions[command]; ok {
+			return fmt.Errorf("%s has both completions and generate-completions", command)
+		}
+		if !strings.Contains(strings.Join(args, " "), ShellPlaceholder) {
+			return fmt.Errorf("generate-completions.%s must contain %s", command, ShellPlaceholder)
+		}
+	}
 	return nil
+}
+
+func isWithinPackage(path string) bool {
+	return filepath.IsLocal(path) && filepath.Clean(path) != "."
 }
 
 var namePattern = regexp.MustCompile(`^[a-z0-9][a-z0-9_-]*$`)
