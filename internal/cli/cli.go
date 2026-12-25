@@ -162,11 +162,20 @@ func (a App) explainNewShare(hadShare bool) {
 	}
 }
 
+// loadRecipe returns the Recipe of the Package called name, which must have a
+// build for this platform.
 func (a App) loadRecipe(name string) (recipe.Recipe, error) {
 	if a.Catalogue == "" {
 		return recipe.Recipe{}, fmt.Errorf("no Catalogue: set %s to a directory of Recipes", CatalogueVariable)
 	}
-	return recipe.Load(a.Catalogue, name)
+	r, err := recipe.Load(a.Catalogue, name)
+	if err != nil {
+		return recipe.Recipe{}, err
+	}
+	if _, ok := r.Files[a.Platform]; !ok {
+		return recipe.Recipe{}, fmt.Errorf("%s has no build for %s", r.Name, a.Platform)
+	}
+	return r, nil
 }
 
 // storeRelease is what the Store must know to install file as a version of r.
@@ -201,7 +210,9 @@ func (a App) upgradeAll(ctx context.Context) error {
 }
 
 // sync makes the installed Packages satisfy the Wanted List. It reports those
-// that are not on the list, or removes them if prune is set.
+// that are not on the list, or removes them if prune is set. It removes none if
+// one on the list cannot be installed for a reason that is known beforehand: a
+// mistyped name must not cost the user a Package that works.
 func (a App) sync(ctx context.Context, prune bool) error {
 	s := a.store()
 	active, err := s.Active()
@@ -214,15 +225,23 @@ func (a App) sync(ctx context.Context, prune bool) error {
 	}
 	// Removals go first: they may free commands that wanted Packages need.
 	var packages []store.PackageVersion
+	var pruneErr error
+	if prune {
+		pruneErr = a.checkWanted(names)
+	}
+	unpruned := false
 	versions := map[string]string{}
 	for _, p := range active {
 		versions[p.Name] = p.Version
 		if slices.Contains(names, p.Name) {
 			continue
 		}
-		if prune {
+		switch {
+		case prune && pruneErr == nil:
 			packages = append(packages, p)
-		} else {
+		case prune:
+			unpruned = true
+		default:
 			fmt.Fprintf(a.Stdout, "%s %s is not on the Wanted List; punch sync --prune would remove it\n", p.Name, p.Version)
 		}
 	}
@@ -243,7 +262,27 @@ func (a App) sync(ctx context.Context, prune bool) error {
 	if !hadBin && exists(s.BinDir()) {
 		a.explainPath()
 	}
+	if unpruned {
+		err = errors.Join(err, fmt.Errorf("no Package was removed, since not all on the Wanted List can be installed: %w", pruneErr))
+	}
 	return err
+}
+
+// checkWanted reports the first of the names on the Wanted List that is invalid
+// or has no usable Track or Recipe. It does not ask any Upstream.
+func (a App) checkWanted(names []string) error {
+	for _, name := range names {
+		if err := recipe.CheckName(name); err != nil {
+			return err
+		}
+		if _, err := a.store().Track(name); err != nil {
+			return err
+		}
+		if _, err := a.loadRecipe(name); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 // forEach calls change for each of the packages on behalf of a command. One that
@@ -377,9 +416,6 @@ func exists(path string) bool {
 // for all but Personal Catalogues and old versions.
 func (a App) newest(ctx context.Context, r recipe.Recipe, track wanted.Track, avoid string) (upstream.Release, error) {
 	fail := func(err error) (upstream.Release, error) { return upstream.Release{}, err }
-	if _, ok := r.Files[a.Platform]; !ok {
-		return fail(fmt.Errorf("%s has no build for %s", r.Name, a.Platform))
-	}
 	releases, err := upstream.Client{GitHubURL: a.GitHubURL}.Releases(ctx, r)
 	if err != nil {
 		return fail(err)

@@ -267,3 +267,30 @@ func TestPruneKeepsAPackageThatIsListedMeanwhile(t *testing.T) {
 	m.expectListed("other", "1.0.0")
 	m.expectWantedList(list)
 }
+
+func TestNothingIsPrunedUnlessEveryWantedPackageHasAUsableRecipe(t *testing.T) {
+	for problem, test := range map[string]struct{ entry, message string }{
+		"mistyped name":     {`dmeo = "1"`, `no Recipe for "dmeo"`},
+		"invalid name":      {`"../demo" = "1"`, "not a valid Package name"},
+		"invalid Track":     {`other = "v1"`, "not a version"},
+		"invalid Recipe":    {`broken = "1"`, "broken.toml"},
+		"no build for here": {`linux = "1"`, "linux has no build for"},
+	} {
+		t.Run(problem, func(t *testing.T) {
+			m := newMachine(t)
+			m.addRecipe("other", otherRecipe)
+			m.addRecipe("third", otherRecipe)
+			m.addRecipe("broken", "[github")
+			m.addRecipe("linux", strings.ReplaceAll(otherRecipe, "macos-arm64", "linux-arm64"))
+			m.publish(withOther(demoRelease("1.0.0"), "1.0.0"))
+			m.mustPunch("install", "demo")
+			// The one with the problem is not the only one wanted.
+			m.addRecipe("third", strings.ReplaceAll(otherRecipe, "other-mac", "demo-mac"))
+			writeFile(t, m.wantedList(), "[packages]\n"+test.entry+"\nthird = \"1\"\n")
+
+			m.expectFailure([]string{"sync", "--prune"}, "no Package was removed", test.message)
+			m.expectDemoPrints("demo 1.0.0")
+			m.expectListed("demo", "1.0.0", "third", "1.0.0")
+		})
+	}
+}
