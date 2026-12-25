@@ -4,8 +4,10 @@ import (
 	"errors"
 	"fmt"
 	"io/fs"
+	"maps"
 	"os"
 	"path/filepath"
+	"slices"
 
 	"github.com/BurntSushi/toml"
 )
@@ -26,6 +28,27 @@ func (l List) Has(name string) (bool, error) {
 	packages, _ := data[packagesKey].(map[string]any)
 	_, ok := packages[name]
 	return ok, nil
+}
+
+// Names returns the names of all Packages on the list, in order. An empty list
+// must have its packages table, so that a missing or mistyped one does not pass
+// for a wish to have no Packages.
+func (l List) Names() ([]string, error) {
+	text, data, err := l.read()
+	if err != nil {
+		return nil, err
+	}
+	names := slices.Sorted(maps.Keys(data[packagesKey].(map[string]any)))
+	if len(names) == 0 {
+		var written map[string]any // without the table that read adds
+		if _, err := toml.Decode(text, &written); err != nil {
+			return nil, err
+		}
+		if written[packagesKey] == nil {
+			return nil, fmt.Errorf("there is no Wanted List: %s is missing or has no [%s] heading", l.Path, packagesKey)
+		}
+	}
+	return names, nil
 }
 
 // Track returns the Track of the Package called name, which must be on the list.

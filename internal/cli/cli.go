@@ -28,6 +28,8 @@ const usage = `Usage:
   punch remove <name>              Remove a Package, also from the Wanted List
   punch upgrade [name]             Upgrade one or all Packages within their Tracks
   punch rollback <name>            Return to the previously installed version
+  punch sync [--prune]             Install and upgrade what the Wanted List asks for;
+                                   --prune removes Packages that are not on it
   punch list                       List installed Packages
 
 The version sets the Package's Track. With none, it follows the newest release;
@@ -79,6 +81,10 @@ func (a App) Run(ctx context.Context, args []string) int {
 		err = a.upgrade(ctx, args[1])
 	case command == "rollback" && len(args) == 2:
 		err = a.rollback(args[1])
+	case command == "sync" && len(args) == 1:
+		err = a.sync(ctx, false)
+	case command == "sync" && len(args) == 2 && args[1] == "--prune":
+		err = a.sync(ctx, true)
 	case command == "list" && len(args) == 1:
 		err = a.list()
 	case command == "help" || command == "--help" || command == "-h":
@@ -116,7 +122,7 @@ func (a App) install(ctx context.Context, argument string) error {
 	if err != nil {
 		return err
 	}
-	release, err := a.newest(ctx, r, track)
+	release, err := a.newest(ctx, r, track, "")
 	if err != nil {
 		return err
 	}
@@ -132,14 +138,20 @@ func (a App) install(ctx context.Context, argument string) error {
 		return fmt.Errorf("installing %s %s: %w", r.Name, version, err)
 	}
 	fmt.Fprintf(a.Stdout, "Installed %s %s\n", r.Name, version)
-	onPath := slices.ContainsFunc(filepath.SplitList(a.SearchPath), func(dir string) bool {
-		return filepath.Clean(dir) == s.BinDir()
-	})
-	if !onPath {
-		fmt.Fprintf(a.Stderr, "%[1]s is not on your PATH. Add this to your shell's startup file:\n  export PATH=\"%[1]s:$PATH\"\n", s.BinDir())
-	}
+	a.explainPath()
 	a.explainNewShare(hadShare)
 	return nil
+}
+
+// explainPath explains how to have commands found, unless they are already.
+func (a App) explainPath() {
+	binDir := a.store().BinDir()
+	onPath := slices.ContainsFunc(filepath.SplitList(a.SearchPath), func(dir string) bool {
+		return filepath.Clean(dir) == binDir
+	})
+	if !onPath {
+		fmt.Fprintf(a.Stderr, "%[1]s is not on your PATH. Add this to your shell's startup file:\n  export PATH=\"%[1]s:$PATH\"\n", binDir)
+	}
 }
 
 // explainNewShare explains the share directory if a change has just created it.
@@ -177,25 +189,78 @@ func (a App) downloader(ctx context.Context, file upstream.File) func() (io.Read
 	}
 }
 
-// upgradeAll upgrades every installed Package. One that fails does not stop the
-// others.
+// upgradeAll upgrades every installed Package.
 func (a App) upgradeAll(ctx context.Context) error {
 	active, err := a.store().Active()
 	if err != nil {
 		return err
 	}
-	failed := 0
+	return a.forEach(ctx, "upgrade", active, func(p store.PackageVersion) error {
+		return a.bringUpToDate(ctx, p)
+	})
+}
+
+// sync makes the installed Packages satisfy the Wanted List. It reports those
+// that are not on the list, or removes them if prune is set.
+func (a App) sync(ctx context.Context, prune bool) error {
+	s := a.store()
+	active, err := s.Active()
+	if err != nil {
+		return err
+	}
+	names, err := s.Wanted()
+	if err != nil {
+		return err
+	}
+	// Removals go first: they may free commands that wanted Packages need.
+	var packages []store.PackageVersion
+	versions := map[string]string{}
 	for _, p := range active {
-		if ctx.Err() != nil {
-			return errors.New("interrupted; run punch upgrade again for the remaining Packages")
+		versions[p.Name] = p.Version
+		if slices.Contains(names, p.Name) {
+			continue
 		}
-		if err := a.upgradeFrom(ctx, p); err != nil {
+		if prune {
+			packages = append(packages, p)
+		} else {
+			fmt.Fprintf(a.Stdout, "%s %s is not on the Wanted List; punch sync --prune would remove it\n", p.Name, p.Version)
+		}
+	}
+	for _, name := range names {
+		packages = append(packages, store.PackageVersion{Name: name, Version: versions[name]})
+	}
+	hadBin := exists(s.BinDir())
+	err = a.forEach(ctx, "sync", packages, func(p store.PackageVersion) error {
+		if slices.Contains(names, p.Name) {
+			return a.bringUpToDate(ctx, p)
+		}
+		if err := s.Prune(p.Name); err != nil {
+			return fmt.Errorf("cannot remove %s: %w", p.Name, err)
+		}
+		fmt.Fprintf(a.Stdout, "Removed %s\n", p.Name)
+		return nil
+	})
+	if !hadBin && exists(s.BinDir()) {
+		a.explainPath()
+	}
+	return err
+}
+
+// forEach calls change for each of the packages on behalf of a command. One that
+// fails does not stop the others.
+func (a App) forEach(ctx context.Context, command string, packages []store.PackageVersion, change func(store.PackageVersion) error) error {
+	failed := 0
+	for _, p := range packages {
+		if ctx.Err() != nil {
+			return fmt.Errorf("interrupted; run punch %s again for the remaining Packages", command)
+		}
+		if err := change(p); err != nil {
 			fmt.Fprintf(a.Stderr, "punch: %v\n", err)
 			failed++
 		}
 	}
 	if failed > 0 {
-		return fmt.Errorf("%d of %d Packages could not be upgraded", failed, len(active))
+		return fmt.Errorf("%s failed for %d of %d Packages", command, failed, len(packages))
 	}
 	return nil
 }
@@ -213,19 +278,27 @@ func (a App) upgrade(ctx context.Context, name string) error {
 	if i < 0 {
 		return fmt.Errorf("%s is not installed", name)
 	}
-	return a.upgradeFrom(ctx, active[i])
+	return a.bringUpToDate(ctx, active[i])
 }
 
-// upgradeFrom replaces active, the active version of its Package, by the newest
-// one within the Track. After a Rollback, it waits for one that is newer than
-// the version rolled back from.
-func (a App) upgradeFrom(ctx context.Context, active store.PackageVersion) error {
+// bringUpToDate replaces active, the active version of its Package, by the newest
+// one within the Track. If active.Version is "", the Package is not installed
+// yet. After a Rollback, it does not return to the version rolled back from, and
+// leaves a version within the Track only for one that is newer than that.
+func (a App) bringUpToDate(ctx context.Context, active store.PackageVersion) error {
 	s := a.store()
+	installed, verb := true, "upgrade"
+	if active.Version == "" {
+		installed, verb = false, "install"
+	}
 	upToDate := func() error {
 		fmt.Fprintf(a.Stdout, "%s %s is up to date\n", active.Name, active.Version)
 		return nil
 	}
-	fail := func(err error) error { return fmt.Errorf("cannot upgrade %s: %w", active.Name, err) }
+	fail := func(err error) error { return fmt.Errorf("cannot %s %s: %w", verb, active.Name, err) }
+	if err := recipe.CheckName(active.Name); err != nil {
+		return fail(err) // the user may have edited the Wanted List
+	}
 	if err := s.FinishSwitch(active.Name); err != nil {
 		return fail(err)
 	}
@@ -233,7 +306,8 @@ func (a App) upgradeFrom(ctx context.Context, active store.PackageVersion) error
 	if err != nil {
 		return fail(err)
 	}
-	if track.IsExact() && track.Includes(active.Version) {
+	satisfied := installed && track.Includes(active.Version)
+	if track.IsExact() && satisfied {
 		return upToDate()
 	}
 	skipped, err := s.Skipped(active.Name)
@@ -243,6 +317,9 @@ func (a App) upgradeFrom(ctx context.Context, active store.PackageVersion) error
 	// The user may have turned to a Track without the skipped version since.
 	skips := skipped != "" && track.Includes(skipped)
 	staysRolledBack := func() error {
+		if !installed { // its files were deleted since
+			return fail(fmt.Errorf("you rolled back from %s, and there is nothing newer; use punch install to choose a version", skipped))
+		}
 		fmt.Fprintf(a.Stdout, "%s stays at %s: you rolled back from %s, and there is nothing newer\n", active.Name, active.Version, skipped)
 		return nil
 	}
@@ -253,17 +330,23 @@ func (a App) upgradeFrom(ctx context.Context, active store.PackageVersion) error
 	if err != nil {
 		return fail(err)
 	}
-	release, err := a.newest(ctx, r, track)
+	// A version within the Track is worth keeping until there is one newer than
+	// the skipped one. Otherwise any other within the Track is better.
+	avoid := ""
+	if skips && !satisfied {
+		avoid = skipped
+	}
+	release, err := a.newest(ctx, r, track, avoid)
 	if err != nil {
 		return fail(err)
 	}
 	version := release.Version
 	// The active version is newer if its Upstream has withdrawn it. It is
 	// outside the Track if the user has edited the Wanted List.
-	if track.Includes(active.Version) && upstream.CompareVersions(version, active.Version) <= 0 {
+	if satisfied && upstream.CompareVersions(version, active.Version) <= 0 {
 		return upToDate()
 	}
-	if skips && upstream.CompareVersions(version, skipped) <= 0 {
+	if skips && (version == skipped || satisfied && upstream.CompareVersions(version, skipped) < 0) {
 		return staysRolledBack()
 	}
 	file, err := a.fileFor(r, release)
@@ -274,7 +357,11 @@ func (a App) upgradeFrom(ctx context.Context, active store.PackageVersion) error
 	if err := s.Upgrade(ctx, active.Version, storeRelease(r, version, file), track, a.downloader(ctx, file)); err != nil {
 		return fail(fmt.Errorf("installing %s: %w", version, err))
 	}
-	fmt.Fprintf(a.Stdout, "Upgraded %s from %s to %s\n", active.Name, active.Version, version)
+	if installed {
+		fmt.Fprintf(a.Stdout, "Upgraded %s from %s to %s\n", active.Name, active.Version, version)
+	} else {
+		fmt.Fprintf(a.Stdout, "Installed %s %s\n", active.Name, version)
+	}
 	a.explainNewShare(hadShare)
 	return nil
 }
@@ -284,10 +371,11 @@ func exists(path string) bool {
 	return err == nil
 }
 
-// newest finds the newest release of a Package within track.
+// newest finds the newest release of a Package within track. It returns the
+// version to avoid, if any, only if there is no other.
 // It asks the Upstream directly; ADR 0002 has the Shared Catalogue replace that
 // for all but Personal Catalogues and old versions.
-func (a App) newest(ctx context.Context, r recipe.Recipe, track wanted.Track) (upstream.Release, error) {
+func (a App) newest(ctx context.Context, r recipe.Recipe, track wanted.Track, avoid string) (upstream.Release, error) {
 	fail := func(err error) (upstream.Release, error) { return upstream.Release{}, err }
 	if _, ok := r.Files[a.Platform]; !ok {
 		return fail(fmt.Errorf("%s has no build for %s", r.Name, a.Platform))
@@ -300,8 +388,11 @@ func (a App) newest(ctx context.Context, r recipe.Recipe, track wanted.Track) (u
 		return fail(fmt.Errorf("%s has no installable release", r.Name))
 	}
 	i := slices.IndexFunc(releases, func(release upstream.Release) bool {
-		return track.Includes(release.Version)
+		return track.Includes(release.Version) && release.Version != avoid
 	})
+	if i < 0 && avoid != "" {
+		i = slices.IndexFunc(releases, func(release upstream.Release) bool { return release.Version == avoid })
+	}
 	if i < 0 {
 		return fail(fmt.Errorf("%s has no installable release %s; its newest is %s", r.Name, track, releases[0].Version))
 	}

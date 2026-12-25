@@ -106,12 +106,13 @@ func (s Store) Install(ctx context.Context, r Release, track wanted.Track, downl
 }
 
 // Upgrade is like Install, but leaves the Wanted List alone. It fails if from is
-// no longer the active version of r's Package, or track no longer its Track:
-// the caller chose r for those, before the Store was locked.
+// no longer the active version of r's Package, as Active has it or "" for none,
+// or track no longer its Track: the caller chose r for those, before the Store
+// was locked.
 func (s Store) Upgrade(ctx context.Context, from string, r Release, track wanted.Track, download func() (io.ReadCloser, error)) error {
 	return s.install(ctx, r, download, func() (*wanted.Change, error) {
-		active, err := os.Readlink(s.currentLink(r.Name))
-		if err != nil && !errors.Is(err, fs.ErrNotExist) {
+		active, err := s.active(r.Name)
+		if err != nil {
 			return nil, err
 		}
 		if active != from {
@@ -163,7 +164,13 @@ func (s Store) install(ctx context.Context, r Release, download func() (io.ReadC
 
 // Remove deletes every version of the Package called name, its links and its
 // Wanted List entry. On failure they all stay as they were.
-func (s Store) Remove(name string) error {
+func (s Store) Remove(name string) error { return s.remove(name, false) }
+
+// Prune is like Remove, but fails if the Package is on the Wanted List: the
+// caller chose it before the Store was locked.
+func (s Store) Prune(name string) error { return s.remove(name, true) }
+
+func (s Store) remove(name string, onlyUnlisted bool) error {
 	if err := recipe.CheckName(name); err != nil {
 		return err
 	}
@@ -179,6 +186,13 @@ func (s Store) Remove(name string) error {
 		return fmt.Errorf("%s is not installed", name)
 	} else if err != nil {
 		return err
+	}
+	if onlyUnlisted {
+		if listed, err := s.wantedList().Has(name); err != nil {
+			return err
+		} else if listed {
+			return errors.New("it was put on the Wanted List meanwhile; try again")
+		}
 	}
 	change, err := s.wantedList().Remove(name)
 	if err != nil {
@@ -593,6 +607,9 @@ func (s Store) linkedPackage(path string) (name string, ok bool) {
 // Track returns the Track that the Wanted List has for the Package called name.
 func (s Store) Track(name string) (wanted.Track, error) { return s.wantedList().Track(name) }
 
+// Wanted lists the names on the Wanted List, in order. They may be invalid.
+func (s Store) Wanted() ([]string, error) { return s.wantedList().Names() }
+
 // Active lists the active version of each Package, by name. A Package whose
 // files are gone from disk does not count.
 func (s Store) Active() ([]PackageVersion, error) {
@@ -602,14 +619,26 @@ func (s Store) Active() ([]PackageVersion, error) {
 	}
 	var active []PackageVersion
 	for _, entry := range entries {
-		link := s.currentLink(entry.Name())
-		version, err := os.Readlink(link)
-		if err != nil {
-			continue // never fully installed
-		}
-		if _, err := os.Stat(link); err == nil {
+		if version, err := s.active(entry.Name()); err == nil && version != "" {
 			active = append(active, PackageVersion{Name: entry.Name(), Version: version})
 		}
 	}
 	return active, nil
+}
+
+// active returns the active version of the Package called name, or "" if it was
+// never fully installed or its files are gone.
+func (s Store) active(name string) (string, error) {
+	link := s.currentLink(name)
+	version, err := os.Readlink(link)
+	if err == nil {
+		_, err = os.Stat(link)
+	}
+	if errors.Is(err, fs.ErrNotExist) {
+		return "", nil
+	}
+	if err != nil {
+		return "", err
+	}
+	return version, nil
 }
