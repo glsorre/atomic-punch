@@ -328,11 +328,15 @@ func checkCommandsRun(tree string, commands map[string]string) error {
 		if err != nil {
 			return err
 		}
-		if !info.Mode().IsRegular() || info.Mode()&0o111 == 0 {
+		if !isExecutable(info) {
 			return fmt.Errorf("the Recipe's %s command cannot run: %s is not an executable file", command, path)
 		}
 	}
 	return nil
+}
+
+func isExecutable(info fs.FileInfo) bool {
+	return info.Mode().IsRegular() && info.Mode()&0o111 != 0
 }
 
 // activate makes r the version that its Package's commands run, and commits the
@@ -426,8 +430,8 @@ func (s Store) FinishSwitch(name string) error {
 }
 
 // finishSwitch cleans up after the current link of the Package called name was
-// switched, if that is still to be done. The new version is active already, so
-// this is too late to fail.
+// switched, if that is still to be done. It also drops the skip of a version
+// that is active. The new version is active already, so this is too late to fail.
 func (s Store) finishSwitch(name string) {
 	active, err := os.Readlink(s.currentLink(name))
 	if err != nil {
@@ -435,7 +439,7 @@ func (s Store) finishSwitch(name string) {
 	}
 	skipped, err := s.Skipped(name)
 	if err == nil && skipped == active {
-		// It was installed again, or punch was killed before a rollback's switch.
+		// It was installed again, or punch was killed before a Rollback's switch.
 		err = os.Remove(s.skippedLink(name))
 	}
 	if err != nil {
@@ -455,7 +459,7 @@ func (s Store) finishSwitch(name string) {
 	// killed before the switch.
 	if earlier != active {
 		keep := []string{active}
-		if earlier != skipped { // else this was a rollback
+		if earlier != skipped { // else this was a Rollback
 			keep = append(keep, earlier)
 		}
 		if err := s.discardVersionsExcept(name, keep...); err != nil {
@@ -507,7 +511,10 @@ func (s Store) link(target, path string) error {
 	if err := os.Symlink(target, staged); err != nil {
 		return err
 	}
-	return os.Rename(staged, path)
+	if err := os.Rename(staged, path); err != nil {
+		return errors.Join(err, os.Remove(staged)) // it would block the next link
+	}
+	return nil
 }
 
 // removeDeadLinks removes the links in dir, which is bin or share, to what the

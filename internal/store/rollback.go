@@ -13,7 +13,7 @@ import (
 
 // Rollback makes the previous version of the Package called name active again,
 // without a download or its Recipe. The version it leaves is deleted and becomes
-// the Skipped one. The Wanted List stays as it is. On failure everything does.
+// the skipped one. The Wanted List stays as it is. On failure everything does.
 func (s Store) Rollback(name string) (from, to string, err error) {
 	if err := recipe.CheckName(name); err != nil {
 		return "", "", err
@@ -31,14 +31,18 @@ func (s Store) Rollback(name string) (from, to string, err error) {
 	if err != nil {
 		return "", "", err
 	}
-	to, err = s.previous(name, from)
+	skippedBefore, err := s.Skipped(name)
+	if err != nil {
+		return "", "", err
+	}
+	to, err = s.previous(name, from, skippedBefore)
 	if err != nil {
 		return "", "", err
 	}
 	fail := func(err error) (string, string, error) {
 		return "", "", fmt.Errorf("cannot roll back %s to %s: %w", name, to, err)
 	}
-	r, err := s.installed(PackageVersion{Name: name, Version: to})
+	r, err := s.releaseOnDisk(PackageVersion{Name: name, Version: to})
 	if err != nil {
 		return fail(err)
 	}
@@ -46,10 +50,6 @@ func (s Store) Rollback(name string) (from, to string, err error) {
 		return fail(err)
 	}
 
-	skippedBefore, err := s.Skipped(name)
-	if err != nil {
-		return fail(err)
-	}
 	// Before the switch, so that no kill can lose it. finishSwitch drops it if
 	// the switch did not happen.
 	if err := s.link(from, s.skippedLink(name)); err != nil {
@@ -67,15 +67,15 @@ func (s Store) Rollback(name string) (from, to string, err error) {
 }
 
 // previous returns the one version on disk of the Package called name that is
-// not active.
-func (s Store) previous(name, active string) (string, error) {
+// neither active nor skipped. The skipped one is there only if deleting it failed.
+func (s Store) previous(name, active, skipped string) (string, error) {
 	entries, err := os.ReadDir(s.packageDir(name))
 	if err != nil {
 		return "", err
 	}
 	var previous string
 	for _, entry := range entries {
-		if !entry.IsDir() || entry.Name() == active {
+		if !entry.IsDir() || entry.Name() == active || entry.Name() == skipped {
 			continue
 		}
 		if previous != "" {
@@ -91,9 +91,9 @@ func (s Store) previous(name, active string) (string, error) {
 	return previous, nil
 }
 
-// installed returns what activate must know of a version that is on disk. It
+// releaseOnDisk returns what activate must know of a version that is on disk. It
 // fails if one of the version's commands cannot run.
-func (s Store) installed(p PackageVersion) (Release, error) {
+func (s Store) releaseOnDisk(p PackageVersion) (Release, error) {
 	r := Release{PackageVersion: p, Commands: map[string]string{}}
 	links, err := os.ReadDir(filepath.Join(s.versionDir(p), commandsDir))
 	if err != nil {
@@ -101,17 +101,13 @@ func (s Store) installed(p PackageVersion) (Release, error) {
 	}
 	for _, link := range links {
 		path := filepath.Join(commandsDir, link.Name())
-		if !isExecutable(filepath.Join(s.versionDir(p), path)) {
+		info, err := os.Stat(filepath.Join(s.versionDir(p), path))
+		if err != nil || !isExecutable(info) {
 			return Release{}, fmt.Errorf("its files are damaged: the %s command cannot run", link.Name())
 		}
 		r.Commands[link.Name()] = path
 	}
 	return r, nil
-}
-
-func isExecutable(path string) bool {
-	info, err := os.Stat(path)
-	return err == nil && info.Mode().IsRegular() && info.Mode()&0o111 != 0
 }
 
 // Skipped returns the version that the user last rolled back from, or "" if

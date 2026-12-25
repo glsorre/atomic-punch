@@ -221,3 +221,16 @@ func TestRollbackIgnoresAVersionThatNeverBecameActive(t *testing.T) {
 	m.expectDemoPrints("demo 1.0.0")
 	m.expectVersionsOnDisk("1.0.0")
 }
+
+func TestRollbackNeverReturnsToTheSkippedVersion(t *testing.T) {
+	m := newMachine(t)
+	m.installThenUpgrade()
+	m.mustPunch("rollback", "demo")
+	// As if deleting the version rolled back from had failed.
+	left := filepath.Join(m.app.Home, "packages", "demo", "2.0.0")
+	if err := os.CopyFS(left, os.DirFS(filepath.Join(m.app.Home, "packages", "demo", "1.0.0"))); err != nil {
+		t.Fatal(err)
+	}
+	m.expectFailure([]string{"rollback", "demo"}, "demo has no previous version")
+	m.expectDemoPrints("demo 1.0.0")
+}
