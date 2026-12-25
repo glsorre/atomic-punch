@@ -1,0 +1,832 @@
+{
+  "gh/0.12.0/gh_0.12.0_linux_amd64.tar.gz": {
+    "name": "gh_0.12.0_linux_amd64.tar.gz",
+    "url": "https://github.com/cli/cli/releases/download/v0.12.0/gh_0.12.0_linux_amd64.tar.gz",
+    "sha256": "bd289cd43703d56038e8c95eb1e937659be128873ee3669c9b8a92f61be2cebd"
+  },
+  "gh/0.12.0/gh_0.12.0_linux_arm64.tar.gz": {
+    "name": "gh_0.12.0_linux_arm64.tar.gz",
+    "url": "https://github.com/cli/cli/releases/download/v0.12.0/gh_0.12.0_linux_arm64.tar.gz",
+    "sha256": "00aeb826be2276d29f9968a46ba62773001819c7753783f5a8f48e9b801ce972"
+  },
+  "gh/1.14.0/gh_1.14.0_linux_amd64.tar.gz": {
+    "name": "gh_1.14.0_linux_amd64.tar.gz",
+    "url": "https://github.com/cli/cli/releases/download/v1.14.0/gh_1.14.0_linux_amd64.tar.gz",
+    "sha256": "2d175e2b471984baf7ec5ba43175f16addb331d0d15caebea5d510a04911de78"
+  },
+  "gh/1.14.0/gh_1.14.0_linux_arm64.tar.gz": {
+    "name": "gh_1.14.0_linux_arm64.tar.gz",
+    "url": "https://github.com/cli/cli/releases/download/v1.14.0/gh_1.14.0_linux_arm64.tar.gz",
+    "sha256": "20e70447ce7e4b6c32e5b61f14ed42d763f6b58fb7613f94040d4371fb4cbf4f"
+  },
+  "gh/2.100.0/gh_2.100.0_linux_amd64.tar.gz": {
+    "name": "gh_2.100.0_linux_amd64.tar.gz",
+    "url": "https://github.com/cli/cli/releases/download/v2.100.0/gh_2.100.0_linux_amd64.tar.gz",
+    "sha256": "e4d4bb4498e8d007abe545b6568926793ace1b6447da598294a610018cb164be"
+  },
+  "gh/2.100.0/gh_2.100.0_linux_arm64.tar.gz": {
+    "name": "gh_2.100.0_linux_arm64.tar.gz",
+    "url": "https://github.com/cli/cli/releases/download/v2.100.0/gh_2.100.0_linux_arm64.tar.gz",
+    "sha256": "ea4e7a581a32ccad6cc7923cb1576ac5859ba4b9a16ab22eb8f8a96e78e2e961"
+  },
+  "gh/2.100.0/gh_2.100.0_macOS_arm64.zip": {
+    "name": "gh_2.100.0_macOS_arm64.zip",
+    "url": "https://github.com/cli/cli/releases/download/v2.100.0/gh_2.100.0_macOS_arm64.zip",
+    "sha256": "45f9a62da2f6e641a7fad57e2ce39656dfd7ef331372d80a2a2aed65abb01642"
+  },
+  "gh/2.101.0/gh_2.101.0_linux_amd64.tar.gz": {
+    "name": "gh_2.101.0_linux_amd64.tar.gz",
+    "url": "https://github.com/cli/cli/releases/download/v2.101.0/gh_2.101.0_linux_amd64.tar.gz",
+    "sha256": "9bca2d1c16825f109907a23307628a2f0698fbf99662b73a5cf0b020293072b8"
+  },
+  "gh/2.101.0/gh_2.101.0_linux_arm64.tar.gz": {
+    "name": "gh_2.101.0_linux_arm64.tar.gz",
+    "url": "https://github.com/cli/cli/releases/download/v2.101.0/gh_2.101.0_linux_arm64.tar.gz",
+    "sha256": "b57e8063f18862647c9d22727c32e9da1b963f8bf9db648fe123a6975695640f"
+  },
+  "gh/2.101.0/gh_2.101.0_macOS_arm64.zip": {
+    "name": "gh_2.101.0_macOS_arm64.zip",
+    "url": "https://github.com/cli/cli/releases/download/v2.101.0/gh_2.101.0_macOS_arm64.zip",
+    "sha256": "e4303e39d8f07141c4bad4b99b01079f05029c59b27076e8fbc825c985ecdd8b"
+  },
+  "gh/2.102.0/gh_2.102.0_linux_amd64.tar.gz": {
+    "name": "gh_2.102.0_linux_amd64.tar.gz",
+    "url": "https://github.com/cli/cli/releases/download/v2.102.0/gh_2.102.0_linux_amd64.tar.gz",
+    "sha256": "bb766f710eef8ede859c18578c72c327597cd4c8a85b06001b1f3843c6019386"
+  },
+  "gh/2.102.0/gh_2.102.0_linux_arm64.tar.gz": {
+    "name": "gh_2.102.0_linux_arm64.tar.gz",
+    "url": "https://github.com/cli/cli/releases/download/v2.102.0/gh_2.102.0_linux_arm64.tar.gz",
+    "sha256": "7862c86c72f43df3a2d93ddde6f473285b4e2af61b494849846827e513ef6484"
+  },
+  "gh/2.102.0/gh_2.102.0_macOS_arm64.zip": {
+    "name": "gh_2.102.0_macOS_arm64.zip",
+    "url": "https://github.com/cli/cli/releases/download/v2.102.0/gh_2.102.0_macOS_arm64.zip",
+    "sha256": "da922c20d1792e5b2cbf375593d7a658acf034c12c84e007e71c76ef959c337e"
+  },
+  "gh/2.102.1/gh_2.102.1_linux_amd64.tar.gz": {
+    "name": "gh_2.102.1_linux_amd64.tar.gz",
+    "url": "https://github.com/cli/cli/releases/download/v2.102.1/gh_2.102.1_linux_amd64.tar.gz",
+    "sha256": "77b9e297e94c50336823d0f84de7ef1be60cba704601fa0d98f129f47a94987b"
+  },
+  "gh/2.102.1/gh_2.102.1_linux_arm64.tar.gz": {
+    "name": "gh_2.102.1_linux_arm64.tar.gz",
+    "url": "https://github.com/cli/cli/releases/download/v2.102.1/gh_2.102.1_linux_arm64.tar.gz",
+    "sha256": "5019b3cc6e8a03bb4d88600f8dbda2add8e6407705c159b0c63151036e77a1af"
+  },
+  "gh/2.102.1/gh_2.102.1_macOS_arm64.zip": {
+    "name": "gh_2.102.1_macOS_arm64.zip",
+    "url": "https://github.com/cli/cli/releases/download/v2.102.1/gh_2.102.1_macOS_arm64.zip",
+    "sha256": "08bfef98b50c553df122bb34ee8dcf415cae7d3b108891488964a0df07aa2aeb"
+  },
+  "gh/2.103.0/gh_2.103.0_linux_amd64.tar.gz": {
+    "name": "gh_2.103.0_linux_amd64.tar.gz",
+    "url": "https://github.com/cli/cli/releases/download/v2.103.0/gh_2.103.0_linux_amd64.tar.gz",
+    "sha256": "fdd768eb70f6409f80fcfa9f3a1c0adf0fc98d827ab3ce0bed2ac22762c5d786"
+  },
+  "gh/2.103.0/gh_2.103.0_linux_arm64.tar.gz": {
+    "name": "gh_2.103.0_linux_arm64.tar.gz",
+    "url": "https://github.com/cli/cli/releases/download/v2.103.0/gh_2.103.0_linux_arm64.tar.gz",
+    "sha256": "7f322df34e624d14f5ec0c4acb121fd6dfa14392fdbbd1066aa8e0a05ac3721e"
+  },
+  "gh/2.103.0/gh_2.103.0_macOS_arm64.zip": {
+    "name": "gh_2.103.0_macOS_arm64.zip",
+    "url": "https://github.com/cli/cli/releases/download/v2.103.0/gh_2.103.0_macOS_arm64.zip",
+    "sha256": "54be566e9f614bea5de8021e95b9ad33dfee3b9d2ea120c9c294c00defaa5014"
+  },
+  "gh/2.103.1/gh_2.103.1_linux_amd64.tar.gz": {
+    "name": "gh_2.103.1_linux_amd64.tar.gz",
+    "url": "https://github.com/cli/cli/releases/download/v2.103.1/gh_2.103.1_linux_amd64.tar.gz",
+    "sha256": "57500f347b5e84efb6578c9b644eeb3b4e54046762635a939dd0ee2cca1c1add"
+  },
+  "gh/2.103.1/gh_2.103.1_linux_arm64.tar.gz": {
+    "name": "gh_2.103.1_linux_arm64.tar.gz",
+    "url": "https://github.com/cli/cli/releases/download/v2.103.1/gh_2.103.1_linux_arm64.tar.gz",
+    "sha256": "25b1287471a73a3cca32e5d2d2798ae26abea0243db1b9e4a8c1be506fad1bfe"
+  },
+  "gh/2.103.1/gh_2.103.1_macOS_arm64.zip": {
+    "name": "gh_2.103.1_macOS_arm64.zip",
+    "url": "https://github.com/cli/cli/releases/download/v2.103.1/gh_2.103.1_macOS_arm64.zip",
+    "sha256": "71b5ffc74bb69cdb72ca397d9b486d78755019be33ca927288299197ad7f6807"
+  },
+  "gh/2.103.2/gh_2.103.2_linux_amd64.tar.gz": {
+    "name": "gh_2.103.2_linux_amd64.tar.gz",
+    "url": "https://github.com/cli/cli/releases/download/v2.103.2/gh_2.103.2_linux_amd64.tar.gz",
+    "sha256": "62ccf747115ddc61237efffdde66a3c8f70ba249433dc64f70801089b59c59c8"
+  },
+  "gh/2.103.2/gh_2.103.2_linux_arm64.tar.gz": {
+    "name": "gh_2.103.2_linux_arm64.tar.gz",
+    "url": "https://github.com/cli/cli/releases/download/v2.103.2/gh_2.103.2_linux_arm64.tar.gz",
+    "sha256": "4c3e99a50bd8b181a3fe9d69b25dd978bac768148d88f01507c6b4d1ef61a443"
+  },
+  "gh/2.103.2/gh_2.103.2_macOS_arm64.zip": {
+    "name": "gh_2.103.2_macOS_arm64.zip",
+    "url": "https://github.com/cli/cli/releases/download/v2.103.2/gh_2.103.2_macOS_arm64.zip",
+    "sha256": "5416000f5d17580a187339e0c4068a01ca5c87f7d4fe6ca64933696f967bc418"
+  },
+  "gh/2.103.3/gh_2.103.3_linux_amd64.tar.gz": {
+    "name": "gh_2.103.3_linux_amd64.tar.gz",
+    "url": "https://github.com/cli/cli/releases/download/v2.103.3/gh_2.103.3_linux_amd64.tar.gz",
+    "sha256": "4c806978ffce1cec70853302a56d70ac6da4f19bae7adca4e1a8ab00633dd91d"
+  },
+  "gh/2.103.3/gh_2.103.3_linux_arm64.tar.gz": {
+    "name": "gh_2.103.3_linux_arm64.tar.gz",
+    "url": "https://github.com/cli/cli/releases/download/v2.103.3/gh_2.103.3_linux_arm64.tar.gz",
+    "sha256": "ee32df2323c8847f5fac6cb6b4b69ca75828e9329a8f22f677021f7b3306ce63"
+  },
+  "gh/2.103.3/gh_2.103.3_macOS_arm64.zip": {
+    "name": "gh_2.103.3_macOS_arm64.zip",
+    "url": "https://github.com/cli/cli/releases/download/v2.103.3/gh_2.103.3_macOS_arm64.zip",
+    "sha256": "d700207eae9ae98fe2b89535c2c087c07823d4628c56364695a5a07ef311c062"
+  },
+  "gh/2.104.0/gh_2.104.0_linux_amd64.tar.gz": {
+    "name": "gh_2.104.0_linux_amd64.tar.gz",
+    "url": "https://github.com/cli/cli/releases/download/v2.104.0/gh_2.104.0_linux_amd64.tar.gz",
+    "sha256": "98cb101ad87dbbd3f6b2f2bfcbd43197ccd07643140121d8a9cfaa91eadbc24e"
+  },
+  "gh/2.104.0/gh_2.104.0_linux_arm64.tar.gz": {
+    "name": "gh_2.104.0_linux_arm64.tar.gz",
+    "url": "https://github.com/cli/cli/releases/download/v2.104.0/gh_2.104.0_linux_arm64.tar.gz",
+    "sha256": "cb34cefc6f4e77b90731374a2b737516bb8f3033c6ca46aa949e5344f68069e3"
+  },
+  "gh/2.104.0/gh_2.104.0_macOS_arm64.zip": {
+    "name": "gh_2.104.0_macOS_arm64.zip",
+    "url": "https://github.com/cli/cli/releases/download/v2.104.0/gh_2.104.0_macOS_arm64.zip",
+    "sha256": "23b12706219b9892e44236f988444a24adcf29284e16b35e03ba5b863fb6eb8e"
+  },
+  "gh/2.105.0/gh_2.105.0_linux_amd64.tar.gz": {
+    "name": "gh_2.105.0_linux_amd64.tar.gz",
+    "url": "https://github.com/cli/cli/releases/download/v2.105.0/gh_2.105.0_linux_amd64.tar.gz",
+    "sha256": "79e7ab5db738c48777b696e374f8b428f0647debfb424f44d2f426370407fe2f"
+  },
+  "gh/2.105.0/gh_2.105.0_linux_arm64.tar.gz": {
+    "name": "gh_2.105.0_linux_arm64.tar.gz",
+    "url": "https://github.com/cli/cli/releases/download/v2.105.0/gh_2.105.0_linux_arm64.tar.gz",
+    "sha256": "b1278c75107423d818f1937fd92cafc9e5e9b606631568f68d7fb816f5885a02"
+  },
+  "gh/2.105.0/gh_2.105.0_macOS_arm64.zip": {
+    "name": "gh_2.105.0_macOS_arm64.zip",
+    "url": "https://github.com/cli/cli/releases/download/v2.105.0/gh_2.105.0_macOS_arm64.zip",
+    "sha256": "2a5d03103ae444927383b93d9ffd65579a26e2eb900ce1cf11f55258d5319ded"
+  },
+  "gh/2.106.0/gh_2.106.0_linux_amd64.tar.gz": {
+    "name": "gh_2.106.0_linux_amd64.tar.gz",
+    "url": "https://github.com/cli/cli/releases/download/v2.106.0/gh_2.106.0_linux_amd64.tar.gz",
+    "sha256": "a476449fa9625413c54a3734eded62e9e480e49f421ff08e7f3b3879c059a033"
+  },
+  "gh/2.106.0/gh_2.106.0_linux_arm64.tar.gz": {
+    "name": "gh_2.106.0_linux_arm64.tar.gz",
+    "url": "https://github.com/cli/cli/releases/download/v2.106.0/gh_2.106.0_linux_arm64.tar.gz",
+    "sha256": "5e8a0c51e1a8345f36bd0b8bb88604b6a5388df16f3ab3e3b9b6d794fa223a67"
+  },
+  "gh/2.106.0/gh_2.106.0_macOS_arm64.zip": {
+    "name": "gh_2.106.0_macOS_arm64.zip",
+    "url": "https://github.com/cli/cli/releases/download/v2.106.0/gh_2.106.0_macOS_arm64.zip",
+    "sha256": "22b2b723dfbc69b6022b1b08604ff51c0db5aa8b6774b4ced1a47b8413a995d6"
+  },
+  "gh/2.106.1/gh_2.106.1_linux_amd64.tar.gz": {
+    "name": "gh_2.106.1_linux_amd64.tar.gz",
+    "url": "https://github.com/cli/cli/releases/download/v2.106.1/gh_2.106.1_linux_amd64.tar.gz",
+    "sha256": "1bbab1a7006c882dcfb729ea48dd592958b0a681b38da26692018f941955266d"
+  },
+  "gh/2.106.1/gh_2.106.1_linux_arm64.tar.gz": {
+    "name": "gh_2.106.1_linux_arm64.tar.gz",
+    "url": "https://github.com/cli/cli/releases/download/v2.106.1/gh_2.106.1_linux_arm64.tar.gz",
+    "sha256": "b661012cb007e5bb27ddc95946c1a4280d266f93af0c99cae7623b7480b72024"
+  },
+  "gh/2.106.1/gh_2.106.1_macOS_arm64.zip": {
+    "name": "gh_2.106.1_macOS_arm64.zip",
+    "url": "https://github.com/cli/cli/releases/download/v2.106.1/gh_2.106.1_macOS_arm64.zip",
+    "sha256": "629e8b6ea3d0e915091e65ef6477515c839885eba7c188383dc8773702c746d1"
+  },
+  "gh/2.107.0/gh_2.107.0_linux_amd64.tar.gz": {
+    "name": "gh_2.107.0_linux_amd64.tar.gz",
+    "url": "https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_linux_amd64.tar.gz",
+    "sha256": "3ff57ee1d323cf8ccb836f8fa4e59b9490aec0ebf596478e90f2ddd796bbb270"
+  },
+  "gh/2.107.0/gh_2.107.0_linux_arm64.tar.gz": {
+    "name": "gh_2.107.0_linux_arm64.tar.gz",
+    "url": "https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_linux_arm64.tar.gz",
+    "sha256": "2aa49071b5cc4665ae6f3af7d513f874fa9a648daf0aa4107f0630444ffbca1f"
+  },
+  "gh/2.107.0/gh_2.107.0_macOS_arm64.zip": {
+    "name": "gh_2.107.0_macOS_arm64.zip",
+    "url": "https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_macOS_arm64.zip",
+    "sha256": "91e143fc21df77ec3130b7e68711f71075dd6aae330296f25fc8819a2f574fbe"
+  },
+  "gh/2.108.0/gh_2.108.0_linux_amd64.tar.gz": {
+    "name": "gh_2.108.0_linux_amd64.tar.gz",
+    "url": "https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_linux_amd64.tar.gz",
+    "sha256": "09e70fd99387e52be0194131aafbac111d3404970ccc0a936f77654bba5f691e"
+  },
+  "gh/2.108.0/gh_2.108.0_linux_arm64.tar.gz": {
+    "name": "gh_2.108.0_linux_arm64.tar.gz",
+    "url": "https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_linux_arm64.tar.gz",
+    "sha256": "46bb1b078dc84ce817b6a14dc1eeb3e1d7c7e6c16f61a84b73ed8a2f4466df02"
+  },
+  "gh/2.108.0/gh_2.108.0_macOS_arm64.zip": {
+    "name": "gh_2.108.0_macOS_arm64.zip",
+    "url": "https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_macOS_arm64.zip",
+    "sha256": "1d64e18a3b08c9c22109179b4c7e71efee59851afdcf36a67f0dbedbb77dc509"
+  },
+  "gh/2.94.0/gh_2.94.0_linux_amd64.tar.gz": {
+    "name": "gh_2.94.0_linux_amd64.tar.gz",
+    "url": "https://github.com/cli/cli/releases/download/v2.94.0/gh_2.94.0_linux_amd64.tar.gz",
+    "sha256": "a757f1ba6db18f4de8cbadb244843a5f89bc75b5e7c6fc127d2bd77fbd12ed62"
+  },
+  "gh/2.94.0/gh_2.94.0_linux_arm64.tar.gz": {
+    "name": "gh_2.94.0_linux_arm64.tar.gz",
+    "url": "https://github.com/cli/cli/releases/download/v2.94.0/gh_2.94.0_linux_arm64.tar.gz",
+    "sha256": "705a23b70b0f1b7ba4c302fdcef392ce3edaacfa7ce8e85e4d93d72ea800a538"
+  },
+  "gh/2.94.0/gh_2.94.0_macOS_arm64.zip": {
+    "name": "gh_2.94.0_macOS_arm64.zip",
+    "url": "https://github.com/cli/cli/releases/download/v2.94.0/gh_2.94.0_macOS_arm64.zip",
+    "sha256": "4f9bc1a5e77500737290a307b40b4c396a4d23729f55340f2a83f414410165a1"
+  },
+  "gh/2.95.0/gh_2.95.0_linux_amd64.tar.gz": {
+    "name": "gh_2.95.0_linux_amd64.tar.gz",
+    "url": "https://github.com/cli/cli/releases/download/v2.95.0/gh_2.95.0_linux_amd64.tar.gz",
+    "sha256": "25d1e4729e8808c9ed3d613e96ebd3f3e44446f2d368c89d878a71a36ddb3d8c"
+  },
+  "gh/2.95.0/gh_2.95.0_linux_arm64.tar.gz": {
+    "name": "gh_2.95.0_linux_arm64.tar.gz",
+    "url": "https://github.com/cli/cli/releases/download/v2.95.0/gh_2.95.0_linux_arm64.tar.gz",
+    "sha256": "d41e0b3b6218e5741c8bb4db39b16e53a59e0e06299a8489bd38f623ef7ebaae"
+  },
+  "gh/2.95.0/gh_2.95.0_macOS_arm64.zip": {
+    "name": "gh_2.95.0_macOS_arm64.zip",
+    "url": "https://github.com/cli/cli/releases/download/v2.95.0/gh_2.95.0_macOS_arm64.zip",
+    "sha256": "3677f9c27965825f9c7d50395473c134edaea4b484373ef6b25de653570a0489"
+  },
+  "gh/2.96.0/gh_2.96.0_linux_amd64.tar.gz": {
+    "name": "gh_2.96.0_linux_amd64.tar.gz",
+    "url": "https://github.com/cli/cli/releases/download/v2.96.0/gh_2.96.0_linux_amd64.tar.gz",
+    "sha256": "83d5c2ccad5498f58bf6368acb1ab32588cf43ab3a4b1c301bf36328b1c8bd60"
+  },
+  "gh/2.96.0/gh_2.96.0_linux_arm64.tar.gz": {
+    "name": "gh_2.96.0_linux_arm64.tar.gz",
+    "url": "https://github.com/cli/cli/releases/download/v2.96.0/gh_2.96.0_linux_arm64.tar.gz",
+    "sha256": "06f86ec7103d41993b76cd78072f43595c34aaa56506d971d9860e67140bf909"
+  },
+  "gh/2.96.0/gh_2.96.0_macOS_arm64.zip": {
+    "name": "gh_2.96.0_macOS_arm64.zip",
+    "url": "https://github.com/cli/cli/releases/download/v2.96.0/gh_2.96.0_macOS_arm64.zip",
+    "sha256": "f23a0c37d963aacc3bed703ccbd59b41c5ca22101fab7f00eb2b7cad23aba463"
+  },
+  "gh/2.97.0/gh_2.97.0_linux_amd64.tar.gz": {
+    "name": "gh_2.97.0_linux_amd64.tar.gz",
+    "url": "https://github.com/cli/cli/releases/download/v2.97.0/gh_2.97.0_linux_amd64.tar.gz",
+    "sha256": "a2c9b8497e1f85b1ad0dfcb78b5a622e098801b8e461e459e88e1ee12f018112"
+  },
+  "gh/2.97.0/gh_2.97.0_linux_arm64.tar.gz": {
+    "name": "gh_2.97.0_linux_arm64.tar.gz",
+    "url": "https://github.com/cli/cli/releases/download/v2.97.0/gh_2.97.0_linux_arm64.tar.gz",
+    "sha256": "73ea440ecad9c9e284429997ee6f93577bc6f7bc6fba357ef62c53ad8fb641a5"
+  },
+  "gh/2.97.0/gh_2.97.0_macOS_arm64.zip": {
+    "name": "gh_2.97.0_macOS_arm64.zip",
+    "url": "https://github.com/cli/cli/releases/download/v2.97.0/gh_2.97.0_macOS_arm64.zip",
+    "sha256": "a58b8fd77b417a38f47a0b54d1370c59b0fcdb324ccc9ca002b0998f7c4c999e"
+  },
+  "gh/2.98.0/gh_2.98.0_linux_amd64.tar.gz": {
+    "name": "gh_2.98.0_linux_amd64.tar.gz",
+    "url": "https://github.com/cli/cli/releases/download/v2.98.0/gh_2.98.0_linux_amd64.tar.gz",
+    "sha256": "3b8ac6b30336802fc1a858d7c084e11cdf24ac1a761ca90b68022d7d729208de"
+  },
+  "gh/2.98.0/gh_2.98.0_linux_arm64.tar.gz": {
+    "name": "gh_2.98.0_linux_arm64.tar.gz",
+    "url": "https://github.com/cli/cli/releases/download/v2.98.0/gh_2.98.0_linux_arm64.tar.gz",
+    "sha256": "cf689084f3a3618f7eae4a2420d335d74626d65f5e594b9828d125d69f800d86"
+  },
+  "gh/2.98.0/gh_2.98.0_macOS_arm64.zip": {
+    "name": "gh_2.98.0_macOS_arm64.zip",
+    "url": "https://github.com/cli/cli/releases/download/v2.98.0/gh_2.98.0_macOS_arm64.zip",
+    "sha256": "8cfb027cc5310675f2b830eac8f9865c1155a45ffcf9757f699fdd5a22046ca4"
+  },
+  "gh/2.99.0/gh_2.99.0_linux_amd64.tar.gz": {
+    "name": "gh_2.99.0_linux_amd64.tar.gz",
+    "url": "https://github.com/cli/cli/releases/download/v2.99.0/gh_2.99.0_linux_amd64.tar.gz",
+    "sha256": "ed4960225d2833e04a61590d9fa2b5773d147f3aa375459e5466a40c102f3832"
+  },
+  "gh/2.99.0/gh_2.99.0_linux_arm64.tar.gz": {
+    "name": "gh_2.99.0_linux_arm64.tar.gz",
+    "url": "https://github.com/cli/cli/releases/download/v2.99.0/gh_2.99.0_linux_arm64.tar.gz",
+    "sha256": "564eff56a61e8caf193efde16937fba879eb62a3a479c9dd6be2001e7647680b"
+  },
+  "gh/2.99.0/gh_2.99.0_macOS_arm64.zip": {
+    "name": "gh_2.99.0_macOS_arm64.zip",
+    "url": "https://github.com/cli/cli/releases/download/v2.99.0/gh_2.99.0_macOS_arm64.zip",
+    "sha256": "94d4bd7e88563a9cb414e651e88acc4f1728a87476752460906d824230748d37"
+  },
+  "jq/1.7.1/jq-linux-amd64": {
+    "name": "jq-linux-amd64",
+    "url": "https://github.com/jqlang/jq/releases/download/jq-1.7.1/jq-linux-amd64",
+    "sha256": "5942c9b0934e510ee61eb3e30273f1b3fe2590df93933a93d7c58b81d19c8ff5"
+  },
+  "jq/1.7.1/jq-linux-arm64": {
+    "name": "jq-linux-arm64",
+    "url": "https://github.com/jqlang/jq/releases/download/jq-1.7.1/jq-linux-arm64",
+    "sha256": "4dd2d8a0661df0b22f1bb9a1f9830f06b6f3b8f7d91211a1ef5d7c4f06a8b4a5"
+  },
+  "jq/1.7.1/jq-macos-arm64": {
+    "name": "jq-macos-arm64",
+    "url": "https://github.com/jqlang/jq/releases/download/jq-1.7.1/jq-macos-arm64",
+    "sha256": "0bbe619e663e0de2c550be2fe0d240d076799d6f8a652b70fa04aea8a8362e8a"
+  },
+  "jq/1.7/jq-linux-amd64": {
+    "name": "jq-linux-amd64",
+    "url": "https://github.com/jqlang/jq/releases/download/jq-1.7/jq-linux-amd64",
+    "sha256": "2f312b9587b1c1eddf3a53f9a0b7d276b9b7b94576c85bda22808ca950569716"
+  },
+  "jq/1.7/jq-linux-arm64": {
+    "name": "jq-linux-arm64",
+    "url": "https://github.com/jqlang/jq/releases/download/jq-1.7/jq-linux-arm64",
+    "sha256": "ab57ee39075db4a23f899d396ecef3c6e58f6aada35bfee472468210bd126940"
+  },
+  "jq/1.7/jq-macos-arm64": {
+    "name": "jq-macos-arm64",
+    "url": "https://github.com/jqlang/jq/releases/download/jq-1.7/jq-macos-arm64",
+    "sha256": "b8d313fd4f3bd8a0b338b9ddd1c006fccf9312dc609a20d2d6e4bad964aa99f9"
+  },
+  "jq/1.8.0/jq-linux-amd64": {
+    "name": "jq-linux-amd64",
+    "url": "https://github.com/jqlang/jq/releases/download/jq-1.8.0/jq-linux-amd64",
+    "sha256": "8926c33326111bcd67a47a970b5a5db933ef9194ad925994934c639c76a0605c"
+  },
+  "jq/1.8.0/jq-linux-arm64": {
+    "name": "jq-linux-arm64",
+    "url": "https://github.com/jqlang/jq/releases/download/jq-1.8.0/jq-linux-arm64",
+    "sha256": "1084e6bf5060a463daf77193888d326c83e56bcfbc18a52e6eaa99dbe82a8b54"
+  },
+  "jq/1.8.0/jq-macos-arm64": {
+    "name": "jq-macos-arm64",
+    "url": "https://github.com/jqlang/jq/releases/download/jq-1.8.0/jq-macos-arm64",
+    "sha256": "aaf1efbb376d6e3eaf61f63807c32c1df519f5857dfc4f581826fa2df4b715ae"
+  },
+  "jq/1.8.1/jq-linux-amd64": {
+    "name": "jq-linux-amd64",
+    "url": "https://github.com/jqlang/jq/releases/download/jq-1.8.1/jq-linux-amd64",
+    "sha256": "020468de7539ce70ef1bceaf7cde2e8c4f2ca6c3afb84642aabc5c97d9fc2a0d"
+  },
+  "jq/1.8.1/jq-linux-arm64": {
+    "name": "jq-linux-arm64",
+    "url": "https://github.com/jqlang/jq/releases/download/jq-1.8.1/jq-linux-arm64",
+    "sha256": "6bc62f25981328edd3cfcfe6fe51b073f2d7e7710d7ef7fcdac28d4e384fc3d4"
+  },
+  "jq/1.8.1/jq-macos-arm64": {
+    "name": "jq-macos-arm64",
+    "url": "https://github.com/jqlang/jq/releases/download/jq-1.8.1/jq-macos-arm64",
+    "sha256": "a9fe3ea2f86dfc72f6728417521ec9067b343277152b114f4e98d8cb0e263603"
+  },
+  "jq/1.8.2/jq-linux-amd64": {
+    "name": "jq-linux-amd64",
+    "url": "https://github.com/jqlang/jq/releases/download/jq-1.8.2/jq-linux-amd64",
+    "sha256": "b1c22172dd303f3be49e935aa56aa48a8b7a46e0bc838b4997d3bb451495870f"
+  },
+  "jq/1.8.2/jq-linux-arm64": {
+    "name": "jq-linux-arm64",
+    "url": "https://github.com/jqlang/jq/releases/download/jq-1.8.2/jq-linux-arm64",
+    "sha256": "8b85c817833814ddca00a144c33705546355afccf0cf39b188f3cdb48b852309"
+  },
+  "jq/1.8.2/jq-macos-arm64": {
+    "name": "jq-macos-arm64",
+    "url": "https://github.com/jqlang/jq/releases/download/jq-1.8.2/jq-macos-arm64",
+    "sha256": "2d75340ba57a4b4b4c8708a21c2dc8e958a48aaa8bba13b27f77f6e4c0eca07e"
+  },
+  "neovim/0.10.2/nvim-macos-arm64.tar.gz": {
+    "name": "nvim-macos-arm64.tar.gz",
+    "url": "https://github.com/neovim/neovim/releases/download/v0.10.2/nvim-macos-arm64.tar.gz",
+    "sha256": "cd3e2e97fee285c41016cece51e67e8174df1dc577b89bc04063b2068ccdaea0"
+  },
+  "neovim/0.10.3/nvim-macos-arm64.tar.gz": {
+    "name": "nvim-macos-arm64.tar.gz",
+    "url": "https://github.com/neovim/neovim/releases/download/v0.10.3/nvim-macos-arm64.tar.gz",
+    "sha256": "351819f8353c4f34f4928bddd2ab92c33f2a8976e9310a87a8fb794e2ae69104"
+  },
+  "neovim/0.10.4/nvim-linux-arm64.tar.gz": {
+    "name": "nvim-linux-arm64.tar.gz",
+    "url": "https://github.com/neovim/neovim/releases/download/v0.10.4/nvim-linux-arm64.tar.gz",
+    "sha256": "c819bf47a9878013ba35ceae87125dd170ede4a72844d049fb35f781045872eb"
+  },
+  "neovim/0.10.4/nvim-linux-x86_64.tar.gz": {
+    "name": "nvim-linux-x86_64.tar.gz",
+    "url": "https://github.com/neovim/neovim/releases/download/v0.10.4/nvim-linux-x86_64.tar.gz",
+    "sha256": "95aaa8e89473f5421114f2787c13ae0ec6e11ebbd1a13a1bd6fcf63420f8073f"
+  },
+  "neovim/0.10.4/nvim-macos-arm64.tar.gz": {
+    "name": "nvim-macos-arm64.tar.gz",
+    "url": "https://github.com/neovim/neovim/releases/download/v0.10.4/nvim-macos-arm64.tar.gz",
+    "sha256": "3d7b07ec9b491d2a3d55167bc1db1cfa96773a1a37e74ea384cb15ab0189223b"
+  },
+  "neovim/0.11.0/nvim-linux-arm64.tar.gz": {
+    "name": "nvim-linux-arm64.tar.gz",
+    "url": "https://github.com/neovim/neovim/releases/download/v0.11.0/nvim-linux-arm64.tar.gz",
+    "sha256": "6959583f45042da20e0a082dc65108725629a4739ab91246c678fd084ecaf50e"
+  },
+  "neovim/0.11.0/nvim-linux-x86_64.tar.gz": {
+    "name": "nvim-linux-x86_64.tar.gz",
+    "url": "https://github.com/neovim/neovim/releases/download/v0.11.0/nvim-linux-x86_64.tar.gz",
+    "sha256": "fe0a5bc79e64c5e4d9f844cd96157ebd3919ef1343b329e9ebc3f455924cc7d6"
+  },
+  "neovim/0.11.0/nvim-macos-arm64.tar.gz": {
+    "name": "nvim-macos-arm64.tar.gz",
+    "url": "https://github.com/neovim/neovim/releases/download/v0.11.0/nvim-macos-arm64.tar.gz",
+    "sha256": "20055d322e80194350ee0e47f1ba5a8016d1cdbe7e283d62f882f640326e18a7"
+  },
+  "neovim/0.11.1/nvim-linux-arm64.tar.gz": {
+    "name": "nvim-linux-arm64.tar.gz",
+    "url": "https://github.com/neovim/neovim/releases/download/v0.11.1/nvim-linux-arm64.tar.gz",
+    "sha256": "6943991e601415db6eed765aeb98f8ba70a4d74859e4cf5e99ca7eb2a1b5d384"
+  },
+  "neovim/0.11.1/nvim-linux-x86_64.tar.gz": {
+    "name": "nvim-linux-x86_64.tar.gz",
+    "url": "https://github.com/neovim/neovim/releases/download/v0.11.1/nvim-linux-x86_64.tar.gz",
+    "sha256": "92ecb2dbdfbd0c6d79b522e07c879f7743c5d395d0a4f13b0d4f668f8565527a"
+  },
+  "neovim/0.11.1/nvim-macos-arm64.tar.gz": {
+    "name": "nvim-macos-arm64.tar.gz",
+    "url": "https://github.com/neovim/neovim/releases/download/v0.11.1/nvim-macos-arm64.tar.gz",
+    "sha256": "89a766fb41303dc101766898ad3c4eb6db556e19965582cc164419605a1d1f61"
+  },
+  "neovim/0.11.2/nvim-linux-arm64.tar.gz": {
+    "name": "nvim-linux-arm64.tar.gz",
+    "url": "https://github.com/neovim/neovim/releases/download/v0.11.2/nvim-linux-arm64.tar.gz",
+    "sha256": "8a832289ba2a17918b7a893160fcc4b24ba87141a5a07cdbb7304d53834c0c40"
+  },
+  "neovim/0.11.2/nvim-linux-x86_64.tar.gz": {
+    "name": "nvim-linux-x86_64.tar.gz",
+    "url": "https://github.com/neovim/neovim/releases/download/v0.11.2/nvim-linux-x86_64.tar.gz",
+    "sha256": "a9b24157672eb218ff3e33ef3f8c08db26f8931c5c04bdb0e471371dd1dfe63e"
+  },
+  "neovim/0.11.2/nvim-macos-arm64.tar.gz": {
+    "name": "nvim-macos-arm64.tar.gz",
+    "url": "https://github.com/neovim/neovim/releases/download/v0.11.2/nvim-macos-arm64.tar.gz",
+    "sha256": "e14c092d91f81ec5f1d533baae2b20730e93316eb4aafec0d2d00f0e0193d39e"
+  },
+  "neovim/0.11.3/nvim-linux-arm64.tar.gz": {
+    "name": "nvim-linux-arm64.tar.gz",
+    "url": "https://github.com/neovim/neovim/releases/download/v0.11.3/nvim-linux-arm64.tar.gz",
+    "sha256": "ed53af6b8125475003b8a44a2b73d39fa6cc38243ec39c31e2f85062c302ccaa"
+  },
+  "neovim/0.11.3/nvim-linux-x86_64.tar.gz": {
+    "name": "nvim-linux-x86_64.tar.gz",
+    "url": "https://github.com/neovim/neovim/releases/download/v0.11.3/nvim-linux-x86_64.tar.gz",
+    "sha256": "02b808a3ee8fc30161e07fe3c3edfb24b28bd0295323ac5dbdd8ec7012cac67d"
+  },
+  "neovim/0.11.3/nvim-macos-arm64.tar.gz": {
+    "name": "nvim-macos-arm64.tar.gz",
+    "url": "https://github.com/neovim/neovim/releases/download/v0.11.3/nvim-macos-arm64.tar.gz",
+    "sha256": "17d22826f19fe28a11f9ab4bee13c43399fdcce485eabfa2bea6c5b3d660740f"
+  },
+  "neovim/0.11.4/nvim-linux-arm64.tar.gz": {
+    "name": "nvim-linux-arm64.tar.gz",
+    "url": "https://github.com/neovim/neovim/releases/download/v0.11.4/nvim-linux-arm64.tar.gz",
+    "sha256": "684e4262d2296e469cb43f0d05edbbb52b960b7f117bed6b22936fc768993cd9"
+  },
+  "neovim/0.11.4/nvim-linux-x86_64.tar.gz": {
+    "name": "nvim-linux-x86_64.tar.gz",
+    "url": "https://github.com/neovim/neovim/releases/download/v0.11.4/nvim-linux-x86_64.tar.gz",
+    "sha256": "a74740047e73b2b380d63a474282814063d10650cd6cc95efa16d1713c7e616c"
+  },
+  "neovim/0.11.4/nvim-macos-arm64.tar.gz": {
+    "name": "nvim-macos-arm64.tar.gz",
+    "url": "https://github.com/neovim/neovim/releases/download/v0.11.4/nvim-macos-arm64.tar.gz",
+    "sha256": "2de9623a4aa8cedf85c51e33bf8e85e05f6f291b923cd666c04704ccf164e8b7"
+  },
+  "neovim/0.11.5/nvim-linux-arm64.tar.gz": {
+    "name": "nvim-linux-arm64.tar.gz",
+    "url": "https://github.com/neovim/neovim/releases/download/v0.11.5/nvim-linux-arm64.tar.gz",
+    "sha256": "ea4f9a31b11cc1477ff014aebb7b207684e7280f94ffa97abdab6cacd9b98519"
+  },
+  "neovim/0.11.5/nvim-linux-x86_64.tar.gz": {
+    "name": "nvim-linux-x86_64.tar.gz",
+    "url": "https://github.com/neovim/neovim/releases/download/v0.11.5/nvim-linux-x86_64.tar.gz",
+    "sha256": "b2f91117be5b5ea39edd7297156dc2a4a8df4add6c95a90809a8df19e7ab6f52"
+  },
+  "neovim/0.11.5/nvim-macos-arm64.tar.gz": {
+    "name": "nvim-macos-arm64.tar.gz",
+    "url": "https://github.com/neovim/neovim/releases/download/v0.11.5/nvim-macos-arm64.tar.gz",
+    "sha256": "79143d3b408f7034f90b7cf59af2276de09ef8a4c2f1a28e4c99581b249d3107"
+  },
+  "neovim/0.11.6/nvim-linux-arm64.tar.gz": {
+    "name": "nvim-linux-arm64.tar.gz",
+    "url": "https://github.com/neovim/neovim/releases/download/v0.11.6/nvim-linux-arm64.tar.gz",
+    "sha256": "8ddc0c101846145e830b17bbca50782ca9307eee4fab539d9e2ddaf8793c06f1"
+  },
+  "neovim/0.11.6/nvim-linux-x86_64.tar.gz": {
+    "name": "nvim-linux-x86_64.tar.gz",
+    "url": "https://github.com/neovim/neovim/releases/download/v0.11.6/nvim-linux-x86_64.tar.gz",
+    "sha256": "2fc90b962327f73a78afbfb8203fd19db8db9cdf4ee5e2bef84704339add89cc"
+  },
+  "neovim/0.11.6/nvim-macos-arm64.tar.gz": {
+    "name": "nvim-macos-arm64.tar.gz",
+    "url": "https://github.com/neovim/neovim/releases/download/v0.11.6/nvim-macos-arm64.tar.gz",
+    "sha256": "d5ee93b67630d5a87f3d336d0f7e8b2fe6973aa653d3cc93b82b820e6538c1dd"
+  },
+  "neovim/0.11.7/nvim-linux-arm64.tar.gz": {
+    "name": "nvim-linux-arm64.tar.gz",
+    "url": "https://github.com/neovim/neovim/releases/download/v0.11.7/nvim-linux-arm64.tar.gz",
+    "sha256": "99bb3c53604e83ce18fc0b459e34cf1a5e212f4e5fbe2eb136b3c18092ae9905"
+  },
+  "neovim/0.11.7/nvim-linux-x86_64.tar.gz": {
+    "name": "nvim-linux-x86_64.tar.gz",
+    "url": "https://github.com/neovim/neovim/releases/download/v0.11.7/nvim-linux-x86_64.tar.gz",
+    "sha256": "38a7c6317f94503841096c00e8fde05ef04b9472fc9d7d62b6e033cecd6f7991"
+  },
+  "neovim/0.11.7/nvim-macos-arm64.tar.gz": {
+    "name": "nvim-macos-arm64.tar.gz",
+    "url": "https://github.com/neovim/neovim/releases/download/v0.11.7/nvim-macos-arm64.tar.gz",
+    "sha256": "9c84686ce84bbab725ff3d88ca3ac1d6da5a72128b68d9dd8094e34d4049a126"
+  },
+  "neovim/0.12.0/nvim-linux-arm64.tar.gz": {
+    "name": "nvim-linux-arm64.tar.gz",
+    "url": "https://github.com/neovim/neovim/releases/download/v0.12.0/nvim-linux-arm64.tar.gz",
+    "sha256": "89024e7be2ef3c8f08e9c002b1eb3e3b36672ee44bd6343cf2d168d38b3736b2"
+  },
+  "neovim/0.12.0/nvim-linux-x86_64.tar.gz": {
+    "name": "nvim-linux-x86_64.tar.gz",
+    "url": "https://github.com/neovim/neovim/releases/download/v0.12.0/nvim-linux-x86_64.tar.gz",
+    "sha256": "160b69125defb16e60b283b69be112fd4850d67ac8f9a752328c20ad43ec34af"
+  },
+  "neovim/0.12.0/nvim-macos-arm64.tar.gz": {
+    "name": "nvim-macos-arm64.tar.gz",
+    "url": "https://github.com/neovim/neovim/releases/download/v0.12.0/nvim-macos-arm64.tar.gz",
+    "sha256": "cf0137d6961785c34926f879b7a5b5fa0371ab0d6e2959e390e2f00b46165ce9"
+  },
+  "neovim/0.12.1/nvim-linux-arm64.tar.gz": {
+    "name": "nvim-linux-arm64.tar.gz",
+    "url": "https://github.com/neovim/neovim/releases/download/v0.12.1/nvim-linux-arm64.tar.gz",
+    "sha256": "a3f8aa5590fd2ac930bcc5c9070b9ac1ec33461d262b6428874c5fc640f3f13c"
+  },
+  "neovim/0.12.1/nvim-linux-x86_64.tar.gz": {
+    "name": "nvim-linux-x86_64.tar.gz",
+    "url": "https://github.com/neovim/neovim/releases/download/v0.12.1/nvim-linux-x86_64.tar.gz",
+    "sha256": "ab757a1fd9ad307d53d2df4045698906a7ca3993d92260dd8fe49108712d57d0"
+  },
+  "neovim/0.12.1/nvim-macos-arm64.tar.gz": {
+    "name": "nvim-macos-arm64.tar.gz",
+    "url": "https://github.com/neovim/neovim/releases/download/v0.12.1/nvim-macos-arm64.tar.gz",
+    "sha256": "b77e01c5421ac1bac593eed5c2ea1b950439306dd4c32371ac2473792da9a9d5"
+  },
+  "neovim/0.12.2/nvim-linux-arm64.tar.gz": {
+    "name": "nvim-linux-arm64.tar.gz",
+    "url": "https://github.com/neovim/neovim/releases/download/v0.12.2/nvim-linux-arm64.tar.gz",
+    "sha256": "f697d4e4582b6e4b5c3c26e76e06ce26efa08ba1768e03fd2733fcc422bb0490"
+  },
+  "neovim/0.12.2/nvim-linux-x86_64.tar.gz": {
+    "name": "nvim-linux-x86_64.tar.gz",
+    "url": "https://github.com/neovim/neovim/releases/download/v0.12.2/nvim-linux-x86_64.tar.gz",
+    "sha256": "31cf85945cb600d96cdf69f88bc68bec814acbff50863c5546adef3a1bcef260"
+  },
+  "neovim/0.12.2/nvim-macos-arm64.tar.gz": {
+    "name": "nvim-macos-arm64.tar.gz",
+    "url": "https://github.com/neovim/neovim/releases/download/v0.12.2/nvim-macos-arm64.tar.gz",
+    "sha256": "eeddee1009734f9071266e6b1b8a70308cb60cbcc45f5e1c1023adc471450fee"
+  },
+  "neovim/0.12.3/nvim-linux-arm64.tar.gz": {
+    "name": "nvim-linux-arm64.tar.gz",
+    "url": "https://github.com/neovim/neovim/releases/download/v0.12.3/nvim-linux-arm64.tar.gz",
+    "sha256": "e055af73fa9c72b37456da8d204fa5c09850bc07e80e9176fe3b87d4afb7a3fc"
+  },
+  "neovim/0.12.3/nvim-linux-x86_64.tar.gz": {
+    "name": "nvim-linux-x86_64.tar.gz",
+    "url": "https://github.com/neovim/neovim/releases/download/v0.12.3/nvim-linux-x86_64.tar.gz",
+    "sha256": "c441b547142860bf01bcce39e36cbed185c41112813e15443b16e5237750724d"
+  },
+  "neovim/0.12.3/nvim-macos-arm64.tar.gz": {
+    "name": "nvim-macos-arm64.tar.gz",
+    "url": "https://github.com/neovim/neovim/releases/download/v0.12.3/nvim-macos-arm64.tar.gz",
+    "sha256": "532da1d00e465a660fa01c3d4991333d09c52107dce7df937368545daca0a14e"
+  },
+  "neovim/0.12.4/nvim-linux-arm64.tar.gz": {
+    "name": "nvim-linux-arm64.tar.gz",
+    "url": "https://github.com/neovim/neovim/releases/download/v0.12.4/nvim-linux-arm64.tar.gz",
+    "sha256": "ceb7e88c6b681f0515d135dcdfad54f5eb4373b25ce6172197cd9a69c758063f"
+  },
+  "neovim/0.12.4/nvim-linux-x86_64.tar.gz": {
+    "name": "nvim-linux-x86_64.tar.gz",
+    "url": "https://github.com/neovim/neovim/releases/download/v0.12.4/nvim-linux-x86_64.tar.gz",
+    "sha256": "012bf3fcac5ade43914df3f174668bf64d05e049a4f032a388c027b1ebd78628"
+  },
+  "neovim/0.12.4/nvim-macos-arm64.tar.gz": {
+    "name": "nvim-macos-arm64.tar.gz",
+    "url": "https://github.com/neovim/neovim/releases/download/v0.12.4/nvim-macos-arm64.tar.gz",
+    "sha256": "51ab83afa66d663627c2ab1be43209b0f4e81360d4598b53efaa4d8195f24c89"
+  },
+  "neovim/0.12.5/nvim-linux-arm64.tar.gz": {
+    "name": "nvim-linux-arm64.tar.gz",
+    "url": "https://github.com/neovim/neovim/releases/download/v0.12.5/nvim-linux-arm64.tar.gz",
+    "sha256": "1aa5ca085249580ae0f91eb14f27ec0919773ff2d99a163d03f3d6c21ac29725"
+  },
+  "neovim/0.12.5/nvim-linux-x86_64.tar.gz": {
+    "name": "nvim-linux-x86_64.tar.gz",
+    "url": "https://github.com/neovim/neovim/releases/download/v0.12.5/nvim-linux-x86_64.tar.gz",
+    "sha256": "bce0f56eda1f1b1db6eee8f4133d7a38813ea07933837dd1777411ca384c6875"
+  },
+  "neovim/0.12.5/nvim-macos-arm64.tar.gz": {
+    "name": "nvim-macos-arm64.tar.gz",
+    "url": "https://github.com/neovim/neovim/releases/download/v0.12.5/nvim-macos-arm64.tar.gz",
+    "sha256": "65fb000099e47ca1b762584c484cc833f40e30851a0ec450d4174e16317c1f9b"
+  },
+  "neovim/0.12.6/nvim-linux-arm64.tar.gz": {
+    "name": "nvim-linux-arm64.tar.gz",
+    "url": "https://github.com/neovim/neovim/releases/download/v0.12.6/nvim-linux-arm64.tar.gz",
+    "sha256": "8f1f64a0bdb97247034038c3823c6cbad5bdf9ecd5751b85494b71c3ee04c815"
+  },
+  "neovim/0.12.6/nvim-linux-x86_64.tar.gz": {
+    "name": "nvim-linux-x86_64.tar.gz",
+    "url": "https://github.com/neovim/neovim/releases/download/v0.12.6/nvim-linux-x86_64.tar.gz",
+    "sha256": "474430d53e6264f6d6dd18db42d6dc9df3a1b56ca9e88a325bbf860e1a811d87"
+  },
+  "neovim/0.12.6/nvim-macos-arm64.tar.gz": {
+    "name": "nvim-macos-arm64.tar.gz",
+    "url": "https://github.com/neovim/neovim/releases/download/v0.12.6/nvim-macos-arm64.tar.gz",
+    "sha256": "1dbd148222b051ba6c307c4d17a318ed083df018a4f6a5a0ce46955ffc9ab87b"
+  },
+  "neovim/0.12.7/nvim-linux-arm64.tar.gz": {
+    "name": "nvim-linux-arm64.tar.gz",
+    "url": "https://github.com/neovim/neovim/releases/download/v0.12.7/nvim-linux-arm64.tar.gz",
+    "sha256": "30a7b798b35426f6d3197c6b780f6f3860125c14f8cc12d10df1d43e60aee4eb"
+  },
+  "neovim/0.12.7/nvim-linux-x86_64.tar.gz": {
+    "name": "nvim-linux-x86_64.tar.gz",
+    "url": "https://github.com/neovim/neovim/releases/download/v0.12.7/nvim-linux-x86_64.tar.gz",
+    "sha256": "bb488a65a18b75c4bf35f128ac91b962eab845ba0e89685f33609b70f6090a12"
+  },
+  "neovim/0.12.7/nvim-macos-arm64.tar.gz": {
+    "name": "nvim-macos-arm64.tar.gz",
+    "url": "https://github.com/neovim/neovim/releases/download/v0.12.7/nvim-macos-arm64.tar.gz",
+    "sha256": "465d836c7a5bf950f026c4f2debc4764f5699a26e56f431da098bcbbfeab2c70"
+  },
+  "neovim/0.13.0/nvim-linux-arm64.tar.gz": {
+    "name": "nvim-linux-arm64.tar.gz",
+    "url": "https://github.com/neovim/neovim/releases/download/v0.13.0/nvim-linux-arm64.tar.gz",
+    "sha256": "2b7008f7f7dbf794b5d9e9a21422d629b4e46df98954b67eca1e0700c21f98b8"
+  },
+  "neovim/0.13.0/nvim-linux-x86_64.tar.gz": {
+    "name": "nvim-linux-x86_64.tar.gz",
+    "url": "https://github.com/neovim/neovim/releases/download/v0.13.0/nvim-linux-x86_64.tar.gz",
+    "sha256": "c5729f72f4e1928b5a986237f6b9e0751471724734389c3d6110dab857a805a0"
+  },
+  "neovim/0.13.0/nvim-macos-arm64.tar.gz": {
+    "name": "nvim-macos-arm64.tar.gz",
+    "url": "https://github.com/neovim/neovim/releases/download/v0.13.0/nvim-macos-arm64.tar.gz",
+    "sha256": "e7370c530d093f0e3091fb49a0251f541bfa2dcadc09f39acc78521e0f011c47"
+  },
+  "ripgrep/0.0.17/ripgrep-0.0.17-x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "ripgrep-0.0.17-x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/BurntSushi/ripgrep/releases/download/0.0.17/ripgrep-0.0.17-x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "d7c3e7fa71f984caa485dfd95bff0e7eeb6a3fec20add1daa50d8f2cbb637706"
+  },
+  "ripgrep/0.0.18/ripgrep-0.0.18-x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "ripgrep-0.0.18-x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/BurntSushi/ripgrep/releases/download/0.0.18/ripgrep-0.0.18-x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "aa8790a2d349a97096748d9a39a2a7179211a75e299816ffb8116b578c9fcf23"
+  },
+  "ripgrep/0.0.19/ripgrep-0.0.19-x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "ripgrep-0.0.19-x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/BurntSushi/ripgrep/releases/download/0.0.19/ripgrep-0.0.19-x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "b8ba5665667302d562210548302f05dfd5889ce73cbc2c3f4205010aeac2456a"
+  },
+  "ripgrep/0.1.0/ripgrep-0.1.0-x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "ripgrep-0.1.0-x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/BurntSushi/ripgrep/releases/download/0.1.0/ripgrep-0.1.0-x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "93a53c4fef3349dd963d3bb312a11dea8e62dce53c1d50b821509a3e04a4d77c"
+  },
+  "ripgrep/0.1.1/ripgrep-0.1.1-x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "ripgrep-0.1.1-x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/BurntSushi/ripgrep/releases/download/0.1.1/ripgrep-0.1.1-x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "ff039cf73c48a54842446cfc69b5a54e22829b204a3fa1cc46a78746a337828b"
+  },
+  "ripgrep/0.1.2/ripgrep-0.1.2-x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "ripgrep-0.1.2-x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/BurntSushi/ripgrep/releases/download/0.1.2/ripgrep-0.1.2-x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "6731236e82481af68a535ea0c739ed946e7cab1af92ca2dfa1fde86b18d7d2de"
+  },
+  "ripgrep/0.1.3/ripgrep-0.1.3-x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "ripgrep-0.1.3-x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/BurntSushi/ripgrep/releases/download/0.1.3/ripgrep-0.1.3-x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "c0b20c31d0c19b4326aa15a789e46ce13c8d426172413b9a114f443c17885889"
+  },
+  "ripgrep/0.1.4/ripgrep-0.1.4-x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "ripgrep-0.1.4-x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/BurntSushi/ripgrep/releases/download/0.1.4/ripgrep-0.1.4-x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "716db46b3655d636f947c2136edd4e29e29c0127187df0974bfd1118491a387a"
+  },
+  "ripgrep/0.1.5/ripgrep-0.1.5-x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "ripgrep-0.1.5-x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/BurntSushi/ripgrep/releases/download/0.1.5/ripgrep-0.1.5-x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "818e0a741af504147a2273afaf0a4af095c3604036bc257614a083194f4680bf"
+  },
+  "ripgrep/0.1.6/ripgrep-0.1.6-x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "ripgrep-0.1.6-x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/BurntSushi/ripgrep/releases/download/0.1.6/ripgrep-0.1.6-x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "866a5412de32e50ebf9814d1f03aadf206c626167bbfe59a1af326ffefc98cb4"
+  },
+  "ripgrep/14.0.0/ripgrep-14.0.0-aarch64-apple-darwin.tar.gz": {
+    "name": "ripgrep-14.0.0-aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/BurntSushi/ripgrep/releases/download/14.0.0/ripgrep-14.0.0-aarch64-apple-darwin.tar.gz",
+    "sha256": "5863e8ac778c5b71728161c72fa226dbe15efe06774a47914bd443e29d880c78"
+  },
+  "ripgrep/14.0.0/ripgrep-14.0.0-aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "ripgrep-14.0.0-aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/BurntSushi/ripgrep/releases/download/14.0.0/ripgrep-14.0.0-aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "2d730299b6e5a984563cd56cd91eedaac6956727fa8f5440ecd24ef132e6cdc9"
+  },
+  "ripgrep/14.0.1/ripgrep-14.0.1-aarch64-apple-darwin.tar.gz": {
+    "name": "ripgrep-14.0.1-aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/BurntSushi/ripgrep/releases/download/14.0.1/ripgrep-14.0.1-aarch64-apple-darwin.tar.gz",
+    "sha256": "1e39ce94429af1756064de28b350fc7c0783b0637c5c9ca94ed6bd96d942750c"
+  },
+  "ripgrep/14.0.1/ripgrep-14.0.1-aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "ripgrep-14.0.1-aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/BurntSushi/ripgrep/releases/download/14.0.1/ripgrep-14.0.1-aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "66542e9d78762a5453a3786438c1c44fd11c5d78d4fa640af606e30dc5a75ef6"
+  },
+  "ripgrep/14.0.2/ripgrep-14.0.2-aarch64-apple-darwin.tar.gz": {
+    "name": "ripgrep-14.0.2-aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/BurntSushi/ripgrep/releases/download/14.0.2/ripgrep-14.0.2-aarch64-apple-darwin.tar.gz",
+    "sha256": "9a73856ec8710fbba33633e9d3362219a373f94e2f21f8f1e8aab0a0e204e6ac"
+  },
+  "ripgrep/14.0.2/ripgrep-14.0.2-aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "ripgrep-14.0.2-aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/BurntSushi/ripgrep/releases/download/14.0.2/ripgrep-14.0.2-aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "a9177076d6dd61fcc4be1199b8dfca605702e0fadfe5720f563af81f4c54ec9a"
+  },
+  "ripgrep/14.0.3/ripgrep-14.0.3-aarch64-apple-darwin.tar.gz": {
+    "name": "ripgrep-14.0.3-aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/BurntSushi/ripgrep/releases/download/14.0.3/ripgrep-14.0.3-aarch64-apple-darwin.tar.gz",
+    "sha256": "5eba8b220f9c1ba03c6c59faa79d07f9a9145d1060126ba4f0a1d433d03ab258"
+  },
+  "ripgrep/14.0.3/ripgrep-14.0.3-aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "ripgrep-14.0.3-aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/BurntSushi/ripgrep/releases/download/14.0.3/ripgrep-14.0.3-aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "2da98bbf061e177055df6fc4d9603048200645845437f1ba1f3ce028f3753ad3"
+  },
+  "ripgrep/14.1.0/ripgrep-14.1.0-aarch64-apple-darwin.tar.gz": {
+    "name": "ripgrep-14.1.0-aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/BurntSushi/ripgrep/releases/download/14.1.0/ripgrep-14.1.0-aarch64-apple-darwin.tar.gz",
+    "sha256": "fc59ca3eaa5b5bcfa1488eeb80291bad0e8e2842e05d4400fc7b29d5ee4bd26b"
+  },
+  "ripgrep/14.1.0/ripgrep-14.1.0-aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "ripgrep-14.1.0-aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/BurntSushi/ripgrep/releases/download/14.1.0/ripgrep-14.1.0-aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "c8c210b99844fbf16b7a36d1c963e8351bca5ff2dd7c788f5fba4ac18ba8c60d"
+  },
+  "ripgrep/14.1.1/ripgrep-14.1.1-aarch64-apple-darwin.tar.gz": {
+    "name": "ripgrep-14.1.1-aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/BurntSushi/ripgrep/releases/download/14.1.1/ripgrep-14.1.1-aarch64-apple-darwin.tar.gz",
+    "sha256": "24ad76777745fbff131c8fbc466742b011f925bfa4fffa2ded6def23b5b937be"
+  },
+  "ripgrep/14.1.1/ripgrep-14.1.1-aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "ripgrep-14.1.1-aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/BurntSushi/ripgrep/releases/download/14.1.1/ripgrep-14.1.1-aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "c827481c4ff4ea10c9dc7a4022c8de5db34a5737cb74484d62eb94a95841ab2f"
+  },
+  "ripgrep/15.0.0/ripgrep-15.0.0-aarch64-apple-darwin.tar.gz": {
+    "name": "ripgrep-15.0.0-aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/BurntSushi/ripgrep/releases/download/15.0.0/ripgrep-15.0.0-aarch64-apple-darwin.tar.gz",
+    "sha256": "98bb2e61e7277ba0ea72d2ae2592497fd8d2940934a16b122448d302a6637e3b"
+  },
+  "ripgrep/15.0.0/ripgrep-15.0.0-aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "ripgrep-15.0.0-aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/BurntSushi/ripgrep/releases/download/15.0.0/ripgrep-15.0.0-aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "15f8cc2fab12d88491c54d49f38589922a9d6a7353c29b0a0856727bcdf80754"
+  },
+  "ripgrep/15.1.0/ripgrep-15.1.0-aarch64-apple-darwin.tar.gz": {
+    "name": "ripgrep-15.1.0-aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/BurntSushi/ripgrep/releases/download/15.1.0/ripgrep-15.1.0-aarch64-apple-darwin.tar.gz",
+    "sha256": "378e973289176ca0c6054054ee7f631a065874a352bf43f0fa60ef079b6ba715"
+  },
+  "ripgrep/15.1.0/ripgrep-15.1.0-aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "ripgrep-15.1.0-aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/BurntSushi/ripgrep/releases/download/15.1.0/ripgrep-15.1.0-aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "2b661c6ef508e902f388e9098d9c4c5aca72c87b55922d94abdba830b4dc885e"
+  },
+  "ripgrep/15.2.0/ripgrep-15.2.0-aarch64-apple-darwin.tar.gz": {
+    "name": "ripgrep-15.2.0-aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/BurntSushi/ripgrep/releases/download/15.2.0/ripgrep-15.2.0-aarch64-apple-darwin.tar.gz",
+    "sha256": "3750b2e93f37e0c692657da574d7019a101c0084da05a790c83fd335bad973e4"
+  },
+  "ripgrep/15.2.0/ripgrep-15.2.0-aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "ripgrep-15.2.0-aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/BurntSushi/ripgrep/releases/download/15.2.0/ripgrep-15.2.0-aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "a740b91c82eaf9914cfedd353572f2791cbe0162c84101ee0951058f4dcbc90d"
+  },
+  "ripgrep/16.0.0/ripgrep-16.0.0-aarch64-apple-darwin.tar.gz": {
+    "name": "ripgrep-16.0.0-aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/BurntSushi/ripgrep/releases/download/16.0.0/ripgrep-16.0.0-aarch64-apple-darwin.tar.gz",
+    "sha256": "5a145656d5067144001bfce6648767fd3254599aa736f1ffdb7fb907760b8ca1"
+  },
+  "ripgrep/16.0.0/ripgrep-16.0.0-aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "ripgrep-16.0.0-aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/BurntSushi/ripgrep/releases/download/16.0.0/ripgrep-16.0.0-aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "0b0bddcfaf42be1f3c56bf929d70defd1a2d96f2577aecbd7029a3734ddb4740"
+  },
+  "ripgrep/16.0.0/ripgrep-16.0.0-x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "ripgrep-16.0.0-x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/BurntSushi/ripgrep/releases/download/16.0.0/ripgrep-16.0.0-x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "165451eaf35f977c0bd6cff1fb93e4fcce0ebd87e90a4b5e976507baf50f4a03"
+  }
+}
