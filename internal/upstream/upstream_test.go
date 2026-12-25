@@ -1,0 +1,138 @@
+package upstream_test
+
+import (
+	"fmt"
+	"net/http"
+	"net/http/httptest"
+	"slices"
+	"strings"
+	"testing"
+
+	"github.com/glsorre/atomic-punch/internal/githubtest"
+	"github.com/glsorre/atomic-punch/internal/recipe"
+	"github.com/glsorre/atomic-punch/internal/upstream"
+)
+
+var demo = recipe.Recipe{
+	Name:   "demo",
+	GitHub: recipe.GitHub{Repo: "acme/demo", Tag: "v{version}"},
+	Files: map[recipe.Platform]string{
+		recipe.MacOSARM64: "demo-mac",
+		recipe.LinuxX8664: "demo-linux",
+	},
+}
+
+func release(tag string) githubtest.Release {
+	return githubtest.Release{Tag: tag, Files: []githubtest.File{{Name: "demo-mac", Content: "x"}}}
+}
+
+func releasesOf(t *testing.T, releases ...githubtest.Release) []upstream.Release {
+	t.Helper()
+	client := upstream.Client{GitHubURL: githubtest.Start(t, releases...)}
+	got, err := client.Releases(t.Context(), demo)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return got
+}
+
+func versionsOf(t *testing.T, releases ...githubtest.Release) []string {
+	t.Helper()
+	versions := []string{}
+	for _, r := range releasesOf(t, releases...) {
+		versions = append(versions, r.Version)
+	}
+	return versions
+}
+
+func expectVersions(t *testing.T, got []string, want ...string) {
+	t.Helper()
+	if !slices.Equal(got, want) {
+		t.Errorf("got versions %v, want %v", got, want)
+	}
+}
+
+func TestReleaseHasFilePerPlatformWithChecksum(t *testing.T) {
+	got := releasesOf(t, githubtest.Release{Tag: "v1.0.0", Files: []githubtest.File{
+		{Name: "demo-mac", Content: "hello"},
+		{Name: "demo-linux", Content: "old", NoDigest: true},
+		{Name: "demo-windows.exe", Content: "ignored"},
+	}})
+	if len(got) != 1 || len(got[0].Files) != 2 {
+		t.Fatalf("got %+v, want one release with two files", got)
+	}
+	mac := got[0].Files[recipe.MacOSARM64]
+	if want := "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824"; mac.SHA256 != want {
+		t.Errorf("got checksum %q, want %q", mac.SHA256, want)
+	}
+	if !strings.HasSuffix(mac.URL, "/v1.0.0/demo-mac") {
+		t.Errorf("got URL %q", mac.URL)
+	}
+	if linux := got[0].Files[recipe.LinuxX8664]; linux.SHA256 != "" {
+		t.Errorf("got checksum %q for a file GitHub has no digest for", linux.SHA256)
+	}
+}
+
+func TestReleasesAreNewestVersionFirst(t *testing.T) {
+	// A fix to an old line can be published after a newer version.
+	got := versionsOf(t, release("v1.9.1"), release("v1.10.0"), release("v1.9"), release("v2.0.0"))
+	expectVersions(t, got, "2.0.0", "1.10.0", "1.9.1", "1.9")
+}
+
+func TestPrereleasesAreLeftOut(t *testing.T) {
+	flagged := release("v3.0.0")
+	flagged.Prerelease = true
+	// Upstreams sometimes forget to flag a prerelease.
+	got := versionsOf(t, flagged, release("v2.0.0-rc.1"), release("v2.0.0rc1"), release("v1.0.0"))
+	expectVersions(t, got, "1.0.0")
+}
+
+func TestMovingTagsAreLeftOut(t *testing.T) {
+	got := versionsOf(t, release("stable"), release("nightly"), release("vstable"), release("v1.0.0"))
+	expectVersions(t, got, "1.0.0")
+}
+
+func TestReleasesWithNoUsableFilesAreLeftOut(t *testing.T) {
+	got := versionsOf(t,
+		githubtest.Release{Tag: "v3.0.0"},
+		githubtest.Release{Tag: "v2.0.0", Files: []githubtest.File{{Name: "source.tar.gz"}}},
+		release("v1.0.0"),
+	)
+	expectVersions(t, got, "1.0.0")
+}
+
+func TestReleasesBeyondTheFirstPageAreFound(t *testing.T) {
+	var releases []githubtest.Release
+	for i := range 250 {
+		releases = append(releases, release(fmt.Sprintf("v1.%d.0", i)))
+	}
+	got := versionsOf(t, releases...)
+	if len(got) != 250 || got[0] != "1.249.0" {
+		t.Errorf("got %d versions, want 250 starting with 1.249.0", len(got))
+	}
+}
+
+func TestUpstreamFailuresAreExplained(t *testing.T) {
+	tests := map[string]struct {
+		status    int
+		remaining string
+		want      string
+	}{
+		"repository gone": {http.StatusNotFound, "59", "acme/demo"},
+		"rate limited":    {http.StatusForbidden, "0", "rate limit"},
+	}
+	for name, tt := range tests {
+		t.Run(name, func(t *testing.T) {
+			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+				w.Header().Set("X-RateLimit-Remaining", tt.remaining)
+				w.WriteHeader(tt.status)
+				fmt.Fprint(w, `{"message":"no"}`)
+			}))
+			defer server.Close()
+			_, err := upstream.Client{GitHubURL: server.URL}.Releases(t.Context(), demo)
+			if err == nil || !strings.Contains(err.Error(), tt.want) {
+				t.Errorf("got error %v, want one mentioning %q", err, tt.want)
+			}
+		})
+	}
+}

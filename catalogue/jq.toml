@@ -1,0 +1,8 @@
+[github]
+repo = "jqlang/jq"
+tag = "jq-{version}"
+
+[files]
+macos-arm64 = "jq-macos-arm64"
+linux-x86_64 = "jq-linux-amd64"
+linux-arm64 = "jq-linux-arm64"

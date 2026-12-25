@@ -1,0 +1,137 @@
+// Package upstream asks a Package's Upstream which releases it has published.
+// It is separate from the client so that the job publishing the Shared Catalogue
+// can use it too (see ADR 0002).
+package upstream
+
+import (
+	"cmp"
+	"context"
+	"encoding/json"
+	"fmt"
+	"net/http"
+	"regexp"
+	"slices"
+	"strconv"
+	"strings"
+
+	"github.com/glsorre/atomic-punch/internal/recipe"
+)
+
+// GitHubURL is the base URL of GitHub's public API.
+const GitHubURL = "https://api.github.com"
+
+// Client asks Upstreams for their releases.
+type Client struct {
+	GitHubURL string
+}
+
+// Release is one version of a Package, with the file for each platform the
+// Upstream built it for.
+type Release struct {
+	Version string
+	Files   map[recipe.Platform]File
+}
+
+// File is a downloadable file. SHA256 is lowercase hex, or empty if the
+// Upstream publishes no checksum for it.
+type File struct {
+	URL    string
+	SHA256 string
+}
+
+// Releases returns every installable release, newest version first.
+// Prereleases, moving tags and releases with none of the Recipe's files are
+// left out.
+func (c Client) Releases(ctx context.Context, r recipe.Recipe) ([]Release, error) {
+	var releases []Release
+	for page, more := 1, true; more; page++ {
+		var listed []githubRelease
+		var err error
+		listed, more, err = c.githubPage(ctx, r.GitHub.Repo, page)
+		if err != nil {
+			return nil, fmt.Errorf("asking GitHub for the releases of %s: %w", r.GitHub.Repo, err)
+		}
+		for _, l := range listed {
+			version, ok := versionFromTag(r.GitHub.Tag, l.Tag)
+			if !ok || l.Prerelease || l.Draft {
+				continue
+			}
+			if files := l.filesFor(r); len(files) > 0 {
+				releases = append(releases, Release{Version: version, Files: files})
+			}
+		}
+	}
+	slices.SortStableFunc(releases, func(a, b Release) int {
+		return compareVersions(b.Version, a.Version)
+	})
+	return releases, nil
+}
+
+type githubRelease struct {
+	Tag        string `json:"tag_name"`
+	Prerelease bool   `json:"prerelease"`
+	Draft      bool   `json:"draft"`
+	Assets     []struct {
+		Name   string `json:"name"`
+		URL    string `json:"browser_download_url"`
+		Digest string `json:"digest"` // "sha256:<hex>", or null for older files
+	} `json:"assets"`
+}
+
+func (c Client) githubPage(ctx context.Context, repo string, page int) (releases []githubRelease, more bool, err error) {
+	url := fmt.Sprintf("%s/repos/%s/releases?per_page=100&page=%d", c.GitHubURL, repo, page)
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
+	if err != nil {
+		return nil, false, err
+	}
+	req.Header.Set("Accept", "application/vnd.github+json")
+	resp, err := http.DefaultClient.Do(req)
+	if err != nil {
+		return nil, false, err
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusOK {
+		if resp.Header.Get("X-RateLimit-Remaining") == "0" {
+			return nil, false, fmt.Errorf("rate limit reached, try again within the hour")
+		}
+		return nil, false, fmt.Errorf("unexpected response %s", resp.Status)
+	}
+	if err := json.NewDecoder(resp.Body).Decode(&releases); err != nil {
+		return nil, false, err
+	}
+	return releases, strings.Contains(resp.Header.Get("Link"), `rel="next"`), nil
+}
+
+func (l githubRelease) filesFor(r recipe.Recipe) map[recipe.Platform]File {
+	files := map[recipe.Platform]File{}
+	for platform, name := range r.Files {
+		for _, asset := range l.Assets {
+			if asset.Name == name {
+				sha256, _ := strings.CutPrefix(asset.Digest, "sha256:")
+				files[platform] = File{URL: asset.URL, SHA256: sha256}
+			}
+		}
+	}
+	return files
+}
+
+// versionPattern accepts only dotted numbers, which rules out moving tags such
+// as "stable" and prereleases such as "2.0.0-rc.1". It also makes a version
+// safe to use as a directory name.
+var versionPattern = regexp.MustCompile(`^\d{1,18}(\.\d{1,18})*$`)
+
+func versionFromTag(pattern, tag string) (version string, ok bool) {
+	prefix, suffix, _ := strings.Cut(pattern, recipe.VersionPlaceholder)
+	version, hasPrefix := strings.CutPrefix(tag, prefix)
+	version, hasSuffix := strings.CutSuffix(version, suffix)
+	return version, hasPrefix && hasSuffix && versionPattern.MatchString(version)
+}
+
+// compareVersions orders versions accepted by versionPattern.
+func compareVersions(a, b string) int {
+	return slices.CompareFunc(strings.Split(a, "."), strings.Split(b, "."), func(x, y string) int {
+		m, _ := strconv.Atoi(x)
+		n, _ := strconv.Atoi(y)
+		return cmp.Compare(m, n)
+	})
+}
