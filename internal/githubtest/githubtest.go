@@ -41,6 +41,7 @@ type Server struct {
 	mu        sync.Mutex
 	releases  []Release
 	downloads int
+	requests  int
 }
 
 // StartServer serves releases in the given order.
@@ -49,6 +50,7 @@ func StartServer(t *testing.T, releases ...Release) *Server {
 	s := &Server{releases: releases}
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /repos/acme/demo/releases", s.list)
+	mux.HandleFunc("GET /repos/acme/demo/releases/tags/{tag}", s.byTag)
 	mux.HandleFunc("GET /download/{tag}/{file}", s.download)
 	server := httptest.NewServer(mux)
 	t.Cleanup(server.Close)
@@ -70,25 +72,20 @@ func (s *Server) Downloads() int {
 	return s.downloads
 }
 
+// Requests counts the requests to the API so far, which leaves out downloads.
+func (s *Server) Requests() int {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return s.requests
+}
+
 func (s *Server) list(w http.ResponseWriter, req *http.Request) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
+	s.requests++
 	listed := []map[string]any{}
 	for _, r := range s.releases {
-		assets := []map[string]any{}
-		for _, f := range r.Files {
-			assets = append(assets, map[string]any{
-				"name":                 f.Name,
-				"browser_download_url": s.URL + "/download/" + r.Tag + "/" + f.Name,
-				"digest":               f.digest(),
-			})
-		}
-		listed = append(listed, map[string]any{
-			"tag_name":   r.Tag,
-			"prerelease": r.Prerelease,
-			"draft":      false,
-			"assets":     assets,
-		})
+		listed = append(listed, s.describe(r))
 	}
 	size := queryInt(req, "per_page", 30)
 	start := min((queryInt(req, "page", 1)-1)*size, len(listed))
@@ -97,6 +94,37 @@ func (s *Server) list(w http.ResponseWriter, req *http.Request) {
 		w.Header().Set("Link", `<https://api.github.com/next>; rel="next"`)
 	}
 	json.NewEncoder(w).Encode(listed[start:end])
+}
+
+func (s *Server) byTag(w http.ResponseWriter, req *http.Request) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.requests++
+	for _, r := range s.releases {
+		if r.Tag == req.PathValue("tag") {
+			json.NewEncoder(w).Encode(s.describe(r))
+			return
+		}
+	}
+	http.NotFound(w, req)
+}
+
+// describe returns r as the API presents it.
+func (s *Server) describe(r Release) map[string]any {
+	assets := []map[string]any{}
+	for _, f := range r.Files {
+		assets = append(assets, map[string]any{
+			"name":                 f.Name,
+			"browser_download_url": s.URL + "/download/" + r.Tag + "/" + f.Name,
+			"digest":               f.digest(),
+		})
+	}
+	return map[string]any{
+		"tag_name":   r.Tag,
+		"prerelease": r.Prerelease,
+		"draft":      false,
+		"assets":     assets,
+	}
 }
 
 func (s *Server) download(w http.ResponseWriter, req *http.Request) {

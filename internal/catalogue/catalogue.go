@@ -1,12 +1,13 @@
-// Package catalogue publishes the Shared Catalogue: a single file holding every
-// Recipe with its Package's known versions, so that clients need not ask each
-// Upstream (see ADR 0002).
+// Package catalogue publishes the Shared Catalogue and keeps a client's copy of
+// it: a single file holding every Recipe with its Package's known versions, so
+// that clients need not ask each Upstream (see ADR 0002).
 package catalogue
 
 import (
 	"encoding/json"
 	"fmt"
 
+	"github.com/glsorre/atomic-punch/internal/recipe"
 	"github.com/glsorre/atomic-punch/internal/upstream"
 )
 
@@ -47,4 +48,20 @@ func Parse(text []byte) (Shared, error) {
 		return Shared{}, fmt.Errorf("reading the Shared Catalogue: %w", err)
 	}
 	return shared, nil
+}
+
+// Recipe returns the Recipe of the Package called name.
+func (s Shared) Recipe(name string) (recipe.Recipe, error) {
+	if err := recipe.CheckName(name); err != nil {
+		return recipe.Recipe{}, err
+	}
+	p, ok := s.Packages[name]
+	if !ok {
+		return recipe.Recipe{}, fmt.Errorf("no Recipe for %q in the Shared Catalogue", name)
+	}
+	r, err := recipe.Parse(name, p.Recipe)
+	if err != nil {
+		return recipe.Recipe{}, fmt.Errorf("this punch does not understand the Recipe for %s in the Shared Catalogue: %w", name, err)
+	}
+	return r, nil
 }

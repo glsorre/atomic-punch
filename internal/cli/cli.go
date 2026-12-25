@@ -11,6 +11,7 @@ import (
 	"slices"
 	"strings"
 	"text/tabwriter"
+	"time"
 
 	"github.com/glsorre/atomic-punch/internal/recipe"
 	"github.com/glsorre/atomic-punch/internal/store"
@@ -18,8 +19,9 @@ import (
 	"github.com/glsorre/atomic-punch/internal/wanted"
 )
 
-// CatalogueVariable is the environment variable naming the Catalogue
-// directory to use. It is a developer setting until Catalogues can be registered.
+// CatalogueVariable is the environment variable naming a Catalogue directory to
+// use instead of the Shared Catalogue. It is a developer setting, for trying out
+// Recipes.
 const CatalogueVariable = "PUNCH_CATALOGUE"
 
 const usage = `Usage:
@@ -30,11 +32,15 @@ const usage = `Usage:
   punch sync [--prune]             Install and upgrade what the Wanted List asks for;
                                    --prune removes Packages that are not on it
   punch list                       List installed Packages
+  punch search <text>              List available Packages whose name contains text
 
 The version sets the Package's Track. With none, it follows the newest release;
 @22 stays within 22.x, @22.3 within 22.3.x, and @22.3.0 never moves.
 
-` + CatalogueVariable + ` must name a Catalogue directory of TOML Recipes.
+Packages come from the Shared Catalogue. install, upgrade, sync and search
+refresh the local copy of it if that is over an hour old, or with --refresh.
+To try out Recipes, set ` + CatalogueVariable + ` to a directory of them, which is
+then used instead.
 `
 
 // shellSetup explains how to have man pages and completions found. Its
@@ -50,15 +56,25 @@ const shellSetup = `Man pages and shell completions are linked in %[1]s.
           set -a fish_complete_path "%[1]s/fish/vendor_completions.d"
 `
 
+// refreshFlag is accepted by refreshingCommands, which use a Catalogue.
+const refreshFlag = "--refresh"
+
+var refreshingCommands = []string{"install", "upgrade", "sync", "search"}
+
 // App is the punch command and its surroundings.
 type App struct {
 	Home       string // where Packages are installed, normally ~/.punch
-	Catalogue  string // directory of Recipes
+	Catalogue  string // directory of Recipes; if empty, the Shared Catalogue is used
 	GitHubURL  string // base URL of the GitHub API
 	Platform   recipe.Platform
 	SearchPath string // the user's PATH
 	Stdout     io.Writer
 	Stderr     io.Writer
+
+	SharedCatalogueURL string // where the Shared Catalogue is published
+	Now                func() time.Time
+
+	refresh bool // whether to refresh it even if the local copy is recent
 }
 
 // Run executes one command line, without the program name, and returns the
@@ -67,6 +83,10 @@ func (a App) Run(ctx context.Context, args []string) int {
 	var command string
 	if len(args) > 0 {
 		command = args[0]
+	}
+	if i := slices.Index(args, refreshFlag); i > 0 && slices.Contains(refreshingCommands, command) {
+		a.refresh = true
+		args = slices.Delete(slices.Clone(args), i, i+1)
 	}
 	var err error
 	switch {
@@ -84,6 +104,8 @@ func (a App) Run(ctx context.Context, args []string) int {
 		err = a.sync(ctx, false)
 	case command == "sync" && len(args) == 2 && args[1] == "--prune":
 		err = a.sync(ctx, true)
+	case command == "search" && len(args) == 2:
+		err = a.search(ctx, args[1])
 	case command == "list" && len(args) == 1:
 		err = a.list()
 	case command == "help" || command == "--help" || command == "-h":
@@ -102,10 +124,10 @@ func (a App) Run(ctx context.Context, args []string) int {
 
 // store is where Packages are installed.
 func (a App) store() store.Store {
-	return store.Store{Root: a.Home, Warn: func(message string) {
-		fmt.Fprintf(a.Stderr, "Warning: %s\n", message)
-	}}
+	return store.Store{Root: a.Home, Warn: a.warn}
 }
+
+func (a App) warn(message string) { fmt.Fprintf(a.Stderr, "Warning: %s\n", message) }
 
 // install takes a Package's name, which "@" and a Track may follow.
 func (a App) install(ctx context.Context, argument string) error {
@@ -117,11 +139,15 @@ func (a App) install(ctx context.Context, argument string) error {
 			return err
 		}
 	}
-	r, err := a.loadRecipe(name)
+	available, err := a.openRecipes(ctx)
 	if err != nil {
 		return err
 	}
-	release, err := a.newest(ctx, r, track, "")
+	r, err := available.find(name)
+	if err != nil {
+		return err
+	}
+	release, err := a.newestAnywhere(ctx, r, track)
 	if err != nil {
 		return err
 	}
@@ -161,24 +187,8 @@ func (a App) explainNewShare(hadShare bool) {
 	}
 }
 
-// loadRecipe returns the Recipe of the Package called name, which must have a
-// build for this platform.
-func (a App) loadRecipe(name string) (recipe.Recipe, error) {
-	if a.Catalogue == "" {
-		return recipe.Recipe{}, fmt.Errorf("no Catalogue: set %s to a directory of Recipes", CatalogueVariable)
-	}
-	r, err := recipe.Load(a.Catalogue, name)
-	if err != nil {
-		return recipe.Recipe{}, err
-	}
-	if _, ok := r.Files[a.Platform]; !ok {
-		return recipe.Recipe{}, fmt.Errorf("%s has no build for %s", r.Name, a.Platform)
-	}
-	return r, nil
-}
-
 // storeRelease is what the Store must know to install file as a version of r.
-func storeRelease(r recipe.Recipe, version string, file upstream.File) store.Release {
+func storeRelease(r candidate, version string, file upstream.File) store.Release {
 	return store.Release{
 		PackageVersion:      store.PackageVersion{Name: r.Name, Version: version},
 		FileName:            file.Name,
@@ -203,8 +213,12 @@ func (a App) upgradeAll(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
+	available, err := a.openRecipes(ctx)
+	if err != nil {
+		return err
+	}
 	return a.forEach(ctx, "upgrade", active, func(p store.PackageVersion) error {
-		return a.bringUpToDate(ctx, p)
+		return a.bringUpToDate(ctx, available, p)
 	})
 }
 
@@ -222,11 +236,15 @@ func (a App) sync(ctx context.Context, prune bool) error {
 	if err != nil {
 		return err
 	}
+	available, err := a.openRecipes(ctx)
+	if err != nil {
+		return err
+	}
 	// Removals go first: they may free commands that wanted Packages need.
 	var packages []store.PackageVersion
 	var pruneErr error
 	if prune {
-		pruneErr = a.checkWanted(names)
+		pruneErr = a.checkWanted(available, names)
 	}
 	unpruned := false
 	versions := map[string]string{}
@@ -250,7 +268,7 @@ func (a App) sync(ctx context.Context, prune bool) error {
 	hadBin := exists(s.BinDir())
 	err = a.forEach(ctx, "sync", packages, func(p store.PackageVersion) error {
 		if slices.Contains(names, p.Name) {
-			return a.bringUpToDate(ctx, p)
+			return a.bringUpToDate(ctx, available, p)
 		}
 		if err := s.Prune(p.Name); err != nil {
 			return fmt.Errorf("cannot remove %s: %w", p.Name, err)
@@ -269,7 +287,7 @@ func (a App) sync(ctx context.Context, prune bool) error {
 
 // checkWanted reports the first of the names on the Wanted List that is invalid
 // or has no usable Track or Recipe. It does not ask any Upstream.
-func (a App) checkWanted(names []string) error {
+func (a App) checkWanted(available recipes, names []string) error {
 	for _, name := range names {
 		if err := recipe.CheckName(name); err != nil {
 			return err
@@ -277,7 +295,7 @@ func (a App) checkWanted(names []string) error {
 		if _, err := a.store().Track(name); err != nil {
 			return err
 		}
-		if _, err := a.loadRecipe(name); err != nil {
+		if _, err := available.find(name); err != nil {
 			return err
 		}
 	}
@@ -316,14 +334,18 @@ func (a App) upgrade(ctx context.Context, name string) error {
 	if i < 0 {
 		return fmt.Errorf("%s is not installed", name)
 	}
-	return a.bringUpToDate(ctx, active[i])
+	available, err := a.openRecipes(ctx)
+	if err != nil {
+		return err
+	}
+	return a.bringUpToDate(ctx, available, active[i])
 }
 
 // bringUpToDate replaces active, the active version of its Package, by the newest
 // one within the Track. If active.Version is "", the Package is not installed
 // yet. After a Rollback, it does not return to the version rolled back from, and
 // leaves a version within the Track only for one that is newer than that.
-func (a App) bringUpToDate(ctx context.Context, active store.PackageVersion) error {
+func (a App) bringUpToDate(ctx context.Context, available recipes, active store.PackageVersion) error {
 	s := a.store()
 	installed, verb := true, "upgrade"
 	if active.Version == "" {
@@ -364,7 +386,7 @@ func (a App) bringUpToDate(ctx context.Context, active store.PackageVersion) err
 	if track.IsExact() && skips {
 		return staysRolledBack()
 	}
-	r, err := a.loadRecipe(active.Name)
+	r, err := available.find(active.Name)
 	if err != nil {
 		return fail(err)
 	}
@@ -374,7 +396,19 @@ func (a App) bringUpToDate(ctx context.Context, active store.PackageVersion) err
 	if skips && !satisfied {
 		avoid = skipped
 	}
-	release, err := a.newest(ctx, r, track, avoid)
+	var release upstream.Release
+	if satisfied || skips {
+		release, err = a.newest(ctx, r, track, avoid)
+	} else {
+		release, err = a.newestAnywhere(ctx, r, track)
+	}
+	if errors.Is(err, errNotInHistory) { // so there is nothing newer to be had
+		if skips {
+			return staysRolledBack()
+		}
+		fmt.Fprintf(a.Stdout, "%s stays at %s: the Shared Catalogue no longer has a release %s\n", active.Name, active.Version, track)
+		return nil
+	}
 	if err != nil {
 		return fail(err)
 	}
@@ -411,13 +445,18 @@ func exists(path string) bool {
 
 // newest finds the newest release of a Package within track. It returns the
 // version to avoid, if any, only if there is no other.
-// It asks the Upstream directly; ADR 0002 has the Shared Catalogue replace that
-// for all but Personal Catalogues and old versions.
-func (a App) newest(ctx context.Context, r recipe.Recipe, track wanted.Track, avoid string) (upstream.Release, error) {
+//
+// It does not ask the Upstream about a Package from the Shared Catalogue (see
+// ADR 0002), but returns errNotInHistory if the published history has nothing
+// within track.
+func (a App) newest(ctx context.Context, r candidate, track wanted.Track, avoid string) (upstream.Release, error) {
 	fail := func(err error) (upstream.Release, error) { return upstream.Release{}, err }
-	releases, err := upstream.Client{GitHubURL: a.GitHubURL}.Releases(ctx, r)
-	if err != nil {
-		return fail(err)
+	releases := r.history
+	if !r.isShared {
+		var err error
+		if releases, err = a.client().Releases(ctx, r.Recipe); err != nil {
+			return fail(err)
+		}
 	}
 	if len(releases) == 0 {
 		return fail(fmt.Errorf("%s has no installable release", r.Name))
@@ -428,21 +467,45 @@ func (a App) newest(ctx context.Context, r recipe.Recipe, track wanted.Track, av
 	if i < 0 && avoid != "" {
 		i = slices.IndexFunc(releases, func(release upstream.Release) bool { return release.Version == avoid })
 	}
-	if i < 0 {
+	switch {
+	case i >= 0:
+		return releases[i], nil
+	case r.isShared:
+		return fail(errNotInHistory)
+	default:
 		return fail(fmt.Errorf("%s has no installable release %s; its newest is %s", r.Name, track, releases[0].Version))
 	}
-	return releases[i], nil
 }
 
-// fileFor returns the file of a release of r for this platform, which must have
-// a checksum.
-func (a App) fileFor(r recipe.Recipe, release upstream.Release) (upstream.File, error) {
+// errNotInHistory says that the Shared Catalogue has no version within a Track.
+// The Upstream may have one.
+var errNotInHistory = errors.New("the Shared Catalogue has no version within the Track")
+
+// newestAnywhere is like newest, but asks the Upstream for what the published
+// history does not have.
+func (a App) newestAnywhere(ctx context.Context, r candidate, track wanted.Track) (upstream.Release, error) {
+	release, err := a.newest(ctx, r, track, "")
+	if !errors.Is(err, errNotInHistory) {
+		return release, err
+	}
+	if track.IsExact() {
+		release, ok, err := a.client().Release(ctx, r.Recipe, string(track))
+		if err == nil && !ok {
+			err = fmt.Errorf("%s has no installable release %s; its newest is %s", r.Name, track, r.history[0].Version)
+		}
+		return release, err
+	}
+	r.isShared = false
+	return a.newest(ctx, r, track, "")
+}
+
+func (a App) client() upstream.Client { return upstream.Client{GitHubURL: a.GitHubURL} }
+
+// fileFor returns the file of a release of r for this platform.
+func (a App) fileFor(r candidate, release upstream.Release) (upstream.File, error) {
 	file, ok := release.Files[a.Platform]
 	if !ok {
 		return upstream.File{}, fmt.Errorf("%s %s has no build for %s", r.Name, release.Version, a.Platform)
-	}
-	if file.SHA256 == "" {
-		return upstream.File{}, fmt.Errorf("cannot verify %s %s: its Upstream publishes no SHA-256 checksum", r.Name, release.Version)
 	}
 	return file, nil
 }

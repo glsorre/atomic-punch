@@ -8,7 +8,9 @@ import (
 	"os/signal"
 	"path/filepath"
 	"syscall"
+	"time"
 
+	"github.com/glsorre/atomic-punch/internal/catalogue"
 	"github.com/glsorre/atomic-punch/internal/cli"
 	"github.com/glsorre/atomic-punch/internal/recipe"
 	"github.com/glsorre/atomic-punch/internal/upstream"
@@ -31,6 +33,9 @@ func main() {
 		SearchPath: os.Getenv("PATH"),
 		Stdout:     os.Stdout,
 		Stderr:     os.Stderr,
+
+		SharedCatalogueURL: catalogue.SharedURL,
+		Now:                time.Now,
 	}
 	os.Exit(app.Run(ctx, os.Args[1:]))
 }

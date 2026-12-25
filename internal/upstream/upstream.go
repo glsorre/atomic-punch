@@ -11,6 +11,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"net/url"
 	"regexp"
 	"slices"
 	"strconv"
@@ -56,12 +57,8 @@ func (c Client) Releases(ctx context.Context, r recipe.Recipe) ([]Release, error
 			return nil, fmt.Errorf("asking GitHub for the releases of %s: %w", r.GitHub.Repo, err)
 		}
 		for _, l := range listed {
-			version, ok := versionFromTag(r.GitHub.Tag, l.Tag)
-			if !ok || l.Prerelease || l.Draft {
-				continue
-			}
-			if files := l.filesFor(r, version); len(files) > 0 {
-				releases = append(releases, Release{Version: version, Files: files})
+			if release, ok := l.release(r); ok {
+				releases = append(releases, release)
 			}
 		}
 	}
@@ -69,6 +66,22 @@ func (c Client) Releases(ctx context.Context, r recipe.Recipe) ([]Release, error
 		return CompareVersions(b.Version, a.Version)
 	})
 	return releases, nil
+}
+
+// Release returns the given version, or ok false if Releases would not have it.
+// It takes a single request.
+func (c Client) Release(ctx context.Context, r recipe.Recipe, version string) (release Release, ok bool, err error) {
+	tag := strings.ReplaceAll(r.GitHub.Tag, recipe.VersionPlaceholder, version)
+	var found githubRelease
+	_, err = c.get(ctx, fmt.Sprintf("/repos/%s/releases/tags/%s", r.GitHub.Repo, url.PathEscape(tag)), &found)
+	if errors.Is(err, errNotFound) {
+		return Release{}, false, nil
+	}
+	if err != nil {
+		return Release{}, false, fmt.Errorf("asking GitHub for release %s of %s: %w", tag, r.GitHub.Repo, err)
+	}
+	release, ok = found.release(r)
+	return release, ok, nil
 }
 
 // Download starts downloading file, whose checksum the caller must verify.
@@ -99,10 +112,20 @@ type githubRelease struct {
 }
 
 func (c Client) githubPage(ctx context.Context, repo string, page int) (releases []githubRelease, more bool, err error) {
-	url := fmt.Sprintf("%s/repos/%s/releases?per_page=100&page=%d", c.GitHubURL, repo, page)
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
+	header, err := c.get(ctx, fmt.Sprintf("/repos/%s/releases?per_page=100&page=%d", repo, page), &releases)
 	if err != nil {
 		return nil, false, err
+	}
+	return releases, strings.Contains(header.Get("Link"), `rel="next"`), nil
+}
+
+var errNotFound = errors.New("unexpected response 404 Not Found")
+
+// get asks GitHub's API for path and decodes the response into result.
+func (c Client) get(ctx context.Context, path string, result any) (http.Header, error) {
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, c.GitHubURL+path, nil)
+	if err != nil {
+		return nil, err
 	}
 	req.Header.Set("Accept", "application/vnd.github+json")
 	if c.GitHubToken != "" {
@@ -110,19 +133,33 @@ func (c Client) githubPage(ctx context.Context, repo string, page int) (releases
 	}
 	resp, err := http.DefaultClient.Do(req)
 	if err != nil {
-		return nil, false, err
+		return nil, err
 	}
 	defer resp.Body.Close()
+	if resp.StatusCode == http.StatusNotFound {
+		return nil, errNotFound
+	}
 	if resp.StatusCode != http.StatusOK {
 		if resp.Header.Get("X-RateLimit-Remaining") == "0" {
-			return nil, false, fmt.Errorf("rate limit reached, try again within the hour")
+			return nil, fmt.Errorf("rate limit reached, try again within the hour")
 		}
-		return nil, false, fmt.Errorf("unexpected response %s", resp.Status)
+		return nil, fmt.Errorf("unexpected response %s", resp.Status)
 	}
-	if err := json.NewDecoder(resp.Body).Decode(&releases); err != nil {
-		return nil, false, err
+	if err := json.NewDecoder(resp.Body).Decode(result); err != nil {
+		return nil, err
 	}
-	return releases, strings.Contains(resp.Header.Get("Link"), `rel="next"`), nil
+	return resp.Header, nil
+}
+
+// release returns l as a release of r's Package, or ok false if it is not an
+// installable one.
+func (l githubRelease) release(r recipe.Recipe) (release Release, ok bool) {
+	version, ok := versionFromTag(r.GitHub.Tag, l.Tag)
+	if !ok || l.Prerelease || l.Draft {
+		return Release{}, false
+	}
+	files := l.filesFor(r, version)
+	return Release{Version: version, Files: files}, len(files) > 0
 }
 
 func (l githubRelease) filesFor(r recipe.Recipe, version string) map[recipe.Platform]File {

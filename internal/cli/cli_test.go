@@ -209,15 +209,6 @@ func TestFailedInstallKeepsTheActiveVersion(t *testing.T) {
 	m.expectListed("demo", "1.0.0")
 }
 
-func TestFileWithoutPublishedChecksumIsRefused(t *testing.T) {
-	m := newMachine(t)
-	unverifiable := demoRelease("1.0.0")
-	unverifiable.Files[0].NoDigest = true
-	m.publish(unverifiable)
-	m.expectFailure([]string{"install", "demo"}, "demo 1.0.0", "SHA-256")
-	m.expectNothingActive()
-}
-
 func TestFailedDownloadLeavesNothingActive(t *testing.T) {
 	m := newMachine(t)
 	m.publishServing("1.0.0", "", func(w http.ResponseWriter, _ *http.Request) {
@@ -259,8 +250,6 @@ func TestUpstreamWithNoReleasesFailsClearly(t *testing.T) {
 
 func TestMissingCatalogueFailsClearly(t *testing.T) {
 	m := newMachine(t)
-	m.app.Catalogue = ""
-	m.expectFailure([]string{"install", "demo"}, "PUNCH_CATALOGUE")
 	m.app.Catalogue = "/nonexistent/catalogue"
 	m.expectFailure([]string{"install", "demo"}, "/nonexistent/catalogue")
 }

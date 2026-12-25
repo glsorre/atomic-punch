@@ -13,13 +13,16 @@
 //	<root>/bin/<command>               link to the active version's command
 //	<root>/share/                      links to the active versions' man pages and
 //	                                   completions (see share.go)
+//	<root>/checksums.json              checksums of the files installed so far
+//	                                   (see checksums.go)
 //	<root>/staging/                    work in progress, emptied by each change
 //
 // Each version directory has a .punch directory with a link to every command
 // (see metadata.go). The links in bin lead there through current, so they are
 // the same for every version, wherever it keeps its commands.
 //
-// A version directory only ever appears complete and verified. The current link
+// A version directory only ever appears complete, and verified if there is a
+// checksum for it. The current link
 // is the only record of which version is active, and switching it switches all
 // of a Package's commands, man pages and completions at once. What remains to be
 // done after that can be finished later if punch is killed.
@@ -62,8 +65,8 @@ type PackageVersion struct {
 // platform.
 type Release struct {
 	PackageVersion
-	FileName string // tells an archive from a bare executable
-	SHA256   string
+	FileName string            // tells an archive from a bare executable
+	SHA256   string            // "" if none is published
 	Commands map[string]string // each command's path within the Package
 	// The rest is as in recipe.Recipe.
 	Man                 []string
@@ -96,9 +99,10 @@ func (s Store) currentLink(name string) string {
 
 // Install makes r the active version of its Package and records track in the
 // Wanted List. It calls download only if that version is not on disk intact, and
-// rejects content that does not match r.SHA256. The version that was active
-// becomes the only previous one kept. On failure the active version and the
-// Wanted List stay as they were.
+// rejects content that does not match r.SHA256. If that is empty, it warns and
+// records the checksum it sees, which later downloads must match. The version
+// that was active becomes the only previous one kept. On failure the active
+// version and the Wanted List stay as they were.
 func (s Store) Install(ctx context.Context, r Release, track wanted.Track, download func() (io.ReadCloser, error)) error {
 	return s.install(ctx, r, download, func() (*wanted.Change, error) {
 		return s.wantedList().Set(r.Name, track)
@@ -150,9 +154,13 @@ func (s Store) install(ctx context.Context, r Release, download func() (io.ReadC
 	}
 	change.Discard()
 
+	r, isRecorded, err := s.applyRecord(r)
+	if err != nil {
+		return err
+	}
 	var tree string
 	if !s.isIntact(r) {
-		if tree, err = s.fetch(ctx, r, download); err != nil {
+		if tree, err = s.fetch(ctx, r, isRecorded, download); err != nil {
 			return err
 		}
 	}
@@ -262,8 +270,9 @@ func (s Store) lock() (unlock func() error, err error) {
 }
 
 // fetch downloads r and unpacks it in the staging directory. The tree it returns
-// is verified and complete.
-func (s Store) fetch(ctx context.Context, r Release, download func() (io.ReadCloser, error)) (tree string, err error) {
+// is complete, and verified if r has a checksum. It records the checksum, unless
+// isRecorded says that r's comes from the record.
+func (s Store) fetch(ctx context.Context, r Release, isRecorded bool, download func() (io.ReadCloser, error)) (tree string, err error) {
 	content, err := download()
 	if err != nil {
 		return "", err
@@ -274,7 +283,14 @@ func (s Store) fetch(ctx context.Context, r Release, download func() (io.ReadClo
 	if err != nil {
 		return "", err
 	}
-	if gotSHA256 != r.SHA256 {
+	isFirstSeen := r.SHA256 == ""
+	switch {
+	case isFirstSeen:
+		s.Warn(fmt.Sprintf("%s %s cannot be verified, since its Upstream publishes no SHA-256 checksum. Later downloads must match the one seen now, %s", r.Name, r.Version, gotSHA256))
+		r.SHA256 = gotSHA256
+	case gotSHA256 != r.SHA256 && isRecorded:
+		return "", s.mismatchWithRecord(r, r.SHA256, "the downloaded file has "+gotSHA256)
+	case gotSHA256 != r.SHA256:
 		return "", fmt.Errorf("checksum mismatch: expected SHA-256 %s, downloaded file has %s", r.SHA256, gotSHA256)
 	}
 
@@ -291,6 +307,11 @@ func (s Store) fetch(ctx context.Context, r Release, download func() (io.ReadClo
 	}
 	if err := s.writeMetadata(ctx, tree, r); err != nil {
 		return "", err
+	}
+	if !isRecorded { // only now is it certain that the file is of any use
+		if err := s.recordChecksum(r, !isFirstSeen); err != nil {
+			return "", err
+		}
 	}
 	return tree, nil
 }

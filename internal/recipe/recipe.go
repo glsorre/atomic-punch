@@ -191,6 +191,22 @@ func CheckName(name string) error {
 	return nil
 }
 
+// Names lists the Packages that a Catalogue directory has Recipes for, in order.
+func Names(catalogue string) ([]string, error) {
+	entries, err := os.ReadDir(catalogue)
+	if err != nil {
+		return nil, fmt.Errorf("opening the Catalogue: %w", err)
+	}
+	var names []string
+	for _, entry := range entries {
+		name, ok := strings.CutSuffix(entry.Name(), ".toml")
+		if ok && CheckName(name) == nil {
+			names = append(names, name)
+		}
+	}
+	return names, nil
+}
+
 // Load reads the Recipe for the Package called name from a Catalogue directory.
 func Load(catalogue, name string) (Recipe, error) {
 	if err := CheckName(name); err != nil {

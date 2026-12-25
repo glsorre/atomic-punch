@@ -173,3 +173,24 @@ func TestTokenIsSentToTheAPIOnly(t *testing.T) {
 		t.Errorf("got Authorization headers %q, want %q", got, want)
 	}
 }
+
+func TestSingleReleaseIsFoundByVersion(t *testing.T) {
+	prerelease := release("v3.0.0")
+	prerelease.Prerelease = true
+	server := githubtest.StartServer(t, prerelease, release("v2.0.0"), githubtest.Release{Tag: "v1.0.0"})
+	client := upstream.Client{GitHubURL: server.URL}
+	for version, want := range map[string]bool{
+		"2.0.0": true,
+		"3.0.0": false, // a prerelease
+		"1.0.0": false, // has no usable files
+		"9.0.0": false,
+	} {
+		got, ok, err := client.Release(t.Context(), demo, version)
+		if err != nil || ok != want {
+			t.Errorf("Release(%s) returned ok %t and error %v, want ok %t", version, ok, err, want)
+		}
+		if ok && got.Version != version {
+			t.Errorf("Release(%s) returned version %s", version, got.Version)
+		}
+	}
+}
