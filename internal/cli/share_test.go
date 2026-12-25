@@ -260,7 +260,13 @@ func TestFailureToLinkManPagesOnlyWarns(t *testing.T) {
 	m := newMachine(t)
 	m.addRecipe("demo", bundledRecipe)
 	m.publish(archiveRelease("1.0.0", ".tar.gz", tarball(t, bundledEntries("1.0.0")...)))
-	writeFile(t, m.share("man"), "in the way of the man directory")
+	if err := os.MkdirAll(m.share("man"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Chmod(m.share("man"), 0o555); err != nil {
+		t.Fatal(err)
+	}
+	defer os.Chmod(m.share("man"), 0o755)
 	if r := m.mustPunch("install", "demo"); !strings.Contains(r.stderr, "Warning: ") {
 		t.Errorf("got %q, want a warning", r.stderr)
 	}
