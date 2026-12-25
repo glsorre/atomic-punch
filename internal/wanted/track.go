@@ -27,14 +27,15 @@ func ParseTrack(text string) (Track, error) {
 	return "", fmt.Errorf("%q is not a version: use one such as 22.3.0, a release line such as 22, or %s", text, Latest)
 }
 
-func (t Track) isExact() bool { return strings.Count(string(t), ".") >= 2 }
+// IsExact reports whether the Track is one exact version.
+func (t Track) IsExact() bool { return strings.Count(string(t), ".") >= 2 }
 
 // Includes reports whether version is within the Track.
 func (t Track) Includes(version string) bool {
 	switch {
 	case t == Latest || string(t) == version:
 		return true
-	case t.isExact():
+	case t.IsExact():
 		return false
 	default:
 		return strings.HasPrefix(version, string(t)+".")
@@ -43,7 +44,7 @@ func (t Track) Includes(version string) bool {
 
 // String describes the Track to the user, with a release line as "22.x".
 func (t Track) String() string {
-	if t == Latest || t.isExact() {
+	if t == Latest || t.IsExact() {
 		return string(t)
 	}
 	return string(t) + ".x"

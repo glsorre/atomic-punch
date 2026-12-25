@@ -1,10 +1,8 @@
 package cli_test
 
 import (
-	"crypto/sha256"
 	"fmt"
 	"net/http"
-	"net/http/httptest"
 	"os"
 	"path/filepath"
 	"slices"
@@ -138,17 +136,10 @@ func TestInstallThatCannotBeRecordedChangesNothing(t *testing.T) {
 // punch.toml invalid.
 func (m *machine) breakWantedListDuringDownload(version, content string) {
 	m.t.Helper()
-	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
-		if req.URL.Path == "/file" {
-			writeFile(m.t, m.wantedList(), "[packages\n")
-			fmt.Fprint(w, content)
-			return
-		}
-		fmt.Fprintf(w, `[{"tag_name":"v%s","assets":[{"name":"demo-mac","digest":"sha256:%x","browser_download_url":"http://%s/file"}]}]`,
-			version, sha256.Sum256([]byte(content)), req.Host)
-	}))
-	m.t.Cleanup(server.Close)
-	m.app.GitHubURL = server.URL
+	m.publishServing(version, content, func(w http.ResponseWriter, _ *http.Request) {
+		writeFile(m.t, m.wantedList(), "[packages\n")
+		fmt.Fprint(w, content)
+	})
 }
 
 func TestWantedListThatBreaksDuringTheDownloadKeepsTheActiveVersion(t *testing.T) {

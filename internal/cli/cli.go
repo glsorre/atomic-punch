@@ -26,6 +26,7 @@ const CatalogueVariable = "PUNCH_CATALOGUE"
 const usage = `Usage:
   punch install <name>[@version]   Install a Package and add it to the Wanted List
   punch remove <name>              Remove a Package, also from the Wanted List
+  punch upgrade [name]             Upgrade one or all Packages within their Tracks
   punch list                       List installed Packages
 
 The version sets the Package's Track. With none, it follows the newest release;
@@ -71,6 +72,10 @@ func (a App) Run(ctx context.Context, args []string) int {
 		err = a.install(ctx, args[1])
 	case command == "remove" && len(args) == 2:
 		err = a.remove(args[1])
+	case command == "upgrade" && len(args) == 1:
+		err = a.upgradeAll(ctx)
+	case command == "upgrade" && len(args) == 2:
+		err = a.upgrade(ctx, args[1])
 	case command == "list" && len(args) == 1:
 		err = a.list()
 	case command == "help" || command == "--help" || command == "-h":
@@ -104,31 +109,22 @@ func (a App) install(ctx context.Context, argument string) error {
 			return err
 		}
 	}
-	if a.Catalogue == "" {
-		return fmt.Errorf("no Catalogue: set %s to a directory of Recipes", CatalogueVariable)
-	}
-	r, err := recipe.Load(a.Catalogue, name)
+	r, err := a.loadRecipe(name)
 	if err != nil {
 		return err
 	}
-	version, file, err := a.newest(ctx, r, track)
+	release, err := a.newest(ctx, r, track)
+	if err != nil {
+		return err
+	}
+	version := release.Version
+	file, err := a.fileFor(r, release)
 	if err != nil {
 		return err
 	}
 	s := a.store()
 	hadShare := exists(s.ShareDir())
-	err = s.Install(ctx, store.Release{
-		PackageVersion:      store.PackageVersion{Name: r.Name, Version: version},
-		FileName:            file.Name,
-		SHA256:              file.SHA256,
-		Commands:            r.Commands,
-		Man:                 r.Man,
-		Completions:         r.Completions,
-		GenerateCompletions: r.GenerateCompletions,
-	}, track, func() (io.ReadCloser, error) {
-		fmt.Fprintf(a.Stderr, "Downloading %s\n", file.URL)
-		return download(ctx, file.URL)
-	})
+	err = s.Install(ctx, storeRelease(r, version, file), track, a.downloader(ctx, file))
 	if err != nil {
 		return fmt.Errorf("installing %s %s: %w", r.Name, version, err)
 	}
@@ -139,10 +135,127 @@ func (a App) install(ctx context.Context, argument string) error {
 	if !onPath {
 		fmt.Fprintf(a.Stderr, "%[1]s is not on your PATH. Add this to your shell's startup file:\n  export PATH=\"%[1]s:$PATH\"\n", s.BinDir())
 	}
-	// Once is enough: help repeats it.
-	if !hadShare && exists(s.ShareDir()) {
-		fmt.Fprintf(a.Stderr, shellSetup, s.ShareDir())
+	a.explainNewShare(hadShare)
+	return nil
+}
+
+// explainNewShare explains the share directory if a change has just created it.
+// Once is enough: help repeats it.
+func (a App) explainNewShare(hadShare bool) {
+	if dir := a.store().ShareDir(); !hadShare && exists(dir) {
+		fmt.Fprintf(a.Stderr, shellSetup, dir)
 	}
+}
+
+func (a App) loadRecipe(name string) (recipe.Recipe, error) {
+	if a.Catalogue == "" {
+		return recipe.Recipe{}, fmt.Errorf("no Catalogue: set %s to a directory of Recipes", CatalogueVariable)
+	}
+	return recipe.Load(a.Catalogue, name)
+}
+
+// storeRelease is what the Store must know to install file as a version of r.
+func storeRelease(r recipe.Recipe, version string, file upstream.File) store.Release {
+	return store.Release{
+		PackageVersion:      store.PackageVersion{Name: r.Name, Version: version},
+		FileName:            file.Name,
+		SHA256:              file.SHA256,
+		Commands:            r.Commands,
+		Man:                 r.Man,
+		Completions:         r.Completions,
+		GenerateCompletions: r.GenerateCompletions,
+	}
+}
+
+func (a App) downloader(ctx context.Context, file upstream.File) func() (io.ReadCloser, error) {
+	return func() (io.ReadCloser, error) {
+		fmt.Fprintf(a.Stderr, "Downloading %s\n", file.URL)
+		return download(ctx, file.URL)
+	}
+}
+
+// upgradeAll upgrades every installed Package. One that fails does not stop the
+// others.
+func (a App) upgradeAll(ctx context.Context) error {
+	active, err := a.store().Active()
+	if err != nil {
+		return err
+	}
+	failed := 0
+	for _, p := range active {
+		if ctx.Err() != nil {
+			return errors.New("interrupted; run punch upgrade again for the remaining Packages")
+		}
+		if err := a.upgradeFrom(ctx, p); err != nil {
+			fmt.Fprintf(a.Stderr, "punch: %v\n", err)
+			failed++
+		}
+	}
+	if failed > 0 {
+		return fmt.Errorf("%d of %d Packages could not be upgraded", failed, len(active))
+	}
+	return nil
+}
+
+// upgrade upgrades the Package called name.
+func (a App) upgrade(ctx context.Context, name string) error {
+	if err := recipe.CheckName(name); err != nil {
+		return err
+	}
+	active, err := a.store().Active()
+	if err != nil {
+		return err
+	}
+	i := slices.IndexFunc(active, func(p store.PackageVersion) bool { return p.Name == name })
+	if i < 0 {
+		return fmt.Errorf("%s is not installed", name)
+	}
+	return a.upgradeFrom(ctx, active[i])
+}
+
+// upgradeFrom replaces active, the active version of its Package, by the newest
+// one within the Track.
+func (a App) upgradeFrom(ctx context.Context, active store.PackageVersion) error {
+	s := a.store()
+	upToDate := func() error {
+		fmt.Fprintf(a.Stdout, "%s %s is up to date\n", active.Name, active.Version)
+		return nil
+	}
+	fail := func(err error) error { return fmt.Errorf("cannot upgrade %s: %w", active.Name, err) }
+	if err := s.FinishSwitch(active.Name); err != nil {
+		return fail(err)
+	}
+	track, err := s.Track(active.Name)
+	if err != nil {
+		return fail(err)
+	}
+	if track.IsExact() && track.Includes(active.Version) {
+		return upToDate()
+	}
+	r, err := a.loadRecipe(active.Name)
+	if err != nil {
+		return fail(err)
+	}
+	release, err := a.newest(ctx, r, track)
+	if err != nil {
+		return fail(err)
+	}
+	version := release.Version
+	// The active version is newer if its Upstream has withdrawn it. It is
+	// outside the Track if the user has edited the Wanted List.
+	if track.Includes(active.Version) && upstream.CompareVersions(version, active.Version) <= 0 {
+		return upToDate()
+	}
+	file, err := a.fileFor(r, release)
+	if err != nil {
+		return fail(err)
+	}
+	hadShare := exists(s.ShareDir())
+	if err := s.Upgrade(ctx, active.Version, storeRelease(r, version, file), track, a.downloader(ctx, file)); err != nil {
+		return fail(fmt.Errorf("installing %s: %w", version, err))
+	}
+	fmt.Fprintf(a.Stdout, "Upgraded %s from %s to %s\n", active.Name, active.Version, version)
+	a.explainNewShare(hadShare)
 	return nil
 }
 
@@ -151,13 +264,11 @@ func exists(path string) bool {
 	return err == nil
 }
 
-// newest finds the newest version of a Package within track and its file for this platform.
+// newest finds the newest release of a Package within track.
 // It asks the Upstream directly; ADR 0002 has the Shared Catalogue replace that
 // for all but Personal Catalogues and old versions.
-func (a App) newest(ctx context.Context, r recipe.Recipe, track wanted.Track) (version string, file upstream.File, err error) {
-	fail := func(err error) (string, upstream.File, error) {
-		return "", upstream.File{}, err
-	}
+func (a App) newest(ctx context.Context, r recipe.Recipe, track wanted.Track) (upstream.Release, error) {
+	fail := func(err error) (upstream.Release, error) { return upstream.Release{}, err }
 	if _, ok := r.Files[a.Platform]; !ok {
 		return fail(fmt.Errorf("%s has no build for %s", r.Name, a.Platform))
 	}
@@ -174,15 +285,20 @@ func (a App) newest(ctx context.Context, r recipe.Recipe, track wanted.Track) (v
 	if i < 0 {
 		return fail(fmt.Errorf("%s has no installable release %s; its newest is %s", r.Name, track, releases[0].Version))
 	}
-	version = releases[i].Version
-	file, ok := releases[i].Files[a.Platform]
+	return releases[i], nil
+}
+
+// fileFor returns the file of a release of r for this platform, which must have
+// a checksum.
+func (a App) fileFor(r recipe.Recipe, release upstream.Release) (upstream.File, error) {
+	file, ok := release.Files[a.Platform]
 	if !ok {
-		return fail(fmt.Errorf("%s %s has no build for %s", r.Name, version, a.Platform))
+		return upstream.File{}, fmt.Errorf("%s %s has no build for %s", r.Name, release.Version, a.Platform)
 	}
 	if file.SHA256 == "" {
-		return fail(fmt.Errorf("cannot verify %s %s: its Upstream publishes no SHA-256 checksum", r.Name, version))
+		return upstream.File{}, fmt.Errorf("cannot verify %s %s: its Upstream publishes no SHA-256 checksum", r.Name, release.Version)
 	}
-	return version, file, nil
+	return file, nil
 }
 
 func download(ctx context.Context, url string) (io.ReadCloser, error) {

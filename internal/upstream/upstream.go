@@ -63,7 +63,7 @@ func (c Client) Releases(ctx context.Context, r recipe.Recipe) ([]Release, error
 		}
 	}
 	slices.SortStableFunc(releases, func(a, b Release) int {
-		return compareVersions(b.Version, a.Version)
+		return CompareVersions(b.Version, a.Version)
 	})
 	return releases, nil
 }
@@ -129,8 +129,9 @@ func versionFromTag(pattern, tag string) (version string, ok bool) {
 	return version, hasPrefix && hasSuffix && versionPattern.MatchString(version)
 }
 
-// compareVersions orders versions accepted by versionPattern.
-func compareVersions(a, b string) int {
+// CompareVersions orders the versions of Releases: it is negative if a is older
+// than b, and positive if it is newer.
+func CompareVersions(a, b string) int {
 	return slices.CompareFunc(strings.Split(a, "."), strings.Split(b, "."), func(x, y string) int {
 		m, _ := strconv.Atoi(x)
 		n, _ := strconv.Atoi(y)

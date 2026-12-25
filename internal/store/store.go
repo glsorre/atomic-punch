@@ -4,6 +4,8 @@
 //	<root>/packages/<name>/<version>/  one directory per version: the active one
 //	                                   and at most one previous one
 //	<root>/packages/<name>/current     link to the active version
+//	<root>/packages/<name>/unfinished  link to the earlier version while a switch
+//	                                   to another is under way
 //	<root>/bin/<command>               link to the active version's command
 //	<root>/share/                      links to the active versions' man pages and
 //	                                   completions (see share.go)
@@ -15,7 +17,8 @@
 //
 // A version directory only ever appears complete and verified. The current link
 // is the only record of which version is active, and switching it switches all
-// of a Package's commands, man pages and completions at once.
+// of a Package's commands, man pages and completions at once. What remains to be
+// done after that can be finished later if punch is killed.
 package store
 
 import (
@@ -40,8 +43,8 @@ import (
 // on demand.
 type Store struct {
 	Root string
-	// Warn tells the user about a problem that does not stop an Install or
-	// Remove, which need it set.
+	// Warn tells the user about a problem that does not stop an Install,
+	// Upgrade or Remove, which need it set.
 	Warn func(message string)
 }
 
@@ -93,17 +96,50 @@ func (s Store) currentLink(name string) string {
 // becomes the only previous one kept. On failure the active version and the
 // Wanted List stay as they were.
 func (s Store) Install(ctx context.Context, r Release, track wanted.Track, download func() (io.ReadCloser, error)) error {
+	return s.install(ctx, r, download, func() (*wanted.Change, error) {
+		return s.wantedList().Set(r.Name, track)
+	})
+}
+
+// Upgrade is like Install, but leaves the Wanted List alone. It fails if from is
+// no longer the active version of r's Package, or track no longer its Track:
+// the caller chose r for those, before the Store was locked.
+func (s Store) Upgrade(ctx context.Context, from string, r Release, track wanted.Track, download func() (io.ReadCloser, error)) error {
+	return s.install(ctx, r, download, func() (*wanted.Change, error) {
+		active, err := os.Readlink(s.currentLink(r.Name))
+		if err != nil && !errors.Is(err, fs.ErrNotExist) {
+			return nil, err
+		}
+		if active != from {
+			return nil, errors.New("its active version has changed meanwhile; try again")
+		}
+		nowTrack, err := s.Track(r.Name)
+		if err != nil {
+			return nil, err
+		}
+		if nowTrack != track {
+			return nil, errors.New("its Track has changed meanwhile; try again")
+		}
+		return &wanted.Change{}, nil
+	})
+}
+
+// install makes r the active version of its Package. It calls prepare both
+// before the download and after it, to check that the install may go ahead and
+// get the Change to the Wanted List that goes with it, and commits the later one.
+func (s Store) install(ctx context.Context, r Release, download func() (io.ReadCloser, error), prepare func() (*wanted.Change, error)) error {
 	done, err := s.begin()
 	if err != nil {
 		return err
 	}
 	defer done()
+	s.finishSwitch(r.Name)
 	if err := s.checkCommandsAreFree(r); err != nil {
 		return err
 	}
-	// Find out before the download if the Wanted List cannot be changed. The
-	// change is made anew after it, since the user may edit the file meanwhile.
-	change, err := s.wantedList().Set(r.Name, track)
+	// Find out before the download if the Change cannot be made. It is
+	// prepared anew after it, since the user may edit the Wanted List meanwhile.
+	change, err := prepare()
 	if err != nil {
 		return err
 	}
@@ -115,7 +151,7 @@ func (s Store) Install(ctx context.Context, r Release, track wanted.Track, downl
 			return err
 		}
 	}
-	if err := s.activate(r, tree, track); err != nil {
+	if err := s.activate(r, tree, prepare); err != nil {
 		return errors.Join(err, s.removeDeadLinks(s.BinDir(), r.Name))
 	}
 	return nil
@@ -246,9 +282,6 @@ func (s Store) fetch(ctx context.Context, r Release, download func() (io.ReadClo
 // it back.
 func (s Store) place(tree string, p PackageVersion) (undo func() error, err error) {
 	dir := s.versionDir(p)
-	if err := os.MkdirAll(s.packageDir(p.Name), 0o755); err != nil {
-		return nil, err
-	}
 	replaced := filepath.Join(s.stagingDir(), "replaced")
 	restore := func() error { return os.Rename(replaced, dir) }
 	if err := os.Rename(dir, replaced); errors.Is(err, fs.ErrNotExist) {
@@ -298,11 +331,11 @@ func checkCommandsRun(tree string, commands map[string]string) error {
 	return nil
 }
 
-// activate makes r the version that its Package's commands run, and track the
-// one in the Wanted List. If r is not on disk yet, tree is what fetch returned
-// for it. Until the current link is switched, the earlier version's commands
+// activate makes r the version that its Package's commands run, and commits the
+// Change from prepare. If r is not on disk yet, tree is what fetch returned for
+// it. Until the current link is switched, the earlier version's commands
 // work as before, and links for commands that only r has lead nowhere.
-func (s Store) activate(r Release, tree string, track wanted.Track) error {
+func (s Store) activate(r Release, tree string, prepare func() (*wanted.Change, error)) error {
 	if err := os.MkdirAll(s.BinDir(), 0o755); err != nil {
 		return err
 	}
@@ -311,7 +344,7 @@ func (s Store) activate(r Release, tree string, track wanted.Track) error {
 			return err
 		}
 	}
-	change, err := s.wantedList().Set(r.Name, track)
+	change, err := prepare()
 	if err != nil {
 		return err
 	}
@@ -321,6 +354,19 @@ func (s Store) activate(r Release, tree string, track wanted.Track) error {
 	if err != nil && !errors.Is(err, fs.ErrNotExist) {
 		return err
 	}
+
+	if err := os.MkdirAll(s.packageDir(r.Name), 0o755); err != nil {
+		return err
+	}
+	earlier := previous
+	if earlier == "" {
+		earlier = noVersion
+	}
+	unfinished := s.unfinishedLink(r.Name)
+	if err := s.link(earlier, unfinished); err != nil {
+		return err
+	}
+	defer os.Remove(unfinished) // if it fails; finishSwitch does so otherwise
 
 	undo := func() error { return nil }
 	if tree != "" {
@@ -338,19 +384,58 @@ func (s Store) activate(r Release, tree string, track wanted.Track) error {
 		return errors.Join(err, s.link(previous, current), undo())
 	}
 
-	// The switch is done, so this is too late to fail.
-	if err := s.removeDeadLinks(s.BinDir(), r.Name); err != nil {
-		s.Warn(fmt.Sprintf("not all commands that %s no longer has are removed: %v", r.Name, err))
+	s.finishSwitch(r.Name)
+	return nil
+}
+
+// noVersion is where an unfinished link leads if no version was active before.
+const noVersion = "."
+
+func (s Store) unfinishedLink(name string) string {
+	return filepath.Join(s.packageDir(name), "unfinished")
+}
+
+// FinishSwitch does what is left to do for the Package called name if punch was
+// killed while switching its version.
+func (s Store) FinishSwitch(name string) error {
+	if _, err := os.Lstat(s.unfinishedLink(name)); errors.Is(err, fs.ErrNotExist) {
+		return nil
 	}
-	if err := s.linkShared(r.PackageVersion); err != nil {
-		s.Warn(fmt.Sprintf("not all man pages and completions of %s are linked: %v", r.Name, err))
+	done, err := s.begin()
+	if err != nil {
+		return err
 	}
-	if previous != r.Version {
-		if err := s.discardVersionsExcept(r.Name, r.Version, previous); err != nil {
-			s.Warn(fmt.Sprintf("not all old versions of %s are deleted: %v", r.Name, err))
+	defer done()
+	s.finishSwitch(name)
+	return nil
+}
+
+// finishSwitch cleans up after the current link of the Package called name was
+// switched, if that is still to be done. The new version is active already, so
+// this is too late to fail.
+func (s Store) finishSwitch(name string) {
+	earlier, err := os.Readlink(s.unfinishedLink(name))
+	if err != nil {
+		return
+	}
+	active, err := os.Readlink(s.currentLink(name))
+	if err != nil {
+		return // killed before the first version became active
+	}
+	if err := s.removeDeadLinks(s.BinDir(), name); err != nil {
+		s.Warn(fmt.Sprintf("not all commands that %s no longer has are removed: %v", name, err))
+	}
+	if err := s.linkShared(PackageVersion{Name: name, Version: active}); err != nil {
+		s.Warn(fmt.Sprintf("not all man pages and completions of %s are linked: %v", name, err))
+	}
+	// They are the same if the active version was installed again, or punch was
+	// killed before the switch.
+	if earlier != active {
+		if err := s.discardVersionsExcept(name, active, earlier); err != nil {
+			s.Warn(fmt.Sprintf("not all old versions of %s are deleted: %v", name, err))
 		}
 	}
-	return nil
+	os.Remove(s.unfinishedLink(name))
 }
 
 // discardVersionsExcept deletes all but the given versions of a Package.
@@ -462,6 +547,9 @@ func (s Store) linkedPackage(path string) (name string, ok bool) {
 	name, _, ok = strings.Cut(inPackages, string(filepath.Separator))
 	return name, ok
 }
+
+// Track returns the Track that the Wanted List has for the Package called name.
+func (s Store) Track(name string) (wanted.Track, error) { return s.wantedList().Track(name) }
 
 // Active lists the active version of each Package, by name. A Package whose
 // files are gone from disk does not count.

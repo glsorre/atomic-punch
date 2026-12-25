@@ -28,6 +28,27 @@ func (l List) Has(name string) (bool, error) {
 	return ok, nil
 }
 
+// Track returns the Track of the Package called name, which must be on the list.
+func (l List) Track(name string) (Track, error) {
+	_, data, err := l.read()
+	if err != nil {
+		return "", err
+	}
+	value, ok := data[packagesKey].(map[string]any)[name]
+	if !ok {
+		return "", fmt.Errorf("%s is not on the Wanted List %s, so it has no Track", name, l.Path)
+	}
+	text, ok := value.(string)
+	if !ok {
+		return "", fmt.Errorf("the Track of %s in the Wanted List %s must be a string, such as \"22\"", name, l.Path)
+	}
+	track, err := ParseTrack(text)
+	if err != nil {
+		return "", fmt.Errorf("the Track of %s in the Wanted List %s: %w", name, l.Path, err)
+	}
+	return track, nil
+}
+
 // Set prepares to give the Package called name a Track, adding it if needed.
 func (l List) Set(name string, track Track) (*Change, error) {
 	return l.change(func(text string) string {

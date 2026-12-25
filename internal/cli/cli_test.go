@@ -3,6 +3,7 @@ package cli_test
 import (
 	"bytes"
 	"context"
+	"crypto/sha256"
 	"fmt"
 	"io"
 	"net/http"
@@ -51,6 +52,31 @@ func newMachine(t *testing.T) *machine {
 // publish replaces what the Upstream has released.
 func (m *machine) publish(releases ...githubtest.Release) {
 	m.app.GitHubURL = githubtest.Start(m.t, releases...)
+}
+
+// publishServing releases one demo version whose download is up to file. Its
+// published checksum is that of content.
+func (m *machine) publishServing(version, content string, file http.HandlerFunc) {
+	m.t.Helper()
+	mux := http.NewServeMux()
+	mux.HandleFunc("GET /file", file)
+	mux.HandleFunc("GET /repos/acme/demo/releases", func(w http.ResponseWriter, req *http.Request) {
+		fmt.Fprintf(w, `[{"tag_name":"v%s","assets":[{"name":"demo-mac","digest":"sha256:%x","browser_download_url":"http://%s/file"}]}]`,
+			version, sha256.Sum256([]byte(content)), req.Host)
+	})
+	server := httptest.NewServer(mux)
+	m.t.Cleanup(server.Close)
+	m.app.GitHubURL = server.URL
+}
+
+// breakOff sends the start of a download and then calls interrupt.
+func breakOff(interrupt func(req *http.Request)) http.HandlerFunc {
+	return func(w http.ResponseWriter, req *http.Request) {
+		w.Header().Set("Content-Length", "1000")
+		fmt.Fprint(w, "#!/bin/sh\n")
+		w.(http.Flusher).Flush()
+		interrupt(req)
+	}
 }
 
 type result struct {
@@ -194,15 +220,9 @@ func TestFileWithoutPublishedChecksumIsRefused(t *testing.T) {
 
 func TestFailedDownloadLeavesNothingActive(t *testing.T) {
 	m := newMachine(t)
-	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
-		if req.URL.Path == "/file" {
-			w.WriteHeader(http.StatusBadGateway)
-			return
-		}
-		fmt.Fprintf(w, `[{"tag_name":"v1.0.0","assets":[{"name":"demo-mac","digest":"sha256:%064d","browser_download_url":"http://%s/file"}]}]`, 0, req.Host)
-	}))
-	defer server.Close()
-	m.app.GitHubURL = server.URL
+	m.publishServing("1.0.0", "", func(w http.ResponseWriter, _ *http.Request) {
+		w.WriteHeader(http.StatusBadGateway)
+	})
 	m.expectFailure([]string{"install", "demo"}, "502")
 	m.expectNothingActive()
 }
@@ -317,18 +337,7 @@ func TestInterruptedDownloadLeavesNothingBehind(t *testing.T) {
 			m := newMachine(t)
 			ctx, cancel := context.WithCancel(t.Context())
 			defer cancel()
-			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
-				if req.URL.Path == "/file" {
-					w.Header().Set("Content-Length", "1000")
-					fmt.Fprint(w, "#!/bin/sh\n")
-					w.(http.Flusher).Flush()
-					interrupt(cancel, req)
-					return
-				}
-				fmt.Fprintf(w, `[{"tag_name":"v1.0.0","assets":[{"name":"demo-mac","digest":"sha256:%064d","browser_download_url":"http://%s/file"}]}]`, 0, req.Host)
-			}))
-			defer server.Close()
-			m.app.GitHubURL = server.URL
+			m.publishServing("1.0.0", "", breakOff(func(req *http.Request) { interrupt(cancel, req) }))
 			m.app.Stdout, m.app.Stderr = io.Discard, io.Discard
 			if code := m.app.Run(ctx, []string{"install", "demo"}); code == 0 {
 				t.Error("install succeeded")
@@ -337,4 +346,13 @@ func TestInterruptedDownloadLeavesNothingBehind(t *testing.T) {
 			m.expectVersionsOnDisk()
 		})
 	}
+}
+
+func readFile(t *testing.T, path string) string {
+	t.Helper()
+	content, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return string(content)
 }
