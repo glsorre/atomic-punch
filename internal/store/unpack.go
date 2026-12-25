@@ -15,45 +15,46 @@ import (
 	"strings"
 )
 
-// unpack turns the downloaded file at source, which the Upstream calls name,
-// into a directory tree inside the empty directory dir and returns the tree's
-// path. A bare executable becomes a tree holding just that, called command.
+// unpack turns the downloaded file at source, which the Upstream calls
+// fileName, into a directory tree inside the empty directory dir and returns
+// the tree's path. A bare executable becomes a tree holding just that, called
+// packageName.
 //
 // Everything is written through an os.Root, which refuses paths that lead
 // outside dir, whether directly or through a symlink.
-func unpack(ctx context.Context, source, name, dir, command string) (tree string, err error) {
+func unpack(ctx context.Context, source, fileName, dir, packageName string) (tree string, err error) {
 	root, err := os.OpenRoot(dir)
 	if err != nil {
 		return "", err
 	}
 	defer root.Close()
 	switch {
-	case strings.HasSuffix(name, ".tar.gz"), strings.HasSuffix(name, ".tgz"):
+	case strings.HasSuffix(fileName, ".tar.gz"), strings.HasSuffix(fileName, ".tgz"):
 		err = unpackTarGz(ctx, source, root)
-	case strings.HasSuffix(name, ".zip"):
+	case strings.HasSuffix(fileName, ".zip"):
 		err = unpackZip(ctx, source, root)
 	default:
-		return dir, unpackBare(source, root, command)
+		return dir, unpackBare(source, root, packageName)
 	}
 	if err != nil {
-		return "", fmt.Errorf("unpacking %s: %w", name, err)
+		return "", fmt.Errorf("unpacking %s: %w", fileName, err)
 	}
 	if tree, err = withoutTopDirectory(dir); err != nil {
 		return "", err
 	}
 	if err := checkSymlinks(tree); err != nil {
-		return "", fmt.Errorf("unpacking %s: %w", name, err)
+		return "", fmt.Errorf("unpacking %s: %w", fileName, err)
 	}
 	return tree, nil
 }
 
-func unpackBare(source string, root *os.Root, command string) error {
+func unpackBare(source string, root *os.Root, name string) error {
 	file, err := os.Open(source)
 	if err != nil {
 		return err
 	}
 	defer file.Close()
-	return writeFile(root, command, 0o755, file)
+	return writeFile(root, name, 0o755, file)
 }
 
 func unpackTarGz(ctx context.Context, source string, root *os.Root) error {
@@ -193,7 +194,16 @@ func checkSymlinks(tree string) error {
 		if err != nil || entry.Type() != fs.ModeSymlink {
 			return err
 		}
-		if _, err := root.Stat(name); err != nil && !errors.Is(err, fs.ErrNotExist) {
+		_, err = root.Stat(name)
+		if errors.Is(err, fs.ErrNotExist) {
+			// Following it stopped early, so look at the rest of the target too.
+			var target string
+			target, err = root.Readlink(name)
+			if err == nil && !filepath.IsLocal(filepath.Join(filepath.Dir(name), target)) {
+				err = errors.New("leads outside the Package")
+			}
+		}
+		if err != nil {
 			return fmt.Errorf("symlink %q: %w", name, err)
 		}
 		return nil

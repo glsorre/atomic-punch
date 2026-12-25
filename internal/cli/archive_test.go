@@ -192,6 +192,7 @@ func TestEntriesOutsideThePackageAreRejected(t *testing.T) {
 		"absolute symlink":         {{name: "top/link", link: "/etc/passwd"}},
 		"symlink to a parent":      {{name: "top/link", link: "../../../../bin"}},
 		"symlink to nothing yet":   {{name: "top/link", link: "../../../../nosuch"}},
+		"symlink past nothing":     {{name: "top/link", link: "nosuch/../../../../bin"}},
 		"symlink beside the top":   {{name: "top/link", link: "../other"}},
 		"symlink through a symlink": {
 			{name: "top/a/b/c", mode: 0o644},
@@ -213,7 +214,7 @@ func TestEntriesOutsideThePackageAreRejected(t *testing.T) {
 				m := newMachine(t)
 				m.addRecipe("demo", archiveRecipe(extension, `demo = "demo"`))
 				m.publish(archiveRelease("1.0.0", extension, archive(t, append([]entry{good}, bad...)...)))
-				m.expectFailure([]string{"install", "demo"}, "demo-1.0.0"+extension, bad[len(bad)-1].name[len("top/"):])
+				m.expectFailure([]string{"install", "demo"}, "demo-1.0.0"+extension, filepath.Base(bad[len(bad)-1].name))
 				m.expectNothingActive()
 				if _, err := os.Lstat(outside); !os.IsNotExist(err) {
 					t.Errorf("a file was written outside the Package (err %v)", err)
@@ -254,6 +255,26 @@ func TestCommandOfAnotherPackageIsRefused(t *testing.T) {
 	m.expectPrints("demo", "demo 1.0.0")
 	m.expectNoCommand("another")
 	m.expectListed("demo", "1.0.0")
+}
+
+func TestDamagedPackageStillOwnsItsCommand(t *testing.T) {
+	m := newMachine(t)
+	m.publish(demoRelease("1.0.0"))
+	m.mustPunch("install", "demo")
+	if err := os.Remove(filepath.Join(m.app.Home, "packages", "demo", "1.0.0", "demo")); err != nil {
+		t.Fatal(err)
+	}
+	m.addRecipe("rival", archiveRecipe(".zip", `demo = "demo"`))
+	rival := archiveRelease("2.0.0", ".zip", zipball(t, entry{name: "demo", mode: 0o755, content: script("rival")}))
+	m.publish(rival)
+	m.expectFailure([]string{"install", "rival"}, "belongs to the Package demo")
+
+	// Once the whole Package is gone, nobody owns the command.
+	if err := os.RemoveAll(filepath.Join(m.app.Home, "packages", "demo")); err != nil {
+		t.Fatal(err)
+	}
+	m.mustPunch("install", "rival")
+	m.expectPrints("demo", "rival")
 }
 
 func TestUpgradeReplacesAllCommandsOfThePackage(t *testing.T) {
@@ -345,4 +366,29 @@ func TestDirectoryTreeIsDownloadedAgainOnlyWhenDamaged(t *testing.T) {
 	}
 	m.mustPunch("install", "demo")
 	m.expectPrints("demo", "hello")
+}
+
+func TestFailedSwitchKeepsACommandWhosePathChanged(t *testing.T) {
+	m := newMachine(t)
+	oldRecipe, newRecipe := archiveRecipe(".zip", `demo = "demo"`), archiveRecipe(".zip", `demo = "bin/demo"`)
+	first := archiveRelease("1.0.0", ".zip", zipball(t, entry{name: "top/demo", mode: 0o755, content: script("1.0.0")}))
+	second := archiveRelease("2.0.0", ".zip", zipball(t, entry{name: "top/bin/demo", mode: 0o755, content: script("2.0.0")}))
+	// Have both versions on disk, with the first one active.
+	m.addRecipe("demo", newRecipe)
+	m.publish(second)
+	m.mustPunch("install", "demo")
+	m.addRecipe("demo", oldRecipe)
+	m.publish(first)
+	m.mustPunch("install", "demo")
+
+	dir := filepath.Join(m.app.Home, "packages", "demo")
+	if err := os.Chmod(dir, 0o555); err != nil {
+		t.Fatal(err)
+	}
+	defer os.Chmod(dir, 0o755)
+	m.addRecipe("demo", newRecipe)
+	m.publish(first, second)
+	m.expectFailure([]string{"install", "demo"}, "permission denied")
+	m.expectPrints("demo", "1.0.0")
+	m.expectListed("demo", "1.0.0")
 }

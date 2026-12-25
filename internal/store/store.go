@@ -2,8 +2,12 @@
 //
 //	<root>/packages/<name>/<version>/  one directory per version
 //	<root>/packages/<name>/current     link to the active version
-//	<root>/bin/<command>               link to the command, through current
-//	<root>/staging/                    work in progress, never used
+//	<root>/bin/<command>               link to the active version's command
+//	<root>/staging/                    work in progress, emptied by each install
+//
+// Each version directory has a .punch directory with a link to every command
+// (see metadata.go). The links in bin lead there through current, so they are
+// the same for every version, wherever it keeps its commands.
 //
 // A version directory only ever appears complete and verified. The current link
 // is the only record of which version is active, and switching it switches all
@@ -57,8 +61,10 @@ func (s Store) versionDir(p PackageVersion) string {
 	return filepath.Join(s.packagesDir(), p.Name, p.Version)
 }
 
+const currentName = "current"
+
 func (s Store) currentLink(name string) string {
-	return filepath.Join(s.packagesDir(), name, "current")
+	return filepath.Join(s.packagesDir(), name, currentName)
 }
 
 // Install makes r the active version of its Package. It calls download only if
@@ -141,18 +147,23 @@ func (s Store) add(ctx context.Context, r Release, download func() (io.ReadClose
 	if err := checkCommandsRun(tree, r.Commands); err != nil {
 		return err
 	}
-	if err := writeReceipt(tree, r.SHA256); err != nil {
+	if err := writeMetadata(tree, r); err != nil {
 		return err
 	}
 
 	// A damaged copy may be in the way. Renaming it means that it is never
 	// half deleted while active.
 	dir := s.versionDir(r.PackageVersion)
-	err = os.Rename(dir, filepath.Join(s.stagingDir(), "damaged"))
-	if err != nil && !errors.Is(err, fs.ErrNotExist) {
+	damaged := filepath.Join(s.stagingDir(), "damaged")
+	if err := os.Rename(dir, damaged); errors.Is(err, fs.ErrNotExist) {
+		return os.Rename(tree, dir)
+	} else if err != nil {
 		return err
 	}
-	return os.Rename(tree, dir)
+	if err := os.Rename(tree, dir); err != nil {
+		return errors.Join(err, os.Rename(damaged, dir))
+	}
+	return nil
 }
 
 // save writes content to path and returns its SHA-256.
@@ -186,14 +197,15 @@ func checkCommandsRun(tree string, commands map[string]string) error {
 	return nil
 }
 
-// activate points r's commands at r. Until the current link is switched, the
-// earlier version stays active.
+// activate makes r the version that its Package's commands run. Until the
+// current link is switched, the earlier version's commands work as before, and
+// links for commands that only r has lead nowhere.
 func (s Store) activate(r Release) error {
 	if err := os.MkdirAll(s.BinDir(), 0o755); err != nil {
 		return err
 	}
-	for command, path := range r.Commands {
-		if err := s.link(commandTarget(r.Name, path), filepath.Join(s.BinDir(), command)); err != nil {
+	for command := range r.Commands {
+		if err := s.link(commandTarget(r.Name, command), filepath.Join(s.BinDir(), command)); err != nil {
 			return err
 		}
 	}
@@ -247,8 +259,11 @@ func (s Store) checkCommandsAreFree(r Release) error {
 		if owner == r.Name {
 			continue
 		}
-		// A link that leads nowhere is left from an install that did not finish.
-		if _, err := os.Stat(path); err == nil {
+		// The link alone proves nothing: it may be left from an install that did
+		// not finish or a Package whose files are gone. What counts is whether
+		// the owner's active version provides the command, even if damaged.
+		provided := filepath.Join(s.BinDir(), commandTarget(owner, command))
+		if _, err := os.Lstat(provided); err == nil {
 			return fmt.Errorf("the command %s already belongs to the Package %s", command, owner)
 		}
 	}
@@ -259,8 +274,8 @@ func (s Store) checkCommandsAreFree(r Release) error {
 // Targets are relative, so that the Store can be moved.
 const linksToPackages = "../packages/"
 
-func commandTarget(name, path string) string {
-	return linksToPackages + filepath.Join(name, "current", path)
+func commandTarget(name, command string) string {
+	return linksToPackages + filepath.Join(name, currentName, commandsDir, command)
 }
 
 // linkedPackage returns the name of the Package that a command links to.
