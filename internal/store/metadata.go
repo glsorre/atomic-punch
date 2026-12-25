@@ -3,6 +3,7 @@ package store
 import (
 	"context"
 	"crypto/sha256"
+	"errors"
 	"fmt"
 	"io"
 	"io/fs"
@@ -14,6 +15,7 @@ import (
 //
 //	.punch/commands/<command>  link to the command within the Package
 //	.punch/share/              man pages and completions, laid out as in <root>/share
+//	.punch/origin              the Release's Origin, if it has one
 //	.punch/receipt             the directory's fingerprint when it was installed
 //
 // The receipt shows whether a Package is still intact without downloading it
@@ -23,6 +25,7 @@ const metadataDir = ".punch"
 var (
 	commandsDir = filepath.Join(metadataDir, "commands")
 	shareDir    = filepath.Join(metadataDir, "share")
+	originFile  = filepath.Join(metadataDir, "origin")
 	receiptFile = filepath.Join(metadataDir, "receipt")
 )
 
@@ -43,6 +46,11 @@ func (s Store) writeMetadata(ctx context.Context, tree string, r Release) error 
 	if err := s.addShared(ctx, tree, r); err != nil {
 		return err
 	}
+	if r.Origin != "" {
+		if err := os.WriteFile(filepath.Join(tree, originFile), []byte(r.Origin), 0o644); err != nil {
+			return err
+		}
+	}
 	receipt, err := fingerprint(tree, r)
 	if err != nil {
 		return err
@@ -50,12 +58,25 @@ func (s Store) writeMetadata(ctx context.Context, tree string, r Release) error 
 	return os.WriteFile(filepath.Join(tree, receiptFile), []byte(receipt), 0o644)
 }
 
+// Origin returns the Origin of the Release that p, which must be on disk, was
+// installed from.
+func (s Store) Origin(p PackageVersion) (string, error) {
+	origin, err := os.ReadFile(filepath.Join(s.versionDir(p), originFile))
+	if errors.Is(err, fs.ErrNotExist) {
+		return "", nil
+	}
+	return string(origin), err
+}
+
 // isIntact reports whether r is on disk just as it was installed, from the same
-// download and with the same instructions from the Recipe.
+// Origin and download and with the same instructions from the Recipe.
 func (s Store) isIntact(r Release) bool {
 	dir := s.versionDir(r.PackageVersion)
 	want, err := os.ReadFile(filepath.Join(dir, receiptFile))
 	if err != nil {
+		return false
+	}
+	if origin, err := s.Origin(r.PackageVersion); err != nil || origin != r.Origin {
 		return false
 	}
 	got, err := fingerprint(dir, r)

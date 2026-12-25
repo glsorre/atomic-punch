@@ -65,8 +65,14 @@ type PackageVersion struct {
 // platform.
 type Release struct {
 	PackageVersion
-	FileName string            // tells an archive from a bare executable
-	SHA256   string            // "" if none is published
+	FileName string // tells an archive from a bare executable
+	SHA256   string // "" if none is published
+	// Source is where the Upstream publishes the file, such as
+	// "github.com/acme/demo/v1.0.0". With FileName, it identifies the file.
+	Source string
+	// Origin is the Upstream if the Recipe is from the Personal Catalogue, or
+	// else "". It tells an Override's versions from those that it replaces.
+	Origin   string
 	Commands map[string]string // each command's path within the Package
 	// The rest is as in recipe.Recipe.
 	Man                 []string
@@ -663,3 +669,12 @@ func (s Store) active(name string) (string, error) {
 	}
 	return version, nil
 }
+
+// PersonalCatalogue returns where the user's Personal Catalogue is, or "" if they
+// have none.
+func (s Store) PersonalCatalogue() (location string, err error) {
+	return s.wantedList().PersonalCatalogue()
+}
+
+// WantedPath is the file with the Wanted List and the user's settings.
+func (s Store) WantedPath() string { return s.wantedList().Path }

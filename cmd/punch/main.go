@@ -27,6 +27,7 @@ func main() {
 	defer stop()
 	app := cli.App{
 		Home:       filepath.Join(home, ".punch"),
+		UserHome:   home,
 		Catalogue:  os.Getenv(cli.CatalogueVariable),
 		GitHubURL:  upstream.GitHubURL,
 		Platform:   recipe.CurrentPlatform(),

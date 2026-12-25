@@ -22,7 +22,16 @@ const (
 	// refreshTimeout limits the time for that, so that a network that swallows
 	// requests does not make punch hang.
 	refreshTimeout = 30 * time.Second
+
+	timeFormat = "2006-01-02 15:04"
 )
+
+// isCurrent reports whether a local copy that was last checked at the given time
+// can be used without asking for a newer one.
+func isCurrent(checked, now time.Time) bool {
+	age := now.Sub(checked)
+	return 0 <= age && age <= maxAge
+}
 
 // Local is this machine's copy of the published file. Its modification time is
 // when it was last known to be current.
@@ -46,8 +55,7 @@ type localCopy struct {
 // fails, it warns and returns the local copy as it is.
 func (l Local) Load(ctx context.Context, force bool) (Shared, error) {
 	kept, etag, checked, readErr := l.read()
-	age := l.Now().Sub(checked)
-	if readErr == nil && !force && 0 <= age && age <= maxAge {
+	if readErr == nil && !force && isCurrent(checked, l.Now()) {
 		return kept, nil
 	}
 	refreshCtx, cancel := context.WithTimeout(ctx, refreshTimeout)
@@ -65,14 +73,14 @@ func (l Local) Load(ctx context.Context, force bool) (Shared, error) {
 	}
 	switch {
 	case err == nil:
-		if err := l.write(localCopy{newETag, text}); err != nil {
+		if err := writeCopy(l.Path, localCopy{newETag, text}, l.Now()); err != nil {
 			l.Warn(fmt.Sprintf("cannot keep a local copy of the Shared Catalogue: %v", err))
 		}
 		return fresh, nil
 	case ctx.Err() != nil:
 		return Shared{}, fmt.Errorf("refreshing the Shared Catalogue: %w", ctx.Err())
 	case readErr == nil:
-		l.Warn(fmt.Sprintf("cannot refresh the Shared Catalogue, using the local copy from %s: %v", checked.Format("2006-01-02 15:04"), err))
+		l.Warn(fmt.Sprintf("cannot refresh the Shared Catalogue, using the local copy from %s: %v", checked.Format(timeFormat), err))
 		return kept, nil
 	case errors.Is(readErr, fs.ErrNotExist):
 		return Shared{}, fmt.Errorf("cannot download the Shared Catalogue, and there is no local copy yet: %w", err)
@@ -102,18 +110,19 @@ func (l Local) read() (shared Shared, etag string, checked time.Time, err error)
 	return shared, kept.ETag, info.ModTime(), nil
 }
 
-// write replaces the local copy in one step. Its temporary file has a unique
-// name, since another punch may be doing the same.
-func (l Local) write(content localCopy) error {
+// writeCopy replaces the local copy at path in one step, and has it last checked
+// now. Its temporary file has a unique name, since another punch may be doing the
+// same.
+func writeCopy(path string, content any, now time.Time) error {
 	text, err := json.Marshal(content)
 	if err != nil {
 		return err
 	}
-	dir := filepath.Dir(l.Path)
+	dir := filepath.Dir(path)
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return err
 	}
-	file, err := os.CreateTemp(dir, filepath.Base(l.Path)+".*.partial")
+	file, err := os.CreateTemp(dir, filepath.Base(path)+".*.partial")
 	if err != nil {
 		return err
 	}
@@ -121,9 +130,9 @@ func (l Local) write(content localCopy) error {
 	if err := errors.Join(err, file.Close()); err != nil {
 		return errors.Join(err, os.Remove(file.Name()))
 	}
-	err = os.Chtimes(file.Name(), l.Now(), l.Now())
+	err = os.Chtimes(file.Name(), now, now)
 	if err == nil {
-		err = os.Rename(file.Name(), l.Path)
+		err = os.Rename(file.Name(), path)
 	}
 	if err != nil {
 		return errors.Join(err, os.Remove(file.Name()))

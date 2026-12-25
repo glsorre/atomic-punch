@@ -10,9 +10,9 @@ import (
 )
 
 // recordedChecksum is an entry of the checksum record, which has one for every
-// file ever installed, by "<Package>/<version>/<file name>". An entry outlives
-// its Package, and stands in when no checksum is published (any more), so that a
-// file swapped later is noticed.
+// file ever installed, by "<Source>/<file name>". An entry outlives its Package,
+// and stands in when no checksum is published (any more), so that a file swapped
+// later is noticed.
 type recordedChecksum struct {
 	SHA256 string `json:"sha256"`
 	// Published is false if the checksum is only that of the file first seen.
@@ -21,7 +21,11 @@ type recordedChecksum struct {
 
 func (s Store) checksumsFile() string { return filepath.Join(s.Root, "checksums.json") }
 
-func checksumKey(r Release) string { return r.Name + "/" + r.Version + "/" + r.FileName }
+func checksumKey(r Release) string { return r.Source + "/" + r.FileName }
+
+// oldChecksumKey is the key that was used before there were Personal Catalogues.
+// It does not tell Upstreams apart, so it is of no use for a Recipe from there.
+func oldChecksumKey(r Release) string { return r.Name + "/" + r.Version + "/" + r.FileName }
 
 func (s Store) readChecksums() (map[string]recordedChecksum, error) {
 	recorded := map[string]recordedChecksum{}
@@ -48,6 +52,9 @@ func (s Store) applyRecord(r Release) (_ Release, isRecorded bool, err error) {
 		return Release{}, false, err
 	}
 	recorded, ok := checksums[checksumKey(r)]
+	if !ok && r.Origin == "" {
+		recorded, ok = checksums[oldChecksumKey(r)]
+	}
 	switch {
 	case !ok:
 		return r, false, nil

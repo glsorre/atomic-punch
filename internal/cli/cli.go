@@ -20,8 +20,8 @@ import (
 )
 
 // CatalogueVariable is the environment variable naming a Catalogue directory to
-// use instead of the Shared Catalogue. It is a developer setting, for trying out
-// Recipes.
+// use instead of the Shared and Personal Catalogues. It is a developer setting,
+// for trying out Recipes.
 const CatalogueVariable = "PUNCH_CATALOGUE"
 
 const usage = `Usage:
@@ -39,8 +39,16 @@ The version sets the Package's Track. With none, it follows the newest release;
 
 Packages come from the Shared Catalogue. install, upgrade, sync and search
 refresh the local copy of it if that is over an hour old, or with --refresh.
+
+You can add a Personal Catalogue: a directory or git repository with a file
+<name>.toml for each Package. Its Recipes take precedence over the shared ones.
+Put its path or git URL in ~/.punch/punch.toml:
+  [catalogues]
+  personal = "~/recipes"
+A git repository is refreshed like the Shared Catalogue; a directory is read as it is.
+
 To try out Recipes, set ` + CatalogueVariable + ` to a directory of them, which is
-then used instead.
+then used instead of both.
 `
 
 // shellSetup explains how to have man pages and completions found. Its
@@ -64,7 +72,8 @@ var refreshingCommands = []string{"install", "upgrade", "sync", "search"}
 // App is the punch command and its surroundings.
 type App struct {
 	Home       string // where Packages are installed, normally ~/.punch
-	Catalogue  string // directory of Recipes; if empty, the Shared Catalogue is used
+	UserHome   string // the home directory, for which "~" stands in punch.toml
+	Catalogue  string // directory of Recipes to use instead of all Catalogues, if not empty
 	GitHubURL  string // base URL of the GitHub API
 	Platform   recipe.Platform
 	SearchPath string // the user's PATH
@@ -147,6 +156,7 @@ func (a App) install(ctx context.Context, argument string) error {
 	if err != nil {
 		return err
 	}
+	a.noteOverride(r)
 	release, err := a.newestAnywhere(ctx, r, track)
 	if err != nil {
 		return err
@@ -193,6 +203,8 @@ func storeRelease(r candidate, version string, file upstream.File) store.Release
 		PackageVersion:      store.PackageVersion{Name: r.Name, Version: version},
 		FileName:            file.Name,
 		SHA256:              file.SHA256,
+		Source:              r.source(version),
+		Origin:              r.origin(),
 		Commands:            r.Commands,
 		Man:                 r.Man,
 		Completions:         r.Completions,
@@ -345,6 +357,9 @@ func (a App) upgrade(ctx context.Context, name string) error {
 // one within the Track. If active.Version is "", the Package is not installed
 // yet. After a Rollback, it does not return to the version rolled back from, and
 // leaves a version within the Track only for one that is newer than that.
+//
+// Otherwise, a version from elsewhere than the Recipe now says is replaced even by
+// an older one: the user has added or removed an Override since.
 func (a App) bringUpToDate(ctx context.Context, available recipes, active store.PackageVersion) error {
 	s := a.store()
 	installed, verb := true, "upgrade"
@@ -366,8 +381,16 @@ func (a App) bringUpToDate(ctx context.Context, available recipes, active store.
 	if err != nil {
 		return fail(err)
 	}
+	origin := ""
+	if installed {
+		if origin, err = s.Origin(active); err != nil {
+			return fail(err)
+		}
+	}
+	r, findErr := available.find(active.Name)
+	hasMoved := installed && findErr == nil && r.origin() != origin
 	satisfied := installed && track.Includes(active.Version)
-	if track.IsExact() && satisfied {
+	if track.IsExact() && satisfied && !hasMoved {
 		return upToDate()
 	}
 	skipped, err := s.Skipped(active.Name)
@@ -386,9 +409,15 @@ func (a App) bringUpToDate(ctx context.Context, available recipes, active store.
 	if track.IsExact() && skips {
 		return staysRolledBack()
 	}
-	r, err := available.find(active.Name)
-	if err != nil {
-		return fail(err)
+	if origin != "" && available.personalState == personalUnusable {
+		return fail(errors.New("it was installed from your Personal Catalogue, which cannot be used"))
+	}
+	if findErr != nil {
+		return fail(findErr)
+	}
+	a.noteOverride(r)
+	if hasMoved && !skips {
+		satisfied = false
 	}
 	// A version within the Track is worth keeping until there is one newer than
 	// the skipped one. Otherwise any other within the Track is better.
@@ -413,6 +442,12 @@ func (a App) bringUpToDate(ctx context.Context, available recipes, active store.
 		return fail(err)
 	}
 	version := release.Version
+	if hasMoved && satisfied {
+		if upstream.CompareVersions(version, skipped) <= 0 {
+			return staysRolledBack()
+		}
+		satisfied = false
+	}
 	// The active version is newer if its Upstream has withdrawn it. It is
 	// outside the Track if the user has edited the Wanted List.
 	if satisfied && upstream.CompareVersions(version, active.Version) <= 0 {
@@ -429,7 +464,13 @@ func (a App) bringUpToDate(ctx context.Context, available recipes, active store.
 	if err := s.Upgrade(ctx, active.Version, storeRelease(r, version, file), track, a.downloader(ctx, file)); err != nil {
 		return fail(fmt.Errorf("installing %s: %w", version, err))
 	}
-	if installed {
+	if hasMoved {
+		from := "the Shared Catalogue"
+		if r.isPersonal {
+			from = "your Personal Catalogue"
+		}
+		fmt.Fprintf(a.Stdout, "Replaced %s %s by %s from %s\n", active.Name, active.Version, version, from)
+	} else if installed {
 		fmt.Fprintf(a.Stdout, "Upgraded %s from %s to %s\n", active.Name, active.Version, version)
 	} else {
 		fmt.Fprintf(a.Stdout, "Installed %s %s\n", active.Name, version)

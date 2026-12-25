@@ -3,6 +3,7 @@
 package githubtest
 
 import (
+	"cmp"
 	"crypto/sha256"
 	"encoding/json"
 	"fmt"
@@ -13,8 +14,12 @@ import (
 	"testing"
 )
 
-// Release is one release of the fake's only repository, "acme/demo".
+// DefaultRepo is the repository of a Release that names none.
+const DefaultRepo = "acme/demo"
+
+// Release is one release of a repository.
 type Release struct {
+	Repo       string // "owner/name", or "" for DefaultRepo
 	Tag        string
 	Prerelease bool
 	Files      []File
@@ -49,9 +54,9 @@ func StartServer(t *testing.T, releases ...Release) *Server {
 	t.Helper()
 	s := &Server{releases: releases}
 	mux := http.NewServeMux()
-	mux.HandleFunc("GET /repos/acme/demo/releases", s.list)
-	mux.HandleFunc("GET /repos/acme/demo/releases/tags/{tag}", s.byTag)
-	mux.HandleFunc("GET /download/{tag}/{file}", s.download)
+	mux.HandleFunc("GET /repos/{owner}/{name}/releases", s.list)
+	mux.HandleFunc("GET /repos/{owner}/{name}/releases/tags/{tag}", s.byTag)
+	mux.HandleFunc("GET /download/{owner}/{name}/{tag}/{file}", s.download)
 	server := httptest.NewServer(mux)
 	t.Cleanup(server.Close)
 	s.URL = server.URL
@@ -85,7 +90,9 @@ func (s *Server) list(w http.ResponseWriter, req *http.Request) {
 	s.requests++
 	listed := []map[string]any{}
 	for _, r := range s.releases {
-		listed = append(listed, s.describe(r))
+		if r.isIn(req) {
+			listed = append(listed, s.describe(r))
+		}
 	}
 	size := queryInt(req, "per_page", 30)
 	start := min((queryInt(req, "page", 1)-1)*size, len(listed))
@@ -101,7 +108,7 @@ func (s *Server) byTag(w http.ResponseWriter, req *http.Request) {
 	defer s.mu.Unlock()
 	s.requests++
 	for _, r := range s.releases {
-		if r.Tag == req.PathValue("tag") {
+		if r.isIn(req) && r.Tag == req.PathValue("tag") {
 			json.NewEncoder(w).Encode(s.describe(r))
 			return
 		}
@@ -115,7 +122,7 @@ func (s *Server) describe(r Release) map[string]any {
 	for _, f := range r.Files {
 		assets = append(assets, map[string]any{
 			"name":                 f.Name,
-			"browser_download_url": s.URL + "/download/" + r.Tag + "/" + f.Name,
+			"browser_download_url": s.URL + "/download/" + r.repo() + "/" + r.Tag + "/" + f.Name,
 			"digest":               f.digest(),
 		})
 	}
@@ -132,7 +139,7 @@ func (s *Server) download(w http.ResponseWriter, req *http.Request) {
 	defer s.mu.Unlock()
 	for _, r := range s.releases {
 		for _, f := range r.Files {
-			if r.Tag == req.PathValue("tag") && f.Name == req.PathValue("file") {
+			if r.isIn(req) && r.Tag == req.PathValue("tag") && f.Name == req.PathValue("file") {
 				s.downloads++
 				fmt.Fprint(w, f.Content)
 				return
@@ -140,6 +147,13 @@ func (s *Server) download(w http.ResponseWriter, req *http.Request) {
 		}
 	}
 	http.NotFound(w, req)
+}
+
+func (r Release) repo() string { return cmp.Or(r.Repo, DefaultRepo) }
+
+// isIn reports whether r belongs to the repository in the request's path.
+func (r Release) isIn(req *http.Request) bool {
+	return r.repo() == req.PathValue("owner")+"/"+req.PathValue("name")
 }
 
 func (f File) digest() any {

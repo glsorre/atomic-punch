@@ -12,26 +12,53 @@ import (
 	"github.com/glsorre/atomic-punch/internal/catalogue"
 	"github.com/glsorre/atomic-punch/internal/recipe"
 	"github.com/glsorre/atomic-punch/internal/upstream"
+	"github.com/glsorre/atomic-punch/internal/wanted"
 )
 
 // recipes is where a command finds the Recipes of Packages.
 type recipes struct {
-	dir      string           // a Catalogue directory to use instead of the Shared Catalogue, or ""
+	dir      string           // a Catalogue directory to use instead of all others, or ""
 	shared   catalogue.Shared // empty if dir is set
-	platform recipe.Platform
+	personal catalogue.Personal
+	// personalState says how far personal can be relied on.
+	personalState personalState
+	platform      recipe.Platform
 }
+
+type personalState int
+
+const (
+	personalNone     personalState = iota // the user has no Personal Catalogue
+	personalUnusable                      // they have one, but it cannot be read
+	personalReady
+)
 
 // candidate is a Package that can be installed.
 type candidate struct {
 	recipe.Recipe
-	isShared bool // whether it is from the Shared Catalogue
+	isShared   bool // whether it is from the Shared Catalogue
+	isPersonal bool // whether it is from the Personal Catalogue
+	isOverride bool // whether it also takes precedence over a shared Recipe
 	// history has the releases that the Shared Catalogue knows, newest first.
 	history []upstream.Release
 }
 
-// openRecipes gets the Recipes ready for use, refreshing the local copy of the
-// Shared Catalogue if that is due. A command calls it once, so that it makes at
-// most one request however many Packages it handles.
+// origin is the store.Release's Origin for any version of r.
+func (r candidate) origin() string {
+	if !r.isPersonal {
+		return ""
+	}
+	return "github.com/" + r.GitHub.Repo
+}
+
+// source is the store.Release's Source for a version of r.
+func (r candidate) source(version string) string {
+	return "github.com/" + r.GitHub.Repo + "/" + strings.ReplaceAll(r.GitHub.Tag, recipe.VersionPlaceholder, version)
+}
+
+// openRecipes gets the Recipes ready for use, refreshing the local copies of the
+// Catalogues if that is due. A command calls it once, so that it asks for each at
+// most once however many Packages it handles.
 func (a App) openRecipes(ctx context.Context) (recipes, error) {
 	available := recipes{dir: a.Catalogue, platform: a.Platform}
 	if available.dir != "" {
@@ -44,7 +71,44 @@ func (a App) openRecipes(ctx context.Context) (recipes, error) {
 		Now:  a.Now,
 		Warn: a.warn,
 	}.Load(ctx, a.refresh)
-	return available, err
+	if err != nil {
+		return available, err
+	}
+	return available, a.addPersonal(ctx, &available)
+}
+
+// addPersonal adds the Personal Catalogue, if the user has one. If it cannot be
+// used, that is reported but the Shared Catalogue still works.
+func (a App) addPersonal(ctx context.Context, available *recipes) error {
+	location, err := a.store().PersonalCatalogue()
+	if err == nil && location == "" {
+		return nil
+	}
+	setting := wanted.PersonalCatalogueSetting + " in " + a.store().WantedPath()
+	if err == nil {
+		available.personal, err = catalogue.PersonalSource{
+			Location: location,
+			Setting:  setting,
+			UserHome: a.UserHome,
+			CopyPath: filepath.Join(a.Home, "personal-catalogue.json"),
+			Now:      a.Now,
+			Warn:     a.warn,
+		}.Load(ctx, a.refresh)
+	}
+	if ctx.Err() != nil {
+		return err
+	}
+	if err != nil {
+		available.personalState = personalUnusable
+		a.warn(fmt.Sprintf("cannot use your Personal Catalogue, so its Recipes and Overrides are left out. It is set by %s: %v",
+			setting, err))
+		return nil
+	}
+	available.personalState = personalReady
+	for _, file := range slices.Sorted(maps.Keys(available.personal.Invalid)) {
+		a.warn(fmt.Sprintf("invalid Recipe %s in your Personal Catalogue: %v", file, available.personal.Invalid[file]))
+	}
+	return nil
 }
 
 // find returns the Package called name, which must have a build for this
@@ -52,9 +116,20 @@ func (a App) openRecipes(ctx context.Context) (recipes, error) {
 func (available recipes) find(name string) (candidate, error) {
 	var found candidate
 	var err error
-	if available.dir != "" {
+	personal, isPersonal := available.personal.Recipes[name]
+	_, inShared := available.shared.Packages[name]
+	switch {
+	case available.dir != "":
 		found.Recipe, err = recipe.Load(available.dir, name)
-	} else {
+	case isPersonal:
+		found.Recipe, found.isPersonal, found.isOverride = personal, true, inShared
+	case available.personal.IsInvalid(name):
+		err = fmt.Errorf("the Recipe for %s in your Personal Catalogue is invalid", name)
+	case !inShared && recipe.CheckName(name) == nil && available.personalState == personalReady:
+		err = fmt.Errorf("no Recipe for %q in the Shared Catalogue or your Personal Catalogue", name)
+	case !inShared && recipe.CheckName(name) == nil && available.personalState == personalUnusable:
+		err = fmt.Errorf("no Recipe for %q in the Shared Catalogue, and your Personal Catalogue cannot be used", name)
+	default:
 		found.isShared = true
 		found.history = available.shared.Packages[name].Releases
 		found.Recipe, err = available.shared.Recipe(name)
@@ -68,6 +143,13 @@ func (available recipes) find(name string) (candidate, error) {
 	return found, nil
 }
 
+// noteOverride tells the user if r is an Override.
+func (a App) noteOverride(r candidate) {
+	if r.isOverride {
+		fmt.Fprintf(a.Stderr, "Note: using the Override of %s in your Personal Catalogue, not the Shared Catalogue's Recipe\n", r.Name)
+	}
+}
+
 // search lists the Packages whose name contains text, with the newest version
 // if the Shared Catalogue tells.
 func (a App) search(ctx context.Context, text string) error {
@@ -75,7 +157,9 @@ func (a App) search(ctx context.Context, text string) error {
 	if err != nil {
 		return err
 	}
-	names := slices.Sorted(maps.Keys(available.shared.Packages))
+	names := slices.AppendSeq(available.personal.Names(), maps.Keys(available.shared.Packages))
+	slices.Sort(names)
+	names = slices.Compact(names)
 	if available.dir != "" {
 		if names, err = recipe.Names(available.dir); err != nil {
 			return err
@@ -93,15 +177,26 @@ func (a App) search(ctx context.Context, text string) error {
 			fmt.Fprintln(table, name)
 			continue
 		}
-		fmt.Fprintf(table, "%s\t%s\n", name, available.newestVersion(name))
+		fmt.Fprintf(table, "%s\t%s\n", name, available.describe(name))
 	}
 	return table.Flush()
 }
 
-// newestVersion describes the newest version of a Package in the Shared
-// Catalogue, which is what install would pick.
-func (available recipes) newestVersion(name string) string {
-	releases := available.shared.Packages[name].Releases
+// describe tells what install would pick for a Package: the newest version in
+// the Shared Catalogue, or the Personal Catalogue's Recipe. For the latter, the
+// version is unknown without asking the Upstream.
+func (available recipes) describe(name string) string {
+	shared, inShared := available.shared.Packages[name]
+	if _, ok := available.personal.Recipes[name]; ok {
+		if inShared {
+			return "Override in the Personal Catalogue"
+		}
+		return "in the Personal Catalogue"
+	}
+	if available.personal.IsInvalid(name) {
+		return "invalid Recipe in the Personal Catalogue"
+	}
+	releases := shared.Releases
 	if len(releases) == 0 {
 		return ""
 	}

@@ -13,8 +13,9 @@ import (
 )
 
 // List is the Wanted List in the TOML file at Path, which need not exist. Its
-// "packages" table maps each Package's name to its Track. The user may edit the
-// file too, so changes leave everything else in it as it is.
+// "packages" table maps each Package's name to its Track. The file also holds the
+// user's settings (see settings.go), and they may edit it, so changes leave
+// everything else in it as it is.
 type List struct {
 	Path string
 }

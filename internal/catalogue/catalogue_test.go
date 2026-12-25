@@ -114,7 +114,7 @@ func TestPublishedFileHoldsRecipesAndReleases(t *testing.T) {
 	if len(demo.Releases) != 1 || demo.Releases[0].Version != "1.0.0" {
 		t.Fatalf("got releases %+v, want 1.0.0", demo.Releases)
 	}
-	want := upstream.File{Name: "demo-mac", URL: j.github.URL + "/download/v1.0.0/demo-mac", SHA256: helloSHA256}
+	want := upstream.File{Name: "demo-mac", URL: j.github.URL + "/download/acme/demo/v1.0.0/demo-mac", SHA256: helloSHA256}
 	if got := demo.Releases[0].Files[recipe.MacOSARM64]; got != want {
 		t.Errorf("got file %+v, want %+v", got, want)
 	}
