@@ -30,13 +30,20 @@ type job struct {
 	*testing.T
 	github  *githubtest.Server
 	recipes string // the directory of Recipes
-	file    string // the published file
+	dir     string // the directory of published files
+	file    string // the published file for clients
 }
 
 func newJob(t *testing.T, releases ...githubtest.Release) job {
 	t.Helper()
 	dir := t.TempDir()
-	j := job{T: t, github: githubtest.StartServer(t, releases...), recipes: filepath.Join(dir, "recipes"), file: filepath.Join(dir, "catalogue.json")}
+	j := job{
+		T:       t,
+		github:  githubtest.StartServer(t, releases...),
+		recipes: filepath.Join(dir, "recipes"),
+		dir:     dir,
+		file:    filepath.Join(dir, "catalogue.json"),
+	}
 	if err := os.Mkdir(j.recipes, 0o755); err != nil {
 		t.Fatal(err)
 	}
@@ -52,7 +59,7 @@ func (j job) addRecipe(name, text string) {
 }
 
 func (j job) run() error {
-	return catalogue.Publish(j.Context(), upstream.Client{GitHubURL: j.github.URL}, j.recipes, j.file)
+	return catalogue.Publish(j.Context(), upstream.Client{GitHubURL: j.github.URL}, j.recipes, j.dir)
 }
 
 func (j job) mustRun() {
@@ -203,6 +210,27 @@ func TestChangedChecksumFailsAndIsNotPublished(t *testing.T) {
 				}
 			}
 		})
+	}
+}
+
+func TestChangedChecksumFailsAfterTheVersionWasAway(t *testing.T) {
+	j := newJob(t, release("v1.1.0", "x"), release("v1.0.0", "hello"))
+	j.mustRun()
+	j.github.SetReleases(release("v1.1.0", "x"))
+	j.mustRun()
+	j.github.SetReleases(release("v1.1.0", "x"), release("v1.0.0", "world"))
+	expectError(t, j.run(), "1.0.0", helloSHA256, worldSHA256)
+}
+
+func TestComputedChecksumIsReusedAfterItsPackageFailed(t *testing.T) {
+	j := newJob(t, release("v1.0.0", "hello"))
+	j.mustRun()
+	j.github.SetReleases(undigested("v1.1.0", "x"), release("v1.0.0", "world"))
+	for range 2 {
+		expectError(t, j.run(), "1.0.0")
+	}
+	if got := j.github.Downloads(); got != 1 {
+		t.Errorf("downloaded %d times, want once", got)
 	}
 }
 

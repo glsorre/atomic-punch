@@ -11,39 +11,51 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"time"
 
 	"github.com/glsorre/atomic-punch/internal/recipe"
 	"github.com/glsorre/atomic-punch/internal/upstream"
 )
 
-// Publish brings file, the Shared Catalogue, up to date with the Recipes in dir
-// and the releases of their Upstreams.
+const (
+	// catalogueFile is the file for clients, a Shared.
+	catalogueFile = "catalogue.json"
+	// checksumsFile is the job's own memory, a ledger.
+	checksumsFile = "checksums.json"
+)
+
+// packageTimeout limits the time for one Package, so that an Upstream that
+// stalls does not keep the others from being updated.
+const packageTimeout = 5 * time.Minute
+
+// Publish brings the files in the directory published up to date with the
+// Recipes in the directory recipes and the releases of their Upstreams.
 //
 // A Package that fails keeps its last published state, Recipe included, so that
-// the two still match. The others are updated and file is written, but Publish
-// returns an error that names every failure.
+// the two still match. The others are updated and the files are written, but
+// Publish returns an error that names every failure.
 //
-// A checksum that differs from the published one is such a failure, and stays
+// A checksum that differs from the recorded one is such a failure, and stays
 // one until someone finds out why it changed. To accept the new checksum,
-// remove the version from file.
-func Publish(ctx context.Context, client upstream.Client, dir, file string) error {
-	recipes, err := filepath.Glob(filepath.Join(dir, "*.toml"))
+// remove the old one from checksumsFile.
+func Publish(ctx context.Context, client upstream.Client, recipes, published string) error {
+	paths, err := filepath.Glob(filepath.Join(recipes, "*.toml"))
 	if err != nil {
 		return err
 	}
-	if len(recipes) == 0 {
-		return fmt.Errorf("found no Recipes in %s", dir)
+	if len(paths) == 0 {
+		return fmt.Errorf("found no Recipes in %s", recipes)
 	}
-	last, err := read(file)
+	last, checksums, err := readPublished(published)
 	if err != nil {
 		return err
 	}
 	next := Shared{Format: Format, Packages: map[string]Package{}}
 	var failures []error
-	for _, path := range recipes {
+	for _, path := range paths {
 		name := strings.TrimSuffix(filepath.Base(path), ".toml")
 		p, known := last.Packages[name]
-		if updated, err := resolve(ctx, client, dir, name, p); err != nil {
+		if updated, err := resolve(ctx, client, path, name, checksums); err != nil {
 			failures = append(failures, fmt.Errorf("%s: %w", name, err))
 		} else {
 			p, known = updated, true
@@ -52,12 +64,40 @@ func Publish(ctx context.Context, client upstream.Client, dir, file string) erro
 			next.Packages[name] = p
 		}
 	}
-	return errors.Join(append(failures, write(file, next))...)
+	return errors.Join(append(failures,
+		write(filepath.Join(published, checksumsFile), checksums),
+		write(filepath.Join(published, catalogueFile), next),
+	)...)
+}
+
+// readPublished reads what the last run wrote. There is nothing before the
+// first run.
+func readPublished(dir string) (Shared, ledger, error) {
+	checksums := ledger{}
+	text, err := os.ReadFile(filepath.Join(dir, catalogueFile))
+	if errors.Is(err, fs.ErrNotExist) {
+		return Shared{}, checksums, nil
+	}
+	if err != nil {
+		return Shared{}, nil, err
+	}
+	last, err := Parse(text)
+	if err != nil {
+		return Shared{}, nil, err
+	}
+	text, err = os.ReadFile(filepath.Join(dir, checksumsFile))
+	if err != nil {
+		return Shared{}, nil, err
+	}
+	if err := json.Unmarshal(text, &checksums); err != nil {
+		return Shared{}, nil, fmt.Errorf("reading the recorded checksums: %w", err)
+	}
+	return last, checksums, nil
 }
 
 // write replaces file in one step, so that it is never published half-written.
-func write(file string, shared Shared) error {
-	text, err := json.MarshalIndent(shared, "", "  ")
+func write(file string, content any) error {
+	text, err := json.MarshalIndent(content, "", "  ")
 	if err != nil {
 		return err
 	}
@@ -68,28 +108,21 @@ func write(file string, shared Shared) error {
 	return os.Rename(partial, file)
 }
 
-// read reads the last published file. There is none before the first run.
-func read(file string) (Shared, error) {
-	text, err := os.ReadFile(file)
-	if errors.Is(err, fs.ErrNotExist) {
-		return Shared{}, nil
+// resolve reads the Recipe in path, for the Package called name, and asks the
+// Upstream for its releases.
+func resolve(ctx context.Context, client upstream.Client, path, name string, checksums ledger) (Package, error) {
+	ctx, cancel := context.WithTimeout(ctx, packageTimeout)
+	defer cancel()
+	if err := recipe.CheckName(name); err != nil {
+		return Package{}, err
 	}
-	if err != nil {
-		return Shared{}, err
-	}
-	return Parse(text)
-}
-
-// resolve asks the Upstream of the Package called name for its releases. Its
-// last published state supplies the checksums that the Upstream does not.
-func resolve(ctx context.Context, client upstream.Client, dir, name string, last Package) (Package, error) {
-	r, err := recipe.Load(dir, name)
+	text, err := os.ReadFile(path)
 	if err != nil {
 		return Package{}, err
 	}
-	text, err := os.ReadFile(filepath.Join(dir, name+".toml"))
+	r, err := recipe.Parse(name, string(text))
 	if err != nil {
-		return Package{}, err
+		return Package{}, fmt.Errorf("invalid Recipe: %w", err)
 	}
 	releases, err := client.Releases(ctx, r)
 	if err != nil {
@@ -101,22 +134,39 @@ func resolve(ctx context.Context, client upstream.Client, dir, name string, last
 	releases = history(releases)
 	for _, release := range releases {
 		for platform, file := range release.Files {
-			recorded, known := recordedFile(last, release.Version, file.Name)
-			if file.SHA256 == "" && recorded.URL == file.URL {
-				file.SHA256 = recorded.SHA256
-			}
-			if file.SHA256 == "" {
-				if file.SHA256, err = checksum(ctx, file); err != nil {
-					return Package{}, err
-				}
-			}
-			if known && file.SHA256 != recorded.SHA256 {
-				return Package{}, fmt.Errorf("the checksum of %s %s changed from %s to %s", release.Version, file.Name, recorded.SHA256, file.SHA256)
+			file.SHA256, err = checksums.verify(ctx, name+"/"+release.Version+"/"+file.Name, file)
+			if err != nil {
+				return Package{}, err
 			}
 			release.Files[platform] = file
 		}
 	}
 	return Package{Recipe: string(text), Releases: releases}, nil
+}
+
+// ledger holds every file whose checksum was ever published or computed, by
+// "<Package>/<version>/<file name>". It outlives the releases themselves, so
+// that a file cannot change by being away for a while.
+type ledger map[string]upstream.File
+
+// verify returns the checksum of file, computing it if the Upstream publishes
+// none and it is not recorded under key. It fails if a different one is.
+func (l ledger) verify(ctx context.Context, key string, file upstream.File) (string, error) {
+	recorded, known := l[key]
+	if file.SHA256 == "" && known && recorded.URL == file.URL {
+		return recorded.SHA256, nil
+	}
+	if file.SHA256 == "" {
+		var err error
+		if file.SHA256, err = checksum(ctx, file); err != nil {
+			return "", err
+		}
+	}
+	if known && file.SHA256 != recorded.SHA256 {
+		return "", fmt.Errorf("the checksum of %s changed from %s to %s", key, recorded.SHA256, file.SHA256)
+	}
+	l[key] = file
+	return file.SHA256, nil
 }
 
 // newestKept is how many of a Package's newest releases are published. Of each
@@ -135,21 +185,6 @@ func history(releases []upstream.Release) []upstream.Release {
 		lastMajor = major
 	}
 	return kept
-}
-
-// recordedFile finds a version's file in the last published state.
-func recordedFile(last Package, version, name string) (file upstream.File, ok bool) {
-	for _, release := range last.Releases {
-		if release.Version != version {
-			continue
-		}
-		for _, file := range release.Files {
-			if file.Name == name {
-				return file, true
-			}
-		}
-	}
-	return upstream.File{}, false
 }
 
 // checksum downloads file to compute its SHA-256.

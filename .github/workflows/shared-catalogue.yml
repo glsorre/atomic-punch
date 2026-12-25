@@ -1,9 +1,9 @@
-# Publishes the Shared Catalogue (see docs/adr/0002) as the only file of the
-# shared-catalogue branch, at this address, which supports ETags:
+# Publishes the Shared Catalogue (see docs/adr/0002) on the shared-catalogue
+# branch. Clients read it at this address, which supports ETags:
 # https://raw.githubusercontent.com/glsorre/atomic-punch/shared-catalogue/catalogue.json
 #
 # If a checksum changed, the job fails until someone finds out why. To accept
-# the new checksum, remove that version from the file on the branch.
+# the new checksum, remove the old one from checksums.json on the branch.
 name: Shared Catalogue
 
 on:
@@ -17,9 +17,9 @@ on:
 permissions:
   contents: write
 
-# Each run builds on the file that the one before it published.
+# Each run builds on what the one before it published.
 concurrency:
-  group: shared-catalogue
+  group: shared-catalogue-${{ github.ref }}
 
 jobs:
   publish:
@@ -31,7 +31,7 @@ jobs:
       - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
-      - name: Get the last published file
+      - name: Get the last published files
         # Only a branch that certainly does not exist may be started afresh:
         # doing so forgets every recorded checksum.
         run: |
@@ -46,18 +46,17 @@ jobs:
             2) git worktree add --orphan -b shared-catalogue "$RUNNER_TEMP/published" ;;
             *) exit "$status" ;;
           esac
-      - name: Update it
+      - name: Update them
         id: update
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: go run ./cmd/publish-catalogue catalogue "$RUNNER_TEMP/published/catalogue.json"
-      - name: Publish it
+        run: go run ./cmd/publish-catalogue catalogue "$RUNNER_TEMP/published"
+      - name: Publish them
         # If some Packages failed, the job fails but the others are published.
         if: success() || steps.update.outcome == 'failure'
         run: |
           cd "$RUNNER_TEMP/published"
-          test -f catalogue.json
-          git add catalogue.json
+          git add catalogue.json checksums.json
           if git diff --cached --quiet; then
             echo "Nothing changed"
             exit

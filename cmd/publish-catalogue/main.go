@@ -1,4 +1,4 @@
-// Command publish-catalogue updates the Shared Catalogue's published file. It is
+// Command publish-catalogue updates the Shared Catalogue's published files. It is
 // run by .github/workflows/shared-catalogue.yml, not by users.
 package main
 
@@ -15,7 +15,7 @@ import (
 
 func main() {
 	if len(os.Args) != 3 {
-		fmt.Fprintln(os.Stderr, "usage: publish-catalogue <directory of Recipes> <published file>")
+		fmt.Fprintln(os.Stderr, "usage: publish-catalogue <directory of Recipes> <directory of published files>")
 		os.Exit(2)
 	}
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
