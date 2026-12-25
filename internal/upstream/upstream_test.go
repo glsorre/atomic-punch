@@ -73,6 +73,22 @@ func TestReleaseHasFilePerPlatformWithChecksum(t *testing.T) {
 	}
 }
 
+func TestFileNameCanContainTheVersion(t *testing.T) {
+	r := demo
+	r.Files = map[recipe.Platform]string{recipe.MacOSARM64: "demo_{version}_mac.zip"}
+	client := upstream.Client{GitHubURL: githubtest.Start(t, githubtest.Release{Tag: "v1.2.0", Files: []githubtest.File{
+		{Name: "demo_1.1.0_mac.zip"},
+		{Name: "demo_1.2.0_mac.zip"},
+	}})}
+	got, err := client.Releases(t.Context(), r)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(got) != 1 || got[0].Files[recipe.MacOSARM64].Name != "demo_1.2.0_mac.zip" {
+		t.Errorf("got %+v, want the file for 1.2.0", got)
+	}
+}
+
 func TestReleasesAreNewestVersionFirst(t *testing.T) {
 	// A fix to an old line can be published after a newer version.
 	got := versionsOf(t, release("v1.9.1"), release("v1.10.0"), release("v1.9"), release("v2.0.0"))

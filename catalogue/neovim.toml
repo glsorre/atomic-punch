@@ -1,0 +1,11 @@
+[github]
+repo = "neovim/neovim"
+tag = "v{version}"
+
+[files]
+macos-arm64 = "nvim-macos-arm64.tar.gz"
+linux-x86_64 = "nvim-linux-x86_64.tar.gz"
+linux-arm64 = "nvim-linux-arm64.tar.gz"
+
+[commands]
+nvim = "bin/nvim"

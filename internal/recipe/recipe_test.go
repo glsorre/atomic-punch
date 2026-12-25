@@ -1,6 +1,7 @@
 package recipe_test
 
 import (
+	"path/filepath"
 	"reflect"
 	"strings"
 	"testing"
@@ -28,9 +29,31 @@ linux-x86_64 = "jq-linux-amd64"
 			"macos-arm64":  "jq-macos-arm64",
 			"linux-x86_64": "jq-linux-amd64",
 		},
+		Commands: map[string]string{"jq": "jq"}, // the default
 	}
 	if !reflect.DeepEqual(got, want) {
 		t.Errorf("got %+v, want %+v", got, want)
+	}
+}
+
+func TestParseReadsCommands(t *testing.T) {
+	got, err := recipe.Parse("node", `
+[github]
+repo = "o/r"
+tag = "v{version}"
+
+[files]
+linux-arm64 = "node-{version}.tar.gz"
+
+[commands]
+node = "bin/node"
+npm = "bin/npm"
+`)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if want := map[string]string{"node": "bin/node", "npm": "bin/npm"}; !reflect.DeepEqual(got.Commands, want) {
+		t.Errorf("got commands %v, want %v", got.Commands, want)
 	}
 }
 
@@ -46,6 +69,10 @@ func TestParseRejectsInvalidRecipes(t *testing.T) {
 		"no files":                    {github, "files"},
 		"unsupported platform":        {github + "[files]\nwindows-arm64 = \"f\"\n", "windows-arm64"},
 		"empty file name":             {github + "[files]\nlinux-arm64 = \"\"\n", "linux-arm64"},
+		"command with a slash":        {github + files + "[commands]\n\"../x\" = \"x\"\n", "../x"},
+		"command outside the Package": {github + files + "[commands]\nx = \"../x\"\n", "commands.x"},
+		"command that is the Package": {github + files + "[commands]\nx = \".\"\n", "commands.x"},
+		"command with no path":        {github + files + "[commands]\nx = \"\"\n", "commands.x"},
 	}
 	for name, tt := range tests {
 		t.Run(name, func(t *testing.T) {
@@ -61,12 +88,20 @@ func TestParseRejectsInvalidRecipes(t *testing.T) {
 }
 
 // CI runs this on every supported platform.
-func TestShippedJqRecipeCoversThisPlatform(t *testing.T) {
-	r, err := recipe.Load("../../catalogue", "jq")
-	if err != nil {
-		t.Fatal(err)
+func TestShippedRecipesCoverThisPlatform(t *testing.T) {
+	paths, err := filepath.Glob("../../catalogue/*.toml")
+	if err != nil || len(paths) == 0 {
+		t.Fatalf("found no Recipes (err %v)", err)
 	}
-	if platform := recipe.CurrentPlatform(); r.Files[platform] == "" {
-		t.Errorf("the jq Recipe has no file for %s", platform)
+	for _, path := range paths {
+		name := strings.TrimSuffix(filepath.Base(path), ".toml")
+		r, err := recipe.Load("../../catalogue", name)
+		if err != nil {
+			t.Error(err)
+			continue
+		}
+		if platform := recipe.CurrentPlatform(); r.Files[platform] == "" {
+			t.Errorf("the %s Recipe has no file for %s", name, platform)
+		}
 	}
 }

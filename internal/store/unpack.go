@@ -1,0 +1,201 @@
+package store
+
+import (
+	"archive/tar"
+	"archive/zip"
+	"compress/gzip"
+	"context"
+	"errors"
+	"fmt"
+	"io"
+	"io/fs"
+	"os"
+	"path"
+	"path/filepath"
+	"strings"
+)
+
+// unpack turns the downloaded file at source, which the Upstream calls name,
+// into a directory tree inside the empty directory dir and returns the tree's
+// path. A bare executable becomes a tree holding just that, called command.
+//
+// Everything is written through an os.Root, which refuses paths that lead
+// outside dir, whether directly or through a symlink.
+func unpack(ctx context.Context, source, name, dir, command string) (tree string, err error) {
+	root, err := os.OpenRoot(dir)
+	if err != nil {
+		return "", err
+	}
+	defer root.Close()
+	switch {
+	case strings.HasSuffix(name, ".tar.gz"), strings.HasSuffix(name, ".tgz"):
+		err = unpackTarGz(ctx, source, root)
+	case strings.HasSuffix(name, ".zip"):
+		err = unpackZip(ctx, source, root)
+	default:
+		return dir, unpackBare(source, root, command)
+	}
+	if err != nil {
+		return "", fmt.Errorf("unpacking %s: %w", name, err)
+	}
+	if tree, err = withoutTopDirectory(dir); err != nil {
+		return "", err
+	}
+	if err := checkSymlinks(tree); err != nil {
+		return "", fmt.Errorf("unpacking %s: %w", name, err)
+	}
+	return tree, nil
+}
+
+func unpackBare(source string, root *os.Root, command string) error {
+	file, err := os.Open(source)
+	if err != nil {
+		return err
+	}
+	defer file.Close()
+	return writeFile(root, command, 0o755, file)
+}
+
+func unpackTarGz(ctx context.Context, source string, root *os.Root) error {
+	file, err := os.Open(source)
+	if err != nil {
+		return err
+	}
+	defer file.Close()
+	unzipped, err := gzip.NewReader(file)
+	if err != nil {
+		return err
+	}
+	archive := tar.NewReader(unzipped)
+	for {
+		if err := ctx.Err(); err != nil {
+			return err
+		}
+		h, err := archive.Next()
+		if err == io.EOF {
+			return nil
+		}
+		if err != nil {
+			return err
+		}
+		switch h.Typeflag {
+		case tar.TypeDir:
+			err = root.MkdirAll(path.Clean(h.Name), 0o755)
+		case tar.TypeReg:
+			err = writeFile(root, h.Name, h.FileInfo().Mode(), archive)
+		case tar.TypeSymlink:
+			err = writeSymlink(root, h.Name, h.Linkname)
+		case tar.TypeLink:
+			if err = makeParent(root, h.Name); err == nil {
+				err = root.Link(path.Clean(h.Linkname), path.Clean(h.Name))
+			}
+		case tar.TypeXGlobalHeader: // metadata only
+		default:
+			err = fmt.Errorf("unsupported file type %q", h.Typeflag)
+		}
+		if err != nil {
+			return fmt.Errorf("%q: %w", h.Name, err)
+		}
+	}
+}
+
+func unpackZip(ctx context.Context, source string, root *os.Root) error {
+	archive, err := zip.OpenReader(source)
+	if err != nil {
+		return err
+	}
+	defer archive.Close()
+	for _, member := range archive.File {
+		if err := ctx.Err(); err != nil {
+			return err
+		}
+		if err := unpackZipMember(root, member); err != nil {
+			return fmt.Errorf("%q: %w", member.Name, err)
+		}
+	}
+	return nil
+}
+
+func unpackZipMember(root *os.Root, member *zip.File) error {
+	mode := member.Mode()
+	if mode.IsDir() {
+		return root.MkdirAll(path.Clean(member.Name), 0o755)
+	}
+	content, err := member.Open()
+	if err != nil {
+		return err
+	}
+	defer content.Close()
+	switch mode.Type() {
+	case 0:
+		return writeFile(root, member.Name, mode, content)
+	case fs.ModeSymlink: // a zip keeps the target as the content
+		target, err := io.ReadAll(content)
+		if err != nil {
+			return err
+		}
+		return writeSymlink(root, member.Name, string(target))
+	default:
+		return fmt.Errorf("unsupported file type %v", mode.Type())
+	}
+}
+
+func makeParent(root *os.Root, name string) error {
+	return root.MkdirAll(path.Dir(path.Clean(name)), 0o755)
+}
+
+// writeFile refuses to replace an earlier entry: an archive that names a file
+// twice, or two that differ only in case on macOS, would lose one silently.
+func writeFile(root *os.Root, name string, mode fs.FileMode, content io.Reader) error {
+	if err := makeParent(root, name); err != nil {
+		return err
+	}
+	// Whatever the archive says, the user can read what they installed.
+	file, err := root.OpenFile(path.Clean(name), os.O_CREATE|os.O_EXCL|os.O_WRONLY, mode.Perm()|0o400)
+	if err != nil {
+		return err
+	}
+	_, err = io.Copy(file, content)
+	return errors.Join(err, file.Close())
+}
+
+func writeSymlink(root *os.Root, name, target string) error {
+	if err := makeParent(root, name); err != nil {
+		return err
+	}
+	return root.Symlink(target, path.Clean(name))
+}
+
+// withoutTopDirectory returns the only directory in dir, or dir itself if it
+// holds anything else. Upstreams usually wrap an archive's content in a
+// directory named after the version and platform.
+func withoutTopDirectory(dir string) (string, error) {
+	entries, err := os.ReadDir(dir)
+	if err != nil {
+		return "", err
+	}
+	if len(entries) == 1 && entries[0].IsDir() {
+		return filepath.Join(dir, entries[0].Name()), nil
+	}
+	return dir, nil
+}
+
+// checkSymlinks reports an error if a symlink leads outside tree. It runs once
+// everything is in place, because where one leads can depend on another. A link
+// to something the archive does not contain is harmless and allowed.
+func checkSymlinks(tree string) error {
+	root, err := os.OpenRoot(tree)
+	if err != nil {
+		return err
+	}
+	defer root.Close()
+	return fs.WalkDir(root.FS(), ".", func(name string, entry fs.DirEntry, err error) error {
+		if err != nil || entry.Type() != fs.ModeSymlink {
+			return err
+		}
+		if _, err := root.Stat(name); err != nil && !errors.Is(err, fs.ErrNotExist) {
+			return fmt.Errorf("symlink %q: %w", name, err)
+		}
+		return nil
+	})
+}

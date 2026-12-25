@@ -41,15 +41,22 @@ func CurrentPlatform() Platform {
 	}
 }
 
-// VersionPlaceholder stands for the version in a Recipe's tag.
+// VersionPlaceholder stands for the version in a Recipe's tag and file names.
 const VersionPlaceholder = "{version}"
 
-// Recipe says where a Package's Upstream publishes releases and which file
-// suits each platform.
+// Recipe says where a Package's Upstream publishes releases, which file suits
+// each platform and which commands the Package provides.
 type Recipe struct {
-	Name   string              `toml:"-"`
-	GitHub GitHub              `toml:"github"`
-	Files  map[Platform]string `toml:"files"`
+	Name   string `toml:"-"`
+	GitHub GitHub `toml:"github"`
+	// Files names each platform's file, which may contain VersionPlaceholder.
+	// A .tar.gz, .tgz or .zip is unpacked; anything else is a bare executable.
+	Files map[Platform]string `toml:"files"`
+	// Commands maps each command to its path within the Package. The path
+	// leaves out an archive's top directory if everything is inside that one,
+	// and a bare executable's path is the Package's name. If a Recipe has no
+	// commands, the Package provides one with its own name at that path.
+	Commands map[string]string `toml:"commands"`
 }
 
 // GitHub locates an Upstream that publishes on GitHub Releases.
@@ -58,7 +65,10 @@ type GitHub struct {
 	Tag  string `toml:"tag"`  // release tag, containing VersionPlaceholder
 }
 
-var repoPattern = regexp.MustCompile(`^[\w.-]+/[\w.-]+$`)
+var (
+	repoPattern    = regexp.MustCompile(`^[\w.-]+/[\w.-]+$`)
+	commandPattern = regexp.MustCompile(`^\w[\w.+-]*$`)
+)
 
 // Parse reads the Recipe for the Package called name.
 func Parse(name, text string) (Recipe, error) {
@@ -69,6 +79,9 @@ func Parse(name, text string) (Recipe, error) {
 	}
 	if unknown := meta.Undecoded(); len(unknown) > 0 {
 		return Recipe{}, fmt.Errorf("unknown key %s", unknown[0])
+	}
+	if len(r.Commands) == 0 {
+		r.Commands = map[string]string{name: name}
 	}
 	if err := r.validate(); err != nil {
 		return Recipe{}, err
@@ -92,6 +105,14 @@ func (r Recipe) validate() error {
 		}
 		if file == "" {
 			return fmt.Errorf("files.%s is empty", platform)
+		}
+	}
+	for command, path := range r.Commands {
+		if !commandPattern.MatchString(command) {
+			return fmt.Errorf("commands has an invalid command name %q", command)
+		}
+		if !filepath.IsLocal(path) || filepath.Clean(path) == "." {
+			return fmt.Errorf("commands.%s must be a path within the Package, got %q", command, path)
 		}
 	}
 	return nil

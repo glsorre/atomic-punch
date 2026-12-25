@@ -1,0 +1,11 @@
+[github]
+repo = "cli/cli"
+tag = "v{version}"
+
+[files]
+macos-arm64 = "gh_{version}_macOS_arm64.zip"
+linux-x86_64 = "gh_{version}_linux_amd64.tar.gz"
+linux-arm64 = "gh_{version}_linux_arm64.tar.gz"
+
+[commands]
+gh = "bin/gh"

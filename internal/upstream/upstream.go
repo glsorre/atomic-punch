@@ -35,6 +35,7 @@ type Release struct {
 // File is a downloadable file. SHA256 is lowercase hex, or empty if the
 // Upstream publishes no checksum for it.
 type File struct {
+	Name   string
 	URL    string
 	SHA256 string
 }
@@ -56,7 +57,7 @@ func (c Client) Releases(ctx context.Context, r recipe.Recipe) ([]Release, error
 			if !ok || l.Prerelease || l.Draft {
 				continue
 			}
-			if files := l.filesFor(r); len(files) > 0 {
+			if files := l.filesFor(r, version); len(files) > 0 {
 				releases = append(releases, Release{Version: version, Files: files})
 			}
 		}
@@ -102,13 +103,14 @@ func (c Client) githubPage(ctx context.Context, repo string, page int) (releases
 	return releases, strings.Contains(resp.Header.Get("Link"), `rel="next"`), nil
 }
 
-func (l githubRelease) filesFor(r recipe.Recipe) map[recipe.Platform]File {
+func (l githubRelease) filesFor(r recipe.Recipe, version string) map[recipe.Platform]File {
 	files := map[recipe.Platform]File{}
 	for platform, name := range r.Files {
+		name = strings.ReplaceAll(name, recipe.VersionPlaceholder, version)
 		for _, asset := range l.Assets {
 			if asset.Name == name {
 				sha256, _ := strings.CutPrefix(asset.Digest, "sha256:")
-				files[platform] = File{URL: asset.URL, SHA256: sha256}
+				files[platform] = File{Name: name, URL: asset.URL, SHA256: sha256}
 			}
 		}
 	}

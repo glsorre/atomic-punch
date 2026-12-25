@@ -72,19 +72,24 @@ func (a App) install(ctx context.Context, name string) error {
 	if err != nil {
 		return err
 	}
-	pkg, file, err := a.newest(ctx, r)
+	version, file, err := a.newest(ctx, r)
 	if err != nil {
 		return err
 	}
 	s := store.Store{Root: a.Home}
-	err = s.Install(pkg, file.SHA256, func() (io.ReadCloser, error) {
+	err = s.Install(ctx, store.Release{
+		PackageVersion: store.PackageVersion{Name: r.Name, Version: version},
+		FileName:       file.Name,
+		SHA256:         file.SHA256,
+		Commands:       r.Commands,
+	}, func() (io.ReadCloser, error) {
 		fmt.Fprintf(a.Stderr, "Downloading %s\n", file.URL)
 		return download(ctx, file.URL)
 	})
 	if err != nil {
-		return fmt.Errorf("installing %s %s: %w", pkg.Name, pkg.Version, err)
+		return fmt.Errorf("installing %s %s: %w", r.Name, version, err)
 	}
-	fmt.Fprintf(a.Stdout, "Installed %s %s\n", pkg.Name, pkg.Version)
+	fmt.Fprintf(a.Stdout, "Installed %s %s\n", r.Name, version)
 	onPath := slices.ContainsFunc(filepath.SplitList(a.SearchPath), func(dir string) bool {
 		return filepath.Clean(dir) == s.BinDir()
 	})
@@ -97,9 +102,9 @@ func (a App) install(ctx context.Context, name string) error {
 // newest finds the newest version of a Package and its file for this platform.
 // It asks the Upstream directly; ADR 0002 has the Shared Catalogue replace that
 // for all but Personal Catalogues and old versions.
-func (a App) newest(ctx context.Context, r recipe.Recipe) (store.PackageVersion, upstream.File, error) {
-	fail := func(err error) (store.PackageVersion, upstream.File, error) {
-		return store.PackageVersion{}, upstream.File{}, err
+func (a App) newest(ctx context.Context, r recipe.Recipe) (version string, file upstream.File, err error) {
+	fail := func(err error) (string, upstream.File, error) {
+		return "", upstream.File{}, err
 	}
 	if _, ok := r.Files[a.Platform]; !ok {
 		return fail(fmt.Errorf("%s has no build for %s", r.Name, a.Platform))
@@ -111,7 +116,7 @@ func (a App) newest(ctx context.Context, r recipe.Recipe) (store.PackageVersion,
 	if len(releases) == 0 {
 		return fail(fmt.Errorf("%s has no installable release", r.Name))
 	}
-	version := releases[0].Version
+	version = releases[0].Version
 	file, ok := releases[0].Files[a.Platform]
 	if !ok {
 		return fail(fmt.Errorf("%s %s has no build for %s", r.Name, version, a.Platform))
@@ -119,7 +124,7 @@ func (a App) newest(ctx context.Context, r recipe.Recipe) (store.PackageVersion,
 	if file.SHA256 == "" {
 		return fail(fmt.Errorf("cannot verify %s %s: its Upstream publishes no SHA-256 checksum", r.Name, version))
 	}
-	return store.PackageVersion{Name: r.Name, Version: version}, file, nil
+	return version, file, nil
 }
 
 func download(ctx context.Context, url string) (io.ReadCloser, error) {
