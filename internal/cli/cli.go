@@ -6,7 +6,6 @@ import (
 	"errors"
 	"fmt"
 	"io"
-	"net/http"
 	"os"
 	"path/filepath"
 	"slices"
@@ -194,7 +193,7 @@ func storeRelease(r recipe.Recipe, version string, file upstream.File) store.Rel
 func (a App) downloader(ctx context.Context, file upstream.File) func() (io.ReadCloser, error) {
 	return func() (io.ReadCloser, error) {
 		fmt.Fprintf(a.Stderr, "Downloading %s\n", file.URL)
-		return download(ctx, file.URL)
+		return upstream.Download(ctx, file)
 	}
 }
 
@@ -446,21 +445,6 @@ func (a App) fileFor(r recipe.Recipe, release upstream.Release) (upstream.File, 
 		return upstream.File{}, fmt.Errorf("cannot verify %s %s: its Upstream publishes no SHA-256 checksum", r.Name, release.Version)
 	}
 	return file, nil
-}
-
-func download(ctx context.Context, url string) (io.ReadCloser, error) {
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
-	if err != nil {
-		return nil, err
-	}
-	resp, err := http.DefaultClient.Do(req)
-	if err != nil {
-		return nil, err
-	}
-	if resp.StatusCode != http.StatusOK {
-		return nil, errors.Join(fmt.Errorf("downloading %s: %s", url, resp.Status), resp.Body.Close())
-	}
-	return resp.Body, nil
 }
 
 func (a App) remove(name string) error {

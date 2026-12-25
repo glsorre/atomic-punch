@@ -7,7 +7,9 @@ import (
 	"cmp"
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
+	"io"
 	"net/http"
 	"regexp"
 	"slices"
@@ -22,22 +24,23 @@ const GitHubURL = "https://api.github.com"
 
 // Client asks Upstreams for their releases.
 type Client struct {
-	GitHubURL string
+	GitHubURL   string
+	GitHubToken string // raises GitHub's rate limit; may be empty
 }
 
 // Release is one version of a Package, with the file for each platform the
 // Upstream built it for.
 type Release struct {
-	Version string
-	Files   map[recipe.Platform]File
+	Version string                   `json:"version"`
+	Files   map[recipe.Platform]File `json:"files"`
 }
 
 // File is a downloadable file. SHA256 is lowercase hex, or empty if the
 // Upstream publishes no checksum for it.
 type File struct {
-	Name   string
-	URL    string
-	SHA256 string
+	Name   string `json:"name"`
+	URL    string `json:"url"`
+	SHA256 string `json:"sha256"`
 }
 
 // Releases returns every installable release, newest version first.
@@ -68,6 +71,22 @@ func (c Client) Releases(ctx context.Context, r recipe.Recipe) ([]Release, error
 	return releases, nil
 }
 
+// Download starts downloading file, whose checksum the caller must verify.
+func Download(ctx context.Context, file File) (io.ReadCloser, error) {
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, file.URL, nil)
+	if err != nil {
+		return nil, err
+	}
+	resp, err := http.DefaultClient.Do(req)
+	if err != nil {
+		return nil, err
+	}
+	if resp.StatusCode != http.StatusOK {
+		return nil, errors.Join(fmt.Errorf("downloading %s: %s", file.URL, resp.Status), resp.Body.Close())
+	}
+	return resp.Body, nil
+}
+
 type githubRelease struct {
 	Tag        string `json:"tag_name"`
 	Prerelease bool   `json:"prerelease"`
@@ -86,6 +105,9 @@ func (c Client) githubPage(ctx context.Context, repo string, page int) (releases
 		return nil, false, err
 	}
 	req.Header.Set("Accept", "application/vnd.github+json")
+	if c.GitHubToken != "" {
+		req.Header.Set("Authorization", "Bearer "+c.GitHubToken)
+	}
 	resp, err := http.DefaultClient.Do(req)
 	if err != nil {
 		return nil, false, err

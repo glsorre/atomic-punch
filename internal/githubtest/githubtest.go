@@ -9,6 +9,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"strconv"
+	"sync"
 	"testing"
 )
 
@@ -30,21 +31,55 @@ type File struct {
 // Start serves releases in the given order and returns the API's base URL.
 func Start(t *testing.T, releases ...Release) string {
 	t.Helper()
+	return StartServer(t, releases...).URL
+}
+
+// Server is a running fake whose releases can change.
+type Server struct {
+	URL string // the API's base URL
+
+	mu        sync.Mutex
+	releases  []Release
+	downloads int
+}
+
+// StartServer serves releases in the given order.
+func StartServer(t *testing.T, releases ...Release) *Server {
+	t.Helper()
+	s := &Server{releases: releases}
 	mux := http.NewServeMux()
+	mux.HandleFunc("GET /repos/acme/demo/releases", s.list)
+	mux.HandleFunc("GET /download/{tag}/{file}", s.download)
 	server := httptest.NewServer(mux)
 	t.Cleanup(server.Close)
+	s.URL = server.URL
+	return s
+}
 
+// SetReleases replaces every release.
+func (s *Server) SetReleases(releases ...Release) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.releases = releases
+}
+
+// Downloads counts the files downloaded so far.
+func (s *Server) Downloads() int {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return s.downloads
+}
+
+func (s *Server) list(w http.ResponseWriter, req *http.Request) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
 	listed := []map[string]any{}
-	for _, r := range releases {
+	for _, r := range s.releases {
 		assets := []map[string]any{}
 		for _, f := range r.Files {
-			path := "/download/" + r.Tag + "/" + f.Name
-			mux.HandleFunc("GET "+path, func(w http.ResponseWriter, _ *http.Request) {
-				fmt.Fprint(w, f.Content)
-			})
 			assets = append(assets, map[string]any{
 				"name":                 f.Name,
-				"browser_download_url": server.URL + path,
+				"browser_download_url": s.URL + "/download/" + r.Tag + "/" + f.Name,
 				"digest":               f.digest(),
 			})
 		}
@@ -55,17 +90,28 @@ func Start(t *testing.T, releases ...Release) string {
 			"assets":     assets,
 		})
 	}
+	size := queryInt(req, "per_page", 30)
+	start := min((queryInt(req, "page", 1)-1)*size, len(listed))
+	end := min(start+size, len(listed))
+	if end < len(listed) {
+		w.Header().Set("Link", `<https://api.github.com/next>; rel="next"`)
+	}
+	json.NewEncoder(w).Encode(listed[start:end])
+}
 
-	mux.HandleFunc("GET /repos/acme/demo/releases", func(w http.ResponseWriter, req *http.Request) {
-		size := queryInt(req, "per_page", 30)
-		start := min((queryInt(req, "page", 1)-1)*size, len(listed))
-		end := min(start+size, len(listed))
-		if end < len(listed) {
-			w.Header().Set("Link", `<https://api.github.com/next>; rel="next"`)
+func (s *Server) download(w http.ResponseWriter, req *http.Request) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	for _, r := range s.releases {
+		for _, f := range r.Files {
+			if r.Tag == req.PathValue("tag") && f.Name == req.PathValue("file") {
+				s.downloads++
+				fmt.Fprint(w, f.Content)
+				return
+			}
 		}
-		json.NewEncoder(w).Encode(listed[start:end])
-	})
-	return server.URL
+	}
+	http.NotFound(w, req)
 }
 
 func (f File) digest() any {

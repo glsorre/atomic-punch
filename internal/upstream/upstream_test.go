@@ -152,3 +152,24 @@ func TestUpstreamFailuresAreExplained(t *testing.T) {
 		})
 	}
 }
+
+func TestTokenIsSentToTheAPIOnly(t *testing.T) {
+	var got []string
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
+		got = append(got, req.Header.Get("Authorization"))
+		fmt.Fprint(w, "[]")
+	}))
+	defer server.Close()
+	client := upstream.Client{GitHubURL: server.URL, GitHubToken: "t0ken"}
+	if _, err := client.Releases(t.Context(), demo); err != nil {
+		t.Fatal(err)
+	}
+	body, err := upstream.Download(t.Context(), upstream.File{URL: server.URL})
+	if err != nil {
+		t.Fatal(err)
+	}
+	body.Close()
+	if want := []string{"Bearer t0ken", ""}; !slices.Equal(got, want) {
+		t.Errorf("got Authorization headers %q, want %q", got, want)
+	}
+}
