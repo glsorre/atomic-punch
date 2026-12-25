@@ -27,6 +27,7 @@ const usage = `Usage:
   punch install <name>[@version]   Install a Package and add it to the Wanted List
   punch remove <name>              Remove a Package, also from the Wanted List
   punch upgrade [name]             Upgrade one or all Packages within their Tracks
+  punch rollback <name>            Return to the previously installed version
   punch list                       List installed Packages
 
 The version sets the Package's Track. With none, it follows the newest release;
@@ -76,6 +77,8 @@ func (a App) Run(ctx context.Context, args []string) int {
 		err = a.upgradeAll(ctx)
 	case command == "upgrade" && len(args) == 2:
 		err = a.upgrade(ctx, args[1])
+	case command == "rollback" && len(args) == 2:
+		err = a.rollback(args[1])
 	case command == "list" && len(args) == 1:
 		err = a.list()
 	case command == "help" || command == "--help" || command == "-h":
@@ -214,7 +217,8 @@ func (a App) upgrade(ctx context.Context, name string) error {
 }
 
 // upgradeFrom replaces active, the active version of its Package, by the newest
-// one within the Track.
+// one within the Track. After a Rollback, it waits for one that is newer than
+// the version rolled back from.
 func (a App) upgradeFrom(ctx context.Context, active store.PackageVersion) error {
 	s := a.store()
 	upToDate := func() error {
@@ -232,6 +236,19 @@ func (a App) upgradeFrom(ctx context.Context, active store.PackageVersion) error
 	if track.IsExact() && track.Includes(active.Version) {
 		return upToDate()
 	}
+	skipped, err := s.Skipped(active.Name)
+	if err != nil {
+		return fail(err)
+	}
+	// The user may have turned to a Track without the skipped version since.
+	skips := skipped != "" && track.Includes(skipped)
+	staysRolledBack := func() error {
+		fmt.Fprintf(a.Stdout, "%s stays at %s: you rolled back from %s, and there is nothing newer\n", active.Name, active.Version, skipped)
+		return nil
+	}
+	if track.IsExact() && skips {
+		return staysRolledBack()
+	}
 	r, err := a.loadRecipe(active.Name)
 	if err != nil {
 		return fail(err)
@@ -245,6 +262,9 @@ func (a App) upgradeFrom(ctx context.Context, active store.PackageVersion) error
 	// outside the Track if the user has edited the Wanted List.
 	if track.Includes(active.Version) && upstream.CompareVersions(version, active.Version) <= 0 {
 		return upToDate()
+	}
+	if skips && upstream.CompareVersions(version, skipped) <= 0 {
+		return staysRolledBack()
 	}
 	file, err := a.fileFor(r, release)
 	if err != nil {
@@ -321,6 +341,15 @@ func (a App) remove(name string) error {
 		return err
 	}
 	fmt.Fprintf(a.Stdout, "Removed %s\n", name)
+	return nil
+}
+
+func (a App) rollback(name string) error {
+	from, to, err := a.store().Rollback(name)
+	if err != nil {
+		return err
+	}
+	fmt.Fprintf(a.Stdout, "Rolled back %s from %s to %s\n", name, from, to)
 	return nil
 }
 

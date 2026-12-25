@@ -6,6 +6,10 @@
 //	<root>/packages/<name>/current     link to the active version
 //	<root>/packages/<name>/unfinished  link to the earlier version while a switch
 //	                                   to another is under way
+//	<root>/packages/<name>/incoming    link to the new version during such a switch,
+//	                                   if it was not on disk before
+//	<root>/packages/<name>/skipped     names the version that the user rolled back
+//	                                   from, if any (see rollback.go)
 //	<root>/bin/<command>               link to the active version's command
 //	<root>/share/                      links to the active versions' man pages and
 //	                                   completions (see share.go)
@@ -370,6 +374,13 @@ func (s Store) activate(r Release, tree string, prepare func() (*wanted.Change, 
 
 	undo := func() error { return nil }
 	if tree != "" {
+		if _, err := os.Lstat(s.versionDir(r.PackageVersion)); errors.Is(err, fs.ErrNotExist) {
+			incoming := s.incomingLink(r.Name)
+			if err := s.link(r.Version, incoming); err != nil {
+				return err
+			}
+			defer os.Remove(incoming) // as above
+		}
 		if undo, err = s.place(tree, r.PackageVersion); err != nil {
 			return err
 		}
@@ -395,6 +406,10 @@ func (s Store) unfinishedLink(name string) string {
 	return filepath.Join(s.packageDir(name), "unfinished")
 }
 
+func (s Store) incomingLink(name string) string {
+	return filepath.Join(s.packageDir(name), "incoming")
+}
+
 // FinishSwitch does what is left to do for the Package called name if punch was
 // killed while switching its version.
 func (s Store) FinishSwitch(name string) error {
@@ -414,13 +429,21 @@ func (s Store) FinishSwitch(name string) error {
 // switched, if that is still to be done. The new version is active already, so
 // this is too late to fail.
 func (s Store) finishSwitch(name string) {
+	active, err := os.Readlink(s.currentLink(name))
+	if err != nil {
+		return // not installed, or killed before the first version became active
+	}
+	skipped, err := s.Skipped(name)
+	if err == nil && skipped == active {
+		// It was installed again, or punch was killed before a rollback's switch.
+		err = os.Remove(s.skippedLink(name))
+	}
+	if err != nil {
+		s.Warn(fmt.Sprintf("upgrades of %s may skip a version wrongly: %v", name, err))
+	}
 	earlier, err := os.Readlink(s.unfinishedLink(name))
 	if err != nil {
 		return
-	}
-	active, err := os.Readlink(s.currentLink(name))
-	if err != nil {
-		return // killed before the first version became active
 	}
 	if err := s.removeDeadLinks(s.BinDir(), name); err != nil {
 		s.Warn(fmt.Sprintf("not all commands that %s no longer has are removed: %v", name, err))
@@ -431,10 +454,22 @@ func (s Store) finishSwitch(name string) {
 	// They are the same if the active version was installed again, or punch was
 	// killed before the switch.
 	if earlier != active {
-		if err := s.discardVersionsExcept(name, active, earlier); err != nil {
+		keep := []string{active}
+		if earlier != skipped { // else this was a rollback
+			keep = append(keep, earlier)
+		}
+		if err := s.discardVersionsExcept(name, keep...); err != nil {
 			s.Warn(fmt.Sprintf("not all old versions of %s are deleted: %v", name, err))
 		}
 	}
+	// A version that did not become active must not pass for the previous one.
+	if incoming, err := os.Readlink(s.incomingLink(name)); err == nil && incoming != active {
+		err := s.discard(s.versionDir(PackageVersion{Name: name, Version: incoming}))
+		if err != nil && !errors.Is(err, fs.ErrNotExist) {
+			s.Warn(fmt.Sprintf("%s %s, which was not fully installed, is not deleted: %v", name, incoming, err))
+		}
+	}
+	os.Remove(s.incomingLink(name))
 	os.Remove(s.unfinishedLink(name))
 }
 

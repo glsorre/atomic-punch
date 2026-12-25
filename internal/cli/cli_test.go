@@ -291,7 +291,7 @@ func TestUserIsToldWhenBinIsNotOnPath(t *testing.T) {
 
 func TestWrongUsageIsExplained(t *testing.T) {
 	m := newMachine(t)
-	for _, args := range [][]string{{}, {"frobnicate"}, {"install"}, {"install", "a", "b"}, {"list", "extra"}, {"remove"}, {"remove", "a", "b"}} {
+	for _, args := range [][]string{{}, {"frobnicate"}, {"install"}, {"install", "a", "b"}, {"list", "extra"}, {"remove"}, {"remove", "a", "b"}, {"rollback"}, {"rollback", "a", "b"}} {
 		m.expectFailure(args, "Usage:")
 	}
 	if r := m.mustPunch("--help"); !strings.Contains(r.stdout, "Usage:") {
