@@ -182,10 +182,19 @@ func isWithinPackage(path string) bool {
 
 var namePattern = regexp.MustCompile(`^[a-z0-9][a-z0-9_-]*$`)
 
+// CheckName reports an error if name cannot be a Package's name. A valid one is
+// safe to use as a file name.
+func CheckName(name string) error {
+	if !namePattern.MatchString(name) {
+		return fmt.Errorf("%q is not a valid Package name", name)
+	}
+	return nil
+}
+
 // Load reads the Recipe for the Package called name from a Catalogue directory.
 func Load(catalogue, name string) (Recipe, error) {
-	if !namePattern.MatchString(name) {
-		return Recipe{}, fmt.Errorf("%q is not a valid Package name", name)
+	if err := CheckName(name); err != nil {
+		return Recipe{}, err
 	}
 	if _, err := os.Stat(catalogue); err != nil {
 		return Recipe{}, fmt.Errorf("opening the Catalogue: %w", err)

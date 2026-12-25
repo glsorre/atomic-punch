@@ -180,12 +180,7 @@ func (s Store) linkShared(p PackageVersion) error {
 	if err != nil {
 		return err
 	}
-	return walkFiles(s.ShareDir(), func(path string) error {
-		if owner, ok := s.linkedPackage(path); !ok || owner != p.Name || isProvided(path) {
-			return nil
-		}
-		return os.Remove(path)
-	})
+	return s.removeDeadLinks(s.ShareDir(), p.Name)
 }
 
 // walkFiles calls visit for everything below dir that is not a directory. A

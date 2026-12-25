@@ -271,7 +271,7 @@ func TestUserIsToldWhenBinIsNotOnPath(t *testing.T) {
 
 func TestWrongUsageIsExplained(t *testing.T) {
 	m := newMachine(t)
-	for _, args := range [][]string{{}, {"frobnicate"}, {"install"}, {"install", "a", "b"}, {"list", "extra"}} {
+	for _, args := range [][]string{{}, {"frobnicate"}, {"install"}, {"install", "a", "b"}, {"list", "extra"}, {"remove"}, {"remove", "a", "b"}} {
 		m.expectFailure(args, "Usage:")
 	}
 	if r := m.mustPunch("--help"); !strings.Contains(r.stdout, "Usage:") {
@@ -334,10 +334,7 @@ func TestInterruptedDownloadLeavesNothingBehind(t *testing.T) {
 				t.Error("install succeeded")
 			}
 			m.expectNothingActive()
-			left, err := os.ReadDir(filepath.Join(m.app.Home, "packages", "demo"))
-			if err != nil || len(left) != 0 {
-				t.Errorf("found %v (err %v), want no partial files", left, err)
-			}
+			m.expectVersionsOnDisk()
 		})
 	}
 }

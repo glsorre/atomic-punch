@@ -10,11 +10,13 @@ import (
 	"os"
 	"path/filepath"
 	"slices"
+	"strings"
 	"text/tabwriter"
 
 	"github.com/glsorre/atomic-punch/internal/recipe"
 	"github.com/glsorre/atomic-punch/internal/store"
 	"github.com/glsorre/atomic-punch/internal/upstream"
+	"github.com/glsorre/atomic-punch/internal/wanted"
 )
 
 // CatalogueVariable is the environment variable naming the Catalogue
@@ -22,8 +24,12 @@ import (
 const CatalogueVariable = "PUNCH_CATALOGUE"
 
 const usage = `Usage:
-  punch install <name>   Install the newest version of a Package
-  punch list             List installed Packages
+  punch install <name>[@version]   Install a Package and add it to the Wanted List
+  punch remove <name>              Remove a Package, also from the Wanted List
+  punch list                       List installed Packages
+
+The version sets the Package's Track. With none, it follows the newest release;
+@22 stays within 22.x, @22.3 within 22.3.x, and @22.3.0 never moves.
 
 ` + CatalogueVariable + ` must name a Catalogue directory of TOML Recipes.
 `
@@ -63,11 +69,13 @@ func (a App) Run(ctx context.Context, args []string) int {
 	switch {
 	case command == "install" && len(args) == 2:
 		err = a.install(ctx, args[1])
+	case command == "remove" && len(args) == 2:
+		err = a.remove(args[1])
 	case command == "list" && len(args) == 1:
 		err = a.list()
 	case command == "help" || command == "--help" || command == "-h":
 		fmt.Fprint(a.Stdout, usage+"\n")
-		fmt.Fprintf(a.Stdout, shellSetup, store.Store{Root: a.Home}.ShareDir())
+		fmt.Fprintf(a.Stdout, shellSetup, a.store().ShareDir())
 	default:
 		fmt.Fprint(a.Stderr, usage)
 		return 2
@@ -79,7 +87,23 @@ func (a App) Run(ctx context.Context, args []string) int {
 	return 0
 }
 
-func (a App) install(ctx context.Context, name string) error {
+// store is where Packages are installed.
+func (a App) store() store.Store {
+	return store.Store{Root: a.Home, Warn: func(message string) {
+		fmt.Fprintf(a.Stderr, "Warning: %s\n", message)
+	}}
+}
+
+// install takes a Package's name, which "@" and a Track may follow.
+func (a App) install(ctx context.Context, argument string) error {
+	name, trackText, hasTrack := strings.Cut(argument, "@")
+	track := wanted.Latest
+	if hasTrack {
+		var err error
+		if track, err = wanted.ParseTrack(trackText); err != nil {
+			return err
+		}
+	}
 	if a.Catalogue == "" {
 		return fmt.Errorf("no Catalogue: set %s to a directory of Recipes", CatalogueVariable)
 	}
@@ -87,13 +111,11 @@ func (a App) install(ctx context.Context, name string) error {
 	if err != nil {
 		return err
 	}
-	version, file, err := a.newest(ctx, r)
+	version, file, err := a.newest(ctx, r, track)
 	if err != nil {
 		return err
 	}
-	s := store.Store{Root: a.Home, Warn: func(message string) {
-		fmt.Fprintf(a.Stderr, "Warning: %s\n", message)
-	}}
+	s := a.store()
 	hadShare := exists(s.ShareDir())
 	err = s.Install(ctx, store.Release{
 		PackageVersion:      store.PackageVersion{Name: r.Name, Version: version},
@@ -103,7 +125,7 @@ func (a App) install(ctx context.Context, name string) error {
 		Man:                 r.Man,
 		Completions:         r.Completions,
 		GenerateCompletions: r.GenerateCompletions,
-	}, func() (io.ReadCloser, error) {
+	}, track, func() (io.ReadCloser, error) {
 		fmt.Fprintf(a.Stderr, "Downloading %s\n", file.URL)
 		return download(ctx, file.URL)
 	})
@@ -129,10 +151,10 @@ func exists(path string) bool {
 	return err == nil
 }
 
-// newest finds the newest version of a Package and its file for this platform.
+// newest finds the newest version of a Package within track and its file for this platform.
 // It asks the Upstream directly; ADR 0002 has the Shared Catalogue replace that
 // for all but Personal Catalogues and old versions.
-func (a App) newest(ctx context.Context, r recipe.Recipe) (version string, file upstream.File, err error) {
+func (a App) newest(ctx context.Context, r recipe.Recipe, track wanted.Track) (version string, file upstream.File, err error) {
 	fail := func(err error) (string, upstream.File, error) {
 		return "", upstream.File{}, err
 	}
@@ -146,8 +168,14 @@ func (a App) newest(ctx context.Context, r recipe.Recipe) (version string, file 
 	if len(releases) == 0 {
 		return fail(fmt.Errorf("%s has no installable release", r.Name))
 	}
-	version = releases[0].Version
-	file, ok := releases[0].Files[a.Platform]
+	i := slices.IndexFunc(releases, func(release upstream.Release) bool {
+		return track.Includes(release.Version)
+	})
+	if i < 0 {
+		return fail(fmt.Errorf("%s has no installable release %s; its newest is %s", r.Name, track, releases[0].Version))
+	}
+	version = releases[i].Version
+	file, ok := releases[i].Files[a.Platform]
 	if !ok {
 		return fail(fmt.Errorf("%s %s has no build for %s", r.Name, version, a.Platform))
 	}
@@ -172,8 +200,16 @@ func download(ctx context.Context, url string) (io.ReadCloser, error) {
 	return resp.Body, nil
 }
 
+func (a App) remove(name string) error {
+	if err := a.store().Remove(name); err != nil {
+		return err
+	}
+	fmt.Fprintf(a.Stdout, "Removed %s\n", name)
+	return nil
+}
+
 func (a App) list() error {
-	active, err := store.Store{Root: a.Home}.Active()
+	active, err := a.store().Active()
 	if err != nil {
 		return err
 	}
