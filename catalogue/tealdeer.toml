@@ -7,5 +7,15 @@ macos-arm64 = "tealdeer-macos-aarch64"
 linux-x86_64 = "tealdeer-linux-x86_64-musl"
 linux-arm64 = "tealdeer-linux-aarch64-musl"
 
+[extra-files]
+"completions/bash" = "completions_bash"
+"completions/zsh" = "completions_zsh"
+"completions/fish" = "completions_fish"
+
 [commands]
 tldr = "tealdeer"
+
+[completions.tldr]
+bash = "completions/bash"
+zsh = "completions/zsh"
+fish = "completions/fish"

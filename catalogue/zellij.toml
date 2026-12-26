@@ -1,5 +1,3 @@
-# zellij can write its man pages to a directory, but a Recipe can only have a command
-# print completions.
 [github]
 repo = "zellij-org/zellij"
 tag = "v{version}"
@@ -14,3 +12,6 @@ zellij = "zellij"
 
 [generate-completions]
 zellij = ["setup", "--generate-completion", "{shell}"]
+
+[generate-man]
+zellij = ["setup", "--generate-man-pages", "{directory}"]

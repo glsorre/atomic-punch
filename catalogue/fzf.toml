@@ -11,3 +11,6 @@ linux-arm64 = "fzf-{version}-linux_arm64.tar.gz"
 
 [commands]
 fzf = "fzf"
+
+[generate-man]
+fzf = ["--man"]

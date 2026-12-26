@@ -12,3 +12,6 @@ jj = "jj"
 
 [generate-completions]
 jj = ["util", "completion", "{shell}"]
+
+[generate-man]
+jj = ["util", "install-man-pages", "{directory}"]

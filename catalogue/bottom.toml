@@ -1,3 +1,5 @@
+man = ["man/btm.1.gz"]
+
 [github]
 repo = "ClementTsang/bottom"
 tag = "{version}"
@@ -6,6 +8,9 @@ tag = "{version}"
 macos-arm64 = "bottom_aarch64-apple-darwin.tar.gz"
 linux-x86_64 = "bottom_x86_64-unknown-linux-gnu.tar.gz"
 linux-arm64 = "bottom_aarch64-unknown-linux-gnu.tar.gz"
+
+[extra-files]
+man = "manpage.tar.gz"
 
 [commands]
 btm = "btm"

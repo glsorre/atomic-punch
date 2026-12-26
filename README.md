@@ -134,8 +134,10 @@ Rolled back ripgrep from 16.0.0 to 14.1.1
 | [`zig`](https://ziglang.org) | The Zig programming language, and a C compiler |
 | [`zoxide`](https://github.com/ajeetdsouza/zoxide) | A `cd` that remembers where you go |
 
-`cmake`, `helix`, `typst` and `watchexec` need `punch` 0.2.0 or later, and so do the
-languages [below](#java-net-rust-python-and-zig). Run `punch upgrade punch` first if yours is older.
+Some tools need a recent `punch`. Run `punch upgrade punch` first if yours is older than:
+
+- 0.3.0, for `bottom`, `cmake`, `fzf`, `jj`, `pandoc`, `sops`, `tealdeer`, `yq` and `zellij`
+- 0.2.0, for `helix`, `typst`, `watchexec` and the languages [below](#java-net-rust-python-and-zig)
 
 **Don't see yours?** [Add it yourself](#add-your-own-tools) with a file of a few lines.
 
