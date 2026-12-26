@@ -89,6 +89,7 @@ func TestParseRejectsInvalidRecipes(t *testing.T) {
 		"both a site and GitHub":       {"site = \"go.dev\"\n" + github + files, "both"},
 		"npm outside the Package":      {"npm = \"../npm\"\n" + github + files, "../npm"},
 		"malformed file pattern":       {"site = \"adoptium.net\"\n[files]\nlinux-arm64 = \"[a\"\n", "[a"},
+		"malformed Python file":        {"site = \"github.com/astral-sh/python-build-standalone\"\n[files]\nlinux-arm64 = \"[a\"\n", "[a"},
 		"no files":                     {github, "files"},
 		"unsupported platform":         {github + "[files]\nwindows-arm64 = \"f\"\n", "windows-arm64"},
 		"empty file name":              {github + "[files]\nlinux-arm64 = \"\"\n", "linux-arm64"},

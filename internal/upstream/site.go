@@ -36,6 +36,8 @@ const (
 	ZigURL = "https://ziglang.org/download"
 	// RustURL is the base URL of Rust's releases.
 	RustURL = "https://static.rust-lang.org"
+	// PythonURL is the base URL of Astral's index of python-build-standalone.
+	PythonURL = "https://raw.githubusercontent.com/astral-sh/versions/main/v1"
 )
 
 // nodeFiles is what Node's index calls the archive for each platform.
@@ -419,6 +421,85 @@ func (c Client) rustFiles(ctx context.Context, r recipe.Recipe, version string) 
 				}
 				files[platform] = file
 			}
+		}
+	}
+	return files, nil
+}
+
+// pythonBuild is a line of the index of python-build-standalone.
+type pythonBuild struct {
+	Version string `json:"version"` // with the date of the build, such as "3.14.11+20261215"
+	Files   []struct {
+		URL    string `json:"url"`
+		SHA256 string `json:"sha256"`
+	} `json:"artifacts"`
+}
+
+// pythonReleases returns the versions of CPython that python-build-standalone has
+// built, in no particular order. A version is often built again, under another date.
+// It is returned once, and for each platform the newest build with a file counts.
+func (c Client) pythonReleases(ctx context.Context, r recipe.Recipe) ([]Release, error) {
+	body, err := getBody(ctx, c.PythonURL+"/python-build-standalone.ndjson")
+	if err != nil {
+		return nil, err
+	}
+	defer body.Close()
+	type datedFile struct {
+		File
+		date string // such as "20261215"
+	}
+	newest := map[string]map[recipe.Platform]datedFile{} // by version
+	// The index is over 20 MB, so only one line of it is kept in memory at a time.
+	for lines := json.NewDecoder(body); ; {
+		var build pythonBuild
+		if err := lines.Decode(&build); err == io.EOF {
+			break
+		} else if err != nil {
+			return nil, err
+		}
+		version, date, _ := strings.Cut(build.Version, "+")
+		if !versionPattern.MatchString(version) {
+			continue
+		}
+		files, err := build.filesFor(r, version)
+		if err != nil {
+			return nil, err
+		}
+		for platform, file := range files {
+			if newest[version] == nil {
+				newest[version] = map[recipe.Platform]datedFile{}
+			}
+			if date > newest[version][platform].date {
+				newest[version][platform] = datedFile{file, date}
+			}
+		}
+	}
+	var releases []Release
+	for version, dated := range newest {
+		files := map[recipe.Platform]File{}
+		for platform, file := range dated {
+			files[platform] = file.File
+		}
+		releases = append(releases, Release{Version: version, Files: files})
+	}
+	return releases, nil
+}
+
+func (b pythonBuild) filesFor(r recipe.Recipe, version string) (map[recipe.Platform]File, error) {
+	files := map[recipe.Platform]File{}
+	for _, file := range b.Files {
+		name, err := url.PathUnescape(path.Base(file.URL)) // the "+" is escaped
+		if err != nil {
+			return nil, err
+		}
+		for platform := range r.Files {
+			if ok, _ := path.Match(fileName(r, platform, version), name); !ok {
+				continue
+			}
+			if file.SHA256 == "" { // it must not pass for one that has none
+				return nil, fmt.Errorf("there is no checksum for %s", name)
+			}
+			files[platform] = File{Name: name, URL: file.URL, SHA256: file.SHA256}
 		}
 	}
 	return files, nil

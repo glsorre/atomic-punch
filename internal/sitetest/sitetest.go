@@ -1,5 +1,5 @@
-// Package sitetest is a fake of the sites where Node, Go, Java, .NET, Zig and Rust publish,
-// so tests do not depend on live Upstreams.
+// Package sitetest is a fake of the sites where Node, Go, Java, .NET, Zig, Rust and
+// Python's builds are published, so tests do not depend on live Upstreams.
 package sitetest
 
 import (
@@ -10,6 +10,7 @@ import (
 	"maps"
 	"net/http"
 	"net/http/httptest"
+	"net/url"
 	"strconv"
 	"strings"
 	"sync"
@@ -18,7 +19,7 @@ import (
 
 // Release is one release on a site.
 type Release struct {
-	Version string // without "v", "go" or "jdk-"
+	Version string // without "v", "go" or "jdk-"; for Python with the build, as in "3.14.11+20261215"
 	LTS     bool   // for Node, Java and .NET only
 	// EndOfLife is whether the release's line is no longer supported, for .NET only.
 	EndOfLife bool
@@ -30,7 +31,7 @@ type File struct {
 	Name    string
 	Content string
 	// NoChecksum leaves the file out of Node's list of checksums, or its checksum
-	// out of .NET's metadata or Rust's manifest.
+	// out of .NET's metadata, Rust's manifest or the index of Python's builds.
 	NoChecksum bool
 	// SHA512 is what .NET's metadata says instead of the right checksum, if set.
 	SHA512 string
@@ -117,6 +118,17 @@ func StartRust(t *testing.T, releases ...Release) *Server {
 	mux.HandleFunc("GET /manifests.txt", s.rustManifests)
 	mux.HandleFunc("GET /dist/{manifest}", s.rustManifest)
 	mux.HandleFunc("GET /dist/"+rustDate+"/{file}", s.download)
+	return s.start(t, mux)
+}
+
+// StartPython serves releases, in the given order, like Astral's index of
+// python-build-standalone and GitHub, which has the files.
+func StartPython(t *testing.T, releases ...Release) *Server {
+	t.Helper()
+	s := &Server{releases: releases}
+	mux := http.NewServeMux()
+	mux.HandleFunc("GET /python-build-standalone.ndjson", s.pythonIndex)
+	mux.HandleFunc("GET /download/{build}/{file}", s.download)
 	return s.start(t, mux)
 }
 
@@ -386,6 +398,26 @@ func (s *Server) rustManifest(w http.ResponseWriter, req *http.Request) {
 		return
 	}
 	http.NotFound(w, req)
+}
+
+func (s *Server) pythonIndex(w http.ResponseWriter, req *http.Request) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.requests++
+	for _, r := range s.releases {
+		_, build, _ := strings.Cut(r.Version, "+")
+		artifacts := []map[string]any{}
+		for _, f := range r.Files {
+			sum := f.sha256()
+			if f.NoChecksum {
+				sum = ""
+			}
+			artifacts = append(artifacts, map[string]any{
+				"url": "http://" + req.Host + "/download/" + build + "/" + strings.ReplaceAll(url.PathEscape(f.Name), "+", "%2B"), "sha256": sum,
+			})
+		}
+		json.NewEncoder(w).Encode(map[string]any{"version": r.Version, "artifacts": artifacts}) // on a line of its own
+	}
 }
 
 func (s *Server) dotnetDownload(w http.ResponseWriter, req *http.Request) {

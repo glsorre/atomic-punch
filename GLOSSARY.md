@@ -5,7 +5,7 @@ A per-user package manager for macOS and Linux that installs software exactly as
 ## Language
 
 **Upstream**:
-The project that authors a piece of software and publishes its prebuilt releases.
+The project that authors a piece of software and publishes its prebuilt releases. For Python alone, it is Astral, which builds what Python publishes only as source code.
 _Avoid_: Vendor, provider, source
 
 **Package**:

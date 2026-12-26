@@ -53,8 +53,8 @@ type Recipe struct {
 	GitHub GitHub `toml:"github"`
 	Site   Site   `toml:"site"`
 	// Files names each platform's file, which may contain VersionPlaceholder.
-	// For AdoptiumSite they are path.Match patterns, because its file names also
-	// have a build number, which is not part of the version.
+	// For AdoptiumSite and PythonSite they are path.Match patterns, because their file
+	// names also have a build number or date, which is not part of the version.
 	// A .tar.gz, .tgz, .tar.xz or .zip is unpacked; anything else is a bare executable.
 	Files map[Platform]string `toml:"files"`
 	// Roots names the directory in a platform's archive that is the Package, for
@@ -107,9 +107,13 @@ const (
 	DotnetSite   Site = "dotnet.microsoft.com"
 	ZigSite      Site = "ziglang.org"
 	RustSite     Site = "static.rust-lang.org"
+	// PythonSite has Astral's builds of CPython, since Python publishes none that are
+	// portable (see ADR 0003). GitHub's API is too slow for its releases of about 1000
+	// files each, so they come from an index that Astral keeps.
+	PythonSite Site = "github.com/astral-sh/python-build-standalone"
 )
 
-var sites = []Site{NodeSite, GoSite, AdoptiumSite, DotnetSite, ZigSite, RustSite}
+var sites = []Site{NodeSite, GoSite, AdoptiumSite, DotnetSite, ZigSite, RustSite, PythonSite}
 
 // ShellPlaceholder stands for the Shell in arguments that generate completions.
 const ShellPlaceholder = "{shell}"
@@ -174,7 +178,7 @@ func (r Recipe) validate() error {
 		if file == "" {
 			return fmt.Errorf("files.%s is empty", platform)
 		}
-		if _, err := path.Match(file, ""); err != nil && r.Site == AdoptiumSite {
+		if _, err := path.Match(file, ""); err != nil && (r.Site == AdoptiumSite || r.Site == PythonSite) {
 			return fmt.Errorf("files.%s is an invalid pattern %q", platform, file)
 		}
 	}

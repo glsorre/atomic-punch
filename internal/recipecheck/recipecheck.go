@@ -71,6 +71,16 @@ echo 'fn main() { println!("Hello"); }' > src/main.rs
 cargo clippy --quiet -- --deny warnings
 test "$(cargo run --quiet)" = Hello
 `,
+	// Each command makes a virtual environment, which must use its own directory and
+	// not the Package's. The modules imported need libraries that the build brings.
+	"python": `
+for python in python3 python; do
+	"$python" -m venv "$python-env"
+	prefix="$("$python-env/bin/python" -c 'import ctypes, lzma, sqlite3, ssl, sys; print(sys.prefix)')"
+	test "$(cd "$prefix" && pwd -P)" = "$(cd "$python-env" && pwd -P)"
+	"$python-env/bin/pip" --version | grep "/$python-env/lib"
+done
+`,
 }
 
 // commandTimeout is generous because a system may scan a program when it first

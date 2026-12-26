@@ -186,6 +186,39 @@ func TestCargoMustFormatLintAndRunAProgram(t *testing.T) {
 	}
 }
 
+// python is a program that passes for a python3, which can create a virtual
+// environment that has a python and a pip.
+const python = `#!/bin/sh
+case "$*" in
+--version) ;;
+"-m venv "*)
+	mkdir -p "$3/bin"
+	printf '#!/bin/sh\necho "%s"\n' "$PWD/$3" > "$3/bin/python"
+	printf '#!/bin/sh\necho "pip 26 from %s/lib"\n' "$PWD/$3" > "$3/bin/pip"
+	chmod +x "$3/bin/python" "$3/bin/pip"
+	;;
+*) exit 1 ;;
+esac
+`
+
+func TestPythonMustMakeVirtualEnvironments(t *testing.T) {
+	if output, err := check(t, "", map[string]string{"python": python, "python3": python}); err != nil {
+		t.Errorf("%v\n%s", err, output)
+	}
+	for name, change := range map[string][2]string{
+		"makes none":        {"-m venv ", "nosuch "},
+		"python is outside": {`"$PWD/$3" > "$3/bin/python"`, `/usr > "$3/bin/python"`},
+		"pip is outside":    {`"$PWD/$3" > "$3/bin/pip"`, `/usr > "$3/bin/pip"`},
+	} {
+		broken := strings.Replace(python, change[0], change[1], 1)
+		for _, programs := range []map[string]string{{"python": broken, "python3": python}, {"python": python, "python3": broken}} {
+			if _, err := check(t, "", programs); err == nil || !strings.Contains(err.Error(), "python: trying it out: ") {
+				t.Errorf("%s: got error %v, want one about python", name, err)
+			}
+		}
+	}
+}
+
 func TestFailedInstallIsReported(t *testing.T) {
 	_, err := check(t, "", map[string]string{"demo": unpublished, "working": onlyVersion})
 	if err == nil || !strings.Contains(err.Error(), "demo: cannot be installed") {

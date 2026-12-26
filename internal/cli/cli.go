@@ -86,6 +86,7 @@ type App struct {
 	DotnetURL   string // base URL of the metadata on .NET's releases
 	ZigURL      string // base URL of Zig's releases
 	RustURL     string // base URL of Rust's releases
+	PythonURL   string // base URL of the index of Python's builds
 	Platform    recipe.Platform
 	SearchPath  string    // the user's PATH
 	Stdin       io.Reader // used only by the full-screen view
@@ -652,7 +653,7 @@ func (a App) newestAnywhere(ctx context.Context, r candidate, track wanted.Track
 }
 
 func (a App) client() upstream.Client {
-	return upstream.Client{GitHubURL: a.GitHubURL, GitHubToken: a.GitHubToken, NodeURL: a.NodeURL, GoURL: a.GoURL, AdoptiumURL: a.AdoptiumURL, DotnetURL: a.DotnetURL, ZigURL: a.ZigURL, RustURL: a.RustURL}
+	return upstream.Client{GitHubURL: a.GitHubURL, GitHubToken: a.GitHubToken, NodeURL: a.NodeURL, GoURL: a.GoURL, AdoptiumURL: a.AdoptiumURL, DotnetURL: a.DotnetURL, ZigURL: a.ZigURL, RustURL: a.RustURL, PythonURL: a.PythonURL}
 }
 
 // hasBuild reports whether a release has a file for this platform.

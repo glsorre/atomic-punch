@@ -36,6 +36,7 @@ type Client struct {
 	DotnetURL   string
 	ZigURL      string
 	RustURL     string
+	PythonURL   string
 }
 
 // Release is one version of a Package, with the file for each platform the
@@ -80,6 +81,8 @@ func (c Client) Releases(ctx context.Context, r recipe.Recipe) ([]Release, error
 		releases, err = c.zigReleases(ctx, r)
 	case recipe.RustSite:
 		releases, err = c.rustReleases(ctx, r)
+	case recipe.PythonSite:
+		releases, err = c.pythonReleases(ctx, r)
 	default:
 		releases, err = c.githubReleases(ctx, r)
 	}
@@ -353,4 +356,11 @@ func CompareVersions(a, b string) int {
 func Major(version string) string {
 	major, _, _ := strings.Cut(version, ".")
 	return major
+}
+
+// Minor returns the first two numbers of a version, which name its minor line.
+func Minor(version string) string {
+	major, rest, _ := strings.Cut(version, ".")
+	minor, _, _ := strings.Cut(rest, ".")
+	return major + "." + minor
 }

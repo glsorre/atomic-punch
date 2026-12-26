@@ -180,26 +180,32 @@ func (l ledger) verify(ctx context.Context, key string, file upstream.File) (str
 }
 
 // newestKept is how many of a Package's newest releases are published. Of each
-// major line older than those, only the newest release is. See history for .NET.
+// major line older than those, only the newest release is. See history for .NET and
+// Python.
 const newestKept = 20
 
 // history selects the releases of r's Package to publish. They must be newest
 // first. For .NET, only the newest one of each supported major line is, since the
-// job must download every file, of about 225 MB, to compute its checksum.
+// job must download every file, of about 225 MB, to compute its checksum. For Python,
+// whose lines are minor ones such as 3.12, the newest release of each of those is.
 func history(r recipe.Recipe, releases []upstream.Release) []upstream.Release {
 	newest := newestKept
 	if r.Site == recipe.DotnetSite {
 		newest = 0
 		releases = slices.DeleteFunc(releases, func(release upstream.Release) bool { return release.EndOfLife })
 	}
+	lineOf := upstream.Major
+	if r.Site == recipe.PythonSite {
+		lineOf = upstream.Minor
+	}
 	var kept []upstream.Release
-	lastMajor := ""
+	lastLine := ""
 	for i, release := range releases {
-		major := upstream.Major(release.Version)
-		if i < newest || major != lastMajor {
+		line := lineOf(release.Version)
+		if i < newest || line != lastLine {
 			kept = append(kept, release)
 		}
-		lastMajor = major
+		lastLine = line
 	}
 	return kept
 }

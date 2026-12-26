@@ -39,6 +39,10 @@ var (
 		recipe.MacOSARM64: "rust-{version}-aarch64-apple-darwin.tar.xz",
 		recipe.LinuxX8664: "rust-{version}-x86_64-unknown-linux-gnu.tar.gz",
 	}}
+	python = recipe.Recipe{Name: "python", Site: recipe.PythonSite, Files: map[recipe.Platform]string{
+		recipe.MacOSARM64: "cpython-{version}+*-aarch64-apple-darwin-install_only_stripped.tar.gz",
+		recipe.LinuxX8664: "cpython-{version}+*-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+	}}
 )
 
 func nodeRelease(version string, lts bool) sitetest.Release {
@@ -356,10 +360,71 @@ func TestRustFilesComeFromTheManifestOnRequest(t *testing.T) {
 	}
 }
 
+// pythonBuild is a build with a file for each of the targets, such as
+// "aarch64-apple-darwin-install_only_stripped.tar.gz".
+func pythonBuild(version string, targets ...string) sitetest.Release {
+	r := sitetest.Release{Version: version}
+	for _, target := range targets {
+		r.Files = append(r.Files, sitetest.File{Name: "cpython-" + version + "-" + target, Content: "hello"})
+	}
+	return r
+}
+
+func TestPythonReleasesAreTheNewestBuildOfEachStableVersion(t *testing.T) {
+	const mac, linux = "aarch64-apple-darwin-install_only_stripped.tar.gz", "x86_64-unknown-linux-gnu-install_only_stripped.tar.gz"
+	server := sitetest.StartPython(t,
+		pythonBuild("3.16.0a3+20261215", mac, linux),
+		pythonBuild("3.15.0rc3+20261003", mac, linux),
+		pythonBuild("3.9.25+20251031", mac),
+		// The index has the newest build first, but does not promise to.
+		pythonBuild("3.14.11+20261211", mac, linux),
+		pythonBuild("3.14.11+20261215", "aarch64-apple-darwin-debug-full.tar.zst", "aarch64-apple-darwin-freethreaded-install_only_stripped.tar.gz",
+			"aarch64-apple-darwin-install_only.tar.gz", mac, "x86_64_v3-unknown-linux-gnu-install_only_stripped.tar.gz", linux),
+		pythonBuild("3.14.11+20261210", mac, linux),
+		// The newest build has no file for Linux.
+		pythonBuild("3.10.22+20261009", mac),
+		pythonBuild("3.10.22+20261003", mac, linux),
+		pythonBuild("3.13.17+20261021", "aarch64-apple-darwin-freethreaded-install_only_stripped.tar.gz", "aarch64-apple-darwin-debug-full.tar.zst"),
+	)
+	client := upstream.Client{PythonURL: server.URL}
+	got, err := client.Releases(t.Context(), python)
+	if err != nil {
+		t.Fatal(err)
+	}
+	expectVersions(t, versions(got), "3.14.11", "3.10.22", "3.9.25")
+	want := upstream.File{
+		Name:   "cpython-3.14.11+20261215-aarch64-apple-darwin-install_only_stripped.tar.gz",
+		URL:    server.URL + "/download/20261215/cpython-3.14.11%2B20261215-aarch64-apple-darwin-install_only_stripped.tar.gz",
+		SHA256: helloSHA256,
+	}
+	if file := got[0].Files[recipe.MacOSARM64]; file != want || len(got[0].Files) != 2 {
+		t.Errorf("got files %+v, want %+v and the one for Linux", got[0].Files, want)
+	}
+	for platform, build := range map[recipe.Platform]string{recipe.MacOSARM64: "+20261009-", recipe.LinuxX8664: "+20261003-"} {
+		if name := got[1].Files[platform].Name; !strings.Contains(name, build) {
+			t.Errorf("got %q for %s, want the newest build that has a file for it", name, platform)
+		}
+	}
+	for version, want := range map[string]bool{"3.9.25": true, "3.14.11+20261215": false, "3.15.0rc3": false, "3.13.17": false} {
+		if _, ok, err := client.Release(t.Context(), python, version); err != nil || ok != want {
+			t.Errorf("Release(%s) returned ok %t and error %v, want ok %t", version, ok, err, want)
+		}
+	}
+}
+
+func TestPythonFileWithoutAChecksumIsAnError(t *testing.T) {
+	r := pythonBuild("3.14.11+20261215", "x86_64-unknown-linux-gnu-install_only_stripped.tar.gz")
+	r.Files[0].NoChecksum = true
+	client := upstream.Client{PythonURL: sitetest.StartPython(t, r).URL}
+	if _, err := client.Releases(t.Context(), python); err == nil || !strings.Contains(err.Error(), r.Files[0].Name) {
+		t.Errorf("got error %v, want one naming the file", err)
+	}
+}
+
 func TestSiteFailureNamesTheSite(t *testing.T) {
 	server := sitetest.StartGo(t)
-	client := upstream.Client{NodeURL: server.URL + "/nosuch", GoURL: server.URL + "/nosuch", AdoptiumURL: server.URL + "/nosuch", DotnetURL: server.URL + "/nosuch", ZigURL: server.URL + "/nosuch", RustURL: server.URL + "/nosuch"}
-	for site, r := range map[string]recipe.Recipe{"nodejs.org": node, "go.dev": golang, "adoptium.net": java, "dotnet.microsoft.com": dotnet, "ziglang.org": zig, "static.rust-lang.org": rust} {
+	client := upstream.Client{NodeURL: server.URL + "/nosuch", GoURL: server.URL + "/nosuch", AdoptiumURL: server.URL + "/nosuch", DotnetURL: server.URL + "/nosuch", ZigURL: server.URL + "/nosuch", RustURL: server.URL + "/nosuch", PythonURL: server.URL + "/nosuch"}
+	for site, r := range map[string]recipe.Recipe{"nodejs.org": node, "go.dev": golang, "adoptium.net": java, "dotnet.microsoft.com": dotnet, "ziglang.org": zig, "static.rust-lang.org": rust, "github.com/astral-sh/python-build-standalone": python} {
 		if _, err := client.Releases(t.Context(), r); err == nil || !strings.Contains(err.Error(), site) {
 			t.Errorf("got error %v, want one naming %s", err, site)
 		}

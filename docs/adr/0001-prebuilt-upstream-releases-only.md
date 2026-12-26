@@ -9,4 +9,4 @@ Atomic Punch installs software only from the self-contained, prebuilt files its 
 
 ## Consequences
 
-Software whose Upstream offers no self-contained build for a supported platform cannot be a Package. This is deliberate, not a gap to be filled.
+Software whose Upstream offers no self-contained build for a supported platform cannot be a Package. This is deliberate, not a gap to be filled. The one exception is Python, which is built by Astral: see [ADR 0003](0003-python-from-python-build-standalone.md).
