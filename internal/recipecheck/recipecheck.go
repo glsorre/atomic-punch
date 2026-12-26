@@ -56,6 +56,19 @@ echo 'int main(void) { return puts("Hello") < 0; }' >> hello.c
 zig cc -o hello hello.c
 test "$(./hello)" = Hello
 `,
+	// The first program is badly formatted, and has a return that clippy objects to.
+	"rust": `
+cargo new --vcs none hello
+cd hello
+echo 'fn hello()->&'"'static"' str{return "Hello";} fn main(){println!("{}",hello());}' > src/main.rs
+if cargo fmt --check; then exit 1; fi
+cargo fmt
+cargo fmt --check
+if cargo clippy --quiet -- --deny warnings; then exit 1; fi
+echo 'fn main() { println!("Hello"); }' > src/main.rs
+cargo clippy --quiet -- --deny warnings
+test "$(cargo run --quiet)" = Hello
+`,
 }
 
 // commandTimeout is generous because a system may scan a program when it first

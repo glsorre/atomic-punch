@@ -61,6 +61,12 @@ type Recipe struct {
 	// an Upstream that lays out its archives differently for each. It leaves out
 	// the top directory as Commands does. What is outside it is not kept.
 	Roots map[Platform]string `toml:"roots"`
+	// Merge names the directories in an archive whose contents together are the
+	// Package, for an Upstream that keeps each component in one of its own. They are
+	// path.Match patterns, each for exactly one directory within the root. Files
+	// directly in such a directory are about the component, and are not kept. Nor is
+	// what is outside of them all.
+	Merge []string `toml:"merge"`
 	// Commands maps each command to its path within the Package. The path
 	// leaves out an archive's top directory if everything is inside that one,
 	// and a bare executable's path is the Package's name. If a Recipe has no
@@ -99,9 +105,10 @@ const (
 	AdoptiumSite Site = "adoptium.net" // Eclipse Temurin, a build of Java
 	DotnetSite   Site = "dotnet.microsoft.com"
 	ZigSite      Site = "ziglang.org"
+	RustSite     Site = "static.rust-lang.org"
 )
 
-var sites = []Site{NodeSite, GoSite, AdoptiumSite, DotnetSite, ZigSite}
+var sites = []Site{NodeSite, GoSite, AdoptiumSite, DotnetSite, ZigSite, RustSite}
 
 // ShellPlaceholder stands for the Shell in arguments that generate completions.
 const ShellPlaceholder = "{shell}"
@@ -176,6 +183,14 @@ func (r Recipe) validate() error {
 		}
 		if !isWithinPackage(root) {
 			return fmt.Errorf("roots.%s must be a path within the archive, got %q", platform, root)
+		}
+	}
+	for _, pattern := range r.Merge {
+		if _, err := path.Match(pattern, ""); err != nil {
+			return fmt.Errorf("merge has an invalid pattern %q", pattern)
+		}
+		if !isWithinPackage(pattern) {
+			return fmt.Errorf("merge must have paths within the archive, got %q", pattern)
 		}
 	}
 	for command, path := range r.Commands {

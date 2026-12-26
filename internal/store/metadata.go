@@ -101,6 +101,9 @@ func fingerprint(tree string, r Release) (string, error) {
 	if r.Root != "" { // as above
 		fmt.Fprintf(hash, "root %q\n", r.Root)
 	}
+	if len(r.Merge) > 0 { // as above
+		fmt.Fprintf(hash, "merge %q\n", r.Merge)
+	}
 	err := filepath.WalkDir(tree, func(path string, entry fs.DirEntry, err error) error {
 		if err != nil {
 			return err

@@ -58,6 +58,7 @@ func check(ctx context.Context, recipes string) (err error) {
 		AdoptiumURL: upstream.AdoptiumURL,
 		DotnetURL:   upstream.DotnetURL,
 		ZigURL:      upstream.ZigURL,
+		RustURL:     upstream.RustURL,
 		Platform:    recipe.CurrentPlatform(),
 		SearchPath:  os.Getenv("PATH"),
 		Now:         time.Now,

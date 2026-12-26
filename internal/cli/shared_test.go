@@ -54,7 +54,7 @@ func newSharedMachine(t *testing.T, releases ...githubtest.Release) *sharedMachi
 func (m *sharedMachine) runJob() {
 	m.t.Helper()
 	client := upstream.Client{GitHubURL: m.github.URL, NodeURL: m.app.NodeURL, GoURL: m.app.GoURL,
-		AdoptiumURL: m.app.AdoptiumURL, DotnetURL: m.app.DotnetURL, ZigURL: m.app.ZigURL}
+		AdoptiumURL: m.app.AdoptiumURL, DotnetURL: m.app.DotnetURL, ZigURL: m.app.ZigURL, RustURL: m.app.RustURL}
 	if err := catalogue.Publish(m.t.Context(), client, m.recipes, m.published); err != nil {
 		m.t.Fatal(err)
 	}

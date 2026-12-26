@@ -85,6 +85,7 @@ type Release struct {
 	// Root is the directory in the archive that is the Package, or "" for all of
 	// it, as in recipe.Recipe.Roots.
 	Root     string
+	Merge    []string          // as in recipe.Recipe
 	Commands map[string]string // each command's path within the Package
 	// The rest is as in recipe.Recipe.
 	Man                 []string
@@ -327,6 +328,13 @@ func (s Store) fetch(ctx context.Context, r Release, isRecorded bool, download f
 		if tree, err = enterRoot(tree, r.Root); err != nil {
 			return "", fmt.Errorf("unpacking %s: %w", r.FileName, err)
 		}
+	}
+	if len(r.Merge) > 0 {
+		merged := filepath.Join(s.stagingDir(), "merged")
+		if err := mergeDirectories(tree, r.Merge, merged); err != nil {
+			return "", fmt.Errorf("unpacking %s: %w", r.FileName, err)
+		}
+		tree = merged
 	}
 	if err := checkCommandsRun(tree, r.Commands); err != nil {
 		return "", err

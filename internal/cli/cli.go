@@ -85,6 +85,7 @@ type App struct {
 	AdoptiumURL string // base URL of Adoptium's API, for Java
 	DotnetURL   string // base URL of the metadata on .NET's releases
 	ZigURL      string // base URL of Zig's releases
+	RustURL     string // base URL of Rust's releases
 	Platform    recipe.Platform
 	SearchPath  string    // the user's PATH
 	Stdin       io.Reader // used only by the full-screen view
@@ -245,6 +246,7 @@ func storeRelease(r candidate, version string, platform recipe.Platform, file up
 		Source:              r.source(version),
 		Origin:              r.origin(),
 		Root:                r.Roots[platform],
+		Merge:               r.Merge,
 		Commands:            r.Commands,
 		Man:                 r.Man,
 		Completions:         r.Completions,
@@ -650,7 +652,7 @@ func (a App) newestAnywhere(ctx context.Context, r candidate, track wanted.Track
 }
 
 func (a App) client() upstream.Client {
-	return upstream.Client{GitHubURL: a.GitHubURL, GitHubToken: a.GitHubToken, NodeURL: a.NodeURL, GoURL: a.GoURL, AdoptiumURL: a.AdoptiumURL, DotnetURL: a.DotnetURL, ZigURL: a.ZigURL}
+	return upstream.Client{GitHubURL: a.GitHubURL, GitHubToken: a.GitHubToken, NodeURL: a.NodeURL, GoURL: a.GoURL, AdoptiumURL: a.AdoptiumURL, DotnetURL: a.DotnetURL, ZigURL: a.ZigURL, RustURL: a.RustURL}
 }
 
 // hasBuild reports whether a release has a file for this platform.
@@ -661,12 +663,14 @@ func (a App) hasBuild(release upstream.Release) bool {
 
 // fileFor returns the file of a release of r for this platform.
 func (a App) fileFor(ctx context.Context, r candidate, release upstream.Release) (upstream.File, error) {
-	if !a.hasBuild(release) {
-		return upstream.File{}, fmt.Errorf("%s %s has no build for %s", r.Name, release.Version, a.Platform)
+	if a.hasBuild(release) {
+		var err error
+		if release, err = a.client().WithChecksums(ctx, r.Recipe, release); err != nil {
+			return upstream.File{}, err
+		}
 	}
-	release, err := a.client().WithChecksums(ctx, r.Recipe, release)
-	if err != nil {
-		return upstream.File{}, err
+	if !a.hasBuild(release) { // which may only have turned out just now
+		return upstream.File{}, fmt.Errorf("%s %s has no build for %s", r.Name, release.Version, a.Platform)
 	}
 	return release.Files[a.Platform], nil
 }

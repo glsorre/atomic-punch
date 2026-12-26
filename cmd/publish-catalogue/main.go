@@ -28,6 +28,7 @@ func main() {
 		AdoptiumURL: upstream.AdoptiumURL,
 		DotnetURL:   upstream.DotnetURL,
 		ZigURL:      upstream.ZigURL,
+		RustURL:     upstream.RustURL,
 	}
 	if err := catalogue.Publish(ctx, client, os.Args[1], os.Args[2]); err != nil {
 		fmt.Fprintf(os.Stderr, "publish-catalogue: %v\n", err)

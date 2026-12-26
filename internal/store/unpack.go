@@ -211,6 +211,69 @@ func enterRoot(tree, name string) (string, error) {
 	return root, checkSymlinks(root)
 }
 
+// mergeDirectories moves the contents of the directories in tree that match
+// patterns, as in recipe.Recipe.Merge, into a new directory merged. No symlink may
+// lead outside that one.
+func mergeDirectories(tree string, patterns []string, merged string) error {
+	if err := os.Mkdir(merged, 0o755); err != nil {
+		return err
+	}
+	for _, pattern := range patterns {
+		found, err := fs.Glob(os.DirFS(tree), pattern)
+		if err != nil {
+			return err
+		}
+		if len(found) != 1 {
+			return fmt.Errorf("the Recipe merges %s, which matches %d directories in the archive instead of one", pattern, len(found))
+		}
+		dir := filepath.Join(tree, found[0])
+		if info, err := os.Lstat(dir); err != nil || !info.IsDir() {
+			return fmt.Errorf("the Recipe merges %s, but %s is not a directory", pattern, found[0])
+		}
+		entries, err := os.ReadDir(dir)
+		if err != nil {
+			return err
+		}
+		for _, entry := range entries {
+			if !entry.IsDir() {
+				continue
+			}
+			if err := moveInto(merged, dir, entry.Name()); err != nil {
+				return fmt.Errorf("merging %s: %w", found[0], err)
+			}
+		}
+	}
+	return checkSymlinks(merged)
+}
+
+// moveInto moves what is called name in the directory from to the same place in
+// the directory to. If both have a directory there, it moves the contents.
+func moveInto(to, from, name string) error {
+	source, target := filepath.Join(from, name), filepath.Join(to, name)
+	there, err := os.Lstat(target)
+	if errors.Is(err, fs.ErrNotExist) {
+		return os.Rename(source, target)
+	}
+	if err != nil {
+		return err
+	}
+	if moving, err := os.Lstat(source); err != nil {
+		return err
+	} else if !moving.IsDir() || !there.IsDir() {
+		return fmt.Errorf("%s is in another merged directory too", name)
+	}
+	entries, err := os.ReadDir(source)
+	if err != nil {
+		return err
+	}
+	for _, entry := range entries {
+		if err := moveInto(to, from, filepath.Join(name, entry.Name())); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
 // checkSymlinks reports an error if a symlink leads outside tree. It runs once
 // everything is in place, because where one leads can depend on another. A link
 // to something the archive does not contain is harmless and allowed.

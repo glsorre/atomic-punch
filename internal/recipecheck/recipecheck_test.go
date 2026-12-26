@@ -155,6 +155,37 @@ func TestZigMustCompileZigAndC(t *testing.T) {
 	}
 }
 
+// cargo is a program that passes for a cargo, which can create, format, lint and
+// run a program.
+const cargo = `#!/bin/sh
+case "$*" in
+--version) ;;
+"new "*) mkdir -p hello/src && touch hello/src/main.rs ;;
+"fmt --check") [ -f formatted ] ;;
+fmt) touch formatted ;;
+"clippy "*) [ -f src/main.rs ] && ! grep -q 'return' src/main.rs ;;
+"run --quiet") [ -f src/main.rs ] && echo Hello ;;
+*) exit 1 ;;
+esac
+`
+
+func TestCargoMustFormatLintAndRunAProgram(t *testing.T) {
+	if output, err := check(t, "", map[string]string{"rust": onlyVersion, "cargo": cargo}); err != nil {
+		t.Errorf("%v\n%s", err, output)
+	}
+	for name, change := range map[string][2]string{
+		"formats nothing":       {"touch formatted", "true"},
+		"always finds a format": {"[ -f formatted ]", "true"},
+		"lints nothing":         {"! grep -q 'return' src/main.rs", "true"},
+		"runs nothing":          {"echo Hello", "true"},
+	} {
+		programs := map[string]string{"rust": onlyVersion, "cargo": strings.Replace(cargo, change[0], change[1], 1)}
+		if _, err := check(t, "", programs); err == nil || !strings.Contains(err.Error(), "rust: trying it out: ") {
+			t.Errorf("%s: got error %v, want one about rust", name, err)
+		}
+	}
+}
+
 func TestFailedInstallIsReported(t *testing.T) {
 	_, err := check(t, "", map[string]string{"demo": unpublished, "working": onlyVersion})
 	if err == nil || !strings.Contains(err.Error(), "demo: cannot be installed") {

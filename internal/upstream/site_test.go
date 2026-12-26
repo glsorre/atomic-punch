@@ -35,6 +35,10 @@ var (
 		recipe.MacOSARM64: "zig-aarch64-macos-{version}.tar.xz",
 		recipe.LinuxX8664: "zig-x86_64-linux-{version}.tar.xz",
 	}}
+	rust = recipe.Recipe{Name: "rust", Site: recipe.RustSite, Files: map[recipe.Platform]string{
+		recipe.MacOSARM64: "rust-{version}-aarch64-apple-darwin.tar.xz",
+		recipe.LinuxX8664: "rust-{version}-x86_64-unknown-linux-gnu.tar.gz",
+	}}
 )
 
 func nodeRelease(version string, lts bool) sitetest.Release {
@@ -284,10 +288,78 @@ func TestZigReleasesComeFromItsIndexWithoutTheDevelopmentBuild(t *testing.T) {
 	}
 }
 
+func rustRelease(version string) sitetest.Release {
+	return sitetest.Release{Version: version, Files: []sitetest.File{
+		{Name: "rust-" + version + "-aarch64-apple-darwin.tar.xz", Content: "hello"},
+		{Name: "rust-" + version + "-x86_64-unknown-linux-gnu.tar.gz", Content: "hello"},
+	}}
+}
+
+func TestRustReleasesAreTheStableOnes(t *testing.T) {
+	server := sitetest.StartRust(t, rustRelease("1.99.1"), rustRelease("1.100.0"), rustRelease("1.102.0-beta.3"), rustRelease("1.8.0"))
+	client := upstream.Client{RustURL: server.URL}
+	got, err := client.Releases(t.Context(), rust)
+	if err != nil {
+		t.Fatal(err)
+	}
+	expectVersions(t, versions(got), "1.100.0", "1.99.1", "1.8.0")
+	if n := server.Requests(); n != 1 {
+		t.Errorf("asked %d times, want once: there are many manifests", n)
+	}
+	for version, want := range map[string]bool{"1.99.1": true, "1.99": false, "stable": false, "1.102.0-beta.3": false} {
+		if _, ok, err := client.Release(t.Context(), rust, version); err != nil || ok != want {
+			t.Errorf("Release(%s) returned ok %t and error %v, want ok %t", version, ok, err, want)
+		}
+	}
+}
+
+func TestRustFilesComeFromTheManifestOnRequest(t *testing.T) {
+	onlyLinux := rustRelease("1.48.0")
+	onlyLinux.Files = onlyLinux.Files[1:]
+	broken := rustRelease("1.47.0")
+	broken.Files[0].NoChecksum = true
+	server := sitetest.StartRust(t, rustRelease("1.101.0"), onlyLinux, broken)
+	client := upstream.Client{RustURL: server.URL}
+	withChecksums := func(version string) (upstream.Release, error) {
+		t.Helper()
+		r, ok, err := client.Release(t.Context(), rust, version)
+		if err != nil || !ok {
+			t.Fatalf("got ok %t, error %v", ok, err)
+		}
+		return client.WithChecksums(t.Context(), rust, r)
+	}
+
+	r, err := withChecksums("1.101.0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for platform, name := range map[recipe.Platform]string{
+		recipe.MacOSARM64: "rust-1.101.0-aarch64-apple-darwin.tar.xz",
+		recipe.LinuxX8664: "rust-1.101.0-x86_64-unknown-linux-gnu.tar.gz",
+	} {
+		want := upstream.File{Name: name, URL: server.URL + "/dist/2026-12-24/" + name, SHA256: helloSHA256}
+		if r.Files[platform] != want {
+			t.Errorf("got file %+v, want %+v", r.Files[platform], want)
+		}
+	}
+	asked := server.Requests()
+	if _, err := client.WithChecksums(t.Context(), rust, r); err != nil || server.Requests() != asked {
+		t.Errorf("asked again for checksums that were there (error %v)", err)
+	}
+
+	r, err = withChecksums("1.48.0")
+	if _, ok := r.Files[recipe.MacOSARM64]; err != nil || ok || len(r.Files) != 1 {
+		t.Errorf("got files %v and error %v, want only the one for Linux", r.Files, err)
+	}
+	if _, err := withChecksums("1.47.0"); err == nil || !strings.Contains(err.Error(), "rust-1.47.0-aarch64-apple-darwin.tar.xz") {
+		t.Errorf("got error %v, want one naming the file without a checksum", err)
+	}
+}
+
 func TestSiteFailureNamesTheSite(t *testing.T) {
 	server := sitetest.StartGo(t)
-	client := upstream.Client{NodeURL: server.URL + "/nosuch", GoURL: server.URL + "/nosuch", AdoptiumURL: server.URL + "/nosuch", DotnetURL: server.URL + "/nosuch", ZigURL: server.URL + "/nosuch"}
-	for site, r := range map[string]recipe.Recipe{"nodejs.org": node, "go.dev": golang, "adoptium.net": java, "dotnet.microsoft.com": dotnet, "ziglang.org": zig} {
+	client := upstream.Client{NodeURL: server.URL + "/nosuch", GoURL: server.URL + "/nosuch", AdoptiumURL: server.URL + "/nosuch", DotnetURL: server.URL + "/nosuch", ZigURL: server.URL + "/nosuch", RustURL: server.URL + "/nosuch"}
+	for site, r := range map[string]recipe.Recipe{"nodejs.org": node, "go.dev": golang, "adoptium.net": java, "dotnet.microsoft.com": dotnet, "ziglang.org": zig, "static.rust-lang.org": rust} {
 		if _, err := client.Releases(t.Context(), r); err == nil || !strings.Contains(err.Error(), site) {
 			t.Errorf("got error %v, want one naming %s", err, site)
 		}

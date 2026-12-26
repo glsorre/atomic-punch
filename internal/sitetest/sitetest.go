@@ -1,4 +1,4 @@
-// Package sitetest is a fake of the sites where Node, Go, Java, .NET and Zig publish,
+// Package sitetest is a fake of the sites where Node, Go, Java, .NET, Zig and Rust publish,
 // so tests do not depend on live Upstreams.
 package sitetest
 
@@ -30,7 +30,7 @@ type File struct {
 	Name    string
 	Content string
 	// NoChecksum leaves the file out of Node's list of checksums, or its checksum
-	// out of .NET's metadata.
+	// out of .NET's metadata or Rust's manifest.
 	NoChecksum bool
 	// SHA512 is what .NET's metadata says instead of the right checksum, if set.
 	SHA512 string
@@ -102,6 +102,21 @@ func StartZig(t *testing.T, releases ...Release) *Server {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /index.json", s.zigIndex)
 	mux.HandleFunc("GET /{version}/{file}", s.download)
+	return s.start(t, mux)
+}
+
+// rustDate is the date of every release on the fake of Rust's site.
+const rustDate = "2026-12-24"
+
+// StartRust serves releases, like static.rust-lang.org. As there, the list of
+// manifests also has moving names, and can have a release more than once.
+func StartRust(t *testing.T, releases ...Release) *Server {
+	t.Helper()
+	s := &Server{releases: releases}
+	mux := http.NewServeMux()
+	mux.HandleFunc("GET /manifests.txt", s.rustManifests)
+	mux.HandleFunc("GET /dist/{manifest}", s.rustManifest)
+	mux.HandleFunc("GET /dist/"+rustDate+"/{file}", s.download)
 	return s.start(t, mux)
 }
 
@@ -326,6 +341,51 @@ func (s *Server) zigIndex(w http.ResponseWriter, req *http.Request) {
 		}
 	}
 	json.NewEncoder(w).Encode(index)
+}
+
+func (s *Server) rustManifests(w http.ResponseWriter, _ *http.Request) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.requests++
+	list := func(date, name string) {
+		fmt.Fprintf(w, "static.rust-lang.org/dist/%s/channel-rust-%s.toml\n", date, name)
+	}
+	list("2016-04-12", "nightly")
+	list("2016-04-12", "beta")
+	for _, r := range s.releases {
+		list("2026-12-22", r.Version)
+		list(rustDate, "stable")
+		list(rustDate, r.Version)
+		list(rustDate, r.Version[:strings.LastIndex(r.Version, ".")])
+	}
+}
+
+func (s *Server) rustManifest(w http.ResponseWriter, req *http.Request) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.requests++
+	for _, r := range s.releases {
+		if "channel-rust-"+r.Version+".toml" != req.PathValue("manifest") {
+			continue
+		}
+		fmt.Fprintf(w, "manifest-version = \"2\"\ndate = %q\n[pkg.cargo]\nversion = \"0.1.0\"\n", rustDate)
+		fmt.Fprint(w, "[pkg.rust.target.not-built]\navailable = false\nurl = \"\"\nhash = \"\"\n")
+		for i, f := range r.Files {
+			sum := f.sha256()
+			if f.NoChecksum {
+				sum = ""
+			}
+			url := "http://" + req.Host + "/dist/" + rustDate + "/" + f.Name
+			fmt.Fprintf(w, "[pkg.rust.target.arch%d-os]\navailable = true\n", i)
+			if strings.HasSuffix(f.Name, ".tar.xz") {
+				fmt.Fprintf(w, "url = %q\nhash = \"abcd\"\nxz_url = %q\nxz_hash = %q\n", strings.TrimSuffix(url, "xz")+"gz", url, sum)
+			} else {
+				fmt.Fprintf(w, "url = %q\nhash = %q\n", url, sum)
+			}
+		}
+		return
+	}
+	http.NotFound(w, req)
 }
 
 func (s *Server) dotnetDownload(w http.ResponseWriter, req *http.Request) {

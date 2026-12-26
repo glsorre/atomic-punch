@@ -35,6 +35,7 @@ type Client struct {
 	AdoptiumURL string
 	DotnetURL   string
 	ZigURL      string
+	RustURL     string
 }
 
 // Release is one version of a Package, with the file for each platform the
@@ -51,7 +52,8 @@ type Release struct {
 
 // File is a downloadable file. The checksums are lowercase hex. SHA256 is empty
 // if the Upstream publishes none for it or WithChecksums has yet to add it.
-// SHA512 is only there for an Upstream that publishes that one instead.
+// SHA512 is only there for an Upstream that publishes that one instead. For
+// RustSite, WithChecksums adds the URL too.
 type File struct {
 	Name   string `json:"name"`
 	URL    string `json:"url"`
@@ -76,6 +78,8 @@ func (c Client) Releases(ctx context.Context, r recipe.Recipe) ([]Release, error
 		releases, err = c.dotnetReleases(ctx, r)
 	case recipe.ZigSite:
 		releases, err = c.zigReleases(ctx, r)
+	case recipe.RustSite:
+		releases, err = c.rustReleases(ctx, r)
 	default:
 		releases, err = c.githubReleases(ctx, r)
 	}
@@ -111,13 +115,22 @@ func (c Client) Release(ctx context.Context, r recipe.Recipe, version string) (r
 }
 
 // WithChecksums returns release with the checksums that the Upstream publishes
-// apart from its index. It asks for them only if one is missing.
+// apart from its index. It asks for them only if one is missing. For RustSite, it
+// also leaves out the files that turn out not to exist.
 func (c Client) WithChecksums(ctx context.Context, r recipe.Recipe, release Release) (Release, error) {
-	if r.Site != recipe.NodeSite || !slices.ContainsFunc(slices.Collect(maps.Values(release.Files)), func(f File) bool { return f.SHA256 == "" }) {
+	if r.Site != recipe.NodeSite && r.Site != recipe.RustSite || !slices.ContainsFunc(slices.Collect(maps.Values(release.Files)), func(f File) bool { return f.SHA256 == "" }) {
 		return release, nil
 	}
 	fail := func(err error) (Release, error) {
 		return Release{}, fmt.Errorf("asking %s for the checksums of %s %s: %w", host(r), r.Name, release.Version, err)
+	}
+	if r.Site == recipe.RustSite {
+		files, err := c.rustFiles(ctx, r, release.Version)
+		if err != nil {
+			return fail(err)
+		}
+		release.Files = files
+		return release, nil
 	}
 	checksums, err := c.nodeChecksums(ctx, release.Version)
 	if err != nil {

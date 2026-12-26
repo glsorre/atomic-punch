@@ -6,14 +6,18 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"maps"
 	"net/http"
 	"net/url"
 	"path"
+	"regexp"
 	"slices"
 	"strconv"
 	"strings"
 	"sync"
+
+	"github.com/BurntSushi/toml"
 
 	"github.com/glsorre/atomic-punch/internal/recipe"
 )
@@ -30,6 +34,8 @@ const (
 	DotnetURL = "https://builds.dotnet.microsoft.com/dotnet/release-metadata"
 	// ZigURL is the base URL of Zig's releases.
 	ZigURL = "https://ziglang.org/download"
+	// RustURL is the base URL of Rust's releases.
+	RustURL = "https://static.rust-lang.org"
 )
 
 // nodeFiles is what Node's index calls the archive for each platform.
@@ -73,22 +79,31 @@ func (c Client) nodeReleases(ctx context.Context, r recipe.Recipe) ([]Release, e
 
 // nodeChecksums returns the checksum of every file of a Node release, by name.
 func (c Client) nodeChecksums(ctx context.Context, version string) (map[string]string, error) {
-	resp, err := get(ctx, c.NodeURL+"/v"+version+"/SHASUMS256.txt", nil)
+	body, err := getText(ctx, c.NodeURL+"/v"+version+"/SHASUMS256.txt")
 	if err != nil {
 		return nil, err
 	}
-	defer resp.Body.Close()
-	if resp.StatusCode != http.StatusOK {
-		return nil, fmt.Errorf("unexpected response %s", resp.Status)
-	}
+	defer body.Close()
 	checksums := map[string]string{}
-	lines := bufio.NewScanner(resp.Body)
+	lines := bufio.NewScanner(body)
 	for lines.Scan() {
 		if fields := strings.Fields(lines.Text()); len(fields) == 2 {
 			checksums[fields[1]] = fields[0]
 		}
 	}
 	return checksums, lines.Err()
+}
+
+// getText returns the response from url, which the caller must close.
+func getText(ctx context.Context, url string) (io.ReadCloser, error) {
+	resp, err := get(ctx, url, nil)
+	if err != nil {
+		return nil, err
+	}
+	if resp.StatusCode != http.StatusOK {
+		return nil, errors.Join(fmt.Errorf("unexpected response %s", resp.Status), resp.Body.Close())
+	}
+	return resp.Body, nil
 }
 
 // goReleases returns Go's releases in the order of its index.
@@ -330,4 +345,80 @@ func (c Client) zigReleases(ctx context.Context, r recipe.Recipe) ([]Release, er
 		}
 	}
 	return releases, nil
+}
+
+// rustManifestPattern finds the version in the address of a stable release's
+// manifest. Others are for nightly and beta builds, or have names that move, such
+// as "channel-rust-1.101.toml" for the newest 1.101.x.
+var rustManifestPattern = regexp.MustCompile(`/channel-rust-(\d+\.\d+\.\d+)\.toml$`)
+
+// rustReleases returns Rust's releases in no particular order. Their files have
+// only names yet, one for every platform: what a release really has takes a request
+// for its manifest, of almost 1 MB.
+func (c Client) rustReleases(ctx context.Context, r recipe.Recipe) ([]Release, error) {
+	body, err := getText(ctx, c.RustURL+"/manifests.txt")
+	if err != nil {
+		return nil, err
+	}
+	defer body.Close()
+	var releases []Release
+	listed := map[string]bool{} // some are listed again under another date
+	lines := bufio.NewScanner(body)
+	for lines.Scan() {
+		match := rustManifestPattern.FindStringSubmatch(lines.Text())
+		if match == nil || !versionPattern.MatchString(match[1]) || listed[match[1]] {
+			continue
+		}
+		version := match[1]
+		listed[version] = true
+		files := map[recipe.Platform]File{}
+		for platform := range r.Files {
+			files[platform] = File{Name: fileName(r, platform, version)}
+		}
+		releases = append(releases, Release{Version: version, Files: files})
+	}
+	return releases, lines.Err()
+}
+
+// rustFiles returns the files that a Rust release has according to its manifest.
+func (c Client) rustFiles(ctx context.Context, r recipe.Recipe, version string) (map[recipe.Platform]File, error) {
+	body, err := getText(ctx, c.RustURL+"/dist/channel-rust-"+version+".toml")
+	if err != nil {
+		return nil, err
+	}
+	defer body.Close()
+	var manifest struct {
+		Packages struct {
+			Rust struct { // the combined archives
+				Targets map[string]struct {
+					URL      string `toml:"url"` // "" if there is no build
+					SHA256   string `toml:"hash"`
+					XZURL    string `toml:"xz_url"`
+					XZSHA256 string `toml:"xz_hash"`
+				} `toml:"target"`
+			} `toml:"rust"`
+		} `toml:"pkg"`
+	}
+	if _, err := toml.NewDecoder(body).Decode(&manifest); err != nil {
+		return nil, err
+	}
+	files := map[recipe.Platform]File{}
+	for platform := range r.Files {
+		name := fileName(r, platform, version)
+		for _, target := range manifest.Packages.Rust.Targets {
+			for _, file := range []File{
+				{Name: name, URL: target.URL, SHA256: target.SHA256},
+				{Name: name, URL: target.XZURL, SHA256: target.XZSHA256},
+			} {
+				if path.Base(file.URL) != name {
+					continue
+				}
+				if file.SHA256 == "" { // it must not pass for one that has none
+					return nil, fmt.Errorf("there is none for %s", name)
+				}
+				files[platform] = file
+			}
+		}
+	}
+	return files, nil
 }

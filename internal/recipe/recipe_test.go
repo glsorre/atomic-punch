@@ -94,6 +94,8 @@ func TestParseRejectsInvalidRecipes(t *testing.T) {
 		"empty file name":              {github + "[files]\nlinux-arm64 = \"\"\n", "linux-arm64"},
 		"root for no file":             {github + files + "[roots]\nmacos-arm64 = \"x\"\n", "roots.macos-arm64"},
 		"root outside the Package":     {github + files + "[roots]\nlinux-arm64 = \"../x\"\n", "../x"},
+		"merge outside the Package":    {"merge = [\"../x\"]\n" + github + files, "../x"},
+		"malformed merge pattern":      {"merge = [\"[a\"]\n" + github + files, "[a"},
 		"command with a slash":         {github + files + "[commands]\n\"../x\" = \"x\"\n", "../x"},
 		"command outside the Package":  {github + files + "[commands]\nx = \"../x\"\n", "commands.x"},
 		"command that is the Package":  {github + files + "[commands]\nx = \".\"\n", "commands.x"},
