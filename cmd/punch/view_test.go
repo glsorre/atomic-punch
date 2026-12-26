@@ -10,7 +10,11 @@ import (
 	"testing"
 	"time"
 
+	"github.com/glsorre/atomic-punch/internal/catalogue"
+	"github.com/glsorre/atomic-punch/internal/githubtest"
+	"github.com/glsorre/atomic-punch/internal/recipe"
 	"github.com/glsorre/atomic-punch/internal/ttytest"
+	"github.com/glsorre/atomic-punch/internal/upstream"
 )
 
 // runInTerminal is how a shell runs a program in the foreground. The shell
@@ -143,4 +147,36 @@ func TestViewKeepsSSHOffTheTerminal(t *testing.T) {
 	}
 	s.Press("q")
 	s.waitForExit(0)
+}
+
+func TestViewKeepsAPackagesOwnCommandOffTheTerminal(t *testing.T) {
+	m := newCleanMachine(t)
+	program := m.program("1.0.0")
+	name := "noisy-" + string(recipe.CurrentPlatform())
+	m.github.SetReleases(githubtest.Release{Repo: "acme/noisy", Tag: "v1.0.0", Files: []githubtest.File{{
+		Name:    name,
+		Content: "#!/bin/sh\n(: >/dev/tty) 2>/dev/null && touch \"$HOME/had-terminal\"\necho completions\n",
+	}}})
+	recipes := t.TempDir()
+	text := fmt.Sprintf("[github]\nrepo = \"acme/noisy\"\ntag = \"v{version}\"\n[files]\n%s = %q\n[generate-completions]\nnoisy = [\"{shell}\"]\n",
+		recipe.CurrentPlatform(), name)
+	if err := os.WriteFile(filepath.Join(recipes, "noisy.toml"), []byte(text), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := catalogue.Publish(t.Context(), upstream.Client{GitHubURL: m.github.URL}, recipes, m.published); err != nil {
+		t.Fatal(err)
+	}
+	s := m.openView(program)
+	s.Press("/noisy")
+	s.WaitForText("> noisy")
+	s.Press("\ri")
+	s.WaitForText("Installed noisy 1.0.0")
+	if _, err := os.Stat(filepath.Join(m.home, "had-terminal")); !os.IsNotExist(err) {
+		t.Errorf("the Package's command could use the terminal (err %v)", err)
+	}
+	s.Press("q")
+	s.waitForExit(0)
+	if _, err := os.Stat(filepath.Join(m.home, ".punch", "share", "zsh", "site-functions", "_noisy")); err != nil {
+		t.Errorf("the completions are missing: %v", err)
+	}
 }

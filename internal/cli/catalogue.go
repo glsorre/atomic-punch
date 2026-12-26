@@ -65,6 +65,9 @@ func (r candidate) source(version string) string {
 // Catalogues if that is due. A command calls it once, so that it asks for each at
 // most once however many Packages it handles.
 func (a App) openRecipes(ctx context.Context) (recipes, error) {
+	if a.loadRecipes != nil {
+		return a.loadRecipes(ctx)
+	}
 	available := recipes{dir: a.Catalogue, platform: a.Platform}
 	if available.dir != "" {
 		return available, nil

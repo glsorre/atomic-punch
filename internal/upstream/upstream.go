@@ -158,16 +158,22 @@ func (c Client) githubRelease(ctx context.Context, r recipe.Recipe, version stri
 	return release, ok, nil
 }
 
+// Content is what a download sends.
+type Content struct {
+	io.ReadCloser
+	Size int64 // in bytes, or -1 if unknown
+}
+
 // Download starts downloading file, whose checksum the caller must verify.
-func Download(ctx context.Context, file File) (io.ReadCloser, error) {
+func Download(ctx context.Context, file File) (Content, error) {
 	resp, err := get(ctx, file.URL, nil)
 	if err != nil {
-		return nil, err
+		return Content{}, err
 	}
 	if resp.StatusCode != http.StatusOK {
-		return nil, errors.Join(fmt.Errorf("downloading %s: %s", file.URL, resp.Status), resp.Body.Close())
+		return Content{}, errors.Join(fmt.Errorf("downloading %s: %s", file.URL, resp.Status), resp.Body.Close())
 	}
-	return resp.Body, nil
+	return Content{resp.Body, resp.ContentLength}, nil
 }
 
 type githubRelease struct {

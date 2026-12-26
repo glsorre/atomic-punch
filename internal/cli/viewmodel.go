@@ -10,23 +10,35 @@ import (
 )
 
 // viewModel is the state of the full-screen view. It does nothing that may take
-// long.
+// long, but leaves that to its worker.
 type viewModel struct {
+	worker        *viewWorker
 	width, height int
 	installed     []installedPackage
-	checked       map[string]packageChecked // by Package name
-	catalogues    *cataloguesLoaded         // nil until they are loaded
-	isTyping      bool                      // whether keys go to the search text
+	checked       map[string]packageChecked   // by Package name
+	checking      map[string]installedPackage // those being checked, by name
+	catalogues    *cataloguesLoaded           // nil until they are loaded
+	isSearching   bool                        // whether the list has what the search found, rather than what is installed
+	isTyping      bool                        // whether keys go to the search text
 	searchText    string
 	found         []string // names of the Packages that match searchText
 	searchErr     error
-	selected      int    // index of a row
-	top           int    // index of the first row on the screen
-	crash         string // why the view had to quit, or ""
+	selected      int     // index of a row
+	top           int     // index of the first row on the screen
+	change        *change // the current or last one; nil if none, or dismissed
+	isReading     bool    // whether the change's report takes the place of the list
+	readFrom      int     // index of the first line of the report on the screen
+	toRemove      string  // name of the Package that the user is to confirm to remove, or ""
+	crash         string  // why the view had to quit, or ""
 }
 
-func newViewModel(installed []installedPackage) viewModel {
-	return viewModel{installed: installed, checked: map[string]packageChecked{}}
+func newViewModel(installed []installedPackage, worker *viewWorker) viewModel {
+	return viewModel{
+		worker:    worker,
+		installed: installed,
+		checked:   map[string]packageChecked{},
+		checking:  map[string]installedPackage{},
+	}
 }
 
 func (m viewModel) Init() tea.Cmd { return nil }
@@ -36,10 +48,25 @@ func (m viewModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	case tea.WindowSizeMsg:
 		m.width, m.height = msg.Width, msg.Height
 	case cataloguesLoaded:
+		selected := m.selectedName()
 		m.catalogues = &msg
 		m.search()
+		m.selectPackage(selected)
+		m.check()
 	case packageChecked:
-		m.checked[msg.name] = msg
+		if m.checking[msg.installed.Name] == msg.installed {
+			delete(m.checking, msg.installed.Name)
+		}
+		if slices.Contains(m.installed, msg.installed) { // else it has changed since
+			m.checked[msg.installed.Name] = msg
+		}
+	case changePrinted:
+		m.change.printed += string(msg)
+		m.change.download = downloadProgress{} // it is over, or has failed
+	case downloadProgress:
+		m.change.download = msg
+	case changeDone:
+		m.endChange(msg)
 	case crashed:
 		m.crash = string(msg)
 		return m, tea.Quit
@@ -58,9 +85,20 @@ func (m viewModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 
 // press handles a key and reports whether it is one to quit with.
 func (m *viewModel) press(key tea.KeyPressMsg) (quits bool) {
-	switch key.String() {
-	case "ctrl+c":
+	if key.String() == "ctrl+c" {
 		return true
+	}
+	if m.toRemove != "" {
+		if key.String() == "y" {
+			m.remove(m.toRemove)
+		}
+		m.toRemove = ""
+		return false
+	}
+	if m.isReading {
+		return m.pressReading(key)
+	}
+	switch key.String() {
 	case "up":
 		m.selected--
 		return false
@@ -74,7 +112,10 @@ func (m *viewModel) press(key tea.KeyPressMsg) (quits bool) {
 		m.selected += m.pageSize()
 		return false
 	case "esc":
-		m.isTyping = false
+		if !m.isChanging() {
+			m.change = nil
+		}
+		m.isSearching, m.isTyping = false, false
 		m.searchFor("")
 		return false
 	}
@@ -83,8 +124,12 @@ func (m *viewModel) press(key tea.KeyPressMsg) (quits bool) {
 		case "q":
 			return true
 		case "/":
-			m.isTyping = true
+			m.isSearching, m.isTyping = true, true
 			m.searchFor(m.searchText)
+		case "o":
+			m.isReading, m.readFrom = m.change != nil, 0
+		default:
+			m.pressChange(key)
 		}
 		return false
 	}
@@ -103,10 +148,6 @@ func (m *viewModel) press(key tea.KeyPressMsg) (quits bool) {
 	return false
 }
 
-// isSearching reports whether the list has what the search found, rather than
-// what is installed.
-func (m viewModel) isSearching() bool { return m.isTyping || m.searchText != "" }
-
 func (m *viewModel) searchFor(text string) {
 	m.searchText, m.selected = text, 0
 	m.search()
@@ -115,7 +156,7 @@ func (m *viewModel) searchFor(text string) {
 // search finds the Packages that match the search text, once it can.
 func (m *viewModel) search() {
 	m.found, m.searchErr = nil, nil
-	if !m.isSearching() || m.catalogues == nil {
+	if !m.isSearching || m.catalogues == nil {
 		return
 	}
 	if m.catalogues.err != nil { // the footer has it
@@ -127,8 +168,38 @@ func (m *viewModel) search() {
 	}
 }
 
-// scroll keeps the selected row within the list and on the screen.
+// check has the worker check the installed Packages whose state is unknown, or may
+// be another with the Catalogues that are now loaded. It does not ask an Upstream
+// again about those from elsewhere than the Shared Catalogue.
+func (m *viewModel) check() {
+	checked := map[string]packageChecked{}
+	for _, p := range m.installed {
+		c, ok := m.checked[p.Name]
+		if ok = ok && c.installed == p; ok {
+			checked[p.Name] = c
+		}
+		if m.catalogues == nil || m.catalogues.isRefreshing {
+			continue
+		}
+		if err := m.catalogues.err; err != nil {
+			checked[p.Name] = packageChecked{installed: p, err: err}
+			continue
+		}
+		isKnown := ok && c.err == nil && !c.recipe.isShared
+		if !isKnown && m.checking[p.Name] != p {
+			m.checking[p.Name] = p
+			m.worker.startCheck(m.catalogues.available, p)
+		}
+	}
+	m.checked = checked
+}
+
+// scroll keeps the selected row within the list and on the screen, and the report
+// on the last change on the screen.
 func (m *viewModel) scroll() {
+	if m.isReading {
+		m.readFrom = max(0, min(m.readFrom, len(m.reportLines())-m.pageSize()))
+	}
 	m.selected = max(0, min(m.selected, len(m.rows())-1))
 	m.top = max(m.selected-m.pageSize()+1, min(m.top, m.selected))
 }
@@ -145,19 +216,27 @@ func (m viewModel) View() tea.View {
 	if status := m.networkStatus(); status != "" {
 		lines[0] += "   " + noticed.Styled(status)
 	}
-	if m.isSearching() {
+	if m.isSearching {
 		lines[1] = searchLabel + m.searchText
 	}
-	rows := alignColumns(m.rows())
-	for i := m.top; i < min(m.top+m.pageSize(), len(rows)); i++ {
-		if i == m.selected {
-			lines = append(lines, strong.Styled("> "+rows[i]))
-		} else {
-			lines = append(lines, "  "+rows[i])
+	if m.isReading {
+		report := m.reportLines()
+		lines[1] = ""
+		lines = append(lines, report[m.readFrom:min(m.readFrom+m.pageSize(), len(report))]...)
+	} else {
+		rows := alignColumns(m.rows())
+		for i := m.top; i < min(m.top+m.pageSize(), len(rows)); i++ {
+			if i == m.selected {
+				lines = append(lines, strong.Styled("> "+rows[i]))
+			} else {
+				lines = append(lines, "  "+rows[i])
+			}
 		}
 	}
 	lines = append(lines, m.footer()...)
-	lines = lines[:min(len(lines), m.height)]
+	if last := len(lines) - 1; m.height > 0 && last >= m.height {
+		lines = append(lines[:m.height-1], lines[last]) // it may be a question
+	}
 	for i := range lines {
 		lines[i] = ansi.Truncate(lines[i], m.width, "…")
 	}
@@ -220,10 +299,10 @@ func (m viewModel) networkStatus() string {
 // rows has the columns of each row of the list. The first is a Package's name.
 func (m viewModel) rows() [][]string {
 	var rows [][]string
-	if m.isSearching() {
+	if m.isSearching {
 		for _, name := range m.found {
 			row := []string{name, m.catalogues.available.describe(name), ""}
-			if i := slices.IndexFunc(m.installed, func(p installedPackage) bool { return p.Name == name }); i >= 0 {
+			if i := m.indexOfInstalled(name); i >= 0 {
 				row[2] = "installed " + m.installed[i].Version
 			}
 			rows = append(rows, row)
@@ -266,12 +345,20 @@ func alignColumns(rows [][]string) []string {
 	return lines
 }
 
-// footer explains the selected row and the keys, and has any warnings.
+// footer tells of the last change, explains the selected row and the keys, and
+// has any warnings.
 func (m viewModel) footer() []string {
-	var notes []string
+	if m.isReading {
+		return []string{"", weak.Styled(m.help())}
+	}
+	// The list must keep most of a small screen.
+	room := m.height / 3
+	notes := m.changeNotes(room)
 	if m.catalogues != nil {
 		for _, warning := range m.catalogues.warnings {
-			notes = append(notes, m.wrap("Warning: "+warning)...)
+			if m.change == nil || !strings.Contains(m.change.printed, warning) {
+				notes = append(notes, m.wrap("Warning: "+warning)...)
+			}
 		}
 		if err := m.catalogues.err; err != nil {
 			notes = append(notes, m.wrap(err.Error())...)
@@ -285,19 +372,24 @@ func (m viewModel) footer() []string {
 	if m.searchErr != nil {
 		notes = append(notes, m.wrap(m.searchErr.Error())...)
 	}
-	// The list must keep most of a small screen.
-	notes = notes[:min(len(notes), m.height/3)]
-	return append(append([]string{""}, notes...), weak.Styled(m.help()))
+	notes = notes[:min(len(notes), room)]
+	help := weak.Styled(m.help())
+	if m.toRemove != "" {
+		help = noticed.Styled(fmt.Sprintf("Remove %s?   y remove   any other key keep", m.toRemove))
+	}
+	return append(append([]string{""}, notes...), help)
 }
 
 func (m viewModel) help() string {
 	switch {
+	case m.isReading:
+		return "↑↓ scroll   esc close   q quit"
 	case m.isTyping:
 		return "type to search   ↑↓ move   enter done   esc installed Packages"
-	case m.isSearching():
-		return "/ search   ↑↓ move   esc installed Packages   q quit"
+	case m.isSearching:
+		return "/ search   ↑↓ move" + m.changeHelp() + "   esc back   q quit"
 	}
-	return "/ search   ↑↓ move   q quit"
+	return "/ search   ↑↓ move" + m.changeHelp() + "   q quit"
 }
 
 // wrap breaks a message, which may be from another program, into lines.

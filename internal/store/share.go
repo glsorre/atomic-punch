@@ -11,6 +11,7 @@ import (
 	"path/filepath"
 	"slices"
 	"strings"
+	"syscall"
 	"time"
 
 	"github.com/glsorre/atomic-punch/internal/recipe"
@@ -110,6 +111,9 @@ func (s Store) generateCompletions(ctx context.Context, tree, command string, ar
 	run := exec.CommandContext(ctx, program, expanded...)
 	run.Dir = s.stagingDir()    // not wherever the user happens to be
 	run.WaitDelay = time.Second // for children that outlive it
+	if s.WithoutTerminal {      // it finds the terminal unless it is in another session
+		run.SysProcAttr = &syscall.SysProcAttr{Setsid: true}
+	}
 	output, err := run.Output()
 	if ctx.Err() != nil {
 		return fmt.Errorf("generating them took longer than %v", generateTimeout)

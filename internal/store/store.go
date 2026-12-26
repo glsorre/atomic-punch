@@ -55,6 +55,9 @@ type Store struct {
 	// Warn tells the user about a problem that does not stop an Install,
 	// Upgrade or Remove, which need it set.
 	Warn func(message string)
+	// WithoutTerminal keeps the Packages' commands that an install runs off the
+	// user's terminal.
+	WithoutTerminal bool
 }
 
 // PackageVersion is one version of a Package.

@@ -6,13 +6,11 @@ import (
 	"fmt"
 	"net/url"
 	"runtime/debug"
-	"sync"
 	"time"
 
 	tea "charm.land/bubbletea/v2"
 	"github.com/charmbracelet/x/term"
 
-	"github.com/glsorre/atomic-punch/internal/catalogue"
 	"github.com/glsorre/atomic-punch/internal/store"
 	"github.com/glsorre/atomic-punch/internal/wanted"
 )
@@ -34,22 +32,25 @@ func (a App) browse(ctx context.Context) error {
 	}
 	viewCtx, cancel := context.WithCancel(ctx)
 	defer cancel()
-	program := tea.NewProgram(newViewModel(installed), tea.WithContext(viewCtx),
+	a.isView = true
+	a.onWarning = func(string) {} // each use that has a place for warnings sets it
+	w := &viewWorker{app: a, ctx: viewCtx}
+	program := tea.NewProgram(newViewModel(installed, w), tea.WithContext(viewCtx),
 		tea.WithInput(a.Stdin), tea.WithOutput(a.Stdout), tea.WithoutSignalHandler())
-	// The view stays responsive since it leaves all that may take long to this.
-	var background sync.WaitGroup
-	background.Go(func() {
-		defer reportCrash(program.Send)
-		a.loadView(viewCtx, installed, program.Send)
-	})
+	w.send = program.Send
+	w.start(w.loadCatalogues)
 	last, err := program.Run()
 	cancel()
-	background.Wait() // it cleans up its temporary files
+	w.running.Wait() // it cleans up its temporary files
 	if ctx.Err() != nil {
 		return errors.New("interrupted")
 	}
-	if m, ok := last.(viewModel); ok && m.crash != "" {
+	m, ok := last.(viewModel)
+	if ok && m.crash != "" {
 		return errors.New(m.crash)
+	}
+	if ok && err == nil && m.isChanging() && w.changeErr != nil {
+		return fmt.Errorf("%s was cut short: %w", m.change.doing, w.changeErr)
 	}
 	return err
 }
@@ -85,62 +86,23 @@ func (a App) installedPackages() ([]installedPackage, error) {
 	return installed, nil
 }
 
-// These tell the view what loadView has found.
-type (
-	// cataloguesLoaded has the Catalogues.
-	cataloguesLoaded struct {
-		isRefreshing bool // whether these are the local copies, and newer ones follow
-		available    recipes
-		warnings     []string
-		err          error // set if there are none to use
-	}
-	// packageChecked says what upgrade would do with an installed Package.
-	packageChecked struct {
-		name string
-		decision
-		err error
-	}
-)
-
-// loadView gets the Catalogues ready and checks which of the installed Packages
-// are outdated.
-func (a App) loadView(ctx context.Context, installed []installedPackage, send func(tea.Msg)) {
-	kept := cataloguesLoaded{isRefreshing: true}
-	a.isView = true
-	a.onWarning = func(string) {} // any that matters comes again
-	a.refresh = catalogue.RefreshNever
-	if kept.available, kept.err = a.openRecipes(ctx); kept.err == nil {
-		send(kept)
-	}
-	var loaded cataloguesLoaded
-	a.refresh = catalogue.RefreshIfDue
-	a.onWarning = func(message string) { loaded.warnings = append(loaded.warnings, message) }
-	loaded.available, loaded.err = a.openRecipes(ctx)
-	send(loaded)
-	var checks sync.WaitGroup
-	for _, p := range installed {
-		checks.Go(func() {
-			defer reportCrash(send)
-			checked := packageChecked{name: p.Name, err: loaded.err}
-			if loaded.err == nil {
-				checked = a.check(ctx, loaded.available, p.PackageVersion)
-			}
-			send(checked)
-		})
-	}
-	checks.Wait()
-}
-
 // checkTimeout limits the time to ask an Upstream for its releases, so that a
 // network that swallows requests does not keep the user waiting forever.
 const checkTimeout = 30 * time.Second
 
+// packageChecked says what upgrade would do with an installed Package.
+type packageChecked struct {
+	installed installedPackage
+	decision
+	err error
+}
+
 // check finds out what upgrade would do with an installed Package.
-func (a App) check(ctx context.Context, available recipes, p store.PackageVersion) packageChecked {
+func (a App) check(ctx context.Context, available recipes, p installedPackage) packageChecked {
 	ctx, cancel := context.WithTimeout(ctx, checkTimeout)
 	defer cancel()
-	d, err := a.decide(ctx, available, p)
-	c := packageChecked{p.Name, d, err}
+	d, err := a.decide(ctx, available, p.PackageVersion)
+	c := packageChecked{p, d, err}
 	if c.isOutdated() && !a.hasBuild(d.release) { // upgrade would fail
 		c.stays = fmt.Sprintf("%s stays at %s: %s has no build for %s", p.Name, p.Version, d.release.Version, a.Platform)
 	}

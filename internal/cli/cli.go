@@ -26,7 +26,7 @@ import (
 const CatalogueVariable = "PUNCH_CATALOGUE"
 
 const usage = `Usage:
-  punch                            Browse Packages in a full-screen view
+  punch                            Browse and change Packages in a full-screen view
   punch install <name>[@version]   Install a Package and add it to the Wanted List
   punch remove <name>              Remove a Package, also from the Wanted List
   punch upgrade [name]             Upgrade one or all Packages within their Tracks
@@ -97,6 +97,10 @@ type App struct {
 	// to itself. onWarning then gets the warnings instead of Stderr.
 	isView    bool
 	onWarning func(message string)
+	// These are optional: loadRecipes replaces what openRecipes does, and
+	// onDownload is told how a download gets on.
+	loadRecipes func(context.Context) (recipes, error)
+	onDownload  func(downloadProgress)
 }
 
 // Run executes one command line, without the program name, and returns the
@@ -150,7 +154,7 @@ func (a App) Run(ctx context.Context, args []string) int {
 
 // store is where Packages are installed.
 func (a App) store() store.Store {
-	return store.Store{Root: a.Home, Warn: a.warn}
+	return store.Store{Root: a.Home, Warn: a.warn, WithoutTerminal: a.isView}
 }
 
 func (a App) warn(message string) {
@@ -246,7 +250,11 @@ func storeRelease(r candidate, version string, file upstream.File) store.Release
 func (a App) downloader(ctx context.Context, file upstream.File) func() (io.ReadCloser, error) {
 	return func() (io.ReadCloser, error) {
 		fmt.Fprintf(a.Stderr, "Downloading %s\n", file.URL)
-		return upstream.Download(ctx, file)
+		content, err := upstream.Download(ctx, file)
+		if err != nil || a.onDownload == nil {
+			return content, err
+		}
+		return &watchedDownload{Content: content, report: a.onDownload}, nil
 	}
 }
 

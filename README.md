@@ -95,12 +95,16 @@ Rolled back ripgrep from 16.0.0 to 14.1.1
 ## Everyday tasks
 
 **Look around.** Run `punch` on its own for a full-screen view of what you have
-installed and what has a newer version. Press `/` to search the catalogue, and `q` to
-quit:
+installed and what has a newer version:
 
 ```sh
 punch
 ```
+
+Press `/` to search the catalogue, then `enter` and `i` to install what you picked. `u`
+upgrades the selected tool, `U` upgrades them all, and `x` removes one, after asking. If
+a change prints more than fits, `o` shows all of it. `q` quits, and it is safe to do so
+at any time: an upgrade that did not finish leaves you the version you had.
 
 **Find a tool**, by part of its name:
 
