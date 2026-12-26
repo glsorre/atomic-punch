@@ -4182,6 +4182,31 @@
         }
       ]
     },
+    "punch": {
+      "recipe": "[github]\nrepo = \"glsorre/atomic-punch\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"punch-macos-arm64\"\nlinux-x86_64 = \"punch-linux-x86_64\"\nlinux-arm64 = \"punch-linux-arm64\"\n",
+      "releases": [
+        {
+          "version": "0.1.0",
+          "files": {
+            "linux-arm64": {
+              "name": "punch-linux-arm64",
+              "url": "https://github.com/glsorre/atomic-punch/releases/download/v0.1.0/punch-linux-arm64",
+              "sha256": "f6bc11d3565d309d3c62da51786d2afb7cdecf7248dce67b560aa101797f66a6"
+            },
+            "linux-x86_64": {
+              "name": "punch-linux-x86_64",
+              "url": "https://github.com/glsorre/atomic-punch/releases/download/v0.1.0/punch-linux-x86_64",
+              "sha256": "42a8b7c45bd8aa9a4b504fab4fab013f2aa4e392ca3d0dddcece3683b2f4708d"
+            },
+            "macos-arm64": {
+              "name": "punch-macos-arm64",
+              "url": "https://github.com/glsorre/atomic-punch/releases/download/v0.1.0/punch-macos-arm64",
+              "sha256": "d62ee7262b72d9e48e7f0053ea89111eb3c6bfb1d716f9d8d1dd4f9eca88b98d"
+            }
+          }
+        }
+      ]
+    },
     "ripgrep": {
       "recipe": "man = [\"doc/rg.1\"]\n\n[github]\nrepo = \"BurntSushi/ripgrep\"\ntag = \"{version}\"\n\n[files]\nmacos-arm64 = \"ripgrep-{version}-aarch64-apple-darwin.tar.gz\"\nlinux-x86_64 = \"ripgrep-{version}-x86_64-unknown-linux-gnu.tar.gz\"\nlinux-arm64 = \"ripgrep-{version}-aarch64-unknown-linux-gnu.tar.gz\"\n\n[commands]\nrg = \"rg\"\n\n[completions.rg]\nbash = \"complete/rg.bash\"\nzsh = \"complete/_rg\"\nfish = \"complete/rg.fish\"\n",
       "releases": [

@@ -3009,6 +3009,21 @@
     "url": "https://nodejs.org/dist/v9.11.2/node-v9.11.2-linux-x64.tar.gz",
     "sha256": "bbb46f86c64abe96ee98faa733424fc76f20a38d12f59bdcd60057efa5f1ce89"
   },
+  "punch/0.1.0/punch-linux-arm64": {
+    "name": "punch-linux-arm64",
+    "url": "https://github.com/glsorre/atomic-punch/releases/download/v0.1.0/punch-linux-arm64",
+    "sha256": "f6bc11d3565d309d3c62da51786d2afb7cdecf7248dce67b560aa101797f66a6"
+  },
+  "punch/0.1.0/punch-linux-x86_64": {
+    "name": "punch-linux-x86_64",
+    "url": "https://github.com/glsorre/atomic-punch/releases/download/v0.1.0/punch-linux-x86_64",
+    "sha256": "42a8b7c45bd8aa9a4b504fab4fab013f2aa4e392ca3d0dddcece3683b2f4708d"
+  },
+  "punch/0.1.0/punch-macos-arm64": {
+    "name": "punch-macos-arm64",
+    "url": "https://github.com/glsorre/atomic-punch/releases/download/v0.1.0/punch-macos-arm64",
+    "sha256": "d62ee7262b72d9e48e7f0053ea89111eb3c6bfb1d716f9d8d1dd4f9eca88b98d"
+  },
   "ripgrep/0.0.17/ripgrep-0.0.17-x86_64-unknown-linux-gnu.tar.gz": {
     "name": "ripgrep-0.0.17-x86_64-unknown-linux-gnu.tar.gz",
     "url": "https://github.com/BurntSushi/ripgrep/releases/download/0.0.17/ripgrep-0.0.17-x86_64-unknown-linux-gnu.tar.gz",
