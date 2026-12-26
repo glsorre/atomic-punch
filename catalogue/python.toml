@@ -1,0 +1,14 @@
+# Astral's python-build-standalone, since Python publishes no portable build (see ADR
+# 0003). The date of the build, in its file names, is not part of the version. pip is
+# left out: what it installs would be in the Package, and lost on upgrade.
+site = "github.com/astral-sh/python-build-standalone"
+man = ["share/man/man1/*.1"]
+
+[files]
+macos-arm64 = "cpython-{version}+*-aarch64-apple-darwin-install_only_stripped.tar.gz"
+linux-x86_64 = "cpython-{version}+*-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz"
+linux-arm64 = "cpython-{version}+*-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz"
+
+[commands]
+python3 = "bin/python3"
+python = "bin/python"

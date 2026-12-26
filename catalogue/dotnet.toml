@@ -1,0 +1,10 @@
+# The .NET SDK. Its own dnx command is left out, since .NET 9 and older have none.
+site = "dotnet.microsoft.com"
+
+[files]
+macos-arm64 = "dotnet-sdk-osx-arm64.tar.gz"
+linux-x86_64 = "dotnet-sdk-linux-x64.tar.gz"
+linux-arm64 = "dotnet-sdk-linux-arm64.tar.gz"
+
+[commands]
+dotnet = "dotnet"

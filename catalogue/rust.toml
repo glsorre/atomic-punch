@@ -1,0 +1,24 @@
+# The stable toolchain. Its archive keeps each component in a directory of its own,
+# and has more than these five. Rust 1.48 and older have no build for macos-arm64.
+# rust-gdb and rust-lldb are left out, since they need a debugger.
+site = "static.rust-lang.org"
+merge = ["rustc", "cargo", "rust-std-*", "clippy-preview", "rustfmt-preview"]
+man = ["share/man/man1/*.1"]
+
+[files]
+macos-arm64 = "rust-{version}-aarch64-apple-darwin.tar.xz"
+linux-x86_64 = "rust-{version}-x86_64-unknown-linux-gnu.tar.xz"
+linux-arm64 = "rust-{version}-aarch64-unknown-linux-gnu.tar.xz"
+
+[commands]
+rustc = "bin/rustc"
+rustdoc = "bin/rustdoc"
+cargo = "bin/cargo"
+rustfmt = "bin/rustfmt"
+cargo-fmt = "bin/cargo-fmt"
+cargo-clippy = "bin/cargo-clippy"
+clippy-driver = "bin/clippy-driver"
+
+[completions.cargo]
+bash = "etc/bash_completion.d/cargo"
+zsh = "share/zsh/site-functions/_cargo"

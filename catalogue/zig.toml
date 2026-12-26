@@ -1,0 +1,10 @@
+# Zig 0.14.0 and older are left out, since their files are named otherwise.
+site = "ziglang.org"
+
+[files]
+macos-arm64 = "zig-aarch64-macos-{version}.tar.xz"
+linux-x86_64 = "zig-x86_64-linux-{version}.tar.xz"
+linux-arm64 = "zig-aarch64-linux-{version}.tar.xz"
+
+[commands]
+zig = "zig"

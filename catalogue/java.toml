@@ -1,0 +1,19 @@
+# Eclipse Temurin. The build number that ends its file names is not part of the
+# version, and only the first release of Java 17 has no "U" in them.
+site = "adoptium.net"
+
+[files]
+macos-arm64 = "OpenJDK*-jdk_aarch64_mac_hotspot_{version}_*.tar.gz"
+linux-x86_64 = "OpenJDK*-jdk_x64_linux_hotspot_{version}_*.tar.gz"
+linux-arm64 = "OpenJDK*-jdk_aarch64_linux_hotspot_{version}_*.tar.gz"
+
+[roots]
+macos-arm64 = "Contents/Home"
+
+[commands]
+java = "bin/java"
+javac = "bin/javac"
+jar = "bin/jar"
+javadoc = "bin/javadoc"
+jshell = "bin/jshell"
+keytool = "bin/keytool"
