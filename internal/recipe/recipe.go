@@ -97,9 +97,10 @@ const (
 	NodeSite     Site = "nodejs.org"
 	GoSite       Site = "go.dev"
 	AdoptiumSite Site = "adoptium.net" // Eclipse Temurin, a build of Java
+	DotnetSite   Site = "dotnet.microsoft.com"
 )
 
-var sites = []Site{NodeSite, GoSite, AdoptiumSite}
+var sites = []Site{NodeSite, GoSite, AdoptiumSite, DotnetSite}
 
 // ShellPlaceholder stands for the Shell in arguments that generate completions.
 const ShellPlaceholder = "{shell}"

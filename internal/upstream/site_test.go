@@ -9,7 +9,11 @@ import (
 	"github.com/glsorre/atomic-punch/internal/upstream"
 )
 
-const helloSHA256 = "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824"
+// Checksums of "hello", the content used in these tests.
+const (
+	helloSHA256 = "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824"
+	helloSHA512 = "9b71d224bd62f3785d96d46ad3ea3d73319bfbc2890caadae2dff72519673ca72323c3d99ba5c11d7c7acc6e14b8c5da0c4663475c2e5c3adef46f73bcdec043"
+)
 
 var (
 	node = recipe.Recipe{Name: "node", Site: recipe.NodeSite, Files: map[recipe.Platform]string{
@@ -22,6 +26,10 @@ var (
 	java = recipe.Recipe{Name: "java", Site: recipe.AdoptiumSite, Files: map[recipe.Platform]string{
 		recipe.MacOSARM64: "OpenJDK*-jdk_aarch64_mac_hotspot_{version}_*.tar.gz",
 		recipe.LinuxX8664: "OpenJDK*-jdk_x64_linux_hotspot_{version}_*.tar.gz",
+	}}
+	dotnet = recipe.Recipe{Name: "dotnet", Site: recipe.DotnetSite, Files: map[recipe.Platform]string{
+		recipe.MacOSARM64: "dotnet-sdk-osx-arm64.tar.gz",
+		recipe.LinuxX8664: "dotnet-sdk-linux-x64.tar.gz",
 	}}
 )
 
@@ -39,6 +47,14 @@ func goRelease(version string) sitetest.Release {
 
 func javaRelease(version string, lts bool, files ...string) sitetest.Release {
 	r := sitetest.Release{Version: version, LTS: lts}
+	for _, name := range files {
+		r.Files = append(r.Files, sitetest.File{Name: name, Content: "hello"})
+	}
+	return r
+}
+
+func dotnetRelease(version string, lts, endOfLife bool, files ...string) sitetest.Release {
+	r := sitetest.Release{Version: version, LTS: lts, EndOfLife: endOfLife}
 	for _, name := range files {
 		r.Files = append(r.Files, sitetest.File{Name: name, Content: "hello"})
 	}
@@ -173,10 +189,65 @@ func TestJavaReleasesHaveNoBuildNumber(t *testing.T) {
 	}
 }
 
+func TestDotnetReleasesAreTheSDKsOfEveryLine(t *testing.T) {
+	const mac, linux = "dotnet-sdk-osx-arm64.tar.gz", "dotnet-sdk-linux-x64.tar.gz"
+	server := sitetest.StartDotnet(t,
+		dotnetRelease("10.0.405", true, false, "dotnet-sdk-osx-arm64.pkg", mac, linux),
+		dotnetRelease("10.0.116", true, false, mac),
+		dotnetRelease("11.0.101", false, false, mac),
+		dotnetRelease("11.0.100-rc.3.26522.148", false, false, mac),
+		dotnetRelease("9.0.321", false, true, linux),
+		dotnetRelease("2.0.3", false, true), // has no files for any platform
+	)
+	client := upstream.Client{DotnetURL: server.URL}
+	got, err := client.Releases(t.Context(), dotnet)
+	if err != nil {
+		t.Fatal(err)
+	}
+	expectVersions(t, versions(got), "11.0.101", "10.0.405", "10.0.116", "9.0.321")
+	for i, want := range []struct{ lts, endOfLife bool }{{false, false}, {true, false}, {true, false}, {false, true}} {
+		if got[i].LTS != want.lts || got[i].EndOfLife != want.endOfLife {
+			t.Errorf("got LTS %t and EndOfLife %t for %s, want %+v", got[i].LTS, got[i].EndOfLife, got[i].Version, want)
+		}
+	}
+	want := upstream.File{Name: mac, URL: server.URL + "/Sdk/10.0.405/" + mac, SHA512: helloSHA512}
+	if file := got[1].Files[recipe.MacOSARM64]; file != want || len(got[1].Files) != 2 {
+		t.Errorf("got files %+v, want %+v and the one for Linux", got[1].Files, want)
+	}
+}
+
+func TestOneDotnetReleaseTakesARequestForItsLine(t *testing.T) {
+	server := sitetest.StartDotnet(t, dotnetRelease("10.0.405", true, false, "dotnet-sdk-linux-x64.tar.gz"),
+		dotnetRelease("10.0.100-rc.1", true, false, "dotnet-sdk-linux-x64.tar.gz"))
+	client := upstream.Client{DotnetURL: server.URL}
+	for version, want := range map[string]bool{"10.0.405": true, "10.0.100-rc.1": false, "10.0.999": false, "99.0.100": false, "10": false} {
+		asked := server.Requests()
+		r, ok, err := client.Release(t.Context(), dotnet, version)
+		if err != nil || ok != want {
+			t.Errorf("Release(%s) returned ok %t and error %v, want ok %t", version, ok, err, want)
+		}
+		if ok && (r.Version != version || !r.LTS) {
+			t.Errorf("got %+v, want the LTS release %s", r, version)
+		}
+		if n := server.Requests() - asked; n > 1 {
+			t.Errorf("asked %d times for %s, want at most once", n, version)
+		}
+	}
+}
+
+func TestDotnetFileWithoutAChecksumIsAnError(t *testing.T) {
+	r := dotnetRelease("10.0.405", true, false, "dotnet-sdk-linux-x64.tar.gz")
+	r.Files[0].NoChecksum = true
+	client := upstream.Client{DotnetURL: sitetest.StartDotnet(t, r).URL}
+	if _, err := client.Releases(t.Context(), dotnet); err == nil || !strings.Contains(err.Error(), "dotnet-sdk-linux-x64.tar.gz of 10.0.405") {
+		t.Errorf("got error %v, want one naming the file", err)
+	}
+}
+
 func TestSiteFailureNamesTheSite(t *testing.T) {
 	server := sitetest.StartGo(t)
-	client := upstream.Client{NodeURL: server.URL + "/nosuch", GoURL: server.URL + "/nosuch", AdoptiumURL: server.URL + "/nosuch"}
-	for site, r := range map[string]recipe.Recipe{"nodejs.org": node, "go.dev": golang, "adoptium.net": java} {
+	client := upstream.Client{NodeURL: server.URL + "/nosuch", GoURL: server.URL + "/nosuch", AdoptiumURL: server.URL + "/nosuch", DotnetURL: server.URL + "/nosuch"}
+	for site, r := range map[string]recipe.Recipe{"nodejs.org": node, "go.dev": golang, "adoptium.net": java, "dotnet.microsoft.com": dotnet} {
 		if _, err := client.Releases(t.Context(), r); err == nil || !strings.Contains(err.Error(), site) {
 			t.Errorf("got error %v, want one naming %s", err, site)
 		}

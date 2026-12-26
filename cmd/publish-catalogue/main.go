@@ -26,6 +26,7 @@ func main() {
 		NodeURL:     upstream.NodeURL,
 		GoURL:       upstream.GoURL,
 		AdoptiumURL: upstream.AdoptiumURL,
+		DotnetURL:   upstream.DotnetURL,
 	}
 	if err := catalogue.Publish(ctx, client, os.Args[1], os.Args[2]); err != nil {
 		fmt.Fprintf(os.Stderr, "publish-catalogue: %v\n", err)

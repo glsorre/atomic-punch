@@ -35,6 +35,16 @@ echo 'public class Hello { public static void main(String[] args) { System.out.p
 javac Hello.java
 test "$(java -cp . Hello)" = Hello
 `,
+	// The program is also started directly, with DOTNET_ROOT as the README has it.
+	// The first settings keep dotnet from leaving servers running.
+	"dotnet": `
+export MSBUILDDISABLENODEREUSE=1 UseSharedCompilation=false
+export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_GENERATE_ASPNET_CERTIFICATE=false
+dotnet new console --name Hello --output .
+test "$(dotnet run)" = "Hello, World!"
+export DOTNET_ROOT="$(dirname "$(command -v dotnet)")/../packages/dotnet/current"
+test "$(bin/Debug/net*/Hello)" = "Hello, World!"
+`,
 }
 
 // commandTimeout is generous because a system may scan a program when it first

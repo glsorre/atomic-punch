@@ -102,6 +102,36 @@ func TestCompilersMustCompile(t *testing.T) {
 	}
 }
 
+// dotnet is a program that has a dotnet create, build and run a program, which
+// needs DOTNET_ROOT to be where the dotnet is.
+const dotnet = `#!/bin/sh
+case "$*" in
+--version) ;;
+"new console "*) touch Hello.csproj ;;
+run)
+	[ -f Hello.csproj ] && mkdir -p bin/Debug/net10.0 && cat > bin/Debug/net10.0/Hello <<'END' && chmod +x bin/Debug/net10.0/Hello && echo "Hello, World!"
+#!/bin/sh
+[ -x "$DOTNET_ROOT/dotnet" ] && echo "Hello, World!"
+END
+	;;
+*) exit 1 ;;
+esac
+`
+
+func TestDotnetMustBuildAProgramThatRuns(t *testing.T) {
+	if output, err := check(t, "", map[string]string{"dotnet": dotnet}); err != nil {
+		t.Errorf("%v\n%s", err, output)
+	}
+	for name, program := range map[string]string{
+		"builds nothing":       onlyVersion,
+		"program does not run": strings.Replace(dotnet, "$DOTNET_ROOT/dotnet", "$DOTNET_ROOT/nosuch", 1),
+	} {
+		if _, err := check(t, "", map[string]string{"dotnet": program}); err == nil || !strings.Contains(err.Error(), "dotnet: trying it out: ") {
+			t.Errorf("%s: got error %v, want one about dotnet", name, err)
+		}
+	}
+}
+
 func TestFailedInstallIsReported(t *testing.T) {
 	_, err := check(t, "", map[string]string{"demo": unpublished, "working": onlyVersion})
 	if err == nil || !strings.Contains(err.Error(), "demo: cannot be installed") {

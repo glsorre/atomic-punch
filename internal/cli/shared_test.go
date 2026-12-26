@@ -53,7 +53,8 @@ func newSharedMachine(t *testing.T, releases ...githubtest.Release) *sharedMachi
 // runJob publishes the Shared Catalogue as it now is.
 func (m *sharedMachine) runJob() {
 	m.t.Helper()
-	client := upstream.Client{GitHubURL: m.github.URL, NodeURL: m.app.NodeURL, GoURL: m.app.GoURL, AdoptiumURL: m.app.AdoptiumURL}
+	client := upstream.Client{GitHubURL: m.github.URL, NodeURL: m.app.NodeURL, GoURL: m.app.GoURL,
+		AdoptiumURL: m.app.AdoptiumURL, DotnetURL: m.app.DotnetURL}
 	if err := catalogue.Publish(m.t.Context(), client, m.recipes, m.published); err != nil {
 		m.t.Fatal(err)
 	}

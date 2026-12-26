@@ -15,7 +15,8 @@ import (
 // later is noticed.
 type recordedChecksum struct {
 	SHA256 string `json:"sha256"`
-	// Published is false if the checksum is only that of the file first seen.
+	// Published is false if the checksum is only that of the file first seen, which
+	// no published checksum has verified.
 	Published bool `json:"published"`
 }
 

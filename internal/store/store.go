@@ -73,6 +73,9 @@ type Release struct {
 	PackageVersion
 	FileName string // tells an archive from a bare executable
 	SHA256   string // "" if none is published
+	// IsVerified is whether download fails for content that does not match another
+	// published checksum, so that a missing SHA256 is no cause for a warning.
+	IsVerified bool
 	// Source is where the Upstream publishes the file, such as
 	// "github.com/acme/demo/v1.0.0". With FileName, it identifies the file.
 	Source string
@@ -115,10 +118,10 @@ func (s Store) currentLink(name string) string {
 
 // Install makes r the active version of its Package and records track in the
 // Wanted List. It calls download only if that version is not on disk intact, and
-// rejects content that does not match r.SHA256. If that is empty, it warns and
-// records the checksum it sees, which later downloads must match. The version
-// that was active becomes the only previous one kept. On failure the active
-// version and the Wanted List stay as they were.
+// rejects content that does not match r.SHA256. If that is empty, it records the
+// checksum it sees, which later downloads must match, and warns unless
+// r.IsVerified. The version that was active becomes the only previous one kept. On
+// failure the active version and the Wanted List stay as they were.
 func (s Store) Install(ctx context.Context, r Release, track wanted.Track, download func() (io.ReadCloser, error)) error {
 	return s.install(ctx, r, download, func() (*wanted.Change, error) {
 		return s.wantedList().Set(r.Name, track)
@@ -301,6 +304,8 @@ func (s Store) fetch(ctx context.Context, r Release, isRecorded bool, download f
 	}
 	isFirstSeen := r.SHA256 == ""
 	switch {
+	case isFirstSeen && r.IsVerified:
+		r.SHA256 = gotSHA256
 	case isFirstSeen:
 		s.Warn(fmt.Sprintf("%s %s cannot be verified, since its Upstream publishes no SHA-256 checksum. Later downloads must match the one seen now, %s", r.Name, r.Version, gotSHA256))
 		r.SHA256 = gotSHA256
@@ -330,7 +335,7 @@ func (s Store) fetch(ctx context.Context, r Release, isRecorded bool, download f
 		return "", err
 	}
 	if !isRecorded { // only now is it certain that the file is of any use
-		if err := s.recordChecksum(r, !isFirstSeen); err != nil {
+		if err := s.recordChecksum(r, !isFirstSeen || r.IsVerified); err != nil {
 			return "", err
 		}
 	}

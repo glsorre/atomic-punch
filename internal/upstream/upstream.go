@@ -6,9 +6,11 @@ package upstream
 import (
 	"cmp"
 	"context"
+	"crypto/sha512"
 	"encoding/json"
 	"errors"
 	"fmt"
+	"hash"
 	"io"
 	"maps"
 	"net/http"
@@ -31,6 +33,7 @@ type Client struct {
 	NodeURL     string
 	GoURL       string
 	AdoptiumURL string
+	DotnetURL   string
 }
 
 // Release is one version of a Package, with the file for each platform the
@@ -38,16 +41,21 @@ type Client struct {
 type Release struct {
 	Version string `json:"version"`
 	// LTS is whether the Upstream supports the version for longer than others.
-	LTS   bool                     `json:"lts,omitempty"`
-	Files map[recipe.Platform]File `json:"files"`
+	LTS bool `json:"lts,omitempty"`
+	// EndOfLife is whether the Upstream no longer supports the version's line. It
+	// is only known for DotnetSite.
+	EndOfLife bool                     `json:"-"`
+	Files     map[recipe.Platform]File `json:"files"`
 }
 
-// File is a downloadable file. SHA256 is lowercase hex, or empty if the
-// Upstream publishes no checksum for it or WithChecksums has yet to add it.
+// File is a downloadable file. The checksums are lowercase hex. SHA256 is empty
+// if the Upstream publishes none for it or WithChecksums has yet to add it.
+// SHA512 is only there for an Upstream that publishes that one instead.
 type File struct {
 	Name   string `json:"name"`
 	URL    string `json:"url"`
 	SHA256 string `json:"sha256"`
+	SHA512 string `json:"sha512,omitempty"`
 }
 
 // Releases returns every installable release, newest version first.
@@ -63,6 +71,8 @@ func (c Client) Releases(ctx context.Context, r recipe.Recipe) ([]Release, error
 		releases, err = c.goReleases(ctx, r)
 	case recipe.AdoptiumSite:
 		releases, err = c.adoptiumReleases(ctx, r)
+	case recipe.DotnetSite:
+		releases, err = c.dotnetReleases(ctx, r)
 	default:
 		releases, err = c.githubReleases(ctx, r)
 	}
@@ -76,13 +86,17 @@ func (c Client) Releases(ctx context.Context, r recipe.Recipe) ([]Release, error
 }
 
 // Release returns the given version, or ok false if Releases would not have it.
-// It takes a single request for a Package on GitHub.
+// It takes a single request for a Package on GitHub and for .NET.
 func (c Client) Release(ctx context.Context, r recipe.Recipe, version string) (release Release, ok bool, err error) {
 	if r.Site == "" {
 		return c.githubRelease(ctx, r, version)
 	}
-	// The sites can only list every version.
-	releases, err := c.Releases(ctx, r)
+	var releases []Release
+	if r.Site == recipe.DotnetSite {
+		releases, err = c.dotnetLineOf(ctx, r, version)
+	} else { // the site can only list every version
+		releases, err = c.Releases(ctx, r)
+	}
 	if err != nil {
 		return Release{}, false, err
 	}
@@ -167,7 +181,8 @@ type Content struct {
 	Size int64 // in bytes, or -1 if unknown
 }
 
-// Download starts downloading file, whose checksum the caller must verify.
+// Download starts downloading file, whose SHA256 the caller must verify. If it has
+// a SHA512, reading the Content to its end fails unless it matches that.
 func Download(ctx context.Context, file File) (Content, error) {
 	resp, err := get(ctx, file.URL, nil)
 	if err != nil {
@@ -176,7 +191,30 @@ func Download(ctx context.Context, file File) (Content, error) {
 	if resp.StatusCode != http.StatusOK {
 		return Content{}, errors.Join(fmt.Errorf("downloading %s: %s", file.URL, resp.Status), resp.Body.Close())
 	}
-	return Content{resp.Body, resp.ContentLength}, nil
+	body := resp.Body
+	if file.SHA512 != "" {
+		body = &verifiedBody{ReadCloser: body, hash: sha512.New(), want: file.SHA512}
+	}
+	return Content{body, resp.ContentLength}, nil
+}
+
+// verifiedBody fails at its end, instead of returning io.EOF, if the SHA-512 of
+// what was read is not the wanted one.
+type verifiedBody struct {
+	io.ReadCloser
+	hash hash.Hash
+	want string // lowercase hex
+}
+
+func (b *verifiedBody) Read(buffer []byte) (int, error) {
+	n, err := b.ReadCloser.Read(buffer)
+	b.hash.Write(buffer[:n])
+	if err == io.EOF {
+		if got := fmt.Sprintf("%x", b.hash.Sum(nil)); got != b.want {
+			err = fmt.Errorf("checksum mismatch: expected SHA-512 %s, downloaded file has %s", b.want, got)
+		}
+	}
+	return n, err
 }
 
 type githubRelease struct {

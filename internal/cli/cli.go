@@ -83,6 +83,7 @@ type App struct {
 	NodeURL     string // base URL of Node's releases
 	GoURL       string // base URL of Go's releases
 	AdoptiumURL string // base URL of Adoptium's API, for Java
+	DotnetURL   string // base URL of the metadata on .NET's releases
 	Platform    recipe.Platform
 	SearchPath  string    // the user's PATH
 	Stdin       io.Reader // used only by the full-screen view
@@ -239,6 +240,7 @@ func storeRelease(r candidate, version string, platform recipe.Platform, file up
 		PackageVersion:      store.PackageVersion{Name: r.Name, Version: version},
 		FileName:            file.Name,
 		SHA256:              file.SHA256,
+		IsVerified:          file.SHA512 != "",
 		Source:              r.source(version),
 		Origin:              r.origin(),
 		Root:                r.Roots[platform],
@@ -647,7 +649,7 @@ func (a App) newestAnywhere(ctx context.Context, r candidate, track wanted.Track
 }
 
 func (a App) client() upstream.Client {
-	return upstream.Client{GitHubURL: a.GitHubURL, GitHubToken: a.GitHubToken, NodeURL: a.NodeURL, GoURL: a.GoURL, AdoptiumURL: a.AdoptiumURL}
+	return upstream.Client{GitHubURL: a.GitHubURL, GitHubToken: a.GitHubToken, NodeURL: a.NodeURL, GoURL: a.GoURL, AdoptiumURL: a.AdoptiumURL, DotnetURL: a.DotnetURL}
 }
 
 // hasBuild reports whether a release has a file for this platform.

@@ -3,6 +3,7 @@ package upstream
 import (
 	"bufio"
 	"context"
+	"errors"
 	"fmt"
 	"maps"
 	"net/http"
@@ -11,6 +12,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"sync"
 
 	"github.com/glsorre/atomic-punch/internal/recipe"
 )
@@ -23,6 +25,8 @@ const (
 	// AdoptiumURL is the base URL of Adoptium's API, which lists the releases of
 	// Eclipse Temurin.
 	AdoptiumURL = "https://api.adoptium.net/v3"
+	// DotnetURL is the base URL of Microsoft's metadata on the releases of .NET.
+	DotnetURL = "https://builds.dotnet.microsoft.com/dotnet/release-metadata"
 )
 
 // nodeFiles is what Node's index calls the archive for each platform.
@@ -192,9 +196,95 @@ func (l adoptiumRelease) filesFor(r recipe.Recipe, version string) map[recipe.Pl
 		pattern := fileName(r, platform, version)
 		for _, binary := range l.Binaries {
 			if ok, _ := path.Match(pattern, binary.Package.Name); ok {
-				files[platform] = File(binary.Package)
+				files[platform] = File{Name: binary.Package.Name, URL: binary.Package.URL, SHA256: binary.Package.SHA256}
 			}
 		}
 	}
 	return files
+}
+
+// dotnetReleases returns the SDKs of every line of .NET, such as 10.0. It asks for
+// the lines at the same time, since there are many.
+func (c Client) dotnetReleases(ctx context.Context, r recipe.Recipe) ([]Release, error) {
+	var index struct {
+		Lines []struct {
+			Name string `json:"channel-version"`
+		} `json:"releases-index"`
+	}
+	if _, err := getJSON(ctx, c.DotnetURL+"/releases-index.json", nil, &index); err != nil {
+		return nil, err
+	}
+	lines := make([][]Release, len(index.Lines))
+	errs := make([]error, len(index.Lines))
+	var wait sync.WaitGroup
+	for i, line := range index.Lines {
+		wait.Go(func() { lines[i], errs[i] = c.dotnetLine(ctx, r, line.Name) })
+	}
+	wait.Wait()
+	return slices.Concat(lines...), errors.Join(errs...)
+}
+
+// dotnetLineOf returns the SDKs of the line that a version belongs to, or none if
+// there is no such line.
+func (c Client) dotnetLineOf(ctx context.Context, r recipe.Recipe, version string) ([]Release, error) {
+	numbers := strings.Split(version, ".")
+	if len(numbers) < 3 || !versionPattern.MatchString(version) {
+		return nil, nil
+	}
+	line := numbers[0] + "." + numbers[1]
+	releases, err := c.dotnetLine(ctx, r, line)
+	if errors.Is(err, errNotFound) {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, fmt.Errorf("asking %s for the releases of %s %s: %w", host(r), r.Name, line, err)
+	}
+	return releases, nil
+}
+
+// dotnetLine returns the SDKs of one line. A version is that of the SDK, not of the
+// runtime in it. Often, several SDKs come with one release of the runtime.
+func (c Client) dotnetLine(ctx context.Context, r recipe.Recipe, line string) ([]Release, error) {
+	var listed struct {
+		Type     string `json:"release-type"`
+		Phase    string `json:"support-phase"`
+		Releases []struct {
+			SDKs []struct {
+				Version string `json:"version"`
+				Files   []struct {
+					Name   string `json:"name"`
+					URL    string `json:"url"`
+					SHA512 string `json:"hash"`
+				} `json:"files"`
+			} `json:"sdks"` // null for some releases of 2018 and before
+		} `json:"releases"`
+	}
+	if _, err := getJSON(ctx, c.DotnetURL+"/"+url.PathEscape(line)+"/releases.json", nil, &listed); err != nil {
+		return nil, err
+	}
+	var releases []Release
+	for _, release := range listed.Releases {
+		for _, sdk := range release.SDKs {
+			if !versionPattern.MatchString(sdk.Version) {
+				continue
+			}
+			files := map[recipe.Platform]File{}
+			for platform := range r.Files {
+				name := fileName(r, platform, sdk.Version)
+				for _, file := range sdk.Files {
+					if file.Name != name {
+						continue
+					}
+					if file.SHA512 == "" { // it must not pass for one that has none
+						return nil, fmt.Errorf("there is no checksum for %s of %s", name, sdk.Version)
+					}
+					files[platform] = File{Name: name, URL: file.URL, SHA512: strings.ToLower(file.SHA512)}
+				}
+			}
+			if len(files) > 0 {
+				releases = append(releases, Release{Version: sdk.Version, LTS: listed.Type == "lts", EndOfLife: listed.Phase == "eol", Files: files})
+			}
+		}
+	}
+	return releases, nil
 }

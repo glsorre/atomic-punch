@@ -1,9 +1,10 @@
-// Package sitetest is a fake of the sites where Node, Go and Java publish, so tests
+// Package sitetest is a fake of the sites where Node, Go, Java and .NET publish, so tests
 // do not depend on live Upstreams.
 package sitetest
 
 import (
 	"crypto/sha256"
+	"crypto/sha512"
 	"encoding/json"
 	"fmt"
 	"net/http"
@@ -17,16 +18,21 @@ import (
 // Release is one release on a site.
 type Release struct {
 	Version string // without "v", "go" or "jdk-"
-	LTS     bool   // for Node and Java only
-	Files   []File
+	LTS     bool   // for Node, Java and .NET only
+	// EndOfLife is whether the release's line is no longer supported, for .NET only.
+	EndOfLife bool
+	Files     []File
 }
 
 // File is a file of a Release.
 type File struct {
 	Name    string
 	Content string
-	// NoChecksum leaves the file out of Node's list of checksums.
+	// NoChecksum leaves the file out of Node's list of checksums, or its checksum
+	// out of .NET's metadata.
 	NoChecksum bool
+	// SHA512 is what .NET's metadata says instead of the right checksum, if set.
+	SHA512 string
 }
 
 // Server is a running fake whose releases can change.
@@ -72,6 +78,18 @@ func StartAdoptium(t *testing.T, releases ...Release) *Server {
 	mux.HandleFunc("GET /info/available_releases", s.adoptiumLines)
 	mux.HandleFunc("GET /assets/version/{range}", s.adoptiumReleases)
 	mux.HandleFunc("GET /{file}", s.download)
+	return s.start(t, mux)
+}
+
+// StartDotnet serves releases, in the given order, like Microsoft's metadata for
+// .NET. As there, file names do not tell versions apart, but URLs do.
+func StartDotnet(t *testing.T, releases ...Release) *Server {
+	t.Helper()
+	s := &Server{releases: releases}
+	mux := http.NewServeMux()
+	mux.HandleFunc("GET /releases-index.json", s.dotnetIndex)
+	mux.HandleFunc("GET /{line}/releases.json", s.dotnetLine)
+	mux.HandleFunc("GET /Sdk/{version}/{file}", s.dotnetDownload)
 	return s.start(t, mux)
 }
 
@@ -216,6 +234,79 @@ func (s *Server) adoptiumReleases(w http.ResponseWriter, req *http.Request) {
 		listed = append(listed, map[string]any{"release_name": name, "binaries": binaries})
 	}
 	json.NewEncoder(w).Encode(listed)
+}
+
+// dotnetLineOf returns the line of a version, such as "10.0".
+func dotnetLineOf(version string) string {
+	numbers := strings.SplitN(version, ".", 3)
+	return numbers[0] + "." + numbers[1]
+}
+
+func (s *Server) dotnetIndex(w http.ResponseWriter, _ *http.Request) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.requests++
+	index := []map[string]any{}
+	listed := map[string]bool{}
+	for _, r := range s.releases {
+		if line := dotnetLineOf(r.Version); !listed[line] {
+			listed[line] = true
+			index = append(index, map[string]any{"channel-version": line})
+		}
+	}
+	json.NewEncoder(w).Encode(map[string]any{"releases-index": index})
+}
+
+func (s *Server) dotnetLine(w http.ResponseWriter, req *http.Request) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.requests++
+	line := map[string]any{"release-type": "sts", "support-phase": "active"}
+	// Some old releases of the runtime have no list of SDKs.
+	releases := []map[string]any{{"release-version": "0.0.1", "sdks": nil}}
+	for _, r := range s.releases {
+		if dotnetLineOf(r.Version) != req.PathValue("line") {
+			continue
+		}
+		if r.LTS {
+			line["release-type"] = "lts"
+		}
+		if r.EndOfLife {
+			line["support-phase"] = "eol"
+		}
+		files := []map[string]any{}
+		for _, f := range r.Files {
+			sum := f.SHA512
+			if sum == "" && !f.NoChecksum {
+				sum = fmt.Sprintf("%x", sha512.Sum512([]byte(f.Content)))
+			}
+			files = append(files, map[string]any{
+				"name": f.Name, "url": "http://" + req.Host + "/Sdk/" + r.Version + "/" + f.Name, "hash": sum,
+			})
+		}
+		releases = append(releases, map[string]any{"sdks": []map[string]any{{"version": r.Version, "files": files}}})
+	}
+	if len(releases) == 1 {
+		http.NotFound(w, req)
+		return
+	}
+	line["releases"] = releases
+	json.NewEncoder(w).Encode(line)
+}
+
+func (s *Server) dotnetDownload(w http.ResponseWriter, req *http.Request) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	for _, r := range s.releases {
+		for _, f := range r.Files {
+			if r.Version == req.PathValue("version") && f.Name == req.PathValue("file") {
+				s.downloads++
+				fmt.Fprint(w, f.Content)
+				return
+			}
+		}
+	}
+	http.NotFound(w, req)
 }
 
 func (s *Server) download(w http.ResponseWriter, req *http.Request) {

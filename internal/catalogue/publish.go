@@ -10,6 +10,7 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"time"
 
@@ -128,10 +129,10 @@ func resolve(ctx context.Context, client upstream.Client, path, name string, che
 	if err != nil {
 		return Package{}, err
 	}
+	releases = history(r, releases)
 	if len(releases) == 0 {
 		return Package{}, fmt.Errorf("%s has no releases that match the Recipe", r.Upstream())
 	}
-	releases = history(releases)
 	for i := range releases {
 		release, err := client.WithChecksums(ctx, r, releases[i])
 		if err != nil {
@@ -155,10 +156,14 @@ func resolve(ctx context.Context, client upstream.Client, path, name string, che
 type ledger map[string]upstream.File
 
 // verify returns the checksum of file, computing it if the Upstream publishes
-// none and it is not recorded under key. It fails if a different one is.
+// no SHA-256 and none is recorded under key. It fails if a different one is, or if
+// the file does not match the SHA-512 that the Upstream publishes instead.
 func (l ledger) verify(ctx context.Context, key string, file upstream.File) (string, error) {
 	recorded, known := l[key]
 	if file.SHA256 == "" && known && recorded.URL == file.URL {
+		if file.SHA512 != recorded.SHA512 {
+			return "", fmt.Errorf("the SHA-512 checksum of %s changed from %s to %s", key, recorded.SHA512, file.SHA512)
+		}
 		return recorded.SHA256, nil
 	}
 	if file.SHA256 == "" {
@@ -178,13 +183,20 @@ func (l ledger) verify(ctx context.Context, key string, file upstream.File) (str
 // major line older than those, only the newest release is.
 const newestKept = 20
 
-// history selects the releases to publish. They must be newest first.
-func history(releases []upstream.Release) []upstream.Release {
+// history selects the releases of r's Package to publish. They must be newest
+// first. For .NET, only the newest one of each supported major line is, since the
+// job must download every file, of about 225 MB, to compute its checksum.
+func history(r recipe.Recipe, releases []upstream.Release) []upstream.Release {
+	newest := newestKept
+	if r.Site == recipe.DotnetSite {
+		newest = 0
+		releases = slices.DeleteFunc(releases, func(release upstream.Release) bool { return release.EndOfLife })
+	}
 	var kept []upstream.Release
 	lastMajor := ""
 	for i, release := range releases {
 		major := upstream.Major(release.Version)
-		if i < newestKept || major != lastMajor {
+		if i < newest || major != lastMajor {
 			kept = append(kept, release)
 		}
 		lastMajor = major
