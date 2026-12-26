@@ -1,8 +1,11 @@
 package recipe_test
 
 import (
+	"os"
 	"path/filepath"
 	"reflect"
+	"regexp"
+	"slices"
 	"strings"
 	"testing"
 
@@ -133,5 +136,25 @@ func TestShippedRecipesCoverThisPlatform(t *testing.T) {
 		if platform := recipe.CurrentPlatform(); r.Files[platform] == "" {
 			t.Errorf("the %s Recipe has no file for %s", name, platform)
 		}
+	}
+}
+
+// The README lists the tools by hand, with a link and a description for each.
+func TestReadmeListsEveryRecipe(t *testing.T) {
+	readme, err := os.ReadFile("../../README.md")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var listed []string
+	for _, row := range regexp.MustCompile("(?m)^\\| \\[`(.+?)`\\]").FindAllStringSubmatch(string(readme), -1) {
+		listed = append(listed, row[1])
+	}
+	names, err := recipe.Names("../../catalogue")
+	if err != nil {
+		t.Fatal(err)
+	}
+	names = slices.DeleteFunc(names, func(name string) bool { return name == "punch" }) // the reader has it already
+	if !slices.Equal(listed, names) {
+		t.Errorf("the README's table has %v, want the Recipes in catalogue, in order: %v", listed, names)
 	}
 }
