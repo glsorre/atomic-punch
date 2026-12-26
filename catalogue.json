@@ -731,6 +731,431 @@
         }
       ]
     },
+    "bun": {
+      "recipe": "[github]\nrepo = \"oven-sh/bun\"\ntag = \"bun-v{version}\"\n\n[files]\nmacos-arm64 = \"bun-darwin-aarch64.zip\"\nlinux-x86_64 = \"bun-linux-x64.zip\"\nlinux-arm64 = \"bun-linux-aarch64.zip\"\n\n[commands]\nbun = \"bun\"\nbunx = \"bun\" # it tells by its name which of the two it is\n\n# \"bun completions\" takes the shell only from $SHELL, so have Bun run itself with\n# that set. Unless there is a bunx on the PATH, it also adds one next to itself or\n# in the user's home, so the PATH is where this bun was started, next to our bunx.\n[generate-completions]\nbun = [\"-e\", \"\"\"\nconst { exitCode } = Bun.spawnSync([process.execPath, \"completions\"], {\n  env: { ...process.env, SHELL: \"{shell}\", PATH: require(\"path\").dirname(process.argv0) },\n  stdio: [\"ignore\", \"inherit\", \"inherit\"],\n});\nprocess.exit(exitCode);\n\"\"\"]\n",
+      "releases": [
+        {
+          "version": "1.5.0",
+          "files": {
+            "linux-arm64": {
+              "name": "bun-linux-aarch64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-linux-aarch64.zip",
+              "sha256": "24f0230bcb70747cf48920197a22ba4e057d67636381a3a764b6a77f7062f159"
+            },
+            "linux-x86_64": {
+              "name": "bun-linux-x64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-linux-x64.zip",
+              "sha256": "a88270d43012c3dd0bf41f1977af753851c383b179c889ae1dba822c43533b8e"
+            },
+            "macos-arm64": {
+              "name": "bun-darwin-aarch64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-darwin-aarch64.zip",
+              "sha256": "f194c2c97c18cf3b1e55b5be86bcc6f31d8fb614e196da266986df44027e6e67"
+            }
+          }
+        },
+        {
+          "version": "1.4.5",
+          "files": {
+            "linux-arm64": {
+              "name": "bun-linux-aarch64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-aarch64.zip",
+              "sha256": "18656a3bf0ea5641f5796ae4213b75255579a70a0fded2f337933785568cdf84"
+            },
+            "linux-x86_64": {
+              "name": "bun-linux-x64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-x64.zip",
+              "sha256": "94559b3b528995a49452f9f2404cec74f2efd7d06e0a000a8cd214b02c3666eb"
+            },
+            "macos-arm64": {
+              "name": "bun-darwin-aarch64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-darwin-aarch64.zip",
+              "sha256": "b5d6bc2e13caf14e57c89661e89efd073ff16165b41bfe43882616410609cd10"
+            }
+          }
+        },
+        {
+          "version": "1.4.4",
+          "files": {
+            "linux-arm64": {
+              "name": "bun-linux-aarch64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.4/bun-linux-aarch64.zip",
+              "sha256": "baa6bb36f51d6e58561e02bbea825038a9df454f673d6d776e8bbf86f8c7850e"
+            },
+            "linux-x86_64": {
+              "name": "bun-linux-x64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.4/bun-linux-x64.zip",
+              "sha256": "bf8ccbfb2b0b80159e0f9a6d15c55317add8077534dbc6130a3edb52fccb395c"
+            },
+            "macos-arm64": {
+              "name": "bun-darwin-aarch64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.4/bun-darwin-aarch64.zip",
+              "sha256": "c240d7f0ccb90c263a849fcdb09b7ee62630d921348ed6aafda86b9d577bc510"
+            }
+          }
+        },
+        {
+          "version": "1.4.3",
+          "files": {
+            "linux-arm64": {
+              "name": "bun-linux-aarch64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.3/bun-linux-aarch64.zip",
+              "sha256": "efa9813da5ed72423bf847f916e8d2c47c0d776add972354026a75e10da9aa21"
+            },
+            "linux-x86_64": {
+              "name": "bun-linux-x64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.3/bun-linux-x64.zip",
+              "sha256": "3e730528d89775f03f87f05c06787c4df4099d0a37f3f252e7b829cb23816e18"
+            },
+            "macos-arm64": {
+              "name": "bun-darwin-aarch64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.3/bun-darwin-aarch64.zip",
+              "sha256": "80afd4c069b46a6fa8f3ec520bebc750a7843e4a8d5b9583d29ad436c00a3403"
+            }
+          }
+        },
+        {
+          "version": "1.4.2",
+          "files": {
+            "linux-arm64": {
+              "name": "bun-linux-aarch64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.2/bun-linux-aarch64.zip",
+              "sha256": "54328bbc2d9c8e0c9f892c544d66c57a83b84139e34909e5ee81758f1ac8fda7"
+            },
+            "linux-x86_64": {
+              "name": "bun-linux-x64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.2/bun-linux-x64.zip",
+              "sha256": "36368faef7527875d5ffa52e53cd48021741f2a83eb6208a8dd64068d422a913"
+            },
+            "macos-arm64": {
+              "name": "bun-darwin-aarch64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.2/bun-darwin-aarch64.zip",
+              "sha256": "90987a3a16d7db556d886ac3d551e7b6d3edf0a1cf43acaed622e8676be1d12f"
+            }
+          }
+        },
+        {
+          "version": "1.4.1",
+          "files": {
+            "linux-arm64": {
+              "name": "bun-linux-aarch64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.1/bun-linux-aarch64.zip",
+              "sha256": "580ce77533108dc6b10bec1721397e4f5aa44e909726da2451d483dfc5e581d6"
+            },
+            "linux-x86_64": {
+              "name": "bun-linux-x64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.1/bun-linux-x64.zip",
+              "sha256": "74c1c3bee7cd998500c8f969cd8972355ac6a07207e94a39eece1999b56ffabf"
+            },
+            "macos-arm64": {
+              "name": "bun-darwin-aarch64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.1/bun-darwin-aarch64.zip",
+              "sha256": "d8973ce835fa7867e5cc79afee6fc6f1ae0117aa4bd5fc2546fd00c512f71386"
+            }
+          }
+        },
+        {
+          "version": "1.4.0",
+          "files": {
+            "linux-arm64": {
+              "name": "bun-linux-aarch64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.0/bun-linux-aarch64.zip",
+              "sha256": "4b1a332ee861983eb93bcfe6f770fff94e3e31b2c388bdaea3c8ed35e58eed0e"
+            },
+            "linux-x86_64": {
+              "name": "bun-linux-x64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.0/bun-linux-x64.zip",
+              "sha256": "2d03fb5fb83ac8b567aca0a281b2ce1a1a19d488f56c2968d88c3f25e92fe452"
+            },
+            "macos-arm64": {
+              "name": "bun-darwin-aarch64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.0/bun-darwin-aarch64.zip",
+              "sha256": "c669e97f6164e1c96e0701748db98dfa77492908cbd8394c7557134a735de381"
+            }
+          }
+        },
+        {
+          "version": "1.3.14",
+          "files": {
+            "linux-arm64": {
+              "name": "bun-linux-aarch64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.3.14/bun-linux-aarch64.zip",
+              "sha256": "a27ffb63a8310375836e0d6f668ae17fa8d8d18b88c37c821c65331973a19a3b"
+            },
+            "linux-x86_64": {
+              "name": "bun-linux-x64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.3.14/bun-linux-x64.zip",
+              "sha256": "951ee2aee855f08595aeec6225226a298d3fea83a3dcd6465c09cbccdf7e848f"
+            },
+            "macos-arm64": {
+              "name": "bun-darwin-aarch64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.3.14/bun-darwin-aarch64.zip",
+              "sha256": "d8b96221828ad6f97ac7ac0ab7e95872341af763001e8803e8267652c2652620"
+            }
+          }
+        },
+        {
+          "version": "1.3.13",
+          "files": {
+            "linux-arm64": {
+              "name": "bun-linux-aarch64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.3.13/bun-linux-aarch64.zip",
+              "sha256": "70bae41b3908b0a120e1e58c5c8af30e74afae3b8d11b0d3fdd8e787ddfb4b22"
+            },
+            "linux-x86_64": {
+              "name": "bun-linux-x64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.3.13/bun-linux-x64.zip",
+              "sha256": "79c0771fa8b92c33aae41e15a0e0d307ea99d0e2f00317c71c6c53237a78e25a"
+            },
+            "macos-arm64": {
+              "name": "bun-darwin-aarch64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.3.13/bun-darwin-aarch64.zip",
+              "sha256": "5467e3f65dba526b9fea98f0cce04efafc0c63e169733ec27b876a3ad32da190"
+            }
+          }
+        },
+        {
+          "version": "1.3.12",
+          "files": {
+            "linux-arm64": {
+              "name": "bun-linux-aarch64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.3.12/bun-linux-aarch64.zip",
+              "sha256": "c40bc0ebca11bde7d75af497a654a874d0c7fd8d6a8d6031c173c10c9064297b"
+            },
+            "linux-x86_64": {
+              "name": "bun-linux-x64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.3.12/bun-linux-x64.zip",
+              "sha256": "11dc3ee11bc1695e149737c6ca3d5619302cf4346e6b8a6ec7988967ef01ddc5"
+            },
+            "macos-arm64": {
+              "name": "bun-darwin-aarch64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.3.12/bun-darwin-aarch64.zip",
+              "sha256": "6c4bb87dd013ed1a8d6a16e357a3d094959fd5530b4d7061f7f3680c3c7cea1c"
+            }
+          }
+        },
+        {
+          "version": "1.3.11",
+          "files": {
+            "linux-arm64": {
+              "name": "bun-linux-aarch64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.3.11/bun-linux-aarch64.zip",
+              "sha256": "d13944da12a53ecc74bf6a720bd1d04c4555c038dfe422365356a7be47691fdf"
+            },
+            "linux-x86_64": {
+              "name": "bun-linux-x64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.3.11/bun-linux-x64.zip",
+              "sha256": "8611ba935af886f05a6f38740a15160326c15e5d5d07adef966130b4493607ed"
+            },
+            "macos-arm64": {
+              "name": "bun-darwin-aarch64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.3.11/bun-darwin-aarch64.zip",
+              "sha256": "6f5a3467ed9caec4795bf78cd476507d9f870c7d57b86c945fcb338126772ffc"
+            }
+          }
+        },
+        {
+          "version": "1.3.10",
+          "files": {
+            "linux-arm64": {
+              "name": "bun-linux-aarch64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.3.10/bun-linux-aarch64.zip",
+              "sha256": "fa5ecb25cafa8e8f5c87a0f833719d46dd0af0a86c7837d806531212d55636d3"
+            },
+            "linux-x86_64": {
+              "name": "bun-linux-x64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.3.10/bun-linux-x64.zip",
+              "sha256": "f57bc0187e39623de716ba3a389fda5486b2d7be7131a980ba54dc7b733d2e08"
+            },
+            "macos-arm64": {
+              "name": "bun-darwin-aarch64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.3.10/bun-darwin-aarch64.zip",
+              "sha256": "82034e87c9d9b4398ea619aee2eed5d2a68c8157e9a6ae2d1052d84d533ccd8d"
+            }
+          }
+        },
+        {
+          "version": "1.3.9",
+          "files": {
+            "linux-arm64": {
+              "name": "bun-linux-aarch64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.3.9/bun-linux-aarch64.zip",
+              "sha256": "a2c2862bcc1fd1c0b3a8dcdc8c7efb5e2acd871eb20ed2f17617884ede81c844"
+            },
+            "linux-x86_64": {
+              "name": "bun-linux-x64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.3.9/bun-linux-x64.zip",
+              "sha256": "4680e80e44e32aa718560ceae85d22ecfbf2efb8f3641782e35e4b7efd65a1aa"
+            },
+            "macos-arm64": {
+              "name": "bun-darwin-aarch64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.3.9/bun-darwin-aarch64.zip",
+              "sha256": "cde6a4edf19cf64909158fa5a464a12026fd7f0d79a4a950c10cf0af04266d85"
+            }
+          }
+        },
+        {
+          "version": "1.3.8",
+          "files": {
+            "linux-arm64": {
+              "name": "bun-linux-aarch64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.3.8/bun-linux-aarch64.zip",
+              "sha256": "4e9deb6814a7ec7f68725ddd97d0d7b4065bcda9a850f69d497567e995a7fa33"
+            },
+            "linux-x86_64": {
+              "name": "bun-linux-x64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.3.8/bun-linux-x64.zip",
+              "sha256": "0322b17f0722da76a64298aad498225aedcbf6df1008a1dee45e16ecb226a3f1"
+            },
+            "macos-arm64": {
+              "name": "bun-darwin-aarch64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.3.8/bun-darwin-aarch64.zip",
+              "sha256": "672a0a9a7b744d085a1d2219ca907e3e26f5579fca9e783a9510a4f98a36212f"
+            }
+          }
+        },
+        {
+          "version": "1.3.7",
+          "files": {
+            "linux-arm64": {
+              "name": "bun-linux-aarch64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.3.7/bun-linux-aarch64.zip",
+              "sha256": "d5c7d651423c2bc5ae3f92d36837ffb2ddc6ee91849672500b7fe8e5a5159fbc"
+            },
+            "linux-x86_64": {
+              "name": "bun-linux-x64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.3.7/bun-linux-x64.zip",
+              "sha256": "2bd2e0e0bdf09483be67a704607848ebe72c28420824e4ce772ce3da62c23d65"
+            },
+            "macos-arm64": {
+              "name": "bun-darwin-aarch64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.3.7/bun-darwin-aarch64.zip",
+              "sha256": "16701e494998e4764d49af2fbe62d25ec59cf3c79ee696eba1def2cfe9049d64"
+            }
+          }
+        },
+        {
+          "version": "1.3.6",
+          "files": {
+            "linux-arm64": {
+              "name": "bun-linux-aarch64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.3.6/bun-linux-aarch64.zip",
+              "sha256": "5afd12b366ba2d8297245cc29c039416334dd872152c1db02e5c8aa8c66e96b1"
+            },
+            "linux-x86_64": {
+              "name": "bun-linux-x64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.3.6/bun-linux-x64.zip",
+              "sha256": "9ba98d2134550d6690875b23a4f5c48e74b7cb267e8cc1b8f52605921c6c11ef"
+            },
+            "macos-arm64": {
+              "name": "bun-darwin-aarch64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.3.6/bun-darwin-aarch64.zip",
+              "sha256": "2af1ec8437759ab05b3b0ea421fe9e22e6c705cb4cb0751c326982642dace8fa"
+            }
+          }
+        },
+        {
+          "version": "1.3.5",
+          "files": {
+            "linux-arm64": {
+              "name": "bun-linux-aarch64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.3.5/bun-linux-aarch64.zip",
+              "sha256": "ed01000f85bd97785228ad2845dc92a1860b8054856826d7317690ac8f8ee74b"
+            },
+            "linux-x86_64": {
+              "name": "bun-linux-x64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.3.5/bun-linux-x64.zip",
+              "sha256": "7051d86a924aefea3e0b96213b5fd8f79c0793f9cae6534233e627e5c3db4669"
+            },
+            "macos-arm64": {
+              "name": "bun-darwin-aarch64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.3.5/bun-darwin-aarch64.zip",
+              "sha256": "db17588a4aea8804856825d4bead3f05e1f37276ca606f37e369b4f72f35d3fb"
+            }
+          }
+        },
+        {
+          "version": "1.3.4",
+          "files": {
+            "linux-arm64": {
+              "name": "bun-linux-aarch64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.3.4/bun-linux-aarch64.zip",
+              "sha256": "c46e841fed85347521915b1b3904d6d175d8e2fd915e18e01c111318219115a4"
+            },
+            "linux-x86_64": {
+              "name": "bun-linux-x64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.3.4/bun-linux-x64.zip",
+              "sha256": "33c6996049e8d37e8b815959b14b05e5b6f496121352bf11bae7d047193c28bf"
+            },
+            "macos-arm64": {
+              "name": "bun-darwin-aarch64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.3.4/bun-darwin-aarch64.zip",
+              "sha256": "8803774e4c6c55c8a517464c508f02821e6db57f94ca1bb5cc2a39f4d2326a51"
+            }
+          }
+        },
+        {
+          "version": "1.3.3",
+          "files": {
+            "linux-arm64": {
+              "name": "bun-linux-aarch64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.3.3/bun-linux-aarch64.zip",
+              "sha256": "41b9f4f25256db897c2c135320e4f96c373e20ae6f06d8015187dac83591efc8"
+            },
+            "linux-x86_64": {
+              "name": "bun-linux-x64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.3.3/bun-linux-x64.zip",
+              "sha256": "f5c546736f955141459de231167b6fdf7b01418e8be3609f2cde9dfe46a93a3d"
+            },
+            "macos-arm64": {
+              "name": "bun-darwin-aarch64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.3.3/bun-darwin-aarch64.zip",
+              "sha256": "f50f5cc767c3882c46675fbe07e0b7b1df71a73ce544aadb537ad9261af00bb1"
+            }
+          }
+        },
+        {
+          "version": "1.3.2",
+          "files": {
+            "linux-arm64": {
+              "name": "bun-linux-aarch64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.3.2/bun-linux-aarch64.zip",
+              "sha256": "fe38c13b6b6b450af4e4f0fb8e04b22eca53f9cd71068d1d1eebf4f4a44f02fb"
+            },
+            "linux-x86_64": {
+              "name": "bun-linux-x64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.3.2/bun-linux-x64.zip",
+              "sha256": "0cb56a4484bd7764a3eef9b9e67ab457840981287b46794974d1e6612cbf6709"
+            },
+            "macos-arm64": {
+              "name": "bun-darwin-aarch64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.3.2/bun-darwin-aarch64.zip",
+              "sha256": "d85847982db574518130a45582bcf14d8e2be9610b66cb5046c20348578b0fe2"
+            }
+          }
+        },
+        {
+          "version": "0.8.1",
+          "files": {
+            "linux-arm64": {
+              "name": "bun-linux-aarch64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v0.8.1/bun-linux-aarch64.zip",
+              "sha256": "7dd9f7c846af2541307148b2afdbddff4c95ce4b892f04ef55e21a2dc6642a1b"
+            },
+            "linux-x86_64": {
+              "name": "bun-linux-x64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v0.8.1/bun-linux-x64.zip",
+              "sha256": "059d589aed967b10b801dddc4b4668f4ae96b582fcae5a88616a6b9353323ac8"
+            },
+            "macos-arm64": {
+              "name": "bun-darwin-aarch64.zip",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v0.8.1/bun-darwin-aarch64.zip",
+              "sha256": "474fb631ebc113df1636c8c6b1f06b309caf7348da74b43d94922fa1e9068819"
+            }
+          }
+        }
+      ]
+    },
     "delta": {
       "recipe": "[github]\nrepo = \"dandavison/delta\"\ntag = \"{version}\"\n\n[files]\nmacos-arm64 = \"delta-{version}-aarch64-apple-darwin.tar.gz\"\nlinux-x86_64 = \"delta-{version}-x86_64-unknown-linux-gnu.tar.gz\"\nlinux-arm64 = \"delta-{version}-aarch64-unknown-linux-gnu.tar.gz\"\n\n[commands]\ndelta = \"delta\"\n\n[generate-completions]\ndelta = [\"--generate-completion\", \"{shell}\"]\n",
       "releases": [
@@ -1111,6 +1536,441 @@
               "name": "delta-0.14.0-x86_64-unknown-linux-gnu.tar.gz",
               "url": "https://github.com/dandavison/delta/releases/download/0.14.0/delta-0.14.0-x86_64-unknown-linux-gnu.tar.gz",
               "sha256": "a24e3994b798aa46b5415481bf6a77ca65c51da70f3a199ce2db279c3e31caee"
+            }
+          }
+        }
+      ]
+    },
+    "deno": {
+      "recipe": "[github]\nrepo = \"denoland/deno\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"deno-aarch64-apple-darwin.zip\"\nlinux-x86_64 = \"deno-x86_64-unknown-linux-gnu.zip\"\nlinux-arm64 = \"deno-aarch64-unknown-linux-gnu.zip\"\n\n[commands]\ndeno = \"deno\"\n\n[generate-completions]\ndeno = [\"completions\", \"{shell}\"]\n",
+      "releases": [
+        {
+          "version": "2.9.10",
+          "files": {
+            "linux-arm64": {
+              "name": "deno-aarch64-unknown-linux-gnu.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.9.10/deno-aarch64-unknown-linux-gnu.zip",
+              "sha256": "1bd35139f9c0834e9b79d251584109cbe645954262f6378de313dae527d98e2c"
+            },
+            "linux-x86_64": {
+              "name": "deno-x86_64-unknown-linux-gnu.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.9.10/deno-x86_64-unknown-linux-gnu.zip",
+              "sha256": "8ce63c0f2940d01c56d01c24669876398f2308ace98791f0648e882e09cb2b63"
+            },
+            "macos-arm64": {
+              "name": "deno-aarch64-apple-darwin.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.9.10/deno-aarch64-apple-darwin.zip",
+              "sha256": "ca251cc3a3e5372d6e3e45fe897f618b85b810996d23397d5c07c2581e7d0b85"
+            }
+          }
+        },
+        {
+          "version": "2.9.9",
+          "files": {
+            "linux-arm64": {
+              "name": "deno-aarch64-unknown-linux-gnu.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.9.9/deno-aarch64-unknown-linux-gnu.zip",
+              "sha256": "038787cef2029b4c8260abfea17bbfd7b7af2d62e023d4d629d0006848c36df1"
+            },
+            "linux-x86_64": {
+              "name": "deno-x86_64-unknown-linux-gnu.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.9.9/deno-x86_64-unknown-linux-gnu.zip",
+              "sha256": "96d071a7efe3104f3aab665ea4cfd7be8268a9b0e1ecdb4648b0108da91dd909"
+            },
+            "macos-arm64": {
+              "name": "deno-aarch64-apple-darwin.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.9.9/deno-aarch64-apple-darwin.zip",
+              "sha256": "09a92f9c78ae8f6215631156dd5585f038aa81f9e20d185d6f8a7dcfe925e17f"
+            }
+          }
+        },
+        {
+          "version": "2.9.8",
+          "files": {
+            "linux-arm64": {
+              "name": "deno-aarch64-unknown-linux-gnu.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.9.8/deno-aarch64-unknown-linux-gnu.zip",
+              "sha256": "d49596c20b9788cf8f5d8ddf644103d4bde56ed239753f0bdb92ba9361d51905"
+            },
+            "linux-x86_64": {
+              "name": "deno-x86_64-unknown-linux-gnu.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.9.8/deno-x86_64-unknown-linux-gnu.zip",
+              "sha256": "e890975bc2549807bbcc0b584ffafda72cc7c93349dd99c80483dd784f6c4609"
+            },
+            "macos-arm64": {
+              "name": "deno-aarch64-apple-darwin.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.9.8/deno-aarch64-apple-darwin.zip",
+              "sha256": "9f0bf660393da2eaff044cdc7444cb08c73f235849b61d224d825a194ce7c98e"
+            }
+          }
+        },
+        {
+          "version": "2.9.7",
+          "files": {
+            "linux-arm64": {
+              "name": "deno-aarch64-unknown-linux-gnu.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.9.7/deno-aarch64-unknown-linux-gnu.zip",
+              "sha256": "c832298b1ad4422481334855f6003e0f54145762c5a134f20a489511d2f65bbf"
+            },
+            "linux-x86_64": {
+              "name": "deno-x86_64-unknown-linux-gnu.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.9.7/deno-x86_64-unknown-linux-gnu.zip",
+              "sha256": "c6527f24f4b16031d3ae4fa9f658d5f11534c8d84ce7dc8502420280919c3490"
+            },
+            "macos-arm64": {
+              "name": "deno-aarch64-apple-darwin.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.9.7/deno-aarch64-apple-darwin.zip",
+              "sha256": "5cd46d6268f6f78f5d88bdc7159d20bd44cdaa4b3303474839f87ec6fe7ae25c"
+            }
+          }
+        },
+        {
+          "version": "2.9.6",
+          "files": {
+            "linux-arm64": {
+              "name": "deno-aarch64-unknown-linux-gnu.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.9.6/deno-aarch64-unknown-linux-gnu.zip",
+              "sha256": "9a46afc6c392c7cd2ff71a31558935545b46408d0e87f7a86908c712721c046e"
+            },
+            "linux-x86_64": {
+              "name": "deno-x86_64-unknown-linux-gnu.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.9.6/deno-x86_64-unknown-linux-gnu.zip",
+              "sha256": "394f07f4da2bebe6ce6f1e7ce0fa16429b29b08c35e3fac3fe25972676dff4b2"
+            },
+            "macos-arm64": {
+              "name": "deno-aarch64-apple-darwin.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.9.6/deno-aarch64-apple-darwin.zip",
+              "sha256": "213a2f304f04d3c9cb5220669afad138f60a5aab1fe80962abdeb8f35807a472"
+            }
+          }
+        },
+        {
+          "version": "2.9.5",
+          "files": {
+            "linux-arm64": {
+              "name": "deno-aarch64-unknown-linux-gnu.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.9.5/deno-aarch64-unknown-linux-gnu.zip",
+              "sha256": "6b7cae3a8fc4385a59dea3146fcb8bad7fea4230e0ad36a8c692afacbc254be0"
+            },
+            "linux-x86_64": {
+              "name": "deno-x86_64-unknown-linux-gnu.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.9.5/deno-x86_64-unknown-linux-gnu.zip",
+              "sha256": "8b010a3b1a4a0188a67cdb8a7a27348b2a501af78aec7fc74f2ace167368d530"
+            },
+            "macos-arm64": {
+              "name": "deno-aarch64-apple-darwin.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.9.5/deno-aarch64-apple-darwin.zip",
+              "sha256": "b796aadd131f6930560c1ee040cf0d6f53933fbb987464e9ff46bd7ea4830615"
+            }
+          }
+        },
+        {
+          "version": "2.9.4",
+          "files": {
+            "linux-arm64": {
+              "name": "deno-aarch64-unknown-linux-gnu.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.9.4/deno-aarch64-unknown-linux-gnu.zip",
+              "sha256": "111da5c05c240cfdc4340f234a0e3539d39dbcb6755221f19dcd60bacc8be5aa"
+            },
+            "linux-x86_64": {
+              "name": "deno-x86_64-unknown-linux-gnu.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.9.4/deno-x86_64-unknown-linux-gnu.zip",
+              "sha256": "c24f955d9fbfe0ea5ae2b501c8e71ae76e31e4c9782390a54a284b3364fda725"
+            },
+            "macos-arm64": {
+              "name": "deno-aarch64-apple-darwin.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.9.4/deno-aarch64-apple-darwin.zip",
+              "sha256": "6d17647fdbf9c587a581dba205054c4ccf732dae0a196cc1e9b44c07589db412"
+            }
+          }
+        },
+        {
+          "version": "2.9.3",
+          "files": {
+            "linux-arm64": {
+              "name": "deno-aarch64-unknown-linux-gnu.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.9.3/deno-aarch64-unknown-linux-gnu.zip",
+              "sha256": "753937db98a4b56cbbbd26e8f00eb4b789191a229afec93f74bcfa4e79bc2c8b"
+            },
+            "linux-x86_64": {
+              "name": "deno-x86_64-unknown-linux-gnu.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.9.3/deno-x86_64-unknown-linux-gnu.zip",
+              "sha256": "8101865641cbede56f08ad19c0a67a87df84bce127fee0d3e3e1f7467717ffa6"
+            },
+            "macos-arm64": {
+              "name": "deno-aarch64-apple-darwin.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.9.3/deno-aarch64-apple-darwin.zip",
+              "sha256": "1b2972f7ceb6df28d9600eab18d423bebb9aa18db02f01d7eb37a5b501482203"
+            }
+          }
+        },
+        {
+          "version": "2.9.2",
+          "files": {
+            "linux-arm64": {
+              "name": "deno-aarch64-unknown-linux-gnu.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.9.2/deno-aarch64-unknown-linux-gnu.zip",
+              "sha256": "310b8f48e59964ff18890d35e64f64fb90e8b1cc5d9ebff8c818327d5afb16d2"
+            },
+            "linux-x86_64": {
+              "name": "deno-x86_64-unknown-linux-gnu.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.9.2/deno-x86_64-unknown-linux-gnu.zip",
+              "sha256": "934d1bd5cb09eaed7f2e4a4fc58208d04a3c5c0fcde9f319d93d735265c67a4a"
+            },
+            "macos-arm64": {
+              "name": "deno-aarch64-apple-darwin.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.9.2/deno-aarch64-apple-darwin.zip",
+              "sha256": "687ae485168ba73a4f1ee3a954eb4f077eca82f2fefd236a6a83a3889287876c"
+            }
+          }
+        },
+        {
+          "version": "2.9.1",
+          "files": {
+            "linux-arm64": {
+              "name": "deno-aarch64-unknown-linux-gnu.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.9.1/deno-aarch64-unknown-linux-gnu.zip",
+              "sha256": "0a60d079fa79635a59803074dbbfe86ccc35746dc2c4f8d73f2e50338b3283a9"
+            },
+            "linux-x86_64": {
+              "name": "deno-x86_64-unknown-linux-gnu.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.9.1/deno-x86_64-unknown-linux-gnu.zip",
+              "sha256": "710c54d63477d1100844ef4818f19507ce0dbf40510903b1d883f19e394446a2"
+            },
+            "macos-arm64": {
+              "name": "deno-aarch64-apple-darwin.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.9.1/deno-aarch64-apple-darwin.zip",
+              "sha256": "ee3473502118eab301eca93aa6b31d6b0b6c1602d0f59e4cb89d4a262b12f6e7"
+            }
+          }
+        },
+        {
+          "version": "2.9.0",
+          "files": {
+            "linux-arm64": {
+              "name": "deno-aarch64-unknown-linux-gnu.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.9.0/deno-aarch64-unknown-linux-gnu.zip",
+              "sha256": "a0f266eb189af2f27db0c6dcf9eb2f68ba2e8bbff1442c969ace398463f8b2bf"
+            },
+            "linux-x86_64": {
+              "name": "deno-x86_64-unknown-linux-gnu.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.9.0/deno-x86_64-unknown-linux-gnu.zip",
+              "sha256": "96c9c73fc05ea57603bc28d8071d41e861bd40bcf2a9f849dd5969ed1a2c8498"
+            },
+            "macos-arm64": {
+              "name": "deno-aarch64-apple-darwin.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.9.0/deno-aarch64-apple-darwin.zip",
+              "sha256": "2d11cf0505d4600a4492de8d07456a7a5e7eedebf68bdcbcb9092f520fcde0f1"
+            }
+          }
+        },
+        {
+          "version": "2.8.3",
+          "files": {
+            "linux-arm64": {
+              "name": "deno-aarch64-unknown-linux-gnu.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.8.3/deno-aarch64-unknown-linux-gnu.zip",
+              "sha256": "d4589cc1ffcbf1995c92a0127d932aaf832ac70cfdcc6d5b7bf38043cf303575"
+            },
+            "linux-x86_64": {
+              "name": "deno-x86_64-unknown-linux-gnu.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.8.3/deno-x86_64-unknown-linux-gnu.zip",
+              "sha256": "30455b845ffa6082209c3590269c910ad3b7efdf28c9879afd4006c47ae54197"
+            },
+            "macos-arm64": {
+              "name": "deno-aarch64-apple-darwin.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.8.3/deno-aarch64-apple-darwin.zip",
+              "sha256": "88b350be928fdba0e5d8142ff7c101a17133426371e3cf5ed0e0f74e62476f6c"
+            }
+          }
+        },
+        {
+          "version": "2.8.2",
+          "files": {
+            "linux-arm64": {
+              "name": "deno-aarch64-unknown-linux-gnu.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.8.2/deno-aarch64-unknown-linux-gnu.zip",
+              "sha256": "48647189aee6454ed9b9852fa700a77f92b39465c04c625901d165bc8e937afc"
+            },
+            "linux-x86_64": {
+              "name": "deno-x86_64-unknown-linux-gnu.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.8.2/deno-x86_64-unknown-linux-gnu.zip",
+              "sha256": "184da7a5267ab649bc08821b3bc3ce6805d8e6985fb82707cb8d5e9fd6535362"
+            },
+            "macos-arm64": {
+              "name": "deno-aarch64-apple-darwin.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.8.2/deno-aarch64-apple-darwin.zip",
+              "sha256": "02e5eb795c9f763772dfd081429cead9029e0a4a6aaff6d4e5f3ed6d2e94d361"
+            }
+          }
+        },
+        {
+          "version": "2.8.1",
+          "files": {
+            "linux-arm64": {
+              "name": "deno-aarch64-unknown-linux-gnu.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.8.1/deno-aarch64-unknown-linux-gnu.zip",
+              "sha256": "67e9df91870fd0af700df924173e3009ea7ff6956e2c3c3bb86065d6070d0fd6"
+            },
+            "linux-x86_64": {
+              "name": "deno-x86_64-unknown-linux-gnu.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.8.1/deno-x86_64-unknown-linux-gnu.zip",
+              "sha256": "2d7bb6195226ac832e0bf7109a115f0af65ee69ac797a4bbde5b27a06cc242d9"
+            },
+            "macos-arm64": {
+              "name": "deno-aarch64-apple-darwin.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.8.1/deno-aarch64-apple-darwin.zip",
+              "sha256": "8154e2de0ee8c1cae31fa88e078724aaef0295fab9fd2ad6f8520389cee908f6"
+            }
+          }
+        },
+        {
+          "version": "2.8.0",
+          "files": {
+            "linux-arm64": {
+              "name": "deno-aarch64-unknown-linux-gnu.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.8.0/deno-aarch64-unknown-linux-gnu.zip",
+              "sha256": "933a6a7d2985957271cd2085a5a5a1832398aa221a354daab5635196cf2cbbae"
+            },
+            "linux-x86_64": {
+              "name": "deno-x86_64-unknown-linux-gnu.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.8.0/deno-x86_64-unknown-linux-gnu.zip",
+              "sha256": "be2c8b53c8ca1d66be76feb9b1a524419da708b00d4ca074cf5c633c81c1627b"
+            },
+            "macos-arm64": {
+              "name": "deno-aarch64-apple-darwin.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.8.0/deno-aarch64-apple-darwin.zip",
+              "sha256": "dba813b8b69d6218cffb11252b9e4e6036ca2c9d79843cde367b4b369aaf9634"
+            }
+          }
+        },
+        {
+          "version": "2.7.14",
+          "files": {
+            "linux-arm64": {
+              "name": "deno-aarch64-unknown-linux-gnu.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.7.14/deno-aarch64-unknown-linux-gnu.zip",
+              "sha256": "b815c919452b5993a7c22df018a88c2f706eea6b5e0aa7802b2b0709edde01e8"
+            },
+            "linux-x86_64": {
+              "name": "deno-x86_64-unknown-linux-gnu.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.7.14/deno-x86_64-unknown-linux-gnu.zip",
+              "sha256": "3287efef53606966469cb6a02781327be22b908959397f976e2996dc1b64ae0f"
+            },
+            "macos-arm64": {
+              "name": "deno-aarch64-apple-darwin.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.7.14/deno-aarch64-apple-darwin.zip",
+              "sha256": "aeb5825f83b4a9cd7f9355a1c4ddd666205dacf76ccb7b98c2b10e066bc9e4bb"
+            }
+          }
+        },
+        {
+          "version": "2.7.13",
+          "files": {
+            "linux-arm64": {
+              "name": "deno-aarch64-unknown-linux-gnu.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.7.13/deno-aarch64-unknown-linux-gnu.zip",
+              "sha256": "c017fa8389bd96b6b07b3416bdb8d37074ab2ff1c83a9c94f7b2a6a7da026dac"
+            },
+            "linux-x86_64": {
+              "name": "deno-x86_64-unknown-linux-gnu.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.7.13/deno-x86_64-unknown-linux-gnu.zip",
+              "sha256": "d7b452de2578742889b70a7e3cf90eb14b8e6b1bca4758380da3630d694f04ff"
+            },
+            "macos-arm64": {
+              "name": "deno-aarch64-apple-darwin.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.7.13/deno-aarch64-apple-darwin.zip",
+              "sha256": "e2e63288d11e3f36855b60d77585844cbc5146600cbc7224e2d9276a35378089"
+            }
+          }
+        },
+        {
+          "version": "2.7.12",
+          "files": {
+            "linux-arm64": {
+              "name": "deno-aarch64-unknown-linux-gnu.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.7.12/deno-aarch64-unknown-linux-gnu.zip",
+              "sha256": "4116c1bb5fa2bba348a1f89c5392d5ecdbb505dd7166796870660556ea6c6c53"
+            },
+            "linux-x86_64": {
+              "name": "deno-x86_64-unknown-linux-gnu.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.7.12/deno-x86_64-unknown-linux-gnu.zip",
+              "sha256": "4646ec32b4296fdf963a62a3df3d57e342a3c70376976e5690c34d42e23a3080"
+            },
+            "macos-arm64": {
+              "name": "deno-aarch64-apple-darwin.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.7.12/deno-aarch64-apple-darwin.zip",
+              "sha256": "4694916acf93954611339618f19dfec01d8128d9a11402838e65be76e572bc5e"
+            }
+          }
+        },
+        {
+          "version": "2.7.11",
+          "files": {
+            "linux-arm64": {
+              "name": "deno-aarch64-unknown-linux-gnu.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.7.11/deno-aarch64-unknown-linux-gnu.zip",
+              "sha256": "1c9024937e711d17c20bc0fd510147aba6d5315ed6cfbe0fa0e6d3cee8a681b7"
+            },
+            "linux-x86_64": {
+              "name": "deno-x86_64-unknown-linux-gnu.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.7.11/deno-x86_64-unknown-linux-gnu.zip",
+              "sha256": "16990cd4f3728b82b0f1432b233214fe793a0e03c27d77a2ee89f27b3e984097"
+            },
+            "macos-arm64": {
+              "name": "deno-aarch64-apple-darwin.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.7.11/deno-aarch64-apple-darwin.zip",
+              "sha256": "2da6fd51ad6af3b8711ff327b448b76b1dc8ee75678842aff637b6827205d8bd"
+            }
+          }
+        },
+        {
+          "version": "2.7.10",
+          "files": {
+            "linux-arm64": {
+              "name": "deno-aarch64-unknown-linux-gnu.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.7.10/deno-aarch64-unknown-linux-gnu.zip",
+              "sha256": "01dd43509acf645788f1dce9d32d7533e6f3b58b6f973bee4f8b0ef041ff67e4"
+            },
+            "linux-x86_64": {
+              "name": "deno-x86_64-unknown-linux-gnu.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.7.10/deno-x86_64-unknown-linux-gnu.zip",
+              "sha256": "fd8e33f02205594a06dbdf5b203117cec675ec9870f39e5f32d8cafc544de2f5"
+            },
+            "macos-arm64": {
+              "name": "deno-aarch64-apple-darwin.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v2.7.10/deno-aarch64-apple-darwin.zip",
+              "sha256": "11daea06670acec142e027c807415ba5820e8f7630c7b2f8be65a0cfcde6eff6"
+            }
+          }
+        },
+        {
+          "version": "1.46.3",
+          "files": {
+            "linux-arm64": {
+              "name": "deno-aarch64-unknown-linux-gnu.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v1.46.3/deno-aarch64-unknown-linux-gnu.zip",
+              "sha256": "acf7e0110e186fc515a1b7367d9c56a9f0205ad448c1c08ab769b8e3ce6f700f"
+            },
+            "linux-x86_64": {
+              "name": "deno-x86_64-unknown-linux-gnu.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v1.46.3/deno-x86_64-unknown-linux-gnu.zip",
+              "sha256": "39bb1d21ad19c16fcb14f9d58fb542c2bccf0cd92c19aee8127ac5112b48bf83"
+            },
+            "macos-arm64": {
+              "name": "deno-aarch64-apple-darwin.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v1.46.3/deno-aarch64-apple-darwin.zip",
+              "sha256": "e74f8ddd6d8205654905a4e42b5a605ab110722a7898aef68bc35d6e704c2946"
+            }
+          }
+        },
+        {
+          "version": "0.42.0",
+          "files": {
+            "linux-x86_64": {
+              "name": "deno-x86_64-unknown-linux-gnu.zip",
+              "url": "https://github.com/denoland/deno/releases/download/v0.42.0/deno-x86_64-unknown-linux-gnu.zip",
+              "sha256": "0de391c773d5a0f9502e4edf1e52226046fc5cb96867cea2fce122cda3e3971e"
             }
           }
         }
