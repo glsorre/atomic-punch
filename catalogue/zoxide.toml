@@ -1,0 +1,18 @@
+man = ["man/man1/*.1"]
+
+[github]
+repo = "ajeetdsouza/zoxide"
+tag = "v{version}"
+
+[files]
+macos-arm64 = "zoxide-{version}-aarch64-apple-darwin.tar.gz"
+linux-x86_64 = "zoxide-{version}-x86_64-unknown-linux-musl.tar.gz"
+linux-arm64 = "zoxide-{version}-aarch64-unknown-linux-musl.tar.gz"
+
+[commands]
+zoxide = "zoxide"
+
+[completions.zoxide]
+bash = "completions/zoxide.bash"
+zsh = "completions/_zoxide"
+fish = "completions/zoxide.fish"

@@ -1,0 +1,106 @@
+package recipecheck_test
+
+import (
+	"bytes"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+
+	"github.com/glsorre/atomic-punch/internal/cli"
+	"github.com/glsorre/atomic-punch/internal/githubtest"
+	"github.com/glsorre/atomic-punch/internal/recipe"
+	"github.com/glsorre/atomic-punch/internal/recipecheck"
+)
+
+// unpublished stands for a program that its Upstream has not released.
+const unpublished = ""
+
+// check checks a Catalogue with a Recipe for each of the programs, which are
+// bare executables. extra is added to the start of every Recipe.
+func check(t *testing.T, extra string, programs map[string]string) (output string, err error) {
+	t.Helper()
+	root := t.TempDir()
+	var releases []githubtest.Release
+	for name, program := range programs {
+		text := extra + "\n[github]\nrepo = \"acme/" + name + "\"\ntag = \"v{version}\"\n[files]\nmacos-arm64 = \"" + name + "\"\n"
+		if err := os.WriteFile(filepath.Join(root, name+".toml"), []byte(text), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		if program == unpublished {
+			continue
+		}
+		releases = append(releases, githubtest.Release{Repo: "acme/" + name, Tag: "v1.0.0",
+			Files: []githubtest.File{{Name: name, Content: program}}})
+	}
+	var log bytes.Buffer
+	err = recipecheck.Run(t.Context(), cli.App{
+		Home:      filepath.Join(root, ".punch"),
+		Catalogue: root,
+		GitHubURL: githubtest.Start(t, releases...),
+		Platform:  recipe.MacOSARM64,
+	}, &log)
+	return log.String(), err
+}
+
+// onlyVersion is a program that knows no option but --version.
+const onlyVersion = "#!/bin/sh\n[ \"$*\" = --version ] && echo demo 1.0.0\n"
+
+func TestWorkingRecipesPass(t *testing.T) {
+	output, err := check(t, "", map[string]string{
+		"one": onlyVersion,
+		// Like npm, it finds a command of its own Package on the PATH.
+		"two": "#!/bin/sh\n[ \"$1\" = inner ] && echo found itself || two inner\n",
+	})
+	if err != nil {
+		t.Fatalf("%v\n%s", err, output)
+	}
+	for _, want := range []string{"Installed one 1.0.0", "Installed two 1.0.0", "demo 1.0.0", "found itself"} {
+		if !strings.Contains(output, want) {
+			t.Errorf("got %q, want a mention of %q", output, want)
+		}
+	}
+}
+
+func TestEveryFailureIsReported(t *testing.T) {
+	_, err := check(t, "", map[string]string{
+		"broken":  "#!/nonexistent/interpreter\n",
+		"failing": "#!/bin/sh\nexit 3\n",
+		"working": onlyVersion,
+	})
+	if err == nil {
+		t.Fatal("got no error")
+	}
+	for _, want := range []string{"broken: ", "failing: ", "exit status 3"} {
+		if !strings.Contains(err.Error(), want) {
+			t.Errorf("got %q, want a mention of %q", err, want)
+		}
+	}
+	if strings.Contains(err.Error(), "working") {
+		t.Errorf("got %q, want no mention of the working Package", err)
+	}
+}
+
+func TestFailedInstallIsReported(t *testing.T) {
+	_, err := check(t, "", map[string]string{"demo": unpublished, "working": onlyVersion})
+	if err == nil || !strings.Contains(err.Error(), "demo: cannot be installed") {
+		t.Errorf("got error %v, want one about the install", err)
+	}
+	if err != nil && strings.Contains(err.Error(), "working") {
+		t.Errorf("got %q, want no mention of the working Package", err)
+	}
+}
+
+func TestWarningsAreFailures(t *testing.T) {
+	_, err := check(t, `man = ["demo.1"]`, map[string]string{"demo": onlyVersion})
+	if err == nil || !strings.Contains(err.Error(), "no man pages from demo.1") {
+		t.Errorf("got error %v, want one about the missing man page", err)
+	}
+}
+
+func TestMisnamedRecipeIsReported(t *testing.T) {
+	_, err := check(t, "", map[string]string{"Misnamed": onlyVersion, "working": onlyVersion})
+	if err == nil || !strings.Contains(err.Error(), `"Misnamed" is not a valid Package name`) {
+		t.Errorf("got error %v, want one about the name", err)
+	}
+}

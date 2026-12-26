@@ -1,0 +1,14 @@
+[github]
+repo = "dandavison/delta"
+tag = "{version}"
+
+[files]
+macos-arm64 = "delta-{version}-aarch64-apple-darwin.tar.gz"
+linux-x86_64 = "delta-{version}-x86_64-unknown-linux-gnu.tar.gz"
+linux-arm64 = "delta-{version}-aarch64-unknown-linux-gnu.tar.gz"
+
+[commands]
+delta = "delta"
+
+[generate-completions]
+delta = ["--generate-completion", "{shell}"]

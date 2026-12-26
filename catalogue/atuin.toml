@@ -1,0 +1,14 @@
+[github]
+repo = "atuinsh/atuin"
+tag = "v{version}"
+
+[files]
+macos-arm64 = "atuin-aarch64-apple-darwin.tar.gz"
+linux-x86_64 = "atuin-x86_64-unknown-linux-gnu.tar.gz"
+linux-arm64 = "atuin-aarch64-unknown-linux-gnu.tar.gz"
+
+[commands]
+atuin = "atuin"
+
+[generate-completions]
+atuin = ["gen-completions", "--shell", "{shell}"]

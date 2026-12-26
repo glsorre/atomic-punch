@@ -1,0 +1,14 @@
+[github]
+repo = "starship/starship"
+tag = "v{version}"
+
+[files]
+macos-arm64 = "starship-aarch64-apple-darwin.tar.gz"
+linux-x86_64 = "starship-x86_64-unknown-linux-gnu.tar.gz"
+linux-arm64 = "starship-aarch64-unknown-linux-musl.tar.gz"
+
+[commands]
+starship = "starship"
+
+[generate-completions]
+starship = ["completions", "{shell}"]
