@@ -239,8 +239,9 @@ func TestDotnetFileWithoutAChecksumIsAnError(t *testing.T) {
 	r := dotnetRelease("10.0.405", true, false, "dotnet-sdk-linux-x64.tar.gz")
 	r.Files[0].NoChecksum = true
 	client := upstream.Client{DotnetURL: sitetest.StartDotnet(t, r).URL}
-	if _, err := client.Releases(t.Context(), dotnet); err == nil || !strings.Contains(err.Error(), "dotnet-sdk-linux-x64.tar.gz of 10.0.405") {
-		t.Errorf("got error %v, want one naming the file", err)
+	if _, err := client.Releases(t.Context(), dotnet); err == nil || !strings.Contains(err.Error(), "dotnet-sdk-linux-x64.tar.gz of 10.0.405") ||
+		!strings.Contains(err.Error(), "line 10.0:") {
+		t.Errorf("got error %v, want one naming the line and the file", err)
 	}
 }
 

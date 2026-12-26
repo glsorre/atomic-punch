@@ -180,7 +180,7 @@ func (l ledger) verify(ctx context.Context, key string, file upstream.File) (str
 }
 
 // newestKept is how many of a Package's newest releases are published. Of each
-// major line older than those, only the newest release is.
+// major line older than those, only the newest release is. See history for .NET.
 const newestKept = 20
 
 // history selects the releases of r's Package to publish. They must be newest

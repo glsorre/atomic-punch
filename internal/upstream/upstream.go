@@ -93,7 +93,7 @@ func (c Client) Release(ctx context.Context, r recipe.Recipe, version string) (r
 	}
 	var releases []Release
 	if r.Site == recipe.DotnetSite {
-		releases, err = c.dotnetLineOf(ctx, r, version)
+		releases, err = c.dotnetReleasesInLineOf(ctx, r, version)
 	} else { // the site can only list every version
 		releases, err = c.Releases(ctx, r)
 	}

@@ -289,8 +289,8 @@ func (s Store) lock() (unlock func() error, err error) {
 }
 
 // fetch downloads r and unpacks it in the staging directory. The tree it returns
-// is complete, and verified if r has a checksum. It records the checksum, unless
-// isRecorded says that r's comes from the record.
+// is complete, and verified if r has a checksum or IsVerified. It records the
+// checksum, unless isRecorded says that r's comes from the record.
 func (s Store) fetch(ctx context.Context, r Release, isRecorded bool, download func() (io.ReadCloser, error)) (tree string, err error) {
 	content, err := download()
 	if err != nil {
@@ -304,10 +304,10 @@ func (s Store) fetch(ctx context.Context, r Release, isRecorded bool, download f
 	}
 	isFirstSeen := r.SHA256 == ""
 	switch {
-	case isFirstSeen && r.IsVerified:
-		r.SHA256 = gotSHA256
 	case isFirstSeen:
-		s.Warn(fmt.Sprintf("%s %s cannot be verified, since its Upstream publishes no SHA-256 checksum. Later downloads must match the one seen now, %s", r.Name, r.Version, gotSHA256))
+		if !r.IsVerified {
+			s.Warn(fmt.Sprintf("%s %s cannot be verified, since its Upstream publishes no SHA-256 checksum. Later downloads must match the one seen now, %s", r.Name, r.Version, gotSHA256))
+		}
 		r.SHA256 = gotSHA256
 	case gotSHA256 != r.SHA256 && isRecorded:
 		return "", s.mismatchWithRecord(r, r.SHA256, "the downloaded file has "+gotSHA256)

@@ -218,21 +218,26 @@ func (c Client) dotnetReleases(ctx context.Context, r recipe.Recipe) ([]Release,
 	errs := make([]error, len(index.Lines))
 	var wait sync.WaitGroup
 	for i, line := range index.Lines {
-		wait.Go(func() { lines[i], errs[i] = c.dotnetLine(ctx, r, line.Name) })
+		wait.Go(func() {
+			var err error
+			if lines[i], err = c.dotnetLineReleases(ctx, r, line.Name); err != nil {
+				errs[i] = fmt.Errorf("line %s: %w", line.Name, err)
+			}
+		})
 	}
 	wait.Wait()
 	return slices.Concat(lines...), errors.Join(errs...)
 }
 
-// dotnetLineOf returns the SDKs of the line that a version belongs to, or none if
+// dotnetReleasesInLineOf returns the SDKs of the line that a version belongs to, or none if
 // there is no such line.
-func (c Client) dotnetLineOf(ctx context.Context, r recipe.Recipe, version string) ([]Release, error) {
+func (c Client) dotnetReleasesInLineOf(ctx context.Context, r recipe.Recipe, version string) ([]Release, error) {
 	numbers := strings.Split(version, ".")
 	if len(numbers) < 3 || !versionPattern.MatchString(version) {
 		return nil, nil
 	}
 	line := numbers[0] + "." + numbers[1]
-	releases, err := c.dotnetLine(ctx, r, line)
+	releases, err := c.dotnetLineReleases(ctx, r, line)
 	if errors.Is(err, errNotFound) {
 		return nil, nil
 	}
@@ -242,9 +247,9 @@ func (c Client) dotnetLineOf(ctx context.Context, r recipe.Recipe, version strin
 	return releases, nil
 }
 
-// dotnetLine returns the SDKs of one line. A version is that of the SDK, not of the
+// dotnetLineReleases returns the SDKs of one line. A version is that of the SDK, not of the
 // runtime in it. Often, several SDKs come with one release of the runtime.
-func (c Client) dotnetLine(ctx context.Context, r recipe.Recipe, line string) ([]Release, error) {
+func (c Client) dotnetLineReleases(ctx context.Context, r recipe.Recipe, line string) ([]Release, error) {
 	var listed struct {
 		Type     string `json:"release-type"`
 		Phase    string `json:"support-phase"`
@@ -256,7 +261,7 @@ func (c Client) dotnetLine(ctx context.Context, r recipe.Recipe, line string) ([
 					URL    string `json:"url"`
 					SHA512 string `json:"hash"`
 				} `json:"files"`
-			} `json:"sdks"` // null for some releases of 2018 and before
+			} `json:"sdks"` // null for some releases of 2019 and before, which are left out
 		} `json:"releases"`
 	}
 	if _, err := getJSON(ctx, c.DotnetURL+"/"+url.PathEscape(line)+"/releases.json", nil, &listed); err != nil {

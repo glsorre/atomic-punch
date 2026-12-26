@@ -35,7 +35,7 @@ echo 'public class Hello { public static void main(String[] args) { System.out.p
 javac Hello.java
 test "$(java -cp . Hello)" = Hello
 `,
-	// The program is also started directly, with DOTNET_ROOT as the README has it.
+	// The program is also started directly, with DOTNET_ROOT set as users set it.
 	// The first settings keep dotnet from leaving servers running.
 	"dotnet": `
 export MSBUILDDISABLENODEREUSE=1 UseSharedCompilation=false
