@@ -310,6 +310,32 @@ func TestPnpmMustFindItsNodeGyp(t *testing.T) {
 	}
 }
 
+// age is a program that passes for an age that finds its batchpass plugin.
+const age = `#!/bin/sh
+case "$*" in
+--version) ;;
+"-e -j batchpass") [ -n "$AGE_PASSPHRASE" ] && sed 's/^/sealed /' ;;
+"-d -j batchpass hello.age") [ -n "$AGE_PASSPHRASE" ] && sed 's/^sealed //' hello.age ;;
+*) exit 1 ;;
+esac
+`
+
+func TestAgeMustUseAPlugin(t *testing.T) {
+	if output, err := check(t, "", map[string]string{"age": age}); err != nil {
+		t.Errorf("%v\n%s", err, output)
+	}
+	for name, change := range map[string][2]string{
+		"cannot encrypt":   {"-e -j batchpass", "nosuch"},
+		"cannot decrypt":   {"-d -j batchpass", "nosuch"},
+		"decrypts wrongly": {"s/^sealed //", ""},
+	} {
+		program := strings.Replace(age, change[0], change[1], 1)
+		if _, err := check(t, "", map[string]string{"age": program}); err == nil || !strings.Contains(err.Error(), "age: trying it out: ") {
+			t.Errorf("%s: got error %v, want one about age", name, err)
+		}
+	}
+}
+
 func TestFailedInstallIsReported(t *testing.T) {
 	_, err := check(t, "", map[string]string{"demo": unpublished, "working": onlyVersion})
 	if err == nil || !strings.Contains(err.Error(), "demo: cannot be installed") {

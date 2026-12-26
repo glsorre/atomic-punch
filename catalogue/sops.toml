@@ -1,0 +1,10 @@
+# "sops completion" is left out: it knows bash and zsh but not fish, and a Recipe can
+# only generate completions for all of them.
+[github]
+repo = "getsops/sops"
+tag = "v{version}"
+
+[files]
+macos-arm64 = "sops-v{version}.darwin.arm64"
+linux-x86_64 = "sops-v{version}.linux.amd64"
+linux-arm64 = "sops-v{version}.linux.arm64"

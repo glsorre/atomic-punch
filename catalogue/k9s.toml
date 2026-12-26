@@ -1,0 +1,14 @@
+[github]
+repo = "derailed/k9s"
+tag = "v{version}"
+
+[files]
+macos-arm64 = "k9s_Darwin_arm64.tar.gz"
+linux-x86_64 = "k9s_Linux_amd64.tar.gz"
+linux-arm64 = "k9s_Linux_arm64.tar.gz"
+
+[commands]
+k9s = "k9s"
+
+[generate-completions]
+k9s = ["completion", "{shell}"]

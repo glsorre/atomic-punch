@@ -21,11 +21,16 @@ import (
 )
 
 // harmlessArgs has the arguments with which to run the commands that do not
-// support --version. With none, gofmt formats its empty input.
+// support --version, or for which it is not enough. With none, gofmt formats its
+// empty input.
 var harmlessArgs = map[string][]string{
 	"go":    {"version"},
 	"gofmt": {},
 	"zig":   {"version"},
+	"k9s":   {"version"},
+
+	// With --version alone, sops also asks GitHub for its latest version.
+	"sops": {"--version", "--disable-version-check"},
 
 	"pandoc-lua": {"-v"},
 
@@ -39,6 +44,13 @@ var harmlessArgs = map[string][]string{
 // trials has a shell script for each Package that takes more than running its
 // commands to try out. It starts in an empty directory and must succeed.
 var trials = map[string]string{
+	// age looks for its plugins on the PATH. batchpass takes the passphrase from
+	// the environment, where age itself would ask for it.
+	"age": `
+export AGE_PASSPHRASE=secret
+echo Hello | age -e -j batchpass > hello.age
+test "$(age -d -j batchpass hello.age)" = Hello
+`,
 	// direnv runs .envrc files with the system's bash.
 	"direnv": `
 echo 'export GREETING=Hello' > .envrc

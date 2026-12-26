@@ -1,0 +1,14 @@
+[github]
+repo = "kubernetes-sigs/kind"
+tag = "v{version}"
+
+[files]
+macos-arm64 = "kind-darwin-arm64"
+linux-x86_64 = "kind-linux-amd64"
+linux-arm64 = "kind-linux-arm64"
+
+[commands]
+kind = "kind"
+
+[generate-completions]
+kind = ["completion", "{shell}"]

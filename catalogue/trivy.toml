@@ -1,0 +1,14 @@
+[github]
+repo = "aquasecurity/trivy"
+tag = "v{version}"
+
+[files]
+macos-arm64 = "trivy_{version}_macOS-ARM64.tar.gz"
+linux-x86_64 = "trivy_{version}_Linux-64bit.tar.gz"
+linux-arm64 = "trivy_{version}_Linux-ARM64.tar.gz"
+
+[commands]
+trivy = "trivy"
+
+[generate-completions]
+trivy = ["completion", "{shell}"]
