@@ -57,6 +57,22 @@ npm = "bin/npm"
 	}
 }
 
+func TestParseReadsAnUpstreamWithItsOwnSite(t *testing.T) {
+	got, err := recipe.Parse("node", `
+site = "nodejs.org"
+npm = "lib/node_modules/npm"
+
+[files]
+linux-arm64 = "node-v{version}-linux-arm64.tar.gz"
+`)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got.Site != recipe.NodeSite || got.NPM != "lib/node_modules/npm" {
+		t.Errorf("got site %q and npm %q", got.Site, got.NPM)
+	}
+}
+
 func TestParseRejectsInvalidRecipes(t *testing.T) {
 	const github = "[github]\nrepo = \"o/r\"\ntag = \"v{version}\"\n"
 	const files = "[files]\nlinux-arm64 = \"f\"\n"
@@ -66,6 +82,9 @@ func TestParseRejectsInvalidRecipes(t *testing.T) {
 		"missing repo":                 {"[github]\ntag = \"v{version}\"\n" + files, "github.repo"},
 		"repo without an owner":        {"[github]\nrepo = \"r\"\ntag = \"v{version}\"\n" + files, "github.repo"},
 		"tag without its placeholder":  {"[github]\nrepo = \"o/r\"\ntag = \"stable\"\n" + files, "{version}"},
+		"unknown site":                 {"site = \"example.com\"\n" + files, "example.com"},
+		"both a site and GitHub":       {"site = \"go.dev\"\n" + github + files, "both"},
+		"npm outside the Package":      {"npm = \"../npm\"\n" + github + files, "../npm"},
 		"no files":                     {github, "files"},
 		"unsupported platform":         {github + "[files]\nwindows-arm64 = \"f\"\n", "windows-arm64"},
 		"empty file name":              {github + "[files]\nlinux-arm64 = \"\"\n", "linux-arm64"},

@@ -129,10 +129,15 @@ func resolve(ctx context.Context, client upstream.Client, path, name string, che
 		return Package{}, err
 	}
 	if len(releases) == 0 {
-		return Package{}, fmt.Errorf("%s has no releases that match the Recipe", r.GitHub.Repo)
+		return Package{}, fmt.Errorf("%s has no releases that match the Recipe", r.Upstream())
 	}
 	releases = history(releases)
-	for _, release := range releases {
+	for i := range releases {
+		release, err := client.WithChecksums(ctx, r, releases[i])
+		if err != nil {
+			return Package{}, err
+		}
+		releases[i] = release
 		for platform, file := range release.Files {
 			file.SHA256, err = checksums.verify(ctx, name+"/"+release.Version+"/"+file.Name, file)
 			if err != nil {
@@ -178,7 +183,7 @@ func history(releases []upstream.Release) []upstream.Release {
 	var kept []upstream.Release
 	lastMajor := ""
 	for i, release := range releases {
-		major, _, _ := strings.Cut(release.Version, ".")
+		major := upstream.Major(release.Version)
 		if i < newestKept || major != lastMajor {
 			kept = append(kept, release)
 		}

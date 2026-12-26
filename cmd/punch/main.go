@@ -30,6 +30,8 @@ func main() {
 		UserHome:   home,
 		Catalogue:  os.Getenv(cli.CatalogueVariable),
 		GitHubURL:  upstream.GitHubURL,
+		NodeURL:    upstream.NodeURL,
+		GoURL:      upstream.GoURL,
 		Platform:   recipe.CurrentPlatform(),
 		SearchPath: os.Getenv("PATH"),
 		Stdout:     os.Stdout,

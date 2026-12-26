@@ -1,0 +1,10 @@
+site = "go.dev"
+
+[files]
+macos-arm64 = "go{version}.darwin-arm64.tar.gz"
+linux-x86_64 = "go{version}.linux-amd64.tar.gz"
+linux-arm64 = "go{version}.linux-arm64.tar.gz"
+
+[commands]
+go = "bin/go"
+gofmt = "bin/gofmt"

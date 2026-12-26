@@ -29,6 +29,8 @@ var (
 	receiptFile = filepath.Join(metadataDir, "receipt")
 )
 
+// writeMetadata completes the tree of a fetched r, including the setup that its
+// Recipe asks for. Nothing in the tree changes after that.
 func (s Store) writeMetadata(ctx context.Context, tree string, r Release) error {
 	// This fails if the Package has a file of that name.
 	if err := os.Mkdir(filepath.Join(tree, metadataDir), 0o755); err != nil {
@@ -49,6 +51,11 @@ func (s Store) writeMetadata(ctx context.Context, tree string, r Release) error 
 	if r.Origin != "" {
 		if err := os.WriteFile(filepath.Join(tree, originFile), []byte(r.Origin), 0o644); err != nil {
 			return err
+		}
+	}
+	if r.NPM != "" {
+		if err := s.setUpNPM(filepath.Join(tree, r.NPM)); err != nil {
+			return fmt.Errorf("setting up npm: %w", err)
 		}
 	}
 	receipt, err := fingerprint(tree, r)
@@ -88,6 +95,9 @@ func (s Store) isIntact(r Release) bool {
 func fingerprint(tree string, r Release) (string, error) {
 	hash := sha256.New()
 	fmt.Fprintf(hash, "%s %q %q %q %q\n", r.SHA256, r.Commands, r.Man, r.Completions, r.GenerateCompletions) // maps print in key order
+	if r.NPM != "" {                                                                                         // else the receipts from before there was this field stay valid
+		fmt.Fprintf(hash, "npm %q\n", r.NPM)
+	}
 	err := filepath.WalkDir(tree, func(path string, entry fs.DirEntry, err error) error {
 		if err != nil {
 			return err

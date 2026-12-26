@@ -13,6 +13,7 @@
 //	<root>/bin/<command>               link to the active version's command
 //	<root>/share/                      links to the active versions' man pages and
 //	                                   completions (see share.go)
+//	<root>/lib/                        what npm installs globally (see npm.go)
 //	<root>/checksums.json              checksums of the files installed so far
 //	                                   (see checksums.go)
 //	<root>/staging/                    work in progress, emptied by each change
@@ -78,6 +79,7 @@ type Release struct {
 	Man                 []string
 	Completions         map[string]map[recipe.Shell]string
 	GenerateCompletions map[string][]string
+	NPM                 string
 }
 
 // BinDir is the directory that belongs on the user's PATH.
@@ -586,6 +588,12 @@ func (s Store) checkIsFree(path, subject, name string) error {
 	if _, err := os.Lstat(path); errors.Is(err, fs.ErrNotExist) {
 		return nil
 	}
+	if global, ok := s.linkedNPMGlobal(path); ok {
+		if isProvided(path) {
+			return fmt.Errorf("the %s already belongs to npm, which installed it with %s; to give it up, run npm uninstall -g %s", subject, global, global)
+		}
+		return nil
+	}
 	owner, ok := s.linkedPackage(path)
 	if !ok {
 		return fmt.Errorf("%s exists but was not installed by punch; move it away first", path)
@@ -596,8 +604,8 @@ func (s Store) checkIsFree(path, subject, name string) error {
 	return nil
 }
 
-// isProvided reports whether the active version of the Package that path links
-// to still has what the link is for, even if damaged. The link alone proves
+// isProvided reports whether the Package's active version or npm global that path
+// links to still has what the link is for, even if damaged. The link alone proves
 // nothing: it may be left from an install that did not finish or a Package
 // whose files are gone.
 func isProvided(path string) bool {
@@ -618,17 +626,21 @@ func commandTarget(name, command string) string {
 // linkedPackage returns the name of the Package that the link at path, which is
 // in bin or share, leads to.
 func (s Store) linkedPackage(path string) (name string, ok bool) {
-	target, err := os.Readlink(path)
-	if err != nil || filepath.IsAbs(target) {
-		return "", false
-	}
-	inPackages, ok := strings.CutPrefix(
-		filepath.Join(filepath.Dir(path), target), s.packagesDir()+string(filepath.Separator))
+	inPackages, ok := linkedBelow(path, s.packagesDir())
 	if !ok {
 		return "", false
 	}
 	name, _, ok = strings.Cut(inPackages, string(filepath.Separator))
 	return name, ok
+}
+
+// linkedBelow returns where below dir the link at path leads, if it does.
+func linkedBelow(path, dir string) (below string, ok bool) {
+	target, err := os.Readlink(path)
+	if err != nil || filepath.IsAbs(target) {
+		return "", false
+	}
+	return strings.CutPrefix(filepath.Join(filepath.Dir(path), target), dir+string(filepath.Separator))
 }
 
 // Track returns the Track that the Wanted List has for the Package called name.

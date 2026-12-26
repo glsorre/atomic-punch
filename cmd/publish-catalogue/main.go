@@ -20,7 +20,12 @@ func main() {
 	}
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
-	client := upstream.Client{GitHubURL: upstream.GitHubURL, GitHubToken: os.Getenv("GITHUB_TOKEN")}
+	client := upstream.Client{
+		GitHubURL:   upstream.GitHubURL,
+		GitHubToken: os.Getenv("GITHUB_TOKEN"),
+		NodeURL:     upstream.NodeURL,
+		GoURL:       upstream.GoURL,
+	}
 	if err := catalogue.Publish(ctx, client, os.Args[1], os.Args[2]); err != nil {
 		fmt.Fprintf(os.Stderr, "publish-catalogue: %v\n", err)
 		os.Exit(1)

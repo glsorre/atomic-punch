@@ -21,7 +21,7 @@ The Catalogue's description of one Package: where its Upstream publishes release
 _Avoid_: Formula, manifest, definition
 
 **Track**:
-The range of versions a user asked a Package to follow: the newest release, a release line such as 22.x, or one exact version. Upgrades never leave the Track.
+The range of versions a user asked a Package to follow: the newest release, a release line such as 22.x, or one exact version. For a Package whose Upstream marks some releases as long-term support (LTS), the newest release means the newest LTS one. Upgrades never leave the Track.
 _Avoid_: Pin, constraint, channel
 
 **Rollback**:

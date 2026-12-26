@@ -10,6 +10,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"maps"
 	"net/http"
 	"net/url"
 	"regexp"
@@ -27,17 +28,21 @@ const GitHubURL = "https://api.github.com"
 type Client struct {
 	GitHubURL   string
 	GitHubToken string // raises GitHub's rate limit; may be empty
+	NodeURL     string
+	GoURL       string
 }
 
 // Release is one version of a Package, with the file for each platform the
 // Upstream built it for.
 type Release struct {
-	Version string                   `json:"version"`
-	Files   map[recipe.Platform]File `json:"files"`
+	Version string `json:"version"`
+	// LTS is whether the Upstream supports the version for longer than others.
+	LTS   bool                     `json:"lts,omitempty"`
+	Files map[recipe.Platform]File `json:"files"`
 }
 
 // File is a downloadable file. SHA256 is lowercase hex, or empty if the
-// Upstream publishes no checksum for it.
+// Upstream publishes no checksum for it or WithChecksums has yet to add it.
 type File struct {
 	Name   string `json:"name"`
 	URL    string `json:"url"`
@@ -49,18 +54,17 @@ type File struct {
 // left out.
 func (c Client) Releases(ctx context.Context, r recipe.Recipe) ([]Release, error) {
 	var releases []Release
-	for page, more := 1, true; more; page++ {
-		var listed []githubRelease
-		var err error
-		listed, more, err = c.githubPage(ctx, r.GitHub.Repo, page)
-		if err != nil {
-			return nil, fmt.Errorf("asking GitHub for the releases of %s: %w", r.GitHub.Repo, err)
-		}
-		for _, l := range listed {
-			if release, ok := l.release(r); ok {
-				releases = append(releases, release)
-			}
-		}
+	var err error
+	switch r.Site {
+	case recipe.NodeSite:
+		releases, err = c.nodeReleases(ctx, r)
+	case recipe.GoSite:
+		releases, err = c.goReleases(ctx, r)
+	default:
+		releases, err = c.githubReleases(ctx, r)
+	}
+	if err != nil {
+		return nil, fmt.Errorf("asking %s for the releases of %s: %w", host(r), r.Name, err)
 	}
 	slices.SortStableFunc(releases, func(a, b Release) int {
 		return CompareVersions(b.Version, a.Version)
@@ -71,9 +75,79 @@ func (c Client) Releases(ctx context.Context, r recipe.Recipe) ([]Release, error
 // Release returns the given version, or ok false if Releases would not have it.
 // It takes a single request.
 func (c Client) Release(ctx context.Context, r recipe.Recipe, version string) (release Release, ok bool, err error) {
+	if r.Site == "" {
+		return c.githubRelease(ctx, r, version)
+	}
+	// The site's index has every version anyway.
+	releases, err := c.Releases(ctx, r)
+	if err != nil {
+		return Release{}, false, err
+	}
+	i := slices.IndexFunc(releases, func(release Release) bool { return release.Version == version })
+	if i < 0 {
+		return Release{}, false, nil
+	}
+	return releases[i], true, nil
+}
+
+// WithChecksums returns release with the checksums that the Upstream publishes
+// apart from its index. It asks for them only if one is missing.
+func (c Client) WithChecksums(ctx context.Context, r recipe.Recipe, release Release) (Release, error) {
+	if r.Site != recipe.NodeSite || !slices.ContainsFunc(slices.Collect(maps.Values(release.Files)), func(f File) bool { return f.SHA256 == "" }) {
+		return release, nil
+	}
+	fail := func(err error) (Release, error) {
+		return Release{}, fmt.Errorf("asking %s for the checksums of %s %s: %w", host(r), r.Name, release.Version, err)
+	}
+	checksums, err := c.nodeChecksums(ctx, release.Version)
+	if err != nil {
+		return fail(err)
+	}
+	release.Files = maps.Clone(release.Files)
+	for platform, file := range release.Files {
+		if file.SHA256 = checksums[file.Name]; file.SHA256 == "" {
+			return fail(fmt.Errorf("there is none for %s", file.Name))
+		}
+		release.Files[platform] = file
+	}
+	return release, nil
+}
+
+// host is what to call r's Upstream in messages.
+func host(r recipe.Recipe) string {
+	if r.Site != "" {
+		return string(r.Site)
+	}
+	return "GitHub"
+}
+
+// fileName returns the name of r's file for a platform and version.
+func fileName(r recipe.Recipe, platform recipe.Platform, version string) string {
+	return strings.ReplaceAll(r.Files[platform], recipe.VersionPlaceholder, version)
+}
+
+func (c Client) githubReleases(ctx context.Context, r recipe.Recipe) ([]Release, error) {
+	var releases []Release
+	for page, more := 1, true; more; page++ {
+		var listed []githubRelease
+		var err error
+		listed, more, err = c.githubPage(ctx, r.GitHub.Repo, page)
+		if err != nil {
+			return nil, fmt.Errorf("%s: %w", r.GitHub.Repo, err)
+		}
+		for _, l := range listed {
+			if release, ok := l.release(r); ok {
+				releases = append(releases, release)
+			}
+		}
+	}
+	return releases, nil
+}
+
+func (c Client) githubRelease(ctx context.Context, r recipe.Recipe, version string) (release Release, ok bool, err error) {
 	tag := strings.ReplaceAll(r.GitHub.Tag, recipe.VersionPlaceholder, version)
 	var found githubRelease
-	_, err = c.get(ctx, fmt.Sprintf("/repos/%s/releases/tags/%s", r.GitHub.Repo, url.PathEscape(tag)), &found)
+	_, err = c.getGitHub(ctx, fmt.Sprintf("/repos/%s/releases/tags/%s", r.GitHub.Repo, url.PathEscape(tag)), &found)
 	if errors.Is(err, errNotFound) {
 		return Release{}, false, nil
 	}
@@ -86,11 +160,7 @@ func (c Client) Release(ctx context.Context, r recipe.Recipe, version string) (r
 
 // Download starts downloading file, whose checksum the caller must verify.
 func Download(ctx context.Context, file File) (io.ReadCloser, error) {
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, file.URL, nil)
-	if err != nil {
-		return nil, err
-	}
-	resp, err := http.DefaultClient.Do(req)
+	resp, err := get(ctx, file.URL, nil)
 	if err != nil {
 		return nil, err
 	}
@@ -112,7 +182,7 @@ type githubRelease struct {
 }
 
 func (c Client) githubPage(ctx context.Context, repo string, page int) (releases []githubRelease, more bool, err error) {
-	header, err := c.get(ctx, fmt.Sprintf("/repos/%s/releases?per_page=100&page=%d", repo, page), &releases)
+	header, err := c.getGitHub(ctx, fmt.Sprintf("/repos/%s/releases?per_page=100&page=%d", repo, page), &releases)
 	if err != nil {
 		return nil, false, err
 	}
@@ -121,17 +191,18 @@ func (c Client) githubPage(ctx context.Context, repo string, page int) (releases
 
 var errNotFound = errors.New("unexpected response 404 Not Found")
 
-// get asks GitHub's API for path and decodes the response into result.
-func (c Client) get(ctx context.Context, path string, result any) (http.Header, error) {
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, c.GitHubURL+path, nil)
-	if err != nil {
-		return nil, err
-	}
-	req.Header.Set("Accept", "application/vnd.github+json")
+// getGitHub asks GitHub's API for path and decodes the response into result.
+func (c Client) getGitHub(ctx context.Context, path string, result any) (http.Header, error) {
+	header := http.Header{"Accept": {"application/vnd.github+json"}}
 	if c.GitHubToken != "" {
-		req.Header.Set("Authorization", "Bearer "+c.GitHubToken)
+		header.Set("Authorization", "Bearer "+c.GitHubToken)
 	}
-	resp, err := http.DefaultClient.Do(req)
+	return getJSON(ctx, c.GitHubURL+path, header, result)
+}
+
+// getJSON decodes the response from url into result.
+func getJSON(ctx context.Context, url string, header http.Header, result any) (http.Header, error) {
+	resp, err := get(ctx, url, header)
 	if err != nil {
 		return nil, err
 	}
@@ -151,6 +222,18 @@ func (c Client) get(ctx context.Context, path string, result any) (http.Header, 
 	return resp.Header, nil
 }
 
+// get requests url. The caller must check the status and close the body.
+func get(ctx context.Context, url string, header http.Header) (*http.Response, error) {
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
+	if err != nil {
+		return nil, err
+	}
+	if header != nil {
+		req.Header = header
+	}
+	return http.DefaultClient.Do(req)
+}
+
 // release returns l as a release of r's Package, or ok false if it is not an
 // installable one.
 func (l githubRelease) release(r recipe.Recipe) (release Release, ok bool) {
@@ -164,8 +247,8 @@ func (l githubRelease) release(r recipe.Recipe) (release Release, ok bool) {
 
 func (l githubRelease) filesFor(r recipe.Recipe, version string) map[recipe.Platform]File {
 	files := map[recipe.Platform]File{}
-	for platform, name := range r.Files {
-		name = strings.ReplaceAll(name, recipe.VersionPlaceholder, version)
+	for platform := range r.Files {
+		name := fileName(r, platform, version)
 		for _, asset := range l.Assets {
 			if asset.Name == name {
 				sha256, _ := strings.CutPrefix(asset.Digest, "sha256:")
@@ -196,4 +279,10 @@ func CompareVersions(a, b string) int {
 		n, _ := strconv.Atoi(y)
 		return cmp.Compare(m, n)
 	})
+}
+
+// Major returns the first number of a version, which names its major line.
+func Major(version string) string {
+	major, _, _ := strings.Cut(version, ".")
+	return major
 }

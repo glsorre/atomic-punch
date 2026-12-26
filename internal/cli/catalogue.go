@@ -48,12 +48,15 @@ func (r candidate) origin() string {
 	if !r.isPersonal {
 		return ""
 	}
-	return "github.com/" + r.GitHub.Repo
+	return r.Upstream()
 }
 
 // source is the store.Release's Source for a version of r.
 func (r candidate) source(version string) string {
-	return "github.com/" + r.GitHub.Repo + "/" + strings.ReplaceAll(r.GitHub.Tag, recipe.VersionPlaceholder, version)
+	if r.Site != "" {
+		return r.Upstream() + "/" + version
+	}
+	return r.Upstream() + "/" + strings.ReplaceAll(r.GitHub.Tag, recipe.VersionPlaceholder, version)
 }
 
 // openRecipes gets the Recipes ready for use, refreshing the local copies of the
@@ -196,12 +199,12 @@ func (available recipes) describe(name string) string {
 	if available.personal.IsInvalid(name) {
 		return "invalid Recipe in the Personal Catalogue"
 	}
-	releases := shared.Releases
-	if len(releases) == 0 {
+	newest, ok := newestOf(shared.Releases, wanted.Latest, "")
+	if !ok {
 		return ""
 	}
-	if _, ok := releases[0].Files[available.platform]; !ok {
-		return fmt.Sprintf("%s has no build for %s", releases[0].Version, available.platform)
+	if _, ok := newest.Files[available.platform]; !ok {
+		return fmt.Sprintf("%s has no build for %s", newest.Version, available.platform)
 	}
-	return releases[0].Version
+	return newest.Version
 }

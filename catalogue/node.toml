@@ -1,0 +1,13 @@
+site = "nodejs.org"
+man = ["share/man/man1/node.1", "lib/node_modules/npm/man/man1/*.1"]
+npm = "lib/node_modules/npm"
+
+[files]
+macos-arm64 = "node-v{version}-darwin-arm64.tar.gz"
+linux-x86_64 = "node-v{version}-linux-x64.tar.gz"
+linux-arm64 = "node-v{version}-linux-arm64.tar.gz"
+
+[commands]
+node = "bin/node"
+npm = "bin/npm"
+npx = "bin/npx"

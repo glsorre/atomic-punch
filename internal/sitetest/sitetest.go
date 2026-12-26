@@ -1,0 +1,172 @@
+// Package sitetest is a fake of the sites where Node and Go publish, so tests
+// do not depend on live Upstreams.
+package sitetest
+
+import (
+	"crypto/sha256"
+	"encoding/json"
+	"fmt"
+	"net/http"
+	"net/http/httptest"
+	"strings"
+	"sync"
+	"testing"
+)
+
+// Release is one release on a site.
+type Release struct {
+	Version string // without "v" or "go"
+	LTS     bool   // for Node only
+	Files   []File
+}
+
+// File is a file of a Release.
+type File struct {
+	Name    string
+	Content string
+	// NoChecksum leaves the file out of Node's list of checksums.
+	NoChecksum bool
+}
+
+// Server is a running fake whose releases can change.
+type Server struct {
+	URL string // what upstream.Client needs
+
+	mu        sync.Mutex
+	releases  []Release
+	requests  int
+	downloads int
+}
+
+// StartNode serves releases, in the given order, like nodejs.org.
+func StartNode(t *testing.T, releases ...Release) *Server {
+	t.Helper()
+	s := &Server{releases: releases}
+	mux := http.NewServeMux()
+	mux.HandleFunc("GET /index.json", s.nodeIndex)
+	mux.HandleFunc("GET /{version}/SHASUMS256.txt", s.nodeChecksums)
+	mux.HandleFunc("GET /{version}/{file}", s.download)
+	return s.start(t, mux)
+}
+
+// StartGo serves releases, in the given order, like go.dev.
+func StartGo(t *testing.T, releases ...Release) *Server {
+	t.Helper()
+	s := &Server{releases: releases}
+	mux := http.NewServeMux()
+	mux.HandleFunc("GET /{$}", s.goIndex)
+	mux.HandleFunc("GET /{file}", s.download)
+	return s.start(t, mux)
+}
+
+func (s *Server) start(t *testing.T, handler http.Handler) *Server {
+	server := httptest.NewServer(handler)
+	t.Cleanup(server.Close)
+	s.URL = server.URL
+	return s
+}
+
+// SetReleases replaces every release.
+func (s *Server) SetReleases(releases ...Release) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.releases = releases
+}
+
+// Requests counts the requests so far, which leaves out downloads.
+func (s *Server) Requests() int {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return s.requests
+}
+
+// Downloads counts the files downloaded so far.
+func (s *Server) Downloads() int {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return s.downloads
+}
+
+func (s *Server) nodeIndex(w http.ResponseWriter, _ *http.Request) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.requests++
+	index := []map[string]any{}
+	for _, r := range s.releases {
+		files := []string{"src", "win-x64-zip"}
+		for _, f := range r.Files {
+			switch {
+			case strings.HasSuffix(f.Name, "-darwin-arm64.tar.gz"):
+				files = append(files, "osx-arm64-tar")
+			case strings.HasSuffix(f.Name, "-linux-x64.tar.gz"):
+				files = append(files, "linux-x64")
+			case strings.HasSuffix(f.Name, "-linux-arm64.tar.gz"):
+				files = append(files, "linux-arm64")
+			}
+		}
+		var lts any = false
+		if r.LTS {
+			lts = "Codename"
+		}
+		index = append(index, map[string]any{"version": "v" + r.Version, "lts": lts, "files": files})
+	}
+	json.NewEncoder(w).Encode(index)
+}
+
+func (s *Server) nodeChecksums(w http.ResponseWriter, req *http.Request) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.requests++
+	for _, r := range s.releases {
+		if "v"+r.Version != req.PathValue("version") {
+			continue
+		}
+		for _, f := range r.Files {
+			if !f.NoChecksum {
+				fmt.Fprintf(w, "%s  %s\n", f.sha256(), f.Name)
+			}
+		}
+		return
+	}
+	http.NotFound(w, req)
+}
+
+func (s *Server) goIndex(w http.ResponseWriter, req *http.Request) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.requests++
+	if req.FormValue("mode") != "json" || req.FormValue("include") != "all" {
+		http.Error(w, "the real site would leave out old versions", http.StatusBadRequest)
+		return
+	}
+	index := []map[string]any{}
+	for _, r := range s.releases {
+		files := []map[string]any{}
+		for _, f := range r.Files {
+			files = append(files, map[string]any{"filename": f.Name, "sha256": f.sha256()})
+		}
+		index = append(index, map[string]any{
+			"version": "go" + r.Version,
+			"stable":  !strings.Contains(r.Version, "rc"),
+			"files":   files,
+		})
+	}
+	json.NewEncoder(w).Encode(index)
+}
+
+func (s *Server) download(w http.ResponseWriter, req *http.Request) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	for _, r := range s.releases {
+		for _, f := range r.Files {
+			if f.Name == req.PathValue("file") {
+				s.downloads++
+				fmt.Fprint(w, f.Content)
+				return
+			}
+		}
+	}
+	http.NotFound(w, req)
+}
+
+func (f File) sha256() string { return fmt.Sprintf("%x", sha256.Sum256([]byte(f.Content))) }

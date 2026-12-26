@@ -34,7 +34,8 @@ const usage = `Usage:
   punch list                       List installed Packages
   punch search <text>              List available Packages whose name contains text
 
-The version sets the Package's Track. With none, it follows the newest release;
+The version sets the Package's Track. With none, it follows the newest release,
+which for Node is the newest LTS one;
 @22 stays within 22.x, @22.3 within 22.3.x, and @22.3.0 never moves.
 
 Packages come from the Shared Catalogue. install, upgrade, sync and search
@@ -75,6 +76,8 @@ type App struct {
 	UserHome   string // the home directory, for which "~" stands in punch.toml
 	Catalogue  string // directory of Recipes to use instead of all Catalogues, if not empty
 	GitHubURL  string // base URL of the GitHub API
+	NodeURL    string // base URL of Node's releases
+	GoURL      string // base URL of Go's releases
 	Platform   recipe.Platform
 	SearchPath string // the user's PATH
 	Stdout     io.Writer
@@ -162,17 +165,24 @@ func (a App) install(ctx context.Context, argument string) error {
 		return err
 	}
 	version := release.Version
-	file, err := a.fileFor(r, release)
+	file, err := a.fileFor(ctx, r, release)
 	if err != nil {
 		return err
 	}
 	s := a.store()
+	active, err := s.Active()
+	if err != nil {
+		return err
+	}
 	hadShare := exists(s.ShareDir())
 	err = s.Install(ctx, storeRelease(r, version, file), track, a.downloader(ctx, file))
 	if err != nil {
 		return fmt.Errorf("installing %s %s: %w", r.Name, version, err)
 	}
 	fmt.Fprintf(a.Stdout, "Installed %s %s\n", r.Name, version)
+	if i := indexOf(active, r.Name); i >= 0 {
+		a.noteNativeGlobals(r.Name, active[i].Version, version)
+	}
 	a.explainPath()
 	a.explainNewShare(hadShare)
 	return nil
@@ -209,6 +219,7 @@ func storeRelease(r candidate, version string, file upstream.File) store.Release
 		Man:                 r.Man,
 		Completions:         r.Completions,
 		GenerateCompletions: r.GenerateCompletions,
+		NPM:                 r.NPM,
 	}
 }
 
@@ -282,10 +293,9 @@ func (a App) sync(ctx context.Context, prune bool) error {
 		if slices.Contains(names, p.Name) {
 			return a.bringUpToDate(ctx, available, p)
 		}
-		if err := s.Prune(p.Name); err != nil {
+		if err := a.removeWith(s.Prune, p.Name); err != nil {
 			return fmt.Errorf("cannot remove %s: %w", p.Name, err)
 		}
-		fmt.Fprintf(a.Stdout, "Removed %s\n", p.Name)
 		return nil
 	})
 	if !hadBin && exists(s.BinDir()) {
@@ -333,6 +343,11 @@ func (a App) forEach(ctx context.Context, command string, packages []store.Packa
 	return nil
 }
 
+// indexOf returns the index of the Package called name, or -1.
+func indexOf(packages []store.PackageVersion, name string) int {
+	return slices.IndexFunc(packages, func(p store.PackageVersion) bool { return p.Name == name })
+}
+
 // upgrade upgrades the Package called name.
 func (a App) upgrade(ctx context.Context, name string) error {
 	if err := recipe.CheckName(name); err != nil {
@@ -342,7 +357,7 @@ func (a App) upgrade(ctx context.Context, name string) error {
 	if err != nil {
 		return err
 	}
-	i := slices.IndexFunc(active, func(p store.PackageVersion) bool { return p.Name == name })
+	i := indexOf(active, name)
 	if i < 0 {
 		return fmt.Errorf("%s is not installed", name)
 	}
@@ -442,6 +457,9 @@ func (a App) bringUpToDate(ctx context.Context, available recipes, active store.
 		return fail(err)
 	}
 	version := release.Version
+	if track == wanted.Latest && isBeyondLTS(active.Version, release) {
+		satisfied = false // the user has turned from that line to the newest LTS
+	}
 	if hasMoved && satisfied {
 		if upstream.CompareVersions(version, skipped) <= 0 {
 			return staysRolledBack()
@@ -456,7 +474,7 @@ func (a App) bringUpToDate(ctx context.Context, available recipes, active store.
 	if skips && (version == skipped || satisfied && upstream.CompareVersions(version, skipped) < 0) {
 		return staysRolledBack()
 	}
-	file, err := a.fileFor(r, release)
+	file, err := a.fileFor(ctx, r, release)
 	if err != nil {
 		return fail(err)
 	}
@@ -474,6 +492,9 @@ func (a App) bringUpToDate(ctx context.Context, available recipes, active store.
 		fmt.Fprintf(a.Stdout, "Upgraded %s from %s to %s\n", active.Name, active.Version, version)
 	} else {
 		fmt.Fprintf(a.Stdout, "Installed %s %s\n", active.Name, version)
+	}
+	if installed {
+		a.noteNativeGlobals(active.Name, active.Version, version)
 	}
 	a.explainNewShare(hadShare)
 	return nil
@@ -502,20 +523,37 @@ func (a App) newest(ctx context.Context, r candidate, track wanted.Track, avoid 
 	if len(releases) == 0 {
 		return fail(fmt.Errorf("%s has no installable release", r.Name))
 	}
-	i := slices.IndexFunc(releases, func(release upstream.Release) bool {
-		return track.Includes(release.Version) && release.Version != avoid
-	})
-	if i < 0 && avoid != "" {
-		i = slices.IndexFunc(releases, func(release upstream.Release) bool { return release.Version == avoid })
-	}
+	release, ok := newestOf(releases, track, avoid)
 	switch {
-	case i >= 0:
-		return releases[i], nil
+	case ok:
+		return release, nil
 	case r.isShared:
 		return fail(errNotInHistory)
 	default:
 		return fail(fmt.Errorf("%s has no installable release %s; its newest is %s", r.Name, track, releases[0].Version))
 	}
+}
+
+// newestOf picks from releases, which are newest first. If the Upstream has LTS
+// releases, the newest one of those is what wanted.Latest stands for.
+func newestOf(releases []upstream.Release, track wanted.Track, avoid string) (release upstream.Release, ok bool) {
+	onlyLTS := track == wanted.Latest && slices.ContainsFunc(releases, func(release upstream.Release) bool { return release.LTS })
+	i := slices.IndexFunc(releases, func(release upstream.Release) bool {
+		return track.Includes(release.Version) && release.Version != avoid && (release.LTS || !onlyLTS)
+	})
+	if i < 0 && avoid != "" {
+		i = slices.IndexFunc(releases, func(release upstream.Release) bool { return release.Version == avoid })
+	}
+	if i < 0 {
+		return upstream.Release{}, false
+	}
+	return releases[i], true
+}
+
+// isBeyondLTS reports whether active is from a newer major line than newest, the
+// newest LTS release. No release of such a line is an LTS one yet.
+func isBeyondLTS(active string, newest upstream.Release) bool {
+	return newest.LTS && upstream.CompareVersions(upstream.Major(active), upstream.Major(newest.Version)) > 0
 }
 
 // errNotInHistory says that the Shared Catalogue has no version within a Track.
@@ -540,23 +578,60 @@ func (a App) newestAnywhere(ctx context.Context, r candidate, track wanted.Track
 	return a.newest(ctx, r, track, "")
 }
 
-func (a App) client() upstream.Client { return upstream.Client{GitHubURL: a.GitHubURL} }
-
-// fileFor returns the file of a release of r for this platform.
-func (a App) fileFor(r candidate, release upstream.Release) (upstream.File, error) {
-	file, ok := release.Files[a.Platform]
-	if !ok {
-		return upstream.File{}, fmt.Errorf("%s %s has no build for %s", r.Name, release.Version, a.Platform)
-	}
-	return file, nil
+func (a App) client() upstream.Client {
+	return upstream.Client{GitHubURL: a.GitHubURL, NodeURL: a.NodeURL, GoURL: a.GoURL}
 }
 
-func (a App) remove(name string) error {
-	if err := a.store().Remove(name); err != nil {
+// fileFor returns the file of a release of r for this platform.
+func (a App) fileFor(ctx context.Context, r candidate, release upstream.Release) (upstream.File, error) {
+	if _, ok := release.Files[a.Platform]; !ok {
+		return upstream.File{}, fmt.Errorf("%s %s has no build for %s", r.Name, release.Version, a.Platform)
+	}
+	release, err := a.client().WithChecksums(ctx, r.Recipe, release)
+	if err != nil {
+		return upstream.File{}, err
+	}
+	return release.Files[a.Platform], nil
+}
+
+func (a App) remove(name string) error { return a.removeWith(a.store().Remove, name) }
+
+// removeWith removes a Package with one of the Store's ways to do so, and tells
+// the user what of npm's remains.
+func (a App) removeWith(remove func(name string) error, name string) error {
+	hadNPM := recipe.CheckName(name) == nil && a.store().HasNPM(name)
+	if err := remove(name); err != nil {
 		return err
 	}
 	fmt.Fprintf(a.Stdout, "Removed %s\n", name)
+	if hadNPM {
+		if globals, dir := a.npmGlobals(); len(globals) > 0 {
+			fmt.Fprintf(a.Stderr, "Note: what you installed with npm install -g remains in %s, and needs Node to run: %s\n",
+				dir, strings.Join(globals, ", "))
+		}
+	}
 	return nil
+}
+
+// npmGlobals is store.NPMGlobals for a note to the user, which can do without.
+func (a App) npmGlobals() (names []string, dir string) {
+	names, dir, err := a.store().NPMGlobals()
+	if err != nil {
+		a.warn(fmt.Sprintf("cannot tell what is installed with npm install -g: %v", err))
+	}
+	return names, dir
+}
+
+// noteNativeGlobals tells the user what may no longer work after the Package
+// called name, if it is the one with npm, went from one major version to another.
+func (a App) noteNativeGlobals(name, from, to string) {
+	if upstream.Major(from) == upstream.Major(to) || !a.store().HasNPM(name) {
+		return
+	}
+	if globals, _ := a.npmGlobals(); len(globals) > 0 {
+		fmt.Fprintf(a.Stderr, "Note: programs with native code may need reinstalling for %s %s with npm install -g. You have: %s\n",
+			name, upstream.Major(to), strings.Join(globals, ", "))
+	}
 }
 
 func (a App) rollback(name string) error {
@@ -565,6 +640,7 @@ func (a App) rollback(name string) error {
 		return err
 	}
 	fmt.Fprintf(a.Stdout, "Rolled back %s from %s to %s\n", name, from, to)
+	a.noteNativeGlobals(name, from, to)
 	return nil
 }
 

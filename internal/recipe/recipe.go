@@ -48,8 +48,10 @@ const VersionPlaceholder = "{version}"
 // Recipe says where a Package's Upstream publishes releases, which file suits
 // each platform and which commands the Package provides.
 type Recipe struct {
-	Name   string `toml:"-"`
+	Name string `toml:"-"`
+	// A Recipe has either GitHub or Site.
 	GitHub GitHub `toml:"github"`
+	Site   Site   `toml:"site"`
 	// Files names each platform's file, which may contain VersionPlaceholder.
 	// A .tar.gz, .tgz or .zip is unpacked; anything else is a bare executable.
 	Files map[Platform]string `toml:"files"`
@@ -67,7 +69,30 @@ type Recipe struct {
 	// a command to the arguments, containing ShellPlaceholder, that make it
 	// print them. This is the only thing that a Recipe can run.
 	GenerateCompletions map[string][]string `toml:"generate-completions"`
+	// NPM is the path within the Package of the npm that it bundles, if any.
+	// That npm is set up to install global programs outside the Package.
+	NPM string `toml:"npm"`
 }
+
+// Upstream identifies where the Package is published, such as
+// "github.com/owner/name" or "nodejs.org".
+func (r Recipe) Upstream() string {
+	if r.Site != "" {
+		return string(r.Site)
+	}
+	return "github.com/" + r.GitHub.Repo
+}
+
+// Site names an Upstream that publishes on its own site, with an index of
+// versions in its own format.
+type Site string
+
+const (
+	NodeSite Site = "nodejs.org"
+	GoSite   Site = "go.dev"
+)
+
+var sites = []Site{NodeSite, GoSite}
 
 // ShellPlaceholder stands for the Shell in arguments that generate completions.
 const ShellPlaceholder = "{shell}"
@@ -116,11 +141,11 @@ func Parse(name, text string) (Recipe, error) {
 }
 
 func (r Recipe) validate() error {
-	if !repoPattern.MatchString(r.GitHub.Repo) {
-		return fmt.Errorf("github.repo must look like \"owner/name\", got %q", r.GitHub.Repo)
+	if err := r.validateUpstream(); err != nil {
+		return err
 	}
-	if strings.Count(r.GitHub.Tag, VersionPlaceholder) != 1 {
-		return fmt.Errorf("github.tag must contain %s once, got %q", VersionPlaceholder, r.GitHub.Tag)
+	if r.NPM != "" && !isWithinPackage(r.NPM) {
+		return fmt.Errorf("npm must be a path within the Package, got %q", r.NPM)
 	}
 	if len(r.Files) == 0 {
 		return fmt.Errorf("files must name a file for at least one platform")
@@ -172,6 +197,25 @@ func (r Recipe) validate() error {
 		if !strings.Contains(strings.Join(args, " "), ShellPlaceholder) {
 			return fmt.Errorf("generate-completions.%s must contain %s", command, ShellPlaceholder)
 		}
+	}
+	return nil
+}
+
+func (r Recipe) validateUpstream() error {
+	if r.Site != "" {
+		if r.GitHub != (GitHub{}) {
+			return errors.New("the Recipe has both site and github")
+		}
+		if !slices.Contains(sites, r.Site) {
+			return fmt.Errorf("site must be one of %q, got %q", sites, r.Site)
+		}
+		return nil
+	}
+	if !repoPattern.MatchString(r.GitHub.Repo) {
+		return fmt.Errorf("github.repo must look like \"owner/name\", got %q", r.GitHub.Repo)
+	}
+	if strings.Count(r.GitHub.Tag, VersionPlaceholder) != 1 {
+		return fmt.Errorf("github.tag must contain %s once, got %q", VersionPlaceholder, r.GitHub.Tag)
 	}
 	return nil
 }
