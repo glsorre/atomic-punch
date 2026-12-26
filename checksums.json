@@ -1434,6 +1434,42 @@
     "url": "https://github.com/denoland/deno/releases/download/v2.9.9/deno-x86_64-unknown-linux-gnu.zip",
     "sha256": "96d071a7efe3104f3aab665ea4cfd7be8268a9b0e1ecdb4648b0108da91dd909"
   },
+  "dotnet/10.0.405/dotnet-sdk-linux-arm64.tar.gz": {
+    "name": "dotnet-sdk-linux-arm64.tar.gz",
+    "url": "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.405/dotnet-sdk-10.0.405-linux-arm64.tar.gz",
+    "sha256": "3b0d8c79e3d1344218bc998a5e6bef2024a6d033826d246911a23d810097af69",
+    "sha512": "edd11c67120c01ca567547f5eaf018fbff6dad7f3bf09b2528b81f4e52c99aec931be3a486552578b988937ef3fabf7a097e9d9fdc91473c79503ae3cee8d7bb"
+  },
+  "dotnet/10.0.405/dotnet-sdk-linux-x64.tar.gz": {
+    "name": "dotnet-sdk-linux-x64.tar.gz",
+    "url": "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.405/dotnet-sdk-10.0.405-linux-x64.tar.gz",
+    "sha256": "503f51433c556f1e9c7dacfd2f30d0c77fa4a4d0d9fb0d80859255a15f7fd56f",
+    "sha512": "04194d97c08e371b9a91fa0617ad23dc6b228d3f7c776201c01af1433d569f95f3f30c88c6617c3bbc70f54eb8b4c4333a8b02bdb3ec80fb684dce54e2a37da5"
+  },
+  "dotnet/10.0.405/dotnet-sdk-osx-arm64.tar.gz": {
+    "name": "dotnet-sdk-osx-arm64.tar.gz",
+    "url": "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.405/dotnet-sdk-10.0.405-osx-arm64.tar.gz",
+    "sha256": "e9a9245d260d7d1b988906d5758749454d2b1448fd3cabee219cf753eedcec32",
+    "sha512": "4930fde3d05c805ea811953d18fdad639dc5b06d865a24a5cbfa19552ec136b5cd30795d73c9cac5df4ec7e3f8c9236df154d2edb3ee3adbee0156f674cf4543"
+  },
+  "dotnet/11.0.101/dotnet-sdk-linux-arm64.tar.gz": {
+    "name": "dotnet-sdk-linux-arm64.tar.gz",
+    "url": "https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.101/dotnet-sdk-11.0.101-linux-arm64.tar.gz",
+    "sha256": "494a1a10199b0830bdad25655e14cffcb173b324571e3651498a50a2d91eb690",
+    "sha512": "cb8d2352cd729ecfdbf77df0f4fcd35304913bf4a6ad446c07a83b88190a51ec95a643372deca51e5d5ae24a7e539f347daefb7f8b3a20daf7c84d7d6847de7e"
+  },
+  "dotnet/11.0.101/dotnet-sdk-linux-x64.tar.gz": {
+    "name": "dotnet-sdk-linux-x64.tar.gz",
+    "url": "https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.101/dotnet-sdk-11.0.101-linux-x64.tar.gz",
+    "sha256": "1cd08a89c9ec94222d3f2fdcc20afa744e1350c3d1f05f491eb294b3a6ccaef4",
+    "sha512": "295c0ef8402bc44557afca3ec502aae5cff0fd3b0311e3aa617b15b04d5346bec039012c109fc27f116ab4db2b96f3af0846d72b38dfc5fd7d1aa2c0fc2d6c06"
+  },
+  "dotnet/11.0.101/dotnet-sdk-osx-arm64.tar.gz": {
+    "name": "dotnet-sdk-osx-arm64.tar.gz",
+    "url": "https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.101/dotnet-sdk-11.0.101-osx-arm64.tar.gz",
+    "sha256": "16e112174b7fb592eee2d0acd1c1cc9191ff4f365fc1b16fb6c2f55ea82de041",
+    "sha512": "17157f56307df0688f6c9fc0d1ef7904288b7c61b61a05c7cd046056aa22ba6421ab4b2f8dd9ad5baba7a4292e80f4a92e0f028c6c57b62d6853d285b5fdfbd1"
+  },
   "fd/10.0.0/fd-v10.0.0-aarch64-unknown-linux-gnu.tar.gz": {
     "name": "fd-v10.0.0-aarch64-unknown-linux-gnu.tar.gz",
     "url": "https://github.com/sharkdp/fd/releases/download/v10.0.0/fd-v10.0.0-aarch64-unknown-linux-gnu.tar.gz",
@@ -2308,6 +2344,421 @@
     "name": "go1.27.5.linux-arm64.tar.gz",
     "url": "https://go.dev/dl/go1.27.5.linux-arm64.tar.gz",
     "sha256": "6646f0fca41f88090aef3ebbfc2b93a80b33c329f16f8a140302809eea0ebbdb"
+  },
+  "java/11.0.33.1/OpenJDK11U-jdk_aarch64_linux_hotspot_11.0.33.1_1.tar.gz": {
+    "name": "OpenJDK11U-jdk_aarch64_linux_hotspot_11.0.33.1_1.tar.gz",
+    "url": "https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.33.1%2B1/OpenJDK11U-jdk_aarch64_linux_hotspot_11.0.33.1_1.tar.gz",
+    "sha256": "275b8e9f4c8892d6cbe1a2009e39124d46f8a22944c9b5722c81edd327947692"
+  },
+  "java/11.0.33.1/OpenJDK11U-jdk_aarch64_mac_hotspot_11.0.33.1_1.tar.gz": {
+    "name": "OpenJDK11U-jdk_aarch64_mac_hotspot_11.0.33.1_1.tar.gz",
+    "url": "https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.33.1%2B1/OpenJDK11U-jdk_aarch64_mac_hotspot_11.0.33.1_1.tar.gz",
+    "sha256": "8e77a0b5f92b261a81d4a91ecb543f683425d6ffd97e254e39f842eb32aff190"
+  },
+  "java/11.0.33.1/OpenJDK11U-jdk_x64_linux_hotspot_11.0.33.1_1.tar.gz": {
+    "name": "OpenJDK11U-jdk_x64_linux_hotspot_11.0.33.1_1.tar.gz",
+    "url": "https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.33.1%2B1/OpenJDK11U-jdk_x64_linux_hotspot_11.0.33.1_1.tar.gz",
+    "sha256": "3119b6dd17543e8e61fd0186f9325414bf2601270bf1edf8a314b9a51c5fb89d"
+  },
+  "java/16.0.2/OpenJDK16U-jdk_aarch64_linux_hotspot_16.0.2_7.tar.gz": {
+    "name": "OpenJDK16U-jdk_aarch64_linux_hotspot_16.0.2_7.tar.gz",
+    "url": "https://github.com/adoptium/temurin16-binaries/releases/download/jdk-16.0.2%2B7/OpenJDK16U-jdk_aarch64_linux_hotspot_16.0.2_7.tar.gz",
+    "sha256": "cb77d9d126f97898dfdc8b5fb694d1e0e5d93d13a0a6cb2aeda76f8635384340"
+  },
+  "java/16.0.2/OpenJDK16U-jdk_x64_linux_hotspot_16.0.2_7.tar.gz": {
+    "name": "OpenJDK16U-jdk_x64_linux_hotspot_16.0.2_7.tar.gz",
+    "url": "https://github.com/adoptium/temurin16-binaries/releases/download/jdk-16.0.2%2B7/OpenJDK16U-jdk_x64_linux_hotspot_16.0.2_7.tar.gz",
+    "sha256": "323d6d7474a359a28eff7ddd0df8e65bd61554a8ed12ef42fd9365349e573c2c"
+  },
+  "java/17.0.21.1/OpenJDK17U-jdk_aarch64_linux_hotspot_17.0.21.1_2.tar.gz": {
+    "name": "OpenJDK17U-jdk_aarch64_linux_hotspot_17.0.21.1_2.tar.gz",
+    "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_aarch64_linux_hotspot_17.0.21.1_2.tar.gz",
+    "sha256": "1d808f4b558e9de63d8ba3ead21ffc8b9de204894eff3c19d52c1480aa17cc58"
+  },
+  "java/17.0.21.1/OpenJDK17U-jdk_aarch64_mac_hotspot_17.0.21.1_2.tar.gz": {
+    "name": "OpenJDK17U-jdk_aarch64_mac_hotspot_17.0.21.1_2.tar.gz",
+    "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_aarch64_mac_hotspot_17.0.21.1_2.tar.gz",
+    "sha256": "2a88ccb044a8fb00957be93245da6357c11b55717511509d147cbcc5d93b2109"
+  },
+  "java/17.0.21.1/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz": {
+    "name": "OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz",
+    "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz",
+    "sha256": "0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4"
+  },
+  "java/18.0.2.1/OpenJDK18U-jdk_aarch64_linux_hotspot_18.0.2.1_1.tar.gz": {
+    "name": "OpenJDK18U-jdk_aarch64_linux_hotspot_18.0.2.1_1.tar.gz",
+    "url": "https://github.com/adoptium/temurin18-binaries/releases/download/jdk-18.0.2.1%2B1/OpenJDK18U-jdk_aarch64_linux_hotspot_18.0.2.1_1.tar.gz",
+    "sha256": "262be608e266fd76d7496af83b2832be853c3aaf7460d6a4da198cd40db74553"
+  },
+  "java/18.0.2.1/OpenJDK18U-jdk_aarch64_mac_hotspot_18.0.2.1_1.tar.gz": {
+    "name": "OpenJDK18U-jdk_aarch64_mac_hotspot_18.0.2.1_1.tar.gz",
+    "url": "https://github.com/adoptium/temurin18-binaries/releases/download/jdk-18.0.2.1%2B1/OpenJDK18U-jdk_aarch64_mac_hotspot_18.0.2.1_1.tar.gz",
+    "sha256": "c5ec423f52d8f3aa632941f29fd289f2e31dce5fe6f3abed9b72bd374f54cd41"
+  },
+  "java/18.0.2.1/OpenJDK18U-jdk_x64_linux_hotspot_18.0.2.1_1.tar.gz": {
+    "name": "OpenJDK18U-jdk_x64_linux_hotspot_18.0.2.1_1.tar.gz",
+    "url": "https://github.com/adoptium/temurin18-binaries/releases/download/jdk-18.0.2.1%2B1/OpenJDK18U-jdk_x64_linux_hotspot_18.0.2.1_1.tar.gz",
+    "sha256": "7d6beba8cfc0a8347f278f7414351191a95a707d46b6586e9a786f2669af0f8b"
+  },
+  "java/19.0.2/OpenJDK19U-jdk_aarch64_linux_hotspot_19.0.2_7.tar.gz": {
+    "name": "OpenJDK19U-jdk_aarch64_linux_hotspot_19.0.2_7.tar.gz",
+    "url": "https://github.com/adoptium/temurin19-binaries/releases/download/jdk-19.0.2%2B7/OpenJDK19U-jdk_aarch64_linux_hotspot_19.0.2_7.tar.gz",
+    "sha256": "1c4be9aa173cb0deb0d215643d9509c8900e5497290b29eee4bee335fa57984f"
+  },
+  "java/19.0.2/OpenJDK19U-jdk_aarch64_mac_hotspot_19.0.2_7.tar.gz": {
+    "name": "OpenJDK19U-jdk_aarch64_mac_hotspot_19.0.2_7.tar.gz",
+    "url": "https://github.com/adoptium/temurin19-binaries/releases/download/jdk-19.0.2%2B7/OpenJDK19U-jdk_aarch64_mac_hotspot_19.0.2_7.tar.gz",
+    "sha256": "c419330cc8d6b9974d3bf1937f8f0e747c34c469afd5c546831d35aa19e03d49"
+  },
+  "java/19.0.2/OpenJDK19U-jdk_x64_linux_hotspot_19.0.2_7.tar.gz": {
+    "name": "OpenJDK19U-jdk_x64_linux_hotspot_19.0.2_7.tar.gz",
+    "url": "https://github.com/adoptium/temurin19-binaries/releases/download/jdk-19.0.2%2B7/OpenJDK19U-jdk_x64_linux_hotspot_19.0.2_7.tar.gz",
+    "sha256": "3a3ba7a3f8c3a5999e2c91ea1dca843435a0d1c43737bd2f6822b2f02fc52165"
+  },
+  "java/20.0.2/OpenJDK20U-jdk_aarch64_linux_hotspot_20.0.2_9.tar.gz": {
+    "name": "OpenJDK20U-jdk_aarch64_linux_hotspot_20.0.2_9.tar.gz",
+    "url": "https://github.com/adoptium/temurin20-binaries/releases/download/jdk-20.0.2%2B9/OpenJDK20U-jdk_aarch64_linux_hotspot_20.0.2_9.tar.gz",
+    "sha256": "b475bcc23db0bd618c815bb8f11d8e084dc58288ea3bcdf4e7f389ed41c89f56"
+  },
+  "java/20.0.2/OpenJDK20U-jdk_aarch64_mac_hotspot_20.0.2_9.tar.gz": {
+    "name": "OpenJDK20U-jdk_aarch64_mac_hotspot_20.0.2_9.tar.gz",
+    "url": "https://github.com/adoptium/temurin20-binaries/releases/download/jdk-20.0.2%2B9/OpenJDK20U-jdk_aarch64_mac_hotspot_20.0.2_9.tar.gz",
+    "sha256": "6ef42b63581c0265c5a6b734e203bb922ee720571a8de46532ecca50a804c596"
+  },
+  "java/20.0.2/OpenJDK20U-jdk_x64_linux_hotspot_20.0.2_9.tar.gz": {
+    "name": "OpenJDK20U-jdk_x64_linux_hotspot_20.0.2_9.tar.gz",
+    "url": "https://github.com/adoptium/temurin20-binaries/releases/download/jdk-20.0.2%2B9/OpenJDK20U-jdk_x64_linux_hotspot_20.0.2_9.tar.gz",
+    "sha256": "3d91842e9c172967ac397076523249d05a82ead51b0006838f5f0315ad52222c"
+  },
+  "java/21.0.13.1/OpenJDK21U-jdk_aarch64_linux_hotspot_21.0.13.1_2.tar.gz": {
+    "name": "OpenJDK21U-jdk_aarch64_linux_hotspot_21.0.13.1_2.tar.gz",
+    "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_aarch64_linux_hotspot_21.0.13.1_2.tar.gz",
+    "sha256": "8c72816a6b308842d5ed1f13e5826b69c567da4784f7238d7e800efa71fe54b1"
+  },
+  "java/21.0.13.1/OpenJDK21U-jdk_aarch64_mac_hotspot_21.0.13.1_2.tar.gz": {
+    "name": "OpenJDK21U-jdk_aarch64_mac_hotspot_21.0.13.1_2.tar.gz",
+    "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_aarch64_mac_hotspot_21.0.13.1_2.tar.gz",
+    "sha256": "48067f2b7c958ed104a9d8a5749be7d25220b0a356b4d2d1bcfaab3e16ad0b14"
+  },
+  "java/21.0.13.1/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz": {
+    "name": "OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz",
+    "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz",
+    "sha256": "bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e"
+  },
+  "java/22.0.2/OpenJDK22U-jdk_aarch64_linux_hotspot_22.0.2_9.tar.gz": {
+    "name": "OpenJDK22U-jdk_aarch64_linux_hotspot_22.0.2_9.tar.gz",
+    "url": "https://github.com/adoptium/temurin22-binaries/releases/download/jdk-22.0.2%2B9/OpenJDK22U-jdk_aarch64_linux_hotspot_22.0.2_9.tar.gz",
+    "sha256": "dac62747b5158c4bf4c4636432e3bdb9dea47f80f0c9d1d007f19bd5483b7d29"
+  },
+  "java/22.0.2/OpenJDK22U-jdk_aarch64_mac_hotspot_22.0.2_9.tar.gz": {
+    "name": "OpenJDK22U-jdk_aarch64_mac_hotspot_22.0.2_9.tar.gz",
+    "url": "https://github.com/adoptium/temurin22-binaries/releases/download/jdk-22.0.2%2B9/OpenJDK22U-jdk_aarch64_mac_hotspot_22.0.2_9.tar.gz",
+    "sha256": "6f7bd166c46094cf48018b018b161eae838a01dddce9d6fc5800eed353d37b84"
+  },
+  "java/22.0.2/OpenJDK22U-jdk_x64_linux_hotspot_22.0.2_9.tar.gz": {
+    "name": "OpenJDK22U-jdk_x64_linux_hotspot_22.0.2_9.tar.gz",
+    "url": "https://github.com/adoptium/temurin22-binaries/releases/download/jdk-22.0.2%2B9/OpenJDK22U-jdk_x64_linux_hotspot_22.0.2_9.tar.gz",
+    "sha256": "05cd9359dacb1a1730f7c54f57e0fed47942a5292eb56a3a0ee6b13b87457a43"
+  },
+  "java/23.0.1/OpenJDK23U-jdk_aarch64_linux_hotspot_23.0.1_11.tar.gz": {
+    "name": "OpenJDK23U-jdk_aarch64_linux_hotspot_23.0.1_11.tar.gz",
+    "url": "https://github.com/adoptium/temurin23-binaries/releases/download/jdk-23.0.1%2B11/OpenJDK23U-jdk_aarch64_linux_hotspot_23.0.1_11.tar.gz",
+    "sha256": "808e3843293e50515bf02ad2f956e543da65e32dac82ae7a266a147b3485c61a"
+  },
+  "java/23.0.1/OpenJDK23U-jdk_aarch64_mac_hotspot_23.0.1_11.tar.gz": {
+    "name": "OpenJDK23U-jdk_aarch64_mac_hotspot_23.0.1_11.tar.gz",
+    "url": "https://github.com/adoptium/temurin23-binaries/releases/download/jdk-23.0.1%2B11/OpenJDK23U-jdk_aarch64_mac_hotspot_23.0.1_11.tar.gz",
+    "sha256": "9e69810a50c8183e01429243d0bb112e381a122c6e7be936b7c13c3cfe7b29a0"
+  },
+  "java/23.0.1/OpenJDK23U-jdk_x64_linux_hotspot_23.0.1_11.tar.gz": {
+    "name": "OpenJDK23U-jdk_x64_linux_hotspot_23.0.1_11.tar.gz",
+    "url": "https://github.com/adoptium/temurin23-binaries/releases/download/jdk-23.0.1%2B11/OpenJDK23U-jdk_x64_linux_hotspot_23.0.1_11.tar.gz",
+    "sha256": "2400267e4e9c0f6ae880a4d763af6caf18c673714bdee5debf8388b0b5d52886"
+  },
+  "java/23.0.2/OpenJDK23U-jdk_aarch64_linux_hotspot_23.0.2_7.tar.gz": {
+    "name": "OpenJDK23U-jdk_aarch64_linux_hotspot_23.0.2_7.tar.gz",
+    "url": "https://github.com/adoptium/temurin23-binaries/releases/download/jdk-23.0.2%2B7/OpenJDK23U-jdk_aarch64_linux_hotspot_23.0.2_7.tar.gz",
+    "sha256": "fb43ae1202402842559cb6223886ec1663b90ffbec48479abbcb92c92c9012eb"
+  },
+  "java/23.0.2/OpenJDK23U-jdk_aarch64_mac_hotspot_23.0.2_7.tar.gz": {
+    "name": "OpenJDK23U-jdk_aarch64_mac_hotspot_23.0.2_7.tar.gz",
+    "url": "https://github.com/adoptium/temurin23-binaries/releases/download/jdk-23.0.2%2B7/OpenJDK23U-jdk_aarch64_mac_hotspot_23.0.2_7.tar.gz",
+    "sha256": "749993e751f085c7ae713140066a90800075e4aeedfac50a5ed0c5457131c5a0"
+  },
+  "java/23.0.2/OpenJDK23U-jdk_x64_linux_hotspot_23.0.2_7.tar.gz": {
+    "name": "OpenJDK23U-jdk_x64_linux_hotspot_23.0.2_7.tar.gz",
+    "url": "https://github.com/adoptium/temurin23-binaries/releases/download/jdk-23.0.2%2B7/OpenJDK23U-jdk_x64_linux_hotspot_23.0.2_7.tar.gz",
+    "sha256": "870ac8c05c6fe563e7a3878a47d0234b83c050e83651d2c47e8b822ec74512dd"
+  },
+  "java/24.0.1/OpenJDK24U-jdk_aarch64_linux_hotspot_24.0.1_9.tar.gz": {
+    "name": "OpenJDK24U-jdk_aarch64_linux_hotspot_24.0.1_9.tar.gz",
+    "url": "https://github.com/adoptium/temurin24-binaries/releases/download/jdk-24.0.1%2B9/OpenJDK24U-jdk_aarch64_linux_hotspot_24.0.1_9.tar.gz",
+    "sha256": "a598260e340028d9b2383c23df16aa286769a661bd3bf28a52e8c1a5774b1110"
+  },
+  "java/24.0.1/OpenJDK24U-jdk_aarch64_mac_hotspot_24.0.1_9.tar.gz": {
+    "name": "OpenJDK24U-jdk_aarch64_mac_hotspot_24.0.1_9.tar.gz",
+    "url": "https://github.com/adoptium/temurin24-binaries/releases/download/jdk-24.0.1%2B9/OpenJDK24U-jdk_aarch64_mac_hotspot_24.0.1_9.tar.gz",
+    "sha256": "e3b1fe4cd3da335d07d62f335ae958f5a43c594be1ba333a06a03a49d2212cd4"
+  },
+  "java/24.0.1/OpenJDK24U-jdk_x64_linux_hotspot_24.0.1_9.tar.gz": {
+    "name": "OpenJDK24U-jdk_x64_linux_hotspot_24.0.1_9.tar.gz",
+    "url": "https://github.com/adoptium/temurin24-binaries/releases/download/jdk-24.0.1%2B9/OpenJDK24U-jdk_x64_linux_hotspot_24.0.1_9.tar.gz",
+    "sha256": "78832cb5ea4074f2215cde0d01d6192d09c87636fc24b36647aea61fb23b8272"
+  },
+  "java/24.0.2/OpenJDK24U-jdk_aarch64_linux_hotspot_24.0.2_12.tar.gz": {
+    "name": "OpenJDK24U-jdk_aarch64_linux_hotspot_24.0.2_12.tar.gz",
+    "url": "https://github.com/adoptium/temurin24-binaries/releases/download/jdk-24.0.2%2B12/OpenJDK24U-jdk_aarch64_linux_hotspot_24.0.2_12.tar.gz",
+    "sha256": "6f8725d186d05c627176db9c46c732a6ef3ba41d9e9b3775c4727fc8ac642bb2"
+  },
+  "java/24.0.2/OpenJDK24U-jdk_aarch64_mac_hotspot_24.0.2_12.tar.gz": {
+    "name": "OpenJDK24U-jdk_aarch64_mac_hotspot_24.0.2_12.tar.gz",
+    "url": "https://github.com/adoptium/temurin24-binaries/releases/download/jdk-24.0.2%2B12/OpenJDK24U-jdk_aarch64_mac_hotspot_24.0.2_12.tar.gz",
+    "sha256": "db2ba6f72c19ad8b742303a504f58474bceeb94174a185de5f095c1d45577f1c"
+  },
+  "java/24.0.2/OpenJDK24U-jdk_x64_linux_hotspot_24.0.2_12.tar.gz": {
+    "name": "OpenJDK24U-jdk_x64_linux_hotspot_24.0.2_12.tar.gz",
+    "url": "https://github.com/adoptium/temurin24-binaries/releases/download/jdk-24.0.2%2B12/OpenJDK24U-jdk_x64_linux_hotspot_24.0.2_12.tar.gz",
+    "sha256": "aea1cc55e51cf651c85f2f00ad021603fe269c4bb6493fa97a321ad770c9b096"
+  },
+  "java/24/OpenJDK24U-jdk_aarch64_linux_hotspot_24_36.tar.gz": {
+    "name": "OpenJDK24U-jdk_aarch64_linux_hotspot_24_36.tar.gz",
+    "url": "https://github.com/adoptium/temurin24-binaries/releases/download/jdk-24%2B36/OpenJDK24U-jdk_aarch64_linux_hotspot_24_36.tar.gz",
+    "sha256": "18071047526ab4b53131f9bb323e8703485ae37fcb2f2c5ef0f1b7bab66d1b94"
+  },
+  "java/24/OpenJDK24U-jdk_aarch64_mac_hotspot_24_36.tar.gz": {
+    "name": "OpenJDK24U-jdk_aarch64_mac_hotspot_24_36.tar.gz",
+    "url": "https://github.com/adoptium/temurin24-binaries/releases/download/jdk-24%2B36/OpenJDK24U-jdk_aarch64_mac_hotspot_24_36.tar.gz",
+    "sha256": "8e343d2aaa1d00fdee351d392a4a3f537d81fa4a36f5fdf05e2e2c26d5c50af9"
+  },
+  "java/24/OpenJDK24U-jdk_x64_linux_hotspot_24_36.tar.gz": {
+    "name": "OpenJDK24U-jdk_x64_linux_hotspot_24_36.tar.gz",
+    "url": "https://github.com/adoptium/temurin24-binaries/releases/download/jdk-24%2B36/OpenJDK24U-jdk_x64_linux_hotspot_24_36.tar.gz",
+    "sha256": "c340dee97b6aa215d248bc196dcac5b56e7be9b5c5d45e691344d40d5d0b171d"
+  },
+  "java/25.0.1/OpenJDK25U-jdk_aarch64_linux_hotspot_25.0.1_8.tar.gz": {
+    "name": "OpenJDK25U-jdk_aarch64_linux_hotspot_25.0.1_8.tar.gz",
+    "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.1%2B8/OpenJDK25U-jdk_aarch64_linux_hotspot_25.0.1_8.tar.gz",
+    "sha256": "5c83b7d2121ed482fd06831a1eba1633dbab818aba6addddf48e075b97e6e9b8"
+  },
+  "java/25.0.1/OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.1_8.tar.gz": {
+    "name": "OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.1_8.tar.gz",
+    "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.1%2B8/OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.1_8.tar.gz",
+    "sha256": "964ffce1ff9f24e8d29df4e4201b5b96499026dc8387cf35bb39fe969ffea2bb"
+  },
+  "java/25.0.1/OpenJDK25U-jdk_x64_linux_hotspot_25.0.1_8.tar.gz": {
+    "name": "OpenJDK25U-jdk_x64_linux_hotspot_25.0.1_8.tar.gz",
+    "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.1%2B8/OpenJDK25U-jdk_x64_linux_hotspot_25.0.1_8.tar.gz",
+    "sha256": "8daf77d1aacffe38c9889689bc224a13557de77559d9a5bb91991e6a298baa0d"
+  },
+  "java/25.0.2/OpenJDK25U-jdk_aarch64_linux_hotspot_25.0.2_10.tar.gz": {
+    "name": "OpenJDK25U-jdk_aarch64_linux_hotspot_25.0.2_10.tar.gz",
+    "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.2%2B10/OpenJDK25U-jdk_aarch64_linux_hotspot_25.0.2_10.tar.gz",
+    "sha256": "a9d73e711d967dc44896d4f430f73a68fd33590dabc29a7f2fb9f593425b854c"
+  },
+  "java/25.0.2/OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.2_10.tar.gz": {
+    "name": "OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.2_10.tar.gz",
+    "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.2%2B10/OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.2_10.tar.gz",
+    "sha256": "74ff6e892924a49767c35eb61251b1969c03213819d51065d9b8f9e0238c4f97"
+  },
+  "java/25.0.2/OpenJDK25U-jdk_x64_linux_hotspot_25.0.2_10.tar.gz": {
+    "name": "OpenJDK25U-jdk_x64_linux_hotspot_25.0.2_10.tar.gz",
+    "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.2%2B10/OpenJDK25U-jdk_x64_linux_hotspot_25.0.2_10.tar.gz",
+    "sha256": "987387933b64b9833846dee373b640440d3e1fd48a04804ec01a6dbf718e8ab8"
+  },
+  "java/25.0.3/OpenJDK25U-jdk_aarch64_linux_hotspot_25.0.3_9.tar.gz": {
+    "name": "OpenJDK25U-jdk_aarch64_linux_hotspot_25.0.3_9.tar.gz",
+    "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.3%2B9/OpenJDK25U-jdk_aarch64_linux_hotspot_25.0.3_9.tar.gz",
+    "sha256": "3e4287cb98870ba824ed698854bdc27cff984254caf66dd12cc291e7bfdde26b"
+  },
+  "java/25.0.3/OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.3_9.tar.gz": {
+    "name": "OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.3_9.tar.gz",
+    "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.3%2B9/OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.3_9.tar.gz",
+    "sha256": "7baab4d69a15554e119b86ff78d40e3fdc28819b5b322955c913cebfe3f6a37c"
+  },
+  "java/25.0.3/OpenJDK25U-jdk_x64_linux_hotspot_25.0.3_9.tar.gz": {
+    "name": "OpenJDK25U-jdk_x64_linux_hotspot_25.0.3_9.tar.gz",
+    "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.3%2B9/OpenJDK25U-jdk_x64_linux_hotspot_25.0.3_9.tar.gz",
+    "sha256": "69264a7a211bf5029830d07bc3370f879769d62ebc5b5488e90c9343a2da0e1f"
+  },
+  "java/25.0.4.1/OpenJDK25U-jdk_aarch64_linux_hotspot_25.0.4.1_1.tar.gz": {
+    "name": "OpenJDK25U-jdk_aarch64_linux_hotspot_25.0.4.1_1.tar.gz",
+    "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.4.1%2B1/OpenJDK25U-jdk_aarch64_linux_hotspot_25.0.4.1_1.tar.gz",
+    "sha256": "69df11a02cfa3ef7d7ca645e03edce6778ec090e100f6ae2b42097865730ac52"
+  },
+  "java/25.0.4.1/OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.4.1_1.tar.gz": {
+    "name": "OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.4.1_1.tar.gz",
+    "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.4.1%2B1/OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.4.1_1.tar.gz",
+    "sha256": "61979887f7506a24a57439ff99adb8b3a7fc89977d9cfe3b8984f58a981b7b9d"
+  },
+  "java/25.0.4.1/OpenJDK25U-jdk_x64_linux_hotspot_25.0.4.1_1.tar.gz": {
+    "name": "OpenJDK25U-jdk_x64_linux_hotspot_25.0.4.1_1.tar.gz",
+    "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.4.1%2B1/OpenJDK25U-jdk_x64_linux_hotspot_25.0.4.1_1.tar.gz",
+    "sha256": "dbb698396d478e7fa2b1e50f4103324b2a99b90569ee27c33f2261f9215cf41e"
+  },
+  "java/25.0.4/OpenJDK25U-jdk_aarch64_linux_hotspot_25.0.4_7.tar.gz": {
+    "name": "OpenJDK25U-jdk_aarch64_linux_hotspot_25.0.4_7.tar.gz",
+    "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.4%2B7/OpenJDK25U-jdk_aarch64_linux_hotspot_25.0.4_7.tar.gz",
+    "sha256": "621f7196f0b682fb557da58bec89bd7dfe5419811fe1c0ba75c9cc8432f084c7"
+  },
+  "java/25.0.4/OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.4_7.tar.gz": {
+    "name": "OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.4_7.tar.gz",
+    "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.4%2B7/OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.4_7.tar.gz",
+    "sha256": "5a101c54abf5a9f16c0f70d8c38ba99e6567c1ba213378f0bb04497284f051bd"
+  },
+  "java/25.0.4/OpenJDK25U-jdk_x64_linux_hotspot_25.0.4_7.tar.gz": {
+    "name": "OpenJDK25U-jdk_x64_linux_hotspot_25.0.4_7.tar.gz",
+    "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.4%2B7/OpenJDK25U-jdk_x64_linux_hotspot_25.0.4_7.tar.gz",
+    "sha256": "e58fcdcd637b25c03ca84cbbcefc70d11efb8f4b4cbd05decc9f661769d77f94"
+  },
+  "java/25.0.5.1/OpenJDK25U-jdk_aarch64_linux_hotspot_25.0.5.1_2.tar.gz": {
+    "name": "OpenJDK25U-jdk_aarch64_linux_hotspot_25.0.5.1_2.tar.gz",
+    "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_aarch64_linux_hotspot_25.0.5.1_2.tar.gz",
+    "sha256": "c37879e0d08eeb1baa69fcbb7758cd455b7b1c0ceab1e2a136ccb1713c530984"
+  },
+  "java/25.0.5.1/OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.5.1_2.tar.gz": {
+    "name": "OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.5.1_2.tar.gz",
+    "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.5.1_2.tar.gz",
+    "sha256": "248353ea41be39d5d2c1c67c7ce0ae4d1668966aacd0c5308464bc1be42f677b"
+  },
+  "java/25.0.5.1/OpenJDK25U-jdk_x64_linux_hotspot_25.0.5.1_2.tar.gz": {
+    "name": "OpenJDK25U-jdk_x64_linux_hotspot_25.0.5.1_2.tar.gz",
+    "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_linux_hotspot_25.0.5.1_2.tar.gz",
+    "sha256": "760f91b22c3efc9bd1b64ff950598231be82928cc807e30691a0e7a2995a62c0"
+  },
+  "java/25.0.5/OpenJDK25U-jdk_aarch64_linux_hotspot_25.0.5_8.tar.gz": {
+    "name": "OpenJDK25U-jdk_aarch64_linux_hotspot_25.0.5_8.tar.gz",
+    "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5%2B8/OpenJDK25U-jdk_aarch64_linux_hotspot_25.0.5_8.tar.gz",
+    "sha256": "bb5b2ded252f21c6090cf780b0a408ad0d83bbb557e702955643557f13231880"
+  },
+  "java/25.0.5/OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.5_8.tar.gz": {
+    "name": "OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.5_8.tar.gz",
+    "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5%2B8/OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.5_8.tar.gz",
+    "sha256": "36dc14d797aaff6d89aab302cd053fdba6207dfdcf772052fa7b023a94b0e857"
+  },
+  "java/25.0.5/OpenJDK25U-jdk_x64_linux_hotspot_25.0.5_8.tar.gz": {
+    "name": "OpenJDK25U-jdk_x64_linux_hotspot_25.0.5_8.tar.gz",
+    "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5%2B8/OpenJDK25U-jdk_x64_linux_hotspot_25.0.5_8.tar.gz",
+    "sha256": "68982529869257d0ee6b824ec5aa270ff8b118bb438670da0b97ebdab178d7fb"
+  },
+  "java/25/OpenJDK25U-jdk_aarch64_linux_hotspot_25_36.tar.gz": {
+    "name": "OpenJDK25U-jdk_aarch64_linux_hotspot_25_36.tar.gz",
+    "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25%2B36/OpenJDK25U-jdk_aarch64_linux_hotspot_25_36.tar.gz",
+    "sha256": "95716d04bdfc8b10c94f4448ea8d57a3ba872d98b53c752e4c6b48f1c95bc582"
+  },
+  "java/25/OpenJDK25U-jdk_aarch64_mac_hotspot_25_36.tar.gz": {
+    "name": "OpenJDK25U-jdk_aarch64_mac_hotspot_25_36.tar.gz",
+    "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25%2B36/OpenJDK25U-jdk_aarch64_mac_hotspot_25_36.tar.gz",
+    "sha256": "6630ea0f19db61843a8fa84a84b2c71cd120c4155bb5a0e42a74593b0d70fee4"
+  },
+  "java/25/OpenJDK25U-jdk_x64_linux_hotspot_25_36.tar.gz": {
+    "name": "OpenJDK25U-jdk_x64_linux_hotspot_25_36.tar.gz",
+    "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25%2B36/OpenJDK25U-jdk_x64_linux_hotspot_25_36.tar.gz",
+    "sha256": "ee04de95ab9da7287d40bd2173076ecc2a6dd662f007bedfc6eb0380c0ef90e8"
+  },
+  "java/26.0.1/OpenJDK26U-jdk_aarch64_linux_hotspot_26.0.1_8.tar.gz": {
+    "name": "OpenJDK26U-jdk_aarch64_linux_hotspot_26.0.1_8.tar.gz",
+    "url": "https://github.com/adoptium/temurin26-binaries/releases/download/jdk-26.0.1%2B8/OpenJDK26U-jdk_aarch64_linux_hotspot_26.0.1_8.tar.gz",
+    "sha256": "613f9b2861dea937b24d5eca745ef8567733b377d0bb612195acaad0e3f61360"
+  },
+  "java/26.0.1/OpenJDK26U-jdk_aarch64_mac_hotspot_26.0.1_8.tar.gz": {
+    "name": "OpenJDK26U-jdk_aarch64_mac_hotspot_26.0.1_8.tar.gz",
+    "url": "https://github.com/adoptium/temurin26-binaries/releases/download/jdk-26.0.1%2B8/OpenJDK26U-jdk_aarch64_mac_hotspot_26.0.1_8.tar.gz",
+    "sha256": "10c436258e24693ce8baf13dbffce98b77275797455e8b72510967547f13234a"
+  },
+  "java/26.0.1/OpenJDK26U-jdk_x64_linux_hotspot_26.0.1_8.tar.gz": {
+    "name": "OpenJDK26U-jdk_x64_linux_hotspot_26.0.1_8.tar.gz",
+    "url": "https://github.com/adoptium/temurin26-binaries/releases/download/jdk-26.0.1%2B8/OpenJDK26U-jdk_x64_linux_hotspot_26.0.1_8.tar.gz",
+    "sha256": "8e512f13e575a43655fc92319436c94890c137b9035cc6bd6f9cf24239704d3a"
+  },
+  "java/26.0.2.1/OpenJDK26U-jdk_aarch64_linux_hotspot_26.0.2.1_1.tar.gz": {
+    "name": "OpenJDK26U-jdk_aarch64_linux_hotspot_26.0.2.1_1.tar.gz",
+    "url": "https://github.com/adoptium/temurin26-binaries/releases/download/jdk-26.0.2.1%2B1/OpenJDK26U-jdk_aarch64_linux_hotspot_26.0.2.1_1.tar.gz",
+    "sha256": "9f6ad9856a7dd880061adaf88db3c4da0642113d59b7960a892f0e551c0c948c"
+  },
+  "java/26.0.2.1/OpenJDK26U-jdk_aarch64_mac_hotspot_26.0.2.1_1.tar.gz": {
+    "name": "OpenJDK26U-jdk_aarch64_mac_hotspot_26.0.2.1_1.tar.gz",
+    "url": "https://github.com/adoptium/temurin26-binaries/releases/download/jdk-26.0.2.1%2B1/OpenJDK26U-jdk_aarch64_mac_hotspot_26.0.2.1_1.tar.gz",
+    "sha256": "8c77a069a150c5b1c80280269ba062463053ebb7619ddef38dcfe3921fc60bdd"
+  },
+  "java/26.0.2.1/OpenJDK26U-jdk_x64_linux_hotspot_26.0.2.1_1.tar.gz": {
+    "name": "OpenJDK26U-jdk_x64_linux_hotspot_26.0.2.1_1.tar.gz",
+    "url": "https://github.com/adoptium/temurin26-binaries/releases/download/jdk-26.0.2.1%2B1/OpenJDK26U-jdk_x64_linux_hotspot_26.0.2.1_1.tar.gz",
+    "sha256": "451c12e68747bcfa2fb5a2c16b00483fedb9fa6d77bc962d30957f76ac17044d"
+  },
+  "java/26.0.2/OpenJDK26U-jdk_aarch64_linux_hotspot_26.0.2_10.tar.gz": {
+    "name": "OpenJDK26U-jdk_aarch64_linux_hotspot_26.0.2_10.tar.gz",
+    "url": "https://github.com/adoptium/temurin26-binaries/releases/download/jdk-26.0.2%2B10/OpenJDK26U-jdk_aarch64_linux_hotspot_26.0.2_10.tar.gz",
+    "sha256": "f82aeb1d5b0ddb93d3bd81c20948bc560c0758993157202424c17e805e2effbb"
+  },
+  "java/26.0.2/OpenJDK26U-jdk_aarch64_mac_hotspot_26.0.2_10.tar.gz": {
+    "name": "OpenJDK26U-jdk_aarch64_mac_hotspot_26.0.2_10.tar.gz",
+    "url": "https://github.com/adoptium/temurin26-binaries/releases/download/jdk-26.0.2%2B10/OpenJDK26U-jdk_aarch64_mac_hotspot_26.0.2_10.tar.gz",
+    "sha256": "4c9255ed5a9fa84ad6e25675bac6ba6a4906fc7878169d7369a1424157b50256"
+  },
+  "java/26.0.2/OpenJDK26U-jdk_x64_linux_hotspot_26.0.2_10.tar.gz": {
+    "name": "OpenJDK26U-jdk_x64_linux_hotspot_26.0.2_10.tar.gz",
+    "url": "https://github.com/adoptium/temurin26-binaries/releases/download/jdk-26.0.2%2B10/OpenJDK26U-jdk_x64_linux_hotspot_26.0.2_10.tar.gz",
+    "sha256": "56f768372f6ca1e2eb4c5f46b78f627949e8dcfe9c9723926cf45a45faf35802"
+  },
+  "java/26/OpenJDK26U-jdk_aarch64_linux_hotspot_26_35.tar.gz": {
+    "name": "OpenJDK26U-jdk_aarch64_linux_hotspot_26_35.tar.gz",
+    "url": "https://github.com/adoptium/temurin26-binaries/releases/download/jdk-26%2B35/OpenJDK26U-jdk_aarch64_linux_hotspot_26_35.tar.gz",
+    "sha256": "e8ff1f23c5acef74d1b4937dadd67286d67be06758f5d9dca5478c35bf404e83"
+  },
+  "java/26/OpenJDK26U-jdk_aarch64_mac_hotspot_26_35.tar.gz": {
+    "name": "OpenJDK26U-jdk_aarch64_mac_hotspot_26_35.tar.gz",
+    "url": "https://github.com/adoptium/temurin26-binaries/releases/download/jdk-26%2B35/OpenJDK26U-jdk_aarch64_mac_hotspot_26_35.tar.gz",
+    "sha256": "596ba026474808b75e934aa8c32cf9b340fafc455d06f366ede4f2932f206eb1"
+  },
+  "java/26/OpenJDK26U-jdk_x64_linux_hotspot_26_35.tar.gz": {
+    "name": "OpenJDK26U-jdk_x64_linux_hotspot_26_35.tar.gz",
+    "url": "https://github.com/adoptium/temurin26-binaries/releases/download/jdk-26%2B35/OpenJDK26U-jdk_x64_linux_hotspot_26_35.tar.gz",
+    "sha256": "68e19ba53b7f1f74635c13f809e5db36cebccf3ae9e752423dd92d2ad7d831ef"
+  },
+  "java/27.0.1.0.2/OpenJDK27U-jdk_aarch64_linux_hotspot_27.0.1.0.2_1.tar.gz": {
+    "name": "OpenJDK27U-jdk_aarch64_linux_hotspot_27.0.1.0.2_1.tar.gz",
+    "url": "https://github.com/adoptium/temurin27-binaries/releases/download/jdk-27.0.1.0.2%2B1/OpenJDK27U-jdk_aarch64_linux_hotspot_27.0.1.0.2_1.tar.gz",
+    "sha256": "5ddacf925244a00b60cac828b61ff2f67a68cd32b8dfe5cee1405e333b4589e5"
+  },
+  "java/27.0.1.0.2/OpenJDK27U-jdk_aarch64_mac_hotspot_27.0.1.0.2_1.tar.gz": {
+    "name": "OpenJDK27U-jdk_aarch64_mac_hotspot_27.0.1.0.2_1.tar.gz",
+    "url": "https://github.com/adoptium/temurin27-binaries/releases/download/jdk-27.0.1.0.2%2B1/OpenJDK27U-jdk_aarch64_mac_hotspot_27.0.1.0.2_1.tar.gz",
+    "sha256": "c2619cb73ff1d296edd0644d92ae8ed94039bc1bdd43282398835b7f88134fb6"
+  },
+  "java/27.0.1.0.2/OpenJDK27U-jdk_x64_linux_hotspot_27.0.1.0.2_1.tar.gz": {
+    "name": "OpenJDK27U-jdk_x64_linux_hotspot_27.0.1.0.2_1.tar.gz",
+    "url": "https://github.com/adoptium/temurin27-binaries/releases/download/jdk-27.0.1.0.2%2B1/OpenJDK27U-jdk_x64_linux_hotspot_27.0.1.0.2_1.tar.gz",
+    "sha256": "30cb129f6cf299c852cec0feca9ea2a596d2ee9f26d8605d3a253951f6c8b20f"
+  },
+  "java/27.0.1.1/OpenJDK27U-jdk_aarch64_linux_hotspot_27.0.1.1_4.tar.gz": {
+    "name": "OpenJDK27U-jdk_aarch64_linux_hotspot_27.0.1.1_4.tar.gz",
+    "url": "https://github.com/adoptium/temurin27-binaries/releases/download/jdk-27.0.1.1%2B4/OpenJDK27U-jdk_aarch64_linux_hotspot_27.0.1.1_4.tar.gz",
+    "sha256": "fc6986815165fc9506eb6a01ace00942f5c91c993102355ab01cea3e2de9736d"
+  },
+  "java/27.0.1.1/OpenJDK27U-jdk_aarch64_mac_hotspot_27.0.1.1_4.tar.gz": {
+    "name": "OpenJDK27U-jdk_aarch64_mac_hotspot_27.0.1.1_4.tar.gz",
+    "url": "https://github.com/adoptium/temurin27-binaries/releases/download/jdk-27.0.1.1%2B4/OpenJDK27U-jdk_aarch64_mac_hotspot_27.0.1.1_4.tar.gz",
+    "sha256": "bd5ff11de5e247372e8b27df700938bd02fe8fe81e24cd297e1daeb027d3151b"
+  },
+  "java/27.0.1.1/OpenJDK27U-jdk_x64_linux_hotspot_27.0.1.1_4.tar.gz": {
+    "name": "OpenJDK27U-jdk_x64_linux_hotspot_27.0.1.1_4.tar.gz",
+    "url": "https://github.com/adoptium/temurin27-binaries/releases/download/jdk-27.0.1.1%2B4/OpenJDK27U-jdk_x64_linux_hotspot_27.0.1.1_4.tar.gz",
+    "sha256": "005e57ee860978acfeeff1be2b30f770664fe2b941e9b803c61c76992086d107"
+  },
+  "java/27/OpenJDK27U-jdk_aarch64_linux_hotspot_27_35.tar.gz": {
+    "name": "OpenJDK27U-jdk_aarch64_linux_hotspot_27_35.tar.gz",
+    "url": "https://github.com/adoptium/temurin27-binaries/releases/download/jdk-27%2B35/OpenJDK27U-jdk_aarch64_linux_hotspot_27_35.tar.gz",
+    "sha256": "e4ec5c7276290c7bde0baecba9a29be4962f5388684296406a9799d465936087"
+  },
+  "java/27/OpenJDK27U-jdk_aarch64_mac_hotspot_27_35.tar.gz": {
+    "name": "OpenJDK27U-jdk_aarch64_mac_hotspot_27_35.tar.gz",
+    "url": "https://github.com/adoptium/temurin27-binaries/releases/download/jdk-27%2B35/OpenJDK27U-jdk_aarch64_mac_hotspot_27_35.tar.gz",
+    "sha256": "a59626c926f0146a286cb535fc9a46499d6c46b3d79ae72168bbf18438fe49dd"
+  },
+  "java/27/OpenJDK27U-jdk_x64_linux_hotspot_27_35.tar.gz": {
+    "name": "OpenJDK27U-jdk_x64_linux_hotspot_27_35.tar.gz",
+    "url": "https://github.com/adoptium/temurin27-binaries/releases/download/jdk-27%2B35/OpenJDK27U-jdk_x64_linux_hotspot_27_35.tar.gz",
+    "sha256": "1cf69a4848ffb728b3b260dfd45206a51566ab571a02a30092271d4c580bccbc"
   },
   "jq/1.7.1/jq-linux-amd64": {
     "name": "jq-linux-amd64",
@@ -3674,6 +4125,381 @@
     "url": "https://github.com/glsorre/atomic-punch/releases/download/v0.2.0/punch-macos-arm64",
     "sha256": "32a4ac4fb9ad056bf931d811c32b1bbadac1fa3ba8d652f45cc5ec05e705c695"
   },
+  "python/3.10.22/cpython-3.10.22+20261009-aarch64-apple-darwin-install_only_stripped.tar.gz": {
+    "name": "cpython-3.10.22+20261009-aarch64-apple-darwin-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261009/cpython-3.10.22%2B20261009-aarch64-apple-darwin-install_only_stripped.tar.gz",
+    "sha256": "056952e8ee266df0dc4e595a88a0d691efe0d6af7cd9e772b89e5efd276ead79"
+  },
+  "python/3.10.22/cpython-3.10.22+20261009-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz": {
+    "name": "cpython-3.10.22+20261009-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261009/cpython-3.10.22%2B20261009-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "sha256": "ecbe978a7ecbeb3a9aed67bb5d161180701513b4fa8101037b2a3f1ac11e96be"
+  },
+  "python/3.10.22/cpython-3.10.22+20261009-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz": {
+    "name": "cpython-3.10.22+20261009-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261009/cpython-3.10.22%2B20261009-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "sha256": "caa66b308e10f35b8114054df7d927903f971f631cfa3237b84c40d5d5f35549"
+  },
+  "python/3.11.18/cpython-3.11.18+20261215-aarch64-apple-darwin-install_only_stripped.tar.gz": {
+    "name": "cpython-3.11.18+20261215-aarch64-apple-darwin-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.11.18%2B20261215-aarch64-apple-darwin-install_only_stripped.tar.gz",
+    "sha256": "4532afc17efb9c01267f8ff8e691b5cbd7479e5dfa77c8987043c8d6124af2c8"
+  },
+  "python/3.11.18/cpython-3.11.18+20261215-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz": {
+    "name": "cpython-3.11.18+20261215-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.11.18%2B20261215-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "sha256": "d7724ebe89a9e37ebd1e973f618c691dc434dd588994b41847215689a2e3bba0"
+  },
+  "python/3.11.18/cpython-3.11.18+20261215-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz": {
+    "name": "cpython-3.11.18+20261215-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.11.18%2B20261215-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "sha256": "5f30d27b1b62ad31d6a229d8da25a8d331fecde5ee64f8aef0ed53be0dadd0a3"
+  },
+  "python/3.12.16/cpython-3.12.16+20261215-aarch64-apple-darwin-install_only_stripped.tar.gz": {
+    "name": "cpython-3.12.16+20261215-aarch64-apple-darwin-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-aarch64-apple-darwin-install_only_stripped.tar.gz",
+    "sha256": "608715a9847420a9928bdf8d2fb8138b85fdd688880a5f957c25513160597255"
+  },
+  "python/3.12.16/cpython-3.12.16+20261215-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz": {
+    "name": "cpython-3.12.16+20261215-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "sha256": "377068f63325422b75679c9c1b3f9a73d5630ea545b289cfe4bc6b969dfd1c20"
+  },
+  "python/3.12.16/cpython-3.12.16+20261215-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz": {
+    "name": "cpython-3.12.16+20261215-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "sha256": "482ab7e324d42b0701f9ae88a8a86e9591b84a9a89d69e91d760796474609aad"
+  },
+  "python/3.13.15/cpython-3.13.15+20260929-aarch64-apple-darwin-install_only_stripped.tar.gz": {
+    "name": "cpython-3.13.15+20260929-aarch64-apple-darwin-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20260929/cpython-3.13.15%2B20260929-aarch64-apple-darwin-install_only_stripped.tar.gz",
+    "sha256": "d66c67f16148c7454b1509c32747175f7669c8b8e105b97b92a0000d66af6e6e"
+  },
+  "python/3.13.15/cpython-3.13.15+20260929-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz": {
+    "name": "cpython-3.13.15+20260929-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20260929/cpython-3.13.15%2B20260929-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "sha256": "3807936bef22d3e347454df4f8774c786f98c7caa5e7328425e7b40766a9cff8"
+  },
+  "python/3.13.15/cpython-3.13.15+20260929-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz": {
+    "name": "cpython-3.13.15+20260929-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20260929/cpython-3.13.15%2B20260929-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "sha256": "c552deaf9ed0e678dee4ccc760d6dcd7cab33f1bd43e8037123b4a4db8508e14"
+  },
+  "python/3.13.16/cpython-3.13.16+20261020-aarch64-apple-darwin-install_only_stripped.tar.gz": {
+    "name": "cpython-3.13.16+20261020-aarch64-apple-darwin-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261020/cpython-3.13.16%2B20261020-aarch64-apple-darwin-install_only_stripped.tar.gz",
+    "sha256": "88b362e2e9754787c07f2847b717b127e60f77976e20847a0489f3043c925f2c"
+  },
+  "python/3.13.16/cpython-3.13.16+20261020-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz": {
+    "name": "cpython-3.13.16+20261020-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261020/cpython-3.13.16%2B20261020-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "sha256": "83621f7b2b1e5da63cae0b4c67612974547b14262676608e830e246cb832d07d"
+  },
+  "python/3.13.16/cpython-3.13.16+20261020-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz": {
+    "name": "cpython-3.13.16+20261020-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261020/cpython-3.13.16%2B20261020-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "sha256": "f326b7a386bf22def82e55dc3b95d2bef8b7c938b4c98ec32dd65433e7720b50"
+  },
+  "python/3.13.17/cpython-3.13.17+20261021-aarch64-apple-darwin-install_only_stripped.tar.gz": {
+    "name": "cpython-3.13.17+20261021-aarch64-apple-darwin-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261021/cpython-3.13.17%2B20261021-aarch64-apple-darwin-install_only_stripped.tar.gz",
+    "sha256": "8dc60610a82f1e73be7faf964383e02520f95f6e39592a5c37c3809f5a7b798e"
+  },
+  "python/3.13.17/cpython-3.13.17+20261021-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz": {
+    "name": "cpython-3.13.17+20261021-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261021/cpython-3.13.17%2B20261021-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "sha256": "c6857c65b996701a5da104cbb49b35249c0c026dc0664239b04f7156aa88326a"
+  },
+  "python/3.13.17/cpython-3.13.17+20261021-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz": {
+    "name": "cpython-3.13.17+20261021-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261021/cpython-3.13.17%2B20261021-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "sha256": "f829adc9d888e76c8801b4799ed444188d35239fcae3a9808a99ec5cb0d8d92c"
+  },
+  "python/3.13.18/cpython-3.13.18+20261215-aarch64-apple-darwin-install_only_stripped.tar.gz": {
+    "name": "cpython-3.13.18+20261215-aarch64-apple-darwin-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.13.18%2B20261215-aarch64-apple-darwin-install_only_stripped.tar.gz",
+    "sha256": "d48c41b0e03bb060c3a87e18b00e4b1947671fb0286fa6c9066e1637f40c82c8"
+  },
+  "python/3.13.18/cpython-3.13.18+20261215-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz": {
+    "name": "cpython-3.13.18+20261215-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.13.18%2B20261215-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "sha256": "6ba18019c976442543df14609e3c8d32943a85dff417900cea3fc9290a61748d"
+  },
+  "python/3.13.18/cpython-3.13.18+20261215-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz": {
+    "name": "cpython-3.13.18+20261215-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.13.18%2B20261215-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "sha256": "ff74eb4cbfedf13968cb04545b4626bbcd1c05bf976f7dbaa625cb5143ef44b7"
+  },
+  "python/3.14.0/cpython-3.14.0+20251120-aarch64-apple-darwin-install_only_stripped.tar.gz": {
+    "name": "cpython-3.14.0+20251120-aarch64-apple-darwin-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20251120/cpython-3.14.0%2B20251120-aarch64-apple-darwin-install_only_stripped.tar.gz",
+    "sha256": "5995f024e9c95ccbc87b9bb97152ad1ec9efcf9d76e0574cd37dd946afbea3c6"
+  },
+  "python/3.14.0/cpython-3.14.0+20251120-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz": {
+    "name": "cpython-3.14.0+20251120-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20251120/cpython-3.14.0%2B20251120-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "sha256": "7603b1905e5d280191b2146599474fe35da0833c81a09512c28b9b77e651812d"
+  },
+  "python/3.14.0/cpython-3.14.0+20251120-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz": {
+    "name": "cpython-3.14.0+20251120-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20251120/cpython-3.14.0%2B20251120-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "sha256": "66f385305ae0eefd6b65e2cf942bc91d943a61e26fb7581e029f760a2b04f393"
+  },
+  "python/3.14.1/cpython-3.14.1+20251202-aarch64-apple-darwin-install_only_stripped.tar.gz": {
+    "name": "cpython-3.14.1+20251202-aarch64-apple-darwin-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20251202/cpython-3.14.1%2B20251202-aarch64-apple-darwin-install_only_stripped.tar.gz",
+    "sha256": "c811f87c17fd95712ffaa42b967b36aeffe465449c3255758bddf344505f5d9b"
+  },
+  "python/3.14.1/cpython-3.14.1+20251202-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz": {
+    "name": "cpython-3.14.1+20251202-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20251202/cpython-3.14.1%2B20251202-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "sha256": "a089ab3c84441d0b1b18c550a83f65f7aff4c0a43143b877b440b3491c6f33cd"
+  },
+  "python/3.14.1/cpython-3.14.1+20251202-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz": {
+    "name": "cpython-3.14.1+20251202-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20251202/cpython-3.14.1%2B20251202-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "sha256": "8e0f6383e07eb331c67a57632de8c00d5709423491f105ff9aa802a5610d59e4"
+  },
+  "python/3.14.10/cpython-3.14.10+20261201-aarch64-apple-darwin-install_only_stripped.tar.gz": {
+    "name": "cpython-3.14.10+20261201-aarch64-apple-darwin-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261201/cpython-3.14.10%2B20261201-aarch64-apple-darwin-install_only_stripped.tar.gz",
+    "sha256": "3106ec6408d5b9ebbb759ca09a1206e5191223d571af57de5fb34fe8c30fa703"
+  },
+  "python/3.14.10/cpython-3.14.10+20261201-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz": {
+    "name": "cpython-3.14.10+20261201-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261201/cpython-3.14.10%2B20261201-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "sha256": "c621a9b25eeca6cd6f5d0d7c5b555c3a5d6035703986b0e14625cc181e83a34c"
+  },
+  "python/3.14.10/cpython-3.14.10+20261201-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz": {
+    "name": "cpython-3.14.10+20261201-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261201/cpython-3.14.10%2B20261201-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "sha256": "5fb0ad8fb10728de5e0edc7d70b816263cbeed6760cea9d0bcd9846fd2039589"
+  },
+  "python/3.14.11/cpython-3.14.11+20261215-aarch64-apple-darwin-install_only_stripped.tar.gz": {
+    "name": "cpython-3.14.11+20261215-aarch64-apple-darwin-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11%2B20261215-aarch64-apple-darwin-install_only_stripped.tar.gz",
+    "sha256": "31560ea435133f1f81691492e56a84471e618ce242a835eb87e24c79c57c993c"
+  },
+  "python/3.14.11/cpython-3.14.11+20261215-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz": {
+    "name": "cpython-3.14.11+20261215-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11%2B20261215-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "sha256": "0d5e1d3b73331d78d11d2d8653f20fb6efb1ac2fac62845cd7fdd87dc2da2758"
+  },
+  "python/3.14.11/cpython-3.14.11+20261215-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz": {
+    "name": "cpython-3.14.11+20261215-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11%2B20261215-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "sha256": "af8720bd1e0d71d84f3da6cbf0d8ac93fc1bc381e868f173c880a3f134bd0b19"
+  },
+  "python/3.14.2/cpython-3.14.2+20260127-aarch64-apple-darwin-install_only_stripped.tar.gz": {
+    "name": "cpython-3.14.2+20260127-aarch64-apple-darwin-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20260127/cpython-3.14.2%2B20260127-aarch64-apple-darwin-install_only_stripped.tar.gz",
+    "sha256": "2f82ed0cf902c8a2863a3fc5864909645c761e4e0a96525850c9ef8f7e3b79e7"
+  },
+  "python/3.14.2/cpython-3.14.2+20260127-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz": {
+    "name": "cpython-3.14.2+20260127-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20260127/cpython-3.14.2%2B20260127-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "sha256": "1d243bfab134c9fd3e099780a811079d8c6158283bddde65de2bc5f6eda74f7c"
+  },
+  "python/3.14.2/cpython-3.14.2+20260127-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz": {
+    "name": "cpython-3.14.2+20260127-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20260127/cpython-3.14.2%2B20260127-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "sha256": "c2926d6707f4339e3bf30e90437b387712b47e60e9e55bff1dcb36bf7688b01d"
+  },
+  "python/3.14.3/cpython-3.14.3+20260325-aarch64-apple-darwin-install_only_stripped.tar.gz": {
+    "name": "cpython-3.14.3+20260325-aarch64-apple-darwin-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20260325/cpython-3.14.3%2B20260325-aarch64-apple-darwin-install_only_stripped.tar.gz",
+    "sha256": "07aed3e2b823a3e1ac8649e341dd38ac87f520c7b847b9d6e76b0a090f2a8e07"
+  },
+  "python/3.14.3/cpython-3.14.3+20260325-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz": {
+    "name": "cpython-3.14.3+20260325-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20260325/cpython-3.14.3%2B20260325-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "sha256": "53f5d1b88d83557e6b25da2d728886f252e7619336ac8ff31299a59d821c360c"
+  },
+  "python/3.14.3/cpython-3.14.3+20260325-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz": {
+    "name": "cpython-3.14.3+20260325-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20260325/cpython-3.14.3%2B20260325-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "sha256": "34e8e7ea5192308f0fe6d93becdf3eeb00a64a1fdbb4beead98d0edb93b68cdd"
+  },
+  "python/3.14.4/cpython-3.14.4+20260414-aarch64-apple-darwin-install_only_stripped.tar.gz": {
+    "name": "cpython-3.14.4+20260414-aarch64-apple-darwin-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20260414/cpython-3.14.4%2B20260414-aarch64-apple-darwin-install_only_stripped.tar.gz",
+    "sha256": "6f304f4ec30854611f23316578302235fb517cd970519ecdd11a8c4db87fd843"
+  },
+  "python/3.14.4/cpython-3.14.4+20260414-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz": {
+    "name": "cpython-3.14.4+20260414-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20260414/cpython-3.14.4%2B20260414-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "sha256": "b8b597fdb2f8dccdc502c11947b60a4b65eb6bce79cfa60c7ccf9b6e8352c60a"
+  },
+  "python/3.14.4/cpython-3.14.4+20260414-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz": {
+    "name": "cpython-3.14.4+20260414-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20260414/cpython-3.14.4%2B20260414-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "sha256": "fe9a9c32d13870af632cbac3dfc7528ae53597e94472aa4c7d6a42e8166136cd"
+  },
+  "python/3.14.5/cpython-3.14.5+20260602-aarch64-apple-darwin-install_only_stripped.tar.gz": {
+    "name": "cpython-3.14.5+20260602-aarch64-apple-darwin-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20260602/cpython-3.14.5%2B20260602-aarch64-apple-darwin-install_only_stripped.tar.gz",
+    "sha256": "3a0373cc39fefd494754ef555267f245c720cddbaaabf63a7c9a4269f1e56532"
+  },
+  "python/3.14.5/cpython-3.14.5+20260602-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz": {
+    "name": "cpython-3.14.5+20260602-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20260602/cpython-3.14.5%2B20260602-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "sha256": "1d3ea1b3cd9b8f3d53afb629e82e9bc8f6dab6cbb1a7d23524bd86ba5bc22570"
+  },
+  "python/3.14.5/cpython-3.14.5+20260602-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz": {
+    "name": "cpython-3.14.5+20260602-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20260602/cpython-3.14.5%2B20260602-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "sha256": "982a60fc7f11bbe405ab54afcd4eb145f1134797bbbffac9f5c49df4ec98b13e"
+  },
+  "python/3.14.6/cpython-3.14.6+20260804-aarch64-apple-darwin-install_only_stripped.tar.gz": {
+    "name": "cpython-3.14.6+20260804-aarch64-apple-darwin-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20260804/cpython-3.14.6%2B20260804-aarch64-apple-darwin-install_only_stripped.tar.gz",
+    "sha256": "e0d4e5066aef3248c22e08a07546bfd5edeaca904c91fadc296be720998ec2ec"
+  },
+  "python/3.14.6/cpython-3.14.6+20260804-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz": {
+    "name": "cpython-3.14.6+20260804-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20260804/cpython-3.14.6%2B20260804-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "sha256": "8ad1ec529cd1708245e8661a463245fc1479c43cbfd66e58b095456ebf77180a"
+  },
+  "python/3.14.6/cpython-3.14.6+20260804-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz": {
+    "name": "cpython-3.14.6+20260804-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20260804/cpython-3.14.6%2B20260804-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "sha256": "ba960817e542642021135db330d875f410f4e14c64a62e2ae5faf3697ada08b2"
+  },
+  "python/3.14.7/cpython-3.14.7+20260929-aarch64-apple-darwin-install_only_stripped.tar.gz": {
+    "name": "cpython-3.14.7+20260929-aarch64-apple-darwin-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20260929/cpython-3.14.7%2B20260929-aarch64-apple-darwin-install_only_stripped.tar.gz",
+    "sha256": "44b4716f4e63bc85e1c07ea2aca730d13a0ec3557d06526d84a13b1d111cf4f9"
+  },
+  "python/3.14.7/cpython-3.14.7+20260929-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz": {
+    "name": "cpython-3.14.7+20260929-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20260929/cpython-3.14.7%2B20260929-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "sha256": "9b8bd45d06fc3fcdc56f2713a62535fe1c019816461ae87c170dd56184dd3f4d"
+  },
+  "python/3.14.7/cpython-3.14.7+20260929-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz": {
+    "name": "cpython-3.14.7+20260929-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20260929/cpython-3.14.7%2B20260929-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "sha256": "da5357f47b1d9c8d4c439004d463d893ef688a44c27438a62b47073d26d1377e"
+  },
+  "python/3.14.8/cpython-3.14.8+20261020-aarch64-apple-darwin-install_only_stripped.tar.gz": {
+    "name": "cpython-3.14.8+20261020-aarch64-apple-darwin-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261020/cpython-3.14.8%2B20261020-aarch64-apple-darwin-install_only_stripped.tar.gz",
+    "sha256": "f0f1402b45a8a655fc78c8ee62462fddcb9dc8717a022e79700d07e44fd18d4a"
+  },
+  "python/3.14.8/cpython-3.14.8+20261020-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz": {
+    "name": "cpython-3.14.8+20261020-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261020/cpython-3.14.8%2B20261020-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "sha256": "6519109a1bed8cff79aad3a6df880c95dde153e2c4c9713846476fa344d94049"
+  },
+  "python/3.14.8/cpython-3.14.8+20261020-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz": {
+    "name": "cpython-3.14.8+20261020-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261020/cpython-3.14.8%2B20261020-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "sha256": "b88a4ac994ac55c35a03a3672103618d5c5d5bf342db7b2093b8d328b6516b42"
+  },
+  "python/3.14.9/cpython-3.14.9+20261021-aarch64-apple-darwin-install_only_stripped.tar.gz": {
+    "name": "cpython-3.14.9+20261021-aarch64-apple-darwin-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261021/cpython-3.14.9%2B20261021-aarch64-apple-darwin-install_only_stripped.tar.gz",
+    "sha256": "9f8c3480b8f0db553c270db548e8a21ae8e39df412e5661d66e8050c5c6ed2a8"
+  },
+  "python/3.14.9/cpython-3.14.9+20261021-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz": {
+    "name": "cpython-3.14.9+20261021-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261021/cpython-3.14.9%2B20261021-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "sha256": "6f77731d85a14ed848dd4041478cd3ed511523caa3d896b84b436a7edf13cf62"
+  },
+  "python/3.14.9/cpython-3.14.9+20261021-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz": {
+    "name": "cpython-3.14.9+20261021-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261021/cpython-3.14.9%2B20261021-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "sha256": "561e91c1cadf30e84aec94d1917384ae3267e5f3e6e135e51fd1578bb19f4064"
+  },
+  "python/3.15.0/cpython-3.15.0+20261020-aarch64-apple-darwin-install_only_stripped.tar.gz": {
+    "name": "cpython-3.15.0+20261020-aarch64-apple-darwin-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261020/cpython-3.15.0%2B20261020-aarch64-apple-darwin-install_only_stripped.tar.gz",
+    "sha256": "80af02b62e3675f653e79fd9560f90f7ab8ced848cd4a5a81ee7e3d6c8dc2a10"
+  },
+  "python/3.15.0/cpython-3.15.0+20261020-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz": {
+    "name": "cpython-3.15.0+20261020-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261020/cpython-3.15.0%2B20261020-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "sha256": "341f9984c0206fef013761fa6adc5b26f28fcf333dd9bc9ff64f23b6fdf9b58b"
+  },
+  "python/3.15.0/cpython-3.15.0+20261020-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz": {
+    "name": "cpython-3.15.0+20261020-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261020/cpython-3.15.0%2B20261020-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "sha256": "d8982167b0b96b660a688f2b8f1e47e49d7c50da17029a07d3ac5fd418514c63"
+  },
+  "python/3.15.1/cpython-3.15.1+20261021-aarch64-apple-darwin-install_only_stripped.tar.gz": {
+    "name": "cpython-3.15.1+20261021-aarch64-apple-darwin-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261021/cpython-3.15.1%2B20261021-aarch64-apple-darwin-install_only_stripped.tar.gz",
+    "sha256": "1a4eb4d5aa82400de6eeb94e6fc6d870f5fabc97eb1d801f7eeba8072117b11c"
+  },
+  "python/3.15.1/cpython-3.15.1+20261021-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz": {
+    "name": "cpython-3.15.1+20261021-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261021/cpython-3.15.1%2B20261021-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "sha256": "6efe65c43ae0bdebebeab4607f91a0053dd36d5e51cfd69a791d544e9b122be7"
+  },
+  "python/3.15.1/cpython-3.15.1+20261021-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz": {
+    "name": "cpython-3.15.1+20261021-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261021/cpython-3.15.1%2B20261021-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "sha256": "01d901e09ca673c99a6c9bd9ec2cfbd58dbe8813d07514c36cb73cfd20b18bd8"
+  },
+  "python/3.15.2/cpython-3.15.2+20261201-aarch64-apple-darwin-install_only_stripped.tar.gz": {
+    "name": "cpython-3.15.2+20261201-aarch64-apple-darwin-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261201/cpython-3.15.2%2B20261201-aarch64-apple-darwin-install_only_stripped.tar.gz",
+    "sha256": "ac90c9e182067ede2a0d1d7009002a10863d3c3ae2ed1a6bf89335c5b055455c"
+  },
+  "python/3.15.2/cpython-3.15.2+20261201-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz": {
+    "name": "cpython-3.15.2+20261201-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261201/cpython-3.15.2%2B20261201-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "sha256": "ed8f7de4fd83959d83d58b520ef1eba66362215f391b57dc0f06e531053af66d"
+  },
+  "python/3.15.2/cpython-3.15.2+20261201-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz": {
+    "name": "cpython-3.15.2+20261201-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261201/cpython-3.15.2%2B20261201-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "sha256": "45b4e4173efa8ffffa57af181517e4d62fed031c26e6dcff7962b356a0e34e21"
+  },
+  "python/3.15.3/cpython-3.15.3+20261215-aarch64-apple-darwin-install_only_stripped.tar.gz": {
+    "name": "cpython-3.15.3+20261215-aarch64-apple-darwin-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-aarch64-apple-darwin-install_only_stripped.tar.gz",
+    "sha256": "84b278fa787bc1df60ca98b94e717170ac663718e63e0babaa5777d152578646"
+  },
+  "python/3.15.3/cpython-3.15.3+20261215-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz": {
+    "name": "cpython-3.15.3+20261215-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "sha256": "f3cc37a6c2bc9e6e7b1dbae6c4b831a9c40721e06030b8421d0dc1669057e46d"
+  },
+  "python/3.15.3/cpython-3.15.3+20261215-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz": {
+    "name": "cpython-3.15.3+20261215-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "sha256": "8b24d2ebd7326059c68fabc9101526523421fc54b3a56e89e77b113111677da5"
+  },
+  "python/3.8.20/cpython-3.8.20+20241002-aarch64-apple-darwin-install_only_stripped.tar.gz": {
+    "name": "cpython-3.8.20+20241002-aarch64-apple-darwin-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20241002/cpython-3.8.20%2B20241002-aarch64-apple-darwin-install_only_stripped.tar.gz",
+    "sha256": "30ba44af64e599bde7307908393374bdcd99e185bf9b3c9de3f697f3fbe6bf8f"
+  },
+  "python/3.8.20/cpython-3.8.20+20241002-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz": {
+    "name": "cpython-3.8.20+20241002-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20241002/cpython-3.8.20%2B20241002-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "sha256": "75a187ebfab81096e3f3d91d70c1349e64defbdfb0e8a067cb5233d017655e31"
+  },
+  "python/3.8.20/cpython-3.8.20+20241002-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz": {
+    "name": "cpython-3.8.20+20241002-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20241002/cpython-3.8.20%2B20241002-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "sha256": "a3a75094545912d4e9413673441b3f0d2e58ce9b264477f910800148801ccf11"
+  },
+  "python/3.9.25/cpython-3.9.25+20251031-aarch64-apple-darwin-install_only_stripped.tar.gz": {
+    "name": "cpython-3.9.25+20251031-aarch64-apple-darwin-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20251031/cpython-3.9.25%2B20251031-aarch64-apple-darwin-install_only_stripped.tar.gz",
+    "sha256": "1dca0e37d56b7da3ec6a7d2f75cc72a2df3bd05751606300934b2dc6fd7026ea"
+  },
+  "python/3.9.25/cpython-3.9.25+20251031-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz": {
+    "name": "cpython-3.9.25+20251031-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20251031/cpython-3.9.25%2B20251031-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "sha256": "2f17406709afd0f07674dd3ce92a4b23c6adf8baac3f402555d192e0f3333bef"
+  },
+  "python/3.9.25/cpython-3.9.25+20251031-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz": {
+    "name": "cpython-3.9.25+20251031-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20251031/cpython-3.9.25%2B20251031-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+    "sha256": "fe04e8b27bd69ca2144fc542428f8b9b5287b6a2e45516a4acfe2c2bc3102773"
+  },
   "ripgrep/0.0.17/ripgrep-0.0.17-x86_64-unknown-linux-gnu.tar.gz": {
     "name": "ripgrep-0.0.17-x86_64-unknown-linux-gnu.tar.gz",
     "url": "https://github.com/BurntSushi/ripgrep/releases/download/0.0.17/ripgrep-0.0.17-x86_64-unknown-linux-gnu.tar.gz",
@@ -3828,6 +4654,306 @@
     "name": "ripgrep-16.0.0-x86_64-unknown-linux-gnu.tar.gz",
     "url": "https://github.com/BurntSushi/ripgrep/releases/download/16.0.0/ripgrep-16.0.0-x86_64-unknown-linux-gnu.tar.gz",
     "sha256": "165451eaf35f977c0bd6cff1fb93e4fcce0ebd87e90a4b5e976507baf50f4a03"
+  },
+  "rust/1.100.0/rust-1.100.0-aarch64-apple-darwin.tar.xz": {
+    "name": "rust-1.100.0-aarch64-apple-darwin.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2026-11-12/rust-1.100.0-aarch64-apple-darwin.tar.xz",
+    "sha256": "68ba729fe20df0f74309ef55ffbe518fc982177f327651b06112ef11e8e1de0d"
+  },
+  "rust/1.100.0/rust-1.100.0-aarch64-unknown-linux-gnu.tar.xz": {
+    "name": "rust-1.100.0-aarch64-unknown-linux-gnu.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2026-11-12/rust-1.100.0-aarch64-unknown-linux-gnu.tar.xz",
+    "sha256": "a21f6a21818df07c1e2e7addb570af5444b3fa9dd61e3a207f4fb1c5a5e665c9"
+  },
+  "rust/1.100.0/rust-1.100.0-x86_64-unknown-linux-gnu.tar.xz": {
+    "name": "rust-1.100.0-x86_64-unknown-linux-gnu.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2026-11-12/rust-1.100.0-x86_64-unknown-linux-gnu.tar.xz",
+    "sha256": "98ee6bec240e1cfe944f17e7092412dc5ef6e008484bb668c6936d35a7d15acd"
+  },
+  "rust/1.100.1/rust-1.100.1-aarch64-apple-darwin.tar.xz": {
+    "name": "rust-1.100.1-aarch64-apple-darwin.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2026-11-27/rust-1.100.1-aarch64-apple-darwin.tar.xz",
+    "sha256": "d3ef86b9c27587497485824d8d485146c6759041c6f343e81f962213b3ea6752"
+  },
+  "rust/1.100.1/rust-1.100.1-aarch64-unknown-linux-gnu.tar.xz": {
+    "name": "rust-1.100.1-aarch64-unknown-linux-gnu.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2026-11-27/rust-1.100.1-aarch64-unknown-linux-gnu.tar.xz",
+    "sha256": "480fe52727ce7372f0b2597c24e462bb3f25d1dc534a05c3e003cf7254e69153"
+  },
+  "rust/1.100.1/rust-1.100.1-x86_64-unknown-linux-gnu.tar.xz": {
+    "name": "rust-1.100.1-x86_64-unknown-linux-gnu.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2026-11-27/rust-1.100.1-x86_64-unknown-linux-gnu.tar.xz",
+    "sha256": "cf0d1dc00dbccc0bc63ec0bdb3da8bafe3e969cb3fbfa36dc5e6205467a50fea"
+  },
+  "rust/1.101.0/rust-1.101.0-aarch64-apple-darwin.tar.xz": {
+    "name": "rust-1.101.0-aarch64-apple-darwin.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2026-12-24/rust-1.101.0-aarch64-apple-darwin.tar.xz",
+    "sha256": "c0fdffa51b000e7f7a4bb80d3d230a83cf2da4d7161793093d379fe8c1ec2a9e"
+  },
+  "rust/1.101.0/rust-1.101.0-aarch64-unknown-linux-gnu.tar.xz": {
+    "name": "rust-1.101.0-aarch64-unknown-linux-gnu.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2026-12-24/rust-1.101.0-aarch64-unknown-linux-gnu.tar.xz",
+    "sha256": "e220bb96590b2916669dc431dda267366907fdedfc5a9e6877cf47cb70e93d17"
+  },
+  "rust/1.101.0/rust-1.101.0-x86_64-unknown-linux-gnu.tar.xz": {
+    "name": "rust-1.101.0-x86_64-unknown-linux-gnu.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2026-12-24/rust-1.101.0-x86_64-unknown-linux-gnu.tar.xz",
+    "sha256": "1ca5a637c974ee38f38baf6d2bc697d87dc9c221579982d00b44a179f67a8858"
+  },
+  "rust/1.90.0/rust-1.90.0-aarch64-apple-darwin.tar.xz": {
+    "name": "rust-1.90.0-aarch64-apple-darwin.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2025-09-18/rust-1.90.0-aarch64-apple-darwin.tar.xz",
+    "sha256": "9772d20d5cd736079a0ee84d00e6697cf2084f0fc4621b011e24e6f2d08d2d7f"
+  },
+  "rust/1.90.0/rust-1.90.0-aarch64-unknown-linux-gnu.tar.xz": {
+    "name": "rust-1.90.0-aarch64-unknown-linux-gnu.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2025-09-18/rust-1.90.0-aarch64-unknown-linux-gnu.tar.xz",
+    "sha256": "59f1883fcdd2d7243d2fd1ed19f22e05219251227abacfa3d656aebfbcc5e838"
+  },
+  "rust/1.90.0/rust-1.90.0-x86_64-unknown-linux-gnu.tar.xz": {
+    "name": "rust-1.90.0-x86_64-unknown-linux-gnu.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2025-09-18/rust-1.90.0-x86_64-unknown-linux-gnu.tar.xz",
+    "sha256": "bff8974f2d3ee6c0e6ac926b533f65bbdd3697d2c2b925bdae5f45b9eed10a67"
+  },
+  "rust/1.91.0/rust-1.91.0-aarch64-apple-darwin.tar.xz": {
+    "name": "rust-1.91.0-aarch64-apple-darwin.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2025-10-30/rust-1.91.0-aarch64-apple-darwin.tar.xz",
+    "sha256": "a18a3c5533e749e8626cc903cc4a6673bcabedab44368e78742dddec32c5cb19"
+  },
+  "rust/1.91.0/rust-1.91.0-aarch64-unknown-linux-gnu.tar.xz": {
+    "name": "rust-1.91.0-aarch64-unknown-linux-gnu.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2025-10-30/rust-1.91.0-aarch64-unknown-linux-gnu.tar.xz",
+    "sha256": "62b2b7aeba3a629783263742fc50e7a097349f8dd2d7cdf394ab2723a6b3c7ee"
+  },
+  "rust/1.91.0/rust-1.91.0-x86_64-unknown-linux-gnu.tar.xz": {
+    "name": "rust-1.91.0-x86_64-unknown-linux-gnu.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2025-10-30/rust-1.91.0-x86_64-unknown-linux-gnu.tar.xz",
+    "sha256": "5bea12c1911dda5c0a91cee4e9b617a65bcf23a21e2852a17b544936de1f83e3"
+  },
+  "rust/1.91.1/rust-1.91.1-aarch64-apple-darwin.tar.xz": {
+    "name": "rust-1.91.1-aarch64-apple-darwin.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2025-11-10/rust-1.91.1-aarch64-apple-darwin.tar.xz",
+    "sha256": "5c8c9ed5bc7ad5e3910e8599fa7c51aa78709f78397ba9110614036b6f5bc193"
+  },
+  "rust/1.91.1/rust-1.91.1-aarch64-unknown-linux-gnu.tar.xz": {
+    "name": "rust-1.91.1-aarch64-unknown-linux-gnu.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2025-11-10/rust-1.91.1-aarch64-unknown-linux-gnu.tar.xz",
+    "sha256": "be340c296bd18ad50a8af4f6c22fc744018f269f94474bdaf705da946803d64a"
+  },
+  "rust/1.91.1/rust-1.91.1-x86_64-unknown-linux-gnu.tar.xz": {
+    "name": "rust-1.91.1-x86_64-unknown-linux-gnu.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2025-11-10/rust-1.91.1-x86_64-unknown-linux-gnu.tar.xz",
+    "sha256": "db178028da493a663b2e344a142076fb0f72adea4120043983f488de9cf95214"
+  },
+  "rust/1.92.0/rust-1.92.0-aarch64-apple-darwin.tar.xz": {
+    "name": "rust-1.92.0-aarch64-apple-darwin.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2025-12-11/rust-1.92.0-aarch64-apple-darwin.tar.xz",
+    "sha256": "22276ecf826b22e718f099d7bf7ddb8c88aa46230fdba74962ab3c5031472268"
+  },
+  "rust/1.92.0/rust-1.92.0-aarch64-unknown-linux-gnu.tar.xz": {
+    "name": "rust-1.92.0-aarch64-unknown-linux-gnu.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2025-12-11/rust-1.92.0-aarch64-unknown-linux-gnu.tar.xz",
+    "sha256": "3e383f8b4fca710d0600d0c1de97b78281672be2cda6575ecbe1c183a12e3822"
+  },
+  "rust/1.92.0/rust-1.92.0-x86_64-unknown-linux-gnu.tar.xz": {
+    "name": "rust-1.92.0-x86_64-unknown-linux-gnu.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2025-12-11/rust-1.92.0-x86_64-unknown-linux-gnu.tar.xz",
+    "sha256": "d2ccef59dd9f7439f2c694948069f789a044dc1addcc0803613232af8f88ee0c"
+  },
+  "rust/1.93.0/rust-1.93.0-aarch64-apple-darwin.tar.xz": {
+    "name": "rust-1.93.0-aarch64-apple-darwin.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2026-01-22/rust-1.93.0-aarch64-apple-darwin.tar.xz",
+    "sha256": "80a6abf8402c566fc9df56f633bfb41ee7209283fe581ab7e77d0b1432724990"
+  },
+  "rust/1.93.0/rust-1.93.0-aarch64-unknown-linux-gnu.tar.xz": {
+    "name": "rust-1.93.0-aarch64-unknown-linux-gnu.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2026-01-22/rust-1.93.0-aarch64-unknown-linux-gnu.tar.xz",
+    "sha256": "b666c705a334792a3eeb1d5984c8b24817f107bc986c6b09dcfd15a0d95b2b6a"
+  },
+  "rust/1.93.0/rust-1.93.0-x86_64-unknown-linux-gnu.tar.xz": {
+    "name": "rust-1.93.0-x86_64-unknown-linux-gnu.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2026-01-22/rust-1.93.0-x86_64-unknown-linux-gnu.tar.xz",
+    "sha256": "b9d9f01a96a2542852ccfddd82194276ba1c86bc76353309ff636b737fc0a772"
+  },
+  "rust/1.93.1/rust-1.93.1-aarch64-apple-darwin.tar.xz": {
+    "name": "rust-1.93.1-aarch64-apple-darwin.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2026-02-12/rust-1.93.1-aarch64-apple-darwin.tar.xz",
+    "sha256": "29777f1324ed63c0f7b1701b0977269980427119cb22fd097dc0a614996d9c60"
+  },
+  "rust/1.93.1/rust-1.93.1-aarch64-unknown-linux-gnu.tar.xz": {
+    "name": "rust-1.93.1-aarch64-unknown-linux-gnu.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2026-02-12/rust-1.93.1-aarch64-unknown-linux-gnu.tar.xz",
+    "sha256": "701d55b62286bed013ceb2393ff7687d0953205605afaa15c62e2cd18024c32c"
+  },
+  "rust/1.93.1/rust-1.93.1-x86_64-unknown-linux-gnu.tar.xz": {
+    "name": "rust-1.93.1-x86_64-unknown-linux-gnu.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2026-02-12/rust-1.93.1-x86_64-unknown-linux-gnu.tar.xz",
+    "sha256": "518872275a3648f735471d7add854d39171c5a6b17f423c4d7f931f52120c2af"
+  },
+  "rust/1.94.0/rust-1.94.0-aarch64-apple-darwin.tar.xz": {
+    "name": "rust-1.94.0-aarch64-apple-darwin.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2026-03-05/rust-1.94.0-aarch64-apple-darwin.tar.xz",
+    "sha256": "9e55893e014e6aa76924b4cc244a289ad56de4d89d3721fbd5c7f497b31ea33c"
+  },
+  "rust/1.94.0/rust-1.94.0-aarch64-unknown-linux-gnu.tar.xz": {
+    "name": "rust-1.94.0-aarch64-unknown-linux-gnu.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2026-03-05/rust-1.94.0-aarch64-unknown-linux-gnu.tar.xz",
+    "sha256": "c6fd6d1c925ed986df3b2c0b89bbc90ce15afb62e4d522a054e7d50c856b3c1a"
+  },
+  "rust/1.94.0/rust-1.94.0-x86_64-unknown-linux-gnu.tar.xz": {
+    "name": "rust-1.94.0-x86_64-unknown-linux-gnu.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2026-03-05/rust-1.94.0-x86_64-unknown-linux-gnu.tar.xz",
+    "sha256": "e8fa4185f3ef6ae32725ff638b1ecdbff28f5d651dc0b3111e2539350d03b15a"
+  },
+  "rust/1.94.1/rust-1.94.1-aarch64-apple-darwin.tar.xz": {
+    "name": "rust-1.94.1-aarch64-apple-darwin.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2026-03-26/rust-1.94.1-aarch64-apple-darwin.tar.xz",
+    "sha256": "8203128a1ae831593b2d2dc3f2c150ae5675a1b1f79ba9921577397778a6154b"
+  },
+  "rust/1.94.1/rust-1.94.1-aarch64-unknown-linux-gnu.tar.xz": {
+    "name": "rust-1.94.1-aarch64-unknown-linux-gnu.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2026-03-26/rust-1.94.1-aarch64-unknown-linux-gnu.tar.xz",
+    "sha256": "bb1267e956ef7887049236d26b37e987da383e190c7d95c80731a302af01b650"
+  },
+  "rust/1.94.1/rust-1.94.1-x86_64-unknown-linux-gnu.tar.xz": {
+    "name": "rust-1.94.1-x86_64-unknown-linux-gnu.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2026-03-26/rust-1.94.1-x86_64-unknown-linux-gnu.tar.xz",
+    "sha256": "294b3d81fa72e62581276290c60c81eb8b58498d333d422ca1dfc432877d0c40"
+  },
+  "rust/1.95.0/rust-1.95.0-aarch64-apple-darwin.tar.xz": {
+    "name": "rust-1.95.0-aarch64-apple-darwin.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2026-04-16/rust-1.95.0-aarch64-apple-darwin.tar.xz",
+    "sha256": "0382ac0e7acab0daa24710701442e9fd284148b75265bdb2f59e38b60b03ac3c"
+  },
+  "rust/1.95.0/rust-1.95.0-aarch64-unknown-linux-gnu.tar.xz": {
+    "name": "rust-1.95.0-aarch64-unknown-linux-gnu.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2026-04-16/rust-1.95.0-aarch64-unknown-linux-gnu.tar.xz",
+    "sha256": "094c9c36531911c5cc7dd6ab2d3069ab8dcd744d6239b0bda1387b243dfc391e"
+  },
+  "rust/1.95.0/rust-1.95.0-x86_64-unknown-linux-gnu.tar.xz": {
+    "name": "rust-1.95.0-x86_64-unknown-linux-gnu.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2026-04-16/rust-1.95.0-x86_64-unknown-linux-gnu.tar.xz",
+    "sha256": "2e0338f18ecbaa4a0f631b9e80e8b8e26bb6fe77dd5454fba8a70cf96c1e84a1"
+  },
+  "rust/1.96.0/rust-1.96.0-aarch64-apple-darwin.tar.xz": {
+    "name": "rust-1.96.0-aarch64-apple-darwin.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2026-05-28/rust-1.96.0-aarch64-apple-darwin.tar.xz",
+    "sha256": "f04a974f3579d3524f6b9bc6490a27c9fb358050e7cd8a641945f30bf24c1dce"
+  },
+  "rust/1.96.0/rust-1.96.0-aarch64-unknown-linux-gnu.tar.xz": {
+    "name": "rust-1.96.0-aarch64-unknown-linux-gnu.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2026-05-28/rust-1.96.0-aarch64-unknown-linux-gnu.tar.xz",
+    "sha256": "371eadcca97062219cbd8593628eb5d2802bc370515d085fedce1b56b2baed57"
+  },
+  "rust/1.96.0/rust-1.96.0-x86_64-unknown-linux-gnu.tar.xz": {
+    "name": "rust-1.96.0-x86_64-unknown-linux-gnu.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2026-05-28/rust-1.96.0-x86_64-unknown-linux-gnu.tar.xz",
+    "sha256": "c295047583a56238ea06b43f849f4b877fa12bfd4c7103f8d9a74c94c9c4e108"
+  },
+  "rust/1.96.1/rust-1.96.1-aarch64-apple-darwin.tar.xz": {
+    "name": "rust-1.96.1-aarch64-apple-darwin.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2026-06-30/rust-1.96.1-aarch64-apple-darwin.tar.xz",
+    "sha256": "29bfe4132dd0b39bd488c788bcd29da59694d1981c4ea8f34a61d3b166921db7"
+  },
+  "rust/1.96.1/rust-1.96.1-aarch64-unknown-linux-gnu.tar.xz": {
+    "name": "rust-1.96.1-aarch64-unknown-linux-gnu.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2026-06-30/rust-1.96.1-aarch64-unknown-linux-gnu.tar.xz",
+    "sha256": "3abcb9489d001d95f30e8cfe68118be85afb0adbf0a9b21438909719689c08fb"
+  },
+  "rust/1.96.1/rust-1.96.1-x86_64-unknown-linux-gnu.tar.xz": {
+    "name": "rust-1.96.1-x86_64-unknown-linux-gnu.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2026-06-30/rust-1.96.1-x86_64-unknown-linux-gnu.tar.xz",
+    "sha256": "d29ccb1559a177c4e72291f6e5f629de7fe8885e7521ca47802627544b121e95"
+  },
+  "rust/1.97.0/rust-1.97.0-aarch64-apple-darwin.tar.xz": {
+    "name": "rust-1.97.0-aarch64-apple-darwin.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2026-07-09/rust-1.97.0-aarch64-apple-darwin.tar.xz",
+    "sha256": "44f35089605c8ab8cafb7d21e3497a57c24ae48e789729b5924fd2719dae0388"
+  },
+  "rust/1.97.0/rust-1.97.0-aarch64-unknown-linux-gnu.tar.xz": {
+    "name": "rust-1.97.0-aarch64-unknown-linux-gnu.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2026-07-09/rust-1.97.0-aarch64-unknown-linux-gnu.tar.xz",
+    "sha256": "4c88fe30a748a8853c19f4e8876a64b32005bc4cbcde48e93732d06a430e808a"
+  },
+  "rust/1.97.0/rust-1.97.0-x86_64-unknown-linux-gnu.tar.xz": {
+    "name": "rust-1.97.0-x86_64-unknown-linux-gnu.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2026-07-09/rust-1.97.0-x86_64-unknown-linux-gnu.tar.xz",
+    "sha256": "1cf17e4905b841d4c8e3f76467ac148d55fb3f54bf213c86f0d287a36471d904"
+  },
+  "rust/1.97.1/rust-1.97.1-aarch64-apple-darwin.tar.xz": {
+    "name": "rust-1.97.1-aarch64-apple-darwin.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2026-07-16/rust-1.97.1-aarch64-apple-darwin.tar.xz",
+    "sha256": "c9748cc86107734a2a024069908a895de7caa2d37062fb641eef9f756938ace2"
+  },
+  "rust/1.97.1/rust-1.97.1-aarch64-unknown-linux-gnu.tar.xz": {
+    "name": "rust-1.97.1-aarch64-unknown-linux-gnu.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2026-07-16/rust-1.97.1-aarch64-unknown-linux-gnu.tar.xz",
+    "sha256": "9a7a2c336b4787f1b72f6bab7c35d5b7af2fd03cbd39b4fc721466a70d402a7d"
+  },
+  "rust/1.97.1/rust-1.97.1-x86_64-unknown-linux-gnu.tar.xz": {
+    "name": "rust-1.97.1-x86_64-unknown-linux-gnu.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2026-07-16/rust-1.97.1-x86_64-unknown-linux-gnu.tar.xz",
+    "sha256": "88f28fa9af20594179f85d6df67078dfd6fa93e2f6da5e1e9b0ac4997988ca4f"
+  },
+  "rust/1.98.0/rust-1.98.0-aarch64-apple-darwin.tar.xz": {
+    "name": "rust-1.98.0-aarch64-apple-darwin.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2026-08-20/rust-1.98.0-aarch64-apple-darwin.tar.xz",
+    "sha256": "5395f380bd220890b89b7e8ce137f3965cf0625b6f561af11e97c8d5c8743c3b"
+  },
+  "rust/1.98.0/rust-1.98.0-aarch64-unknown-linux-gnu.tar.xz": {
+    "name": "rust-1.98.0-aarch64-unknown-linux-gnu.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2026-08-20/rust-1.98.0-aarch64-unknown-linux-gnu.tar.xz",
+    "sha256": "ac9283184301aeed06ecc9f5aa4c1be7041e18a1b197b6cb6c5d162d98f566da"
+  },
+  "rust/1.98.0/rust-1.98.0-x86_64-unknown-linux-gnu.tar.xz": {
+    "name": "rust-1.98.0-x86_64-unknown-linux-gnu.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2026-08-20/rust-1.98.0-x86_64-unknown-linux-gnu.tar.xz",
+    "sha256": "ed8ee2df70909c88cbaf87a6cfa3920dac00b537de12a6abe6906641e0f5952f"
+  },
+  "rust/1.98.1/rust-1.98.1-aarch64-apple-darwin.tar.xz": {
+    "name": "rust-1.98.1-aarch64-apple-darwin.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2026-09-03/rust-1.98.1-aarch64-apple-darwin.tar.xz",
+    "sha256": "8f7c9de34c12c66dc55a6dbdd63b2b9645d4418775d4b975b0078a602f66e3e8"
+  },
+  "rust/1.98.1/rust-1.98.1-aarch64-unknown-linux-gnu.tar.xz": {
+    "name": "rust-1.98.1-aarch64-unknown-linux-gnu.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2026-09-03/rust-1.98.1-aarch64-unknown-linux-gnu.tar.xz",
+    "sha256": "0b514a8cc1cbcd939bff0f151661fe58b6ea5c7a7f645a5098c69e32e8c1e0a2"
+  },
+  "rust/1.98.1/rust-1.98.1-x86_64-unknown-linux-gnu.tar.xz": {
+    "name": "rust-1.98.1-x86_64-unknown-linux-gnu.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2026-09-03/rust-1.98.1-x86_64-unknown-linux-gnu.tar.xz",
+    "sha256": "5326b36c53de11d148c8f8dab6553a3d1006c2cfd32123683073fad3c302605b"
+  },
+  "rust/1.99.0/rust-1.99.0-aarch64-apple-darwin.tar.xz": {
+    "name": "rust-1.99.0-aarch64-apple-darwin.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2026-10-01/rust-1.99.0-aarch64-apple-darwin.tar.xz",
+    "sha256": "0306e4813a6fa7d4353de68f0bb9a8216b4ca04b1cdee409d0e301f958e55dd2"
+  },
+  "rust/1.99.0/rust-1.99.0-aarch64-unknown-linux-gnu.tar.xz": {
+    "name": "rust-1.99.0-aarch64-unknown-linux-gnu.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2026-10-01/rust-1.99.0-aarch64-unknown-linux-gnu.tar.xz",
+    "sha256": "5a30ce742be0835d9b23fc862db5cbbbc71464e1c9b1fca22917e10e4ba32a92"
+  },
+  "rust/1.99.0/rust-1.99.0-x86_64-unknown-linux-gnu.tar.xz": {
+    "name": "rust-1.99.0-x86_64-unknown-linux-gnu.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2026-10-01/rust-1.99.0-x86_64-unknown-linux-gnu.tar.xz",
+    "sha256": "891c6366d7100feda0bca4c03ce63f3c9ac827cbebbc283e7433061d42c6a376"
+  },
+  "rust/1.99.1/rust-1.99.1-aarch64-apple-darwin.tar.xz": {
+    "name": "rust-1.99.1-aarch64-apple-darwin.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2026-10-15/rust-1.99.1-aarch64-apple-darwin.tar.xz",
+    "sha256": "30976378b6aaefd1861ba475905c6ba22a44c981418ce52285006af26337f98c"
+  },
+  "rust/1.99.1/rust-1.99.1-aarch64-unknown-linux-gnu.tar.xz": {
+    "name": "rust-1.99.1-aarch64-unknown-linux-gnu.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2026-10-15/rust-1.99.1-aarch64-unknown-linux-gnu.tar.xz",
+    "sha256": "a48fb1e853be56ce9b8e2751f5464dbd5e16440cd81e237920f3a5e7e806333e"
+  },
+  "rust/1.99.1/rust-1.99.1-x86_64-unknown-linux-gnu.tar.xz": {
+    "name": "rust-1.99.1-x86_64-unknown-linux-gnu.tar.xz",
+    "url": "https://static.rust-lang.org/dist/2026-10-15/rust-1.99.1-x86_64-unknown-linux-gnu.tar.xz",
+    "sha256": "231fcae47ee950621374725b5fc3b5441d2fbda2955ac45dd7dc816d8876cfe7"
   },
   "starship/0.58.0/starship-aarch64-apple-darwin.tar.gz": {
     "name": "starship-aarch64-apple-darwin.tar.gz",
@@ -4438,6 +5564,96 @@
     "name": "uv-x86_64-unknown-linux-gnu.tar.gz",
     "url": "https://github.com/astral-sh/uv/releases/download/0.14.0/uv-x86_64-unknown-linux-gnu.tar.gz",
     "sha256": "5ef099434875a9c9178db4c6d058b829f9b0619aaf9258ee38dec848acc216b9"
+  },
+  "zig/0.14.1/zig-aarch64-linux-0.14.1.tar.xz": {
+    "name": "zig-aarch64-linux-0.14.1.tar.xz",
+    "url": "https://ziglang.org/download/0.14.1/zig-aarch64-linux-0.14.1.tar.xz",
+    "sha256": "f7a654acc967864f7a050ddacfaa778c7504a0eca8d2b678839c21eea47c992b"
+  },
+  "zig/0.14.1/zig-aarch64-macos-0.14.1.tar.xz": {
+    "name": "zig-aarch64-macos-0.14.1.tar.xz",
+    "url": "https://ziglang.org/download/0.14.1/zig-aarch64-macos-0.14.1.tar.xz",
+    "sha256": "39f3dc5e79c22088ce878edc821dedb4ca5a1cd9f5ef915e9b3cc3053e8faefa"
+  },
+  "zig/0.14.1/zig-x86_64-linux-0.14.1.tar.xz": {
+    "name": "zig-x86_64-linux-0.14.1.tar.xz",
+    "url": "https://ziglang.org/download/0.14.1/zig-x86_64-linux-0.14.1.tar.xz",
+    "sha256": "24aeeec8af16c381934a6cd7d95c807a8cb2cf7df9fa40d359aa884195c4716c"
+  },
+  "zig/0.15.1/zig-aarch64-linux-0.15.1.tar.xz": {
+    "name": "zig-aarch64-linux-0.15.1.tar.xz",
+    "url": "https://ziglang.org/download/0.15.1/zig-aarch64-linux-0.15.1.tar.xz",
+    "sha256": "bb4a8d2ad735e7fba764c497ddf4243cb129fece4148da3222a7046d3f1f19fe"
+  },
+  "zig/0.15.1/zig-aarch64-macos-0.15.1.tar.xz": {
+    "name": "zig-aarch64-macos-0.15.1.tar.xz",
+    "url": "https://ziglang.org/download/0.15.1/zig-aarch64-macos-0.15.1.tar.xz",
+    "sha256": "c4bd624d901c1268f2deb9d8eb2d86a2f8b97bafa3f118025344242da2c54d7b"
+  },
+  "zig/0.15.1/zig-x86_64-linux-0.15.1.tar.xz": {
+    "name": "zig-x86_64-linux-0.15.1.tar.xz",
+    "url": "https://ziglang.org/download/0.15.1/zig-x86_64-linux-0.15.1.tar.xz",
+    "sha256": "c61c5da6edeea14ca51ecd5e4520c6f4189ef5250383db33d01848293bfafe05"
+  },
+  "zig/0.15.2/zig-aarch64-linux-0.15.2.tar.xz": {
+    "name": "zig-aarch64-linux-0.15.2.tar.xz",
+    "url": "https://ziglang.org/download/0.15.2/zig-aarch64-linux-0.15.2.tar.xz",
+    "sha256": "958ed7d1e00d0ea76590d27666efbf7a932281b3d7ba0c6b01b0ff26498f667f"
+  },
+  "zig/0.15.2/zig-aarch64-macos-0.15.2.tar.xz": {
+    "name": "zig-aarch64-macos-0.15.2.tar.xz",
+    "url": "https://ziglang.org/download/0.15.2/zig-aarch64-macos-0.15.2.tar.xz",
+    "sha256": "3cc2bab367e185cdfb27501c4b30b1b0653c28d9f73df8dc91488e66ece5fa6b"
+  },
+  "zig/0.15.2/zig-x86_64-linux-0.15.2.tar.xz": {
+    "name": "zig-x86_64-linux-0.15.2.tar.xz",
+    "url": "https://ziglang.org/download/0.15.2/zig-x86_64-linux-0.15.2.tar.xz",
+    "sha256": "02aa270f183da276e5b5920b1dac44a63f1a49e55050ebde3aecc9eb82f93239"
+  },
+  "zig/0.16.0/zig-aarch64-linux-0.16.0.tar.xz": {
+    "name": "zig-aarch64-linux-0.16.0.tar.xz",
+    "url": "https://ziglang.org/download/0.16.0/zig-aarch64-linux-0.16.0.tar.xz",
+    "sha256": "ea4b09bfb22ec6f6c6ceac57ab63efb6b46e17ab08d21f69f3a48b38e1534f17"
+  },
+  "zig/0.16.0/zig-aarch64-macos-0.16.0.tar.xz": {
+    "name": "zig-aarch64-macos-0.16.0.tar.xz",
+    "url": "https://ziglang.org/download/0.16.0/zig-aarch64-macos-0.16.0.tar.xz",
+    "sha256": "b23d70deaa879b5c2d486ed3316f7eaa53e84acf6fc9cc747de152450d401489"
+  },
+  "zig/0.16.0/zig-x86_64-linux-0.16.0.tar.xz": {
+    "name": "zig-x86_64-linux-0.16.0.tar.xz",
+    "url": "https://ziglang.org/download/0.16.0/zig-x86_64-linux-0.16.0.tar.xz",
+    "sha256": "70e49664a74374b48b51e6f3fdfbf437f6395d42509050588bd49abe52ba3d00"
+  },
+  "zig/0.17.0/zig-aarch64-linux-0.17.0.tar.xz": {
+    "name": "zig-aarch64-linux-0.17.0.tar.xz",
+    "url": "https://ziglang.org/download/0.17.0/zig-aarch64-linux-0.17.0.tar.xz",
+    "sha256": "9e8d11661d4ae3bd57702a3832781e23ad151dde5798e16a5ccd503f65234ff8"
+  },
+  "zig/0.17.0/zig-aarch64-macos-0.17.0.tar.xz": {
+    "name": "zig-aarch64-macos-0.17.0.tar.xz",
+    "url": "https://ziglang.org/download/0.17.0/zig-aarch64-macos-0.17.0.tar.xz",
+    "sha256": "b607e9b9234790a008116ae5bdb71c6243b84b9fb42a53a9e70fde41c06c536a"
+  },
+  "zig/0.17.0/zig-x86_64-linux-0.17.0.tar.xz": {
+    "name": "zig-x86_64-linux-0.17.0.tar.xz",
+    "url": "https://ziglang.org/download/0.17.0/zig-x86_64-linux-0.17.0.tar.xz",
+    "sha256": "1cbe9df9f27e6b78d14ccbca43b6703a404ef79ef1c463de901d7f088d4e2026"
+  },
+  "zig/0.17.1/zig-aarch64-linux-0.17.1.tar.xz": {
+    "name": "zig-aarch64-linux-0.17.1.tar.xz",
+    "url": "https://ziglang.org/download/0.17.1/zig-aarch64-linux-0.17.1.tar.xz",
+    "sha256": "a1546d5646eb184437918d6635ca6b762a0e889eac09cef720ee7a1ed3fe7795"
+  },
+  "zig/0.17.1/zig-aarch64-macos-0.17.1.tar.xz": {
+    "name": "zig-aarch64-macos-0.17.1.tar.xz",
+    "url": "https://ziglang.org/download/0.17.1/zig-aarch64-macos-0.17.1.tar.xz",
+    "sha256": "75f1bc7a1e9852f17ec9a0c1895f767c4ec56d46bc8a834920eece1d0359dd8d"
+  },
+  "zig/0.17.1/zig-x86_64-linux-0.17.1.tar.xz": {
+    "name": "zig-x86_64-linux-0.17.1.tar.xz",
+    "url": "https://ziglang.org/download/0.17.1/zig-x86_64-linux-0.17.1.tar.xz",
+    "sha256": "3581863e3cbcfd0fce0efc682ce7e9e93da96668a977791d356a26d2a7e9b17a"
   },
   "zoxide/0.10.0/zoxide-0.10.0-aarch64-apple-darwin.tar.gz": {
     "name": "zoxide-0.10.0-aarch64-apple-darwin.tar.gz",
