@@ -4,8 +4,12 @@ import (
 	"bufio"
 	"context"
 	"fmt"
+	"maps"
 	"net/http"
+	"net/url"
+	"path"
 	"slices"
+	"strconv"
 	"strings"
 
 	"github.com/glsorre/atomic-punch/internal/recipe"
@@ -16,6 +20,9 @@ const (
 	NodeURL = "https://nodejs.org/dist"
 	// GoURL is the base URL of Go's releases.
 	GoURL = "https://go.dev/dl"
+	// AdoptiumURL is the base URL of Adoptium's API, which lists the releases of
+	// Eclipse Temurin.
+	AdoptiumURL = "https://api.adoptium.net/v3"
 )
 
 // nodeFiles is what Node's index calls the archive for each platform.
@@ -110,4 +117,84 @@ func (c Client) goReleases(ctx context.Context, r recipe.Recipe) ([]Release, err
 		}
 	}
 	return releases, nil
+}
+
+// adoptiumQuery selects the usual builds of the JDK. The newest build of a
+// version comes first.
+var adoptiumQuery = url.Values{
+	"vendor":       {"eclipse"},
+	"image_type":   {"jdk"},
+	"heap_size":    {"normal"},
+	"jvm_impl":     {"hotspot"},
+	"project":      {"jdk"},
+	"release_type": {"ga"},
+	"sort_order":   {"DESC"},
+	"page_size":    {"20"}, // the most it allows
+}.Encode()
+
+// adoptiumReleases returns Temurin's releases from Java 9 on; those before have
+// versions of another form. A version leaves out the build number, as in
+// "25.0.5.1" for "jdk-25.0.5.1+2", since a version is rarely built twice. If it
+// is, the newest build with a file for a platform counts.
+func (c Client) adoptiumReleases(ctx context.Context, r recipe.Recipe) ([]Release, error) {
+	var lines struct {
+		LTS []int `json:"available_lts_releases"`
+	}
+	if _, err := getJSON(ctx, c.AdoptiumURL+"/info/available_releases", nil, &lines); err != nil {
+		return nil, err
+	}
+	var releases []Release
+	indexes := map[string]int{} // in releases, by version
+	for page, more := 0, true; more; page++ {
+		var listed []adoptiumRelease
+		header, err := getJSON(ctx, fmt.Sprintf("%s/assets/version/%s?%s&page=%d", c.AdoptiumURL, url.PathEscape("[9,)"), adoptiumQuery, page), nil, &listed)
+		if err != nil {
+			return nil, err
+		}
+		more = hasNextPage(header)
+		for _, l := range listed {
+			name, _ := strings.CutPrefix(l.Name, "jdk-")
+			version, _, hasBuild := strings.Cut(name, "+")
+			if !hasBuild || !versionPattern.MatchString(version) {
+				continue
+			}
+			files := l.filesFor(r, version)
+			if len(files) == 0 {
+				continue
+			}
+			if i, ok := indexes[version]; ok {
+				maps.Copy(files, releases[i].Files) // the newer build's take precedence
+				releases[i].Files = files
+				continue
+			}
+			major, _ := strconv.Atoi(Major(version))
+			indexes[version] = len(releases)
+			releases = append(releases, Release{Version: version, LTS: slices.Contains(lines.LTS, major), Files: files})
+		}
+	}
+	return releases, nil
+}
+
+type adoptiumRelease struct {
+	Name     string `json:"release_name"` // such as "jdk-25.0.5.1+2"
+	Binaries []struct {
+		Package struct {
+			Name   string `json:"name"`
+			URL    string `json:"link"`
+			SHA256 string `json:"checksum"`
+		} `json:"package"`
+	} `json:"binaries"`
+}
+
+func (l adoptiumRelease) filesFor(r recipe.Recipe, version string) map[recipe.Platform]File {
+	files := map[recipe.Platform]File{}
+	for platform := range r.Files {
+		pattern := fileName(r, platform, version)
+		for _, binary := range l.Binaries {
+			if ok, _ := path.Match(pattern, binary.Package.Name); ok {
+				files[platform] = File(binary.Package)
+			}
+		}
+	}
+	return files
 }

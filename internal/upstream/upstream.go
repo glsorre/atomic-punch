@@ -30,6 +30,7 @@ type Client struct {
 	GitHubToken string // raises GitHub's rate limit; may be empty
 	NodeURL     string
 	GoURL       string
+	AdoptiumURL string
 }
 
 // Release is one version of a Package, with the file for each platform the
@@ -60,6 +61,8 @@ func (c Client) Releases(ctx context.Context, r recipe.Recipe) ([]Release, error
 		releases, err = c.nodeReleases(ctx, r)
 	case recipe.GoSite:
 		releases, err = c.goReleases(ctx, r)
+	case recipe.AdoptiumSite:
+		releases, err = c.adoptiumReleases(ctx, r)
 	default:
 		releases, err = c.githubReleases(ctx, r)
 	}
@@ -73,7 +76,7 @@ func (c Client) Releases(ctx context.Context, r recipe.Recipe) ([]Release, error
 }
 
 // Release returns the given version, or ok false if Releases would not have it.
-// It takes a single request.
+// It takes a single request for a Package on GitHub.
 func (c Client) Release(ctx context.Context, r recipe.Recipe, version string) (release Release, ok bool, err error) {
 	if r.Site == "" {
 		return c.githubRelease(ctx, r, version)
@@ -192,7 +195,11 @@ func (c Client) githubPage(ctx context.Context, repo string, page int) (releases
 	if err != nil {
 		return nil, false, err
 	}
-	return releases, strings.Contains(header.Get("Link"), `rel="next"`), nil
+	return releases, hasNextPage(header), nil
+}
+
+func hasNextPage(header http.Header) bool {
+	return strings.Contains(header.Get("Link"), `rel="next"`)
 }
 
 var errNotFound = errors.New("unexpected response 404 Not Found")

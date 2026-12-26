@@ -27,13 +27,23 @@ var harmlessArgs = map[string][]string{
 	"gofmt": {},
 }
 
+// trials has a shell script for each Package that takes more than running its
+// commands to try out. It starts in an empty directory and must succeed.
+var trials = map[string]string{
+	"java": `
+echo 'public class Hello { public static void main(String[] args) { System.out.println("Hello"); } }' > Hello.java
+javac Hello.java
+test "$(java -cp . Hello)" = Hello
+`,
+}
+
 // commandTimeout is generous because a system may scan a program when it first
 // runs.
 const commandTimeout = time.Minute
 
 // Run installs every Package in the directory app.Catalogue, all into app.Home,
 // so that two that provide the same command are found too. It runs the commands
-// of each, and logs what everything prints. The error names every failure. A
+// of each, then the trials of those that have one, and logs what everything prints. The error names every failure. A
 // warning is one: it means that something the Recipe promises, such as a man
 // page, is missing.
 func Run(ctx context.Context, app cli.App, log io.Writer) error {
@@ -47,6 +57,7 @@ func Run(ctx context.Context, app cli.App, log io.Writer) error {
 		return fmt.Errorf("found no Recipes in %s", app.Catalogue)
 	}
 	var failures []error
+	var installed []string
 	for _, path := range paths {
 		name := strings.TrimSuffix(filepath.Base(path), ".toml")
 		var messages bytes.Buffer
@@ -55,6 +66,7 @@ func Run(ctx context.Context, app cli.App, log io.Writer) error {
 			failures = append(failures, fmt.Errorf("%s: cannot be installed: %s", name, lastLine(messages.String())))
 			continue
 		}
+		installed = append(installed, name)
 		for line := range strings.Lines(messages.String()) {
 			if strings.HasPrefix(line, "Warning: ") {
 				failures = append(failures, fmt.Errorf("%s: %s", name, strings.TrimSpace(line)))
@@ -70,6 +82,13 @@ func Run(ctx context.Context, app cli.App, log io.Writer) error {
 			}
 		}
 	}
+	for _, name := range installed {
+		if trial, ok := trials[name]; ok {
+			if err := runTrial(ctx, filepath.Join(app.Home, "bin"), trial, log); err != nil {
+				failures = append(failures, fmt.Errorf("%s: trying it out: %w", name, err))
+			}
+		}
+	}
 	return errors.Join(failures...)
 }
 
@@ -78,19 +97,36 @@ func lastLine(text string) string {
 	return text[strings.LastIndex(text, "\n")+1:]
 }
 
-// runCommand runs a command in binDir, which is also first on its PATH: npm
-// needs the node of its own Package there.
+// runCommand runs a command in binDir.
 func runCommand(ctx context.Context, binDir, command string, log io.Writer) error {
 	args, ok := harmlessArgs[command]
 	if !ok {
 		args = []string{"--version"}
 	}
+	fmt.Fprintf(log, "Running %s %q\n", command, args)
+	return runProgram(ctx, binDir, "", log, filepath.Join(binDir, command), args...)
+}
+
+// runTrial runs a script in a new directory.
+func runTrial(ctx context.Context, binDir, script string, log io.Writer) (err error) {
+	dir, err := os.MkdirTemp("", "trial-")
+	if err != nil {
+		return err
+	}
+	defer func() { err = errors.Join(err, os.RemoveAll(dir)) }()
+	fmt.Fprintf(log, "Trying out %s\n", strings.TrimSpace(script))
+	return runProgram(ctx, binDir, dir, log, "/bin/sh", "-ec", script)
+}
+
+// runProgram runs a program in dir, or here if that is "". The first directory on
+// its PATH is binDir: npm needs the node of its own Package there.
+func runProgram(ctx context.Context, binDir, dir string, log io.Writer, program string, args ...string) error {
 	ctx, cancel := context.WithTimeout(ctx, commandTimeout)
 	defer cancel()
-	run := exec.CommandContext(ctx, filepath.Join(binDir, command), args...)
+	run := exec.CommandContext(ctx, program, args...)
+	run.Dir = dir
 	run.Env = append(os.Environ(), "PATH="+binDir+string(filepath.ListSeparator)+os.Getenv("PATH"))
 	run.Stdout, run.Stderr = log, log
 	run.WaitDelay = time.Second // for children that outlive it
-	fmt.Fprintf(log, "Running %s %q\n", command, args)
 	return run.Run()
 }

@@ -98,6 +98,9 @@ func fingerprint(tree string, r Release) (string, error) {
 	if r.NPM != "" {                                                                                         // else the receipts from before there was this field stay valid
 		fmt.Fprintf(hash, "npm %q\n", r.NPM)
 	}
+	if r.Root != "" { // as above
+		fmt.Fprintf(hash, "root %q\n", r.Root)
+	}
 	err := filepath.WalkDir(tree, func(path string, entry fs.DirEntry, err error) error {
 		if err != nil {
 			return err

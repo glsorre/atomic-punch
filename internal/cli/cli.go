@@ -75,18 +75,19 @@ var refreshingCommands = []string{"install", "upgrade", "sync", "search"}
 
 // App is the punch command and its surroundings.
 type App struct {
-	Version    string // of punch itself
-	Home       string // where Packages are installed, normally ~/.punch
-	UserHome   string // the home directory, for which "~" stands in punch.toml
-	Catalogue  string // directory of Recipes to use instead of all Catalogues, if not empty
-	GitHubURL  string // base URL of the GitHub API
-	NodeURL    string // base URL of Node's releases
-	GoURL      string // base URL of Go's releases
-	Platform   recipe.Platform
-	SearchPath string    // the user's PATH
-	Stdin      io.Reader // used only by the full-screen view
-	Stdout     io.Writer
-	Stderr     io.Writer
+	Version     string // of punch itself
+	Home        string // where Packages are installed, normally ~/.punch
+	UserHome    string // the home directory, for which "~" stands in punch.toml
+	Catalogue   string // directory of Recipes to use instead of all Catalogues, if not empty
+	GitHubURL   string // base URL of the GitHub API
+	NodeURL     string // base URL of Node's releases
+	GoURL       string // base URL of Go's releases
+	AdoptiumURL string // base URL of Adoptium's API, for Java
+	Platform    recipe.Platform
+	SearchPath  string    // the user's PATH
+	Stdin       io.Reader // used only by the full-screen view
+	Stdout      io.Writer
+	Stderr      io.Writer
 
 	GitHubToken        string // raises GitHub's rate limit; empty for users
 	SharedCatalogueURL string // where the Shared Catalogue is published
@@ -199,7 +200,7 @@ func (a App) install(ctx context.Context, argument string) error {
 		return err
 	}
 	hadShare := exists(s.ShareDir())
-	err = s.Install(ctx, storeRelease(r, version, file), track, a.downloader(ctx, file))
+	err = s.Install(ctx, storeRelease(r, version, a.Platform, file), track, a.downloader(ctx, file))
 	if err != nil {
 		return fmt.Errorf("installing %s %s: %w", r.Name, version, err)
 	}
@@ -231,14 +232,16 @@ func (a App) explainNewShare(hadShare bool) {
 	}
 }
 
-// storeRelease is what the Store must know to install file as a version of r.
-func storeRelease(r candidate, version string, file upstream.File) store.Release {
+// storeRelease is what the Store must know to install file, which is for platform,
+// as a version of r.
+func storeRelease(r candidate, version string, platform recipe.Platform, file upstream.File) store.Release {
 	return store.Release{
 		PackageVersion:      store.PackageVersion{Name: r.Name, Version: version},
 		FileName:            file.Name,
 		SHA256:              file.SHA256,
 		Source:              r.source(version),
 		Origin:              r.origin(),
+		Root:                r.Roots[platform],
 		Commands:            r.Commands,
 		Man:                 r.Man,
 		Completions:         r.Completions,
@@ -422,7 +425,7 @@ func (a App) bringUpToDate(ctx context.Context, available recipes, active store.
 		return cannotBringUpToDate(active, err)
 	}
 	hadShare := exists(s.ShareDir())
-	if err := s.Upgrade(ctx, active.Version, storeRelease(r, version, file), d.track, a.downloader(ctx, file)); err != nil {
+	if err := s.Upgrade(ctx, active.Version, storeRelease(r, version, a.Platform, file), d.track, a.downloader(ctx, file)); err != nil {
 		return cannotBringUpToDate(active, fmt.Errorf("installing %s: %w", version, err))
 	}
 	installed := active.Version != ""
@@ -644,7 +647,7 @@ func (a App) newestAnywhere(ctx context.Context, r candidate, track wanted.Track
 }
 
 func (a App) client() upstream.Client {
-	return upstream.Client{GitHubURL: a.GitHubURL, GitHubToken: a.GitHubToken, NodeURL: a.NodeURL, GoURL: a.GoURL}
+	return upstream.Client{GitHubURL: a.GitHubURL, GitHubToken: a.GitHubToken, NodeURL: a.NodeURL, GoURL: a.GoURL, AdoptiumURL: a.AdoptiumURL}
 }
 
 // hasBuild reports whether a release has a file for this platform.

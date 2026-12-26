@@ -25,6 +25,7 @@ func main() {
 		GitHubToken: os.Getenv("GITHUB_TOKEN"),
 		NodeURL:     upstream.NodeURL,
 		GoURL:       upstream.GoURL,
+		AdoptiumURL: upstream.AdoptiumURL,
 	}
 	if err := catalogue.Publish(ctx, client, os.Args[1], os.Args[2]); err != nil {
 		fmt.Fprintf(os.Stderr, "publish-catalogue: %v\n", err)

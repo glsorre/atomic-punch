@@ -53,8 +53,14 @@ type Recipe struct {
 	GitHub GitHub `toml:"github"`
 	Site   Site   `toml:"site"`
 	// Files names each platform's file, which may contain VersionPlaceholder.
+	// For AdoptiumSite they are path.Match patterns, because its file names also
+	// have a build number, which is not part of the version.
 	// A .tar.gz, .tgz or .zip is unpacked; anything else is a bare executable.
 	Files map[Platform]string `toml:"files"`
+	// Roots names the directory in a platform's archive that is the Package, for
+	// an Upstream that lays out its archives differently for each. It leaves out
+	// the top directory as Commands does. What is outside it is not kept.
+	Roots map[Platform]string `toml:"roots"`
 	// Commands maps each command to its path within the Package. The path
 	// leaves out an archive's top directory if everything is inside that one,
 	// and a bare executable's path is the Package's name. If a Recipe has no
@@ -88,11 +94,12 @@ func (r Recipe) Upstream() string {
 type Site string
 
 const (
-	NodeSite Site = "nodejs.org"
-	GoSite   Site = "go.dev"
+	NodeSite     Site = "nodejs.org"
+	GoSite       Site = "go.dev"
+	AdoptiumSite Site = "adoptium.net" // Eclipse Temurin, a build of Java
 )
 
-var sites = []Site{NodeSite, GoSite}
+var sites = []Site{NodeSite, GoSite, AdoptiumSite}
 
 // ShellPlaceholder stands for the Shell in arguments that generate completions.
 const ShellPlaceholder = "{shell}"
@@ -156,6 +163,17 @@ func (r Recipe) validate() error {
 		}
 		if file == "" {
 			return fmt.Errorf("files.%s is empty", platform)
+		}
+		if _, err := path.Match(file, ""); err != nil && r.Site == AdoptiumSite {
+			return fmt.Errorf("files.%s is an invalid pattern %q", platform, file)
+		}
+	}
+	for platform, root := range r.Roots {
+		if _, ok := r.Files[platform]; !ok {
+			return fmt.Errorf("roots.%s is not for one of the Recipe's files", platform)
+		}
+		if !isWithinPackage(root) {
+			return fmt.Errorf("roots.%s must be a path within the archive, got %q", platform, root)
 		}
 	}
 	for command, path := range r.Commands {

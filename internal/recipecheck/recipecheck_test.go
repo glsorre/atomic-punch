@@ -81,6 +81,27 @@ func TestEveryFailureIsReported(t *testing.T) {
 	}
 }
 
+// java is a program that also passes for javac, which has a java compile and run
+// a program.
+const java = `#!/bin/sh
+case "$*" in
+--version) ;;
+*Hello.java) touch Hello.class ;;
+*) [ -f Hello.class ] && echo Hello ;;
+esac
+`
+
+func TestCompilersMustCompile(t *testing.T) {
+	programs := map[string]string{"java": java, "javac": java}
+	if output, err := check(t, "", programs); err != nil {
+		t.Errorf("%v\n%s", err, output)
+	}
+	programs["javac"] = onlyVersion
+	if _, err := check(t, "", programs); err == nil || !strings.Contains(err.Error(), "java: trying it out: ") {
+		t.Errorf("got error %v, want one about java", err)
+	}
+}
+
 func TestFailedInstallIsReported(t *testing.T) {
 	_, err := check(t, "", map[string]string{"demo": unpublished, "working": onlyVersion})
 	if err == nil || !strings.Contains(err.Error(), "demo: cannot be installed") {
