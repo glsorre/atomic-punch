@@ -34,6 +34,7 @@ type Client struct {
 	GoURL       string
 	AdoptiumURL string
 	DotnetURL   string
+	ZigURL      string
 }
 
 // Release is one version of a Package, with the file for each platform the
@@ -73,6 +74,8 @@ func (c Client) Releases(ctx context.Context, r recipe.Recipe) ([]Release, error
 		releases, err = c.adoptiumReleases(ctx, r)
 	case recipe.DotnetSite:
 		releases, err = c.dotnetReleases(ctx, r)
+	case recipe.ZigSite:
+		releases, err = c.zigReleases(ctx, r)
 	default:
 		releases, err = c.githubReleases(ctx, r)
 	}

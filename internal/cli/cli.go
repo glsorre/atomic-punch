@@ -84,6 +84,7 @@ type App struct {
 	GoURL       string // base URL of Go's releases
 	AdoptiumURL string // base URL of Adoptium's API, for Java
 	DotnetURL   string // base URL of the metadata on .NET's releases
+	ZigURL      string // base URL of Zig's releases
 	Platform    recipe.Platform
 	SearchPath  string    // the user's PATH
 	Stdin       io.Reader // used only by the full-screen view
@@ -649,7 +650,7 @@ func (a App) newestAnywhere(ctx context.Context, r candidate, track wanted.Track
 }
 
 func (a App) client() upstream.Client {
-	return upstream.Client{GitHubURL: a.GitHubURL, GitHubToken: a.GitHubToken, NodeURL: a.NodeURL, GoURL: a.GoURL, AdoptiumURL: a.AdoptiumURL, DotnetURL: a.DotnetURL}
+	return upstream.Client{GitHubURL: a.GitHubURL, GitHubToken: a.GitHubToken, NodeURL: a.NodeURL, GoURL: a.GoURL, AdoptiumURL: a.AdoptiumURL, DotnetURL: a.DotnetURL, ZigURL: a.ZigURL}
 }
 
 // hasBuild reports whether a release has a file for this platform.

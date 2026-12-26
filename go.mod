@@ -9,6 +9,7 @@ require (
 	github.com/charmbracelet/x/ansi v0.12.1
 	github.com/charmbracelet/x/term v0.2.2
 	github.com/creack/pty v1.1.24
+	github.com/ulikunitz/xz v0.5.18
 )
 
 require (

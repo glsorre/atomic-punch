@@ -1,5 +1,5 @@
-// Package sitetest is a fake of the sites where Node, Go, Java and .NET publish, so tests
-// do not depend on live Upstreams.
+// Package sitetest is a fake of the sites where Node, Go, Java, .NET and Zig publish,
+// so tests do not depend on live Upstreams.
 package sitetest
 
 import (
@@ -7,6 +7,7 @@ import (
 	"crypto/sha512"
 	"encoding/json"
 	"fmt"
+	"maps"
 	"net/http"
 	"net/http/httptest"
 	"strconv"
@@ -90,6 +91,17 @@ func StartDotnet(t *testing.T, releases ...Release) *Server {
 	mux.HandleFunc("GET /releases-index.json", s.dotnetIndex)
 	mux.HandleFunc("GET /{line}/releases.json", s.dotnetLine)
 	mux.HandleFunc("GET /Sdk/{version}/{file}", s.dotnetDownload)
+	return s.start(t, mux)
+}
+
+// StartZig serves releases, like ziglang.org. As there, the index also has the
+// development build, whose files are here those of the first release.
+func StartZig(t *testing.T, releases ...Release) *Server {
+	t.Helper()
+	s := &Server{releases: releases}
+	mux := http.NewServeMux()
+	mux.HandleFunc("GET /index.json", s.zigIndex)
+	mux.HandleFunc("GET /{version}/{file}", s.download)
 	return s.start(t, mux)
 }
 
@@ -292,6 +304,28 @@ func (s *Server) dotnetLine(w http.ResponseWriter, req *http.Request) {
 	}
 	line["releases"] = releases
 	json.NewEncoder(w).Encode(line)
+}
+
+func (s *Server) zigIndex(w http.ResponseWriter, req *http.Request) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.requests++
+	index := map[string]any{}
+	for i, r := range s.releases {
+		release := map[string]any{"date": "2026-11-02", "notes": "https://ziglang.org/notes"}
+		for n, f := range r.Files {
+			release[fmt.Sprintf("arch%d-os", n)] = map[string]any{
+				"tarball": "http://" + req.Host + "/" + r.Version + "/" + f.Name, "shasum": f.sha256(), "size": strconv.Itoa(len(f.Content)),
+			}
+		}
+		index[r.Version] = release
+		if i == 0 {
+			development := maps.Clone(release)
+			development["version"] = "99.0.0-dev.2015+515fccac4"
+			index["master"] = development
+		}
+	}
+	json.NewEncoder(w).Encode(index)
 }
 
 func (s *Server) dotnetDownload(w http.ResponseWriter, req *http.Request) {

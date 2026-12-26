@@ -42,6 +42,7 @@ func main() {
 		GoURL:       upstream.GoURL,
 		AdoptiumURL: upstream.AdoptiumURL,
 		DotnetURL:   upstream.DotnetURL,
+		ZigURL:      upstream.ZigURL,
 		Platform:    recipe.CurrentPlatform(),
 		SearchPath:  os.Getenv("PATH"),
 		Stdin:       os.Stdin,

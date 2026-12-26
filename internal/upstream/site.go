@@ -3,6 +3,7 @@ package upstream
 import (
 	"bufio"
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"maps"
@@ -27,6 +28,8 @@ const (
 	AdoptiumURL = "https://api.adoptium.net/v3"
 	// DotnetURL is the base URL of Microsoft's metadata on the releases of .NET.
 	DotnetURL = "https://builds.dotnet.microsoft.com/dotnet/release-metadata"
+	// ZigURL is the base URL of Zig's releases.
+	ZigURL = "https://ziglang.org/download"
 )
 
 // nodeFiles is what Node's index calls the archive for each platform.
@@ -289,6 +292,41 @@ func (c Client) dotnetLineReleases(ctx context.Context, r recipe.Recipe, line st
 			if len(files) > 0 {
 				releases = append(releases, Release{Version: sdk.Version, LTS: listed.Type == "lts", EndOfLife: listed.Phase == "eol", Files: files})
 			}
+		}
+	}
+	return releases, nil
+}
+
+// zigReleases returns Zig's releases in no particular order. Its index also has the
+// development build, which is called "master" instead of a version.
+func (c Client) zigReleases(ctx context.Context, r recipe.Recipe) ([]Release, error) {
+	// A release has a file for each platform, and other details such as its date.
+	var index map[string]map[string]json.RawMessage
+	if _, err := getJSON(ctx, c.ZigURL+"/index.json", nil, &index); err != nil {
+		return nil, err
+	}
+	var releases []Release
+	for version, details := range index {
+		if !versionPattern.MatchString(version) {
+			continue
+		}
+		files := map[recipe.Platform]File{}
+		for _, detail := range details {
+			var file struct {
+				URL    string `json:"tarball"`
+				SHA256 string `json:"shasum"`
+			}
+			if json.Unmarshal(detail, &file) != nil {
+				continue // not a file
+			}
+			for platform := range r.Files {
+				if name := fileName(r, platform, version); path.Base(file.URL) == name {
+					files[platform] = File{Name: name, URL: file.URL, SHA256: file.SHA256}
+				}
+			}
+		}
+		if len(files) > 0 {
+			releases = append(releases, Release{Version: version, Files: files})
 		}
 	}
 	return releases, nil

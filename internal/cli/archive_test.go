@@ -5,12 +5,15 @@ import (
 	"archive/zip"
 	"bytes"
 	"compress/gzip"
+	"io"
 	"io/fs"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"github.com/ulikunitz/xz"
 
 	"github.com/glsorre/atomic-punch/internal/githubtest"
 )
@@ -28,8 +31,25 @@ type entry struct {
 func tarball(t *testing.T, entries ...entry) string {
 	t.Helper()
 	var buf bytes.Buffer
-	zipped := gzip.NewWriter(&buf)
-	w := tar.NewWriter(zipped)
+	writeTar(t, gzip.NewWriter(&buf), entries)
+	return buf.String()
+}
+
+func xzTarball(t *testing.T, entries ...entry) string {
+	t.Helper()
+	var buf bytes.Buffer
+	compressed, err := xz.NewWriter(&buf)
+	if err != nil {
+		t.Fatal(err)
+	}
+	writeTar(t, compressed, entries)
+	return buf.String()
+}
+
+// writeTar writes a tar archive to compressed and closes it.
+func writeTar(t *testing.T, compressed io.WriteCloser, entries []entry) {
+	t.Helper()
+	w := tar.NewWriter(compressed)
 	for _, e := range entries {
 		h := &tar.Header{Name: e.name, Mode: int64(e.mode), Size: int64(len(e.content)), Typeflag: tar.TypeReg}
 		if e.link != "" {
@@ -48,10 +68,9 @@ func tarball(t *testing.T, entries ...entry) string {
 	if err := w.Close(); err != nil {
 		t.Fatal(err)
 	}
-	if err := zipped.Close(); err != nil {
+	if err := compressed.Close(); err != nil {
 		t.Fatal(err)
 	}
-	return buf.String()
 }
 
 func zipball(t *testing.T, entries ...entry) string {
@@ -80,7 +99,12 @@ func zipball(t *testing.T, entries ...entry) string {
 	return buf.String()
 }
 
-var archivers = map[string]func(*testing.T, ...entry) string{".tar.gz": tarball, ".zip": zipball}
+type archiver = func(*testing.T, ...entry) string
+
+var (
+	tarArchivers = map[string]archiver{".tar.gz": tarball, ".tar.xz": xzTarball}
+	archivers    = map[string]archiver{".tar.gz": tarball, ".tar.xz": xzTarball, ".zip": zipball}
+)
 
 // archiveRecipe describes a Package published as demo-<version><extension>.
 func archiveRecipe(extension, commands string) string {
@@ -172,14 +196,18 @@ func TestArchiveWithoutTopDirectory(t *testing.T) {
 }
 
 func TestHardLinkInArchiveIsPreserved(t *testing.T) {
-	m := newMachine(t)
-	m.addRecipe("demo", archiveRecipe(".tar.gz", `demo = "bin/demo"`))
-	m.publish(archiveRelease("1.0.0", ".tar.gz", tarball(t,
-		entry{name: "top/lib/real", mode: 0o755, content: script("linked")},
-		entry{name: "top/bin/demo", hardLink: "top/lib/real"},
-	)))
-	m.mustPunch("install", "demo")
-	m.expectPrints("demo", "linked")
+	for extension, archive := range tarArchivers {
+		t.Run(extension, func(t *testing.T) {
+			m := newMachine(t)
+			m.addRecipe("demo", archiveRecipe(extension, `demo = "bin/demo"`))
+			m.publish(archiveRelease("1.0.0", extension, archive(t,
+				entry{name: "top/lib/real", mode: 0o755, content: script("linked")},
+				entry{name: "top/bin/demo", hardLink: "top/lib/real"},
+			)))
+			m.mustPunch("install", "demo")
+			m.expectPrints("demo", "linked")
+		})
+	}
 }
 
 func TestEntriesOutsideThePackageAreRejected(t *testing.T) {
@@ -226,11 +254,13 @@ func TestEntriesOutsideThePackageAreRejected(t *testing.T) {
 		secret := filepath.Join(t.TempDir(), "secret")
 		writeFile(t, secret, "x")
 		for _, target := range []string{secret, "../../../../catalogue/demo.toml"} {
-			m := newMachine(t)
-			m.addRecipe("demo", archiveRecipe(".tar.gz", `demo = "demo"`))
-			m.publish(archiveRelease("1.0.0", ".tar.gz", tarball(t, good, entry{name: "top/link", hardLink: target})))
-			m.expectFailure([]string{"install", "demo"}, "top/link")
-			m.expectNothingActive()
+			for extension, archive := range tarArchivers {
+				m := newMachine(t)
+				m.addRecipe("demo", archiveRecipe(extension, `demo = "demo"`))
+				m.publish(archiveRelease("1.0.0", extension, archive(t, good, entry{name: "top/link", hardLink: target})))
+				m.expectFailure([]string{"install", "demo"}, "top/link")
+				m.expectNothingActive()
+			}
 		}
 	})
 }
@@ -323,30 +353,34 @@ func TestArchiveWithoutTheRecipesCommandIsRefused(t *testing.T) {
 }
 
 func TestInterruptedUnpackKeepsTheActiveVersionAndRecovers(t *testing.T) {
-	m := newMachine(t)
-	m.addRecipe("demo", archiveRecipe(".tar.gz", `demo = "demo"`))
-	version := func(v string) string {
-		return tarball(t,
-			entry{name: "top/demo", mode: 0o755, content: script(v)},
-			entry{name: "top/data", mode: 0o644, content: strings.Repeat(v, 10_000)},
-		)
+	for extension, archive := range tarArchivers {
+		t.Run(extension, func(t *testing.T) {
+			m := newMachine(t)
+			m.addRecipe("demo", archiveRecipe(extension, `demo = "demo"`))
+			version := func(v string) string {
+				return archive(t,
+					entry{name: "top/demo", mode: 0o755, content: script(v)},
+					entry{name: "top/data", mode: 0o644, content: strings.Repeat(v, 10_000)},
+				)
+			}
+			first := archiveRelease("1.0.0", extension, version("1.0.0"))
+			m.publish(first)
+			m.mustPunch("install", "demo")
+
+			// The file ends early although its checksum is right, so that unpacking
+			// stops after it has begun.
+			whole := version("2.0.0")
+			m.publish(first, archiveRelease("2.0.0", extension, whole[:len(whole)/2]))
+			m.expectFailure([]string{"install", "demo"}, "unpacking", "unexpected EOF")
+			m.expectPrints("demo", "1.0.0")
+			m.expectListed("demo", "1.0.0")
+
+			m.publish(first, archiveRelease("2.0.0", extension, whole))
+			m.mustPunch("install", "demo")
+			m.expectPrints("demo", "2.0.0")
+			m.expectListed("demo", "2.0.0")
+		})
 	}
-	first := archiveRelease("1.0.0", ".tar.gz", version("1.0.0"))
-	m.publish(first)
-	m.mustPunch("install", "demo")
-
-	// The file ends early although its checksum is right, so that unpacking
-	// stops after it has begun.
-	whole := version("2.0.0")
-	m.publish(first, archiveRelease("2.0.0", ".tar.gz", whole[:len(whole)/2]))
-	m.expectFailure([]string{"install", "demo"}, "unpacking", "unexpected EOF")
-	m.expectPrints("demo", "1.0.0")
-	m.expectListed("demo", "1.0.0")
-
-	m.publish(first, archiveRelease("2.0.0", ".tar.gz", whole))
-	m.mustPunch("install", "demo")
-	m.expectPrints("demo", "2.0.0")
-	m.expectListed("demo", "2.0.0")
 }
 
 func TestDirectoryTreeIsDownloadedAgainOnlyWhenDamaged(t *testing.T) {

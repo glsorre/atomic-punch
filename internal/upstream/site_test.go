@@ -31,6 +31,10 @@ var (
 		recipe.MacOSARM64: "dotnet-sdk-osx-arm64.tar.gz",
 		recipe.LinuxX8664: "dotnet-sdk-linux-x64.tar.gz",
 	}}
+	zig = recipe.Recipe{Name: "zig", Site: recipe.ZigSite, Files: map[recipe.Platform]string{
+		recipe.MacOSARM64: "zig-aarch64-macos-{version}.tar.xz",
+		recipe.LinuxX8664: "zig-x86_64-linux-{version}.tar.xz",
+	}}
 )
 
 func nodeRelease(version string, lts bool) sitetest.Release {
@@ -245,10 +249,45 @@ func TestDotnetFileWithoutAChecksumIsAnError(t *testing.T) {
 	}
 }
 
+func TestZigReleasesComeFromItsIndexWithoutTheDevelopmentBuild(t *testing.T) {
+	release := func(version string, files ...string) sitetest.Release {
+		r := sitetest.Release{Version: version}
+		for _, name := range files {
+			r.Files = append(r.Files, sitetest.File{Name: name, Content: "hello"})
+		}
+		return r
+	}
+	server := sitetest.StartZig(t,
+		release("0.9.1", "zig-aarch64-macos-0.9.1.tar.xz"),
+		release("0.17.1", "zig-0.17.1.tar.xz", "zig-aarch64-macos-0.17.1.tar.xz", "zig-x86_64-linux-0.17.1.tar.xz"),
+		release("0.16.0", "zig-x86_64-linux-0.16.0.tar.xz"),
+		release("0.1.1", "zig-0.1.1.tar.xz"), // has no files for any platform
+	)
+	client := upstream.Client{ZigURL: server.URL}
+	got, err := client.Releases(t.Context(), zig)
+	if err != nil {
+		t.Fatal(err)
+	}
+	expectVersions(t, versions(got), "0.17.1", "0.16.0", "0.9.1")
+	want := upstream.File{
+		Name:   "zig-aarch64-macos-0.17.1.tar.xz",
+		URL:    server.URL + "/0.17.1/zig-aarch64-macos-0.17.1.tar.xz",
+		SHA256: helloSHA256,
+	}
+	if file := got[0].Files[recipe.MacOSARM64]; file != want || len(got[0].Files) != 2 {
+		t.Errorf("got files %+v, want %+v and the one for Linux", got[0].Files, want)
+	}
+	for version, want := range map[string]bool{"0.16.0": true, "master": false, "99.0.0-dev.2015+515fccac4": false} {
+		if _, ok, err := client.Release(t.Context(), zig, version); err != nil || ok != want {
+			t.Errorf("Release(%s) returned ok %t and error %v, want ok %t", version, ok, err, want)
+		}
+	}
+}
+
 func TestSiteFailureNamesTheSite(t *testing.T) {
 	server := sitetest.StartGo(t)
-	client := upstream.Client{NodeURL: server.URL + "/nosuch", GoURL: server.URL + "/nosuch", AdoptiumURL: server.URL + "/nosuch", DotnetURL: server.URL + "/nosuch"}
-	for site, r := range map[string]recipe.Recipe{"nodejs.org": node, "go.dev": golang, "adoptium.net": java, "dotnet.microsoft.com": dotnet} {
+	client := upstream.Client{NodeURL: server.URL + "/nosuch", GoURL: server.URL + "/nosuch", AdoptiumURL: server.URL + "/nosuch", DotnetURL: server.URL + "/nosuch", ZigURL: server.URL + "/nosuch"}
+	for site, r := range map[string]recipe.Recipe{"nodejs.org": node, "go.dev": golang, "adoptium.net": java, "dotnet.microsoft.com": dotnet, "ziglang.org": zig} {
 		if _, err := client.Releases(t.Context(), r); err == nil || !strings.Contains(err.Error(), site) {
 			t.Errorf("got error %v, want one naming %s", err, site)
 		}

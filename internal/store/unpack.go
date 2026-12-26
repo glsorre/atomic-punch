@@ -3,6 +3,7 @@ package store
 import (
 	"archive/tar"
 	"archive/zip"
+	"bufio"
 	"compress/gzip"
 	"context"
 	"errors"
@@ -13,6 +14,8 @@ import (
 	"path"
 	"path/filepath"
 	"strings"
+
+	"github.com/ulikunitz/xz"
 )
 
 // unpack turns the downloaded file at source, which the Upstream calls
@@ -30,7 +33,10 @@ func unpack(ctx context.Context, source, fileName, dir, packageName string) (tre
 	defer root.Close()
 	switch {
 	case strings.HasSuffix(fileName, ".tar.gz"), strings.HasSuffix(fileName, ".tgz"):
-		err = unpackTarGz(ctx, source, root)
+		err = unpackTar(ctx, source, root, func(r io.Reader) (io.Reader, error) { return gzip.NewReader(r) })
+	case strings.HasSuffix(fileName, ".tar.xz"):
+		// It reads single bytes, and limits the memory that a file can ask for.
+		err = unpackTar(ctx, source, root, func(r io.Reader) (io.Reader, error) { return xz.NewReader(bufio.NewReader(r)) })
 	case strings.HasSuffix(fileName, ".zip"):
 		err = unpackZip(ctx, source, root)
 	default:
@@ -57,17 +63,17 @@ func unpackBare(source string, root *os.Root, name string) error {
 	return writeFile(root, name, 0o755, file)
 }
 
-func unpackTarGz(ctx context.Context, source string, root *os.Root) error {
+func unpackTar(ctx context.Context, source string, root *os.Root, decompress func(io.Reader) (io.Reader, error)) error {
 	file, err := os.Open(source)
 	if err != nil {
 		return err
 	}
 	defer file.Close()
-	unzipped, err := gzip.NewReader(file)
+	content, err := decompress(file)
 	if err != nil {
 		return err
 	}
-	archive := tar.NewReader(unzipped)
+	archive := tar.NewReader(content)
 	for {
 		if err := ctx.Err(); err != nil {
 			return err

@@ -132,6 +132,28 @@ func TestDotnetMustBuildAProgramThatRuns(t *testing.T) {
 	}
 }
 
+// zig is a program that has a zig run a program, and compile one in C.
+const zig = `#!/bin/sh
+case "$*" in
+version) ;;
+"run hello.zig") [ -f hello.zig ] && echo Hello >&2 ;;
+"cc -o hello hello.c") [ -f hello.c ] && printf '#!/bin/sh\necho Hello\n' > hello && chmod +x hello ;;
+*) exit 1 ;;
+esac
+`
+
+func TestZigMustCompileZigAndC(t *testing.T) {
+	if output, err := check(t, "", map[string]string{"zig": zig}); err != nil {
+		t.Errorf("%v\n%s", err, output)
+	}
+	for _, broken := range []string{"run hello.zig", "cc -o hello hello.c"} {
+		program := strings.Replace(zig, broken, "nosuch", 1)
+		if _, err := check(t, "", map[string]string{"zig": program}); err == nil || !strings.Contains(err.Error(), "zig: trying it out: ") {
+			t.Errorf("without %q: got error %v, want one about zig", broken, err)
+		}
+	}
+}
+
 func TestFailedInstallIsReported(t *testing.T) {
 	_, err := check(t, "", map[string]string{"demo": unpublished, "working": onlyVersion})
 	if err == nil || !strings.Contains(err.Error(), "demo: cannot be installed") {

@@ -25,6 +25,7 @@ import (
 var harmlessArgs = map[string][]string{
 	"go":    {"version"},
 	"gofmt": {},
+	"zig":   {"version"},
 }
 
 // trials has a shell script for each Package that takes more than running its
@@ -44,6 +45,16 @@ dotnet new console --name Hello --output .
 test "$(dotnet run)" = "Hello, World!"
 export DOTNET_ROOT="$(dirname "$(command -v dotnet)")/../packages/dotnet/current"
 test "$(bin/Debug/net*/Hello)" = "Hello, World!"
+`,
+	// zig brings a C library, which the second program needs. The first one prints
+	// to stderr.
+	"zig": `
+echo 'pub fn main() void { @import("std").debug.print("Hello", .{}); }' > hello.zig
+test "$(zig run hello.zig 2>&1)" = Hello
+echo '#include <stdio.h>' > hello.c
+echo 'int main(void) { return puts("Hello") < 0; }' >> hello.c
+zig cc -o hello hello.c
+test "$(./hello)" = Hello
 `,
 }
 

@@ -55,7 +55,7 @@ type Recipe struct {
 	// Files names each platform's file, which may contain VersionPlaceholder.
 	// For AdoptiumSite they are path.Match patterns, because its file names also
 	// have a build number, which is not part of the version.
-	// A .tar.gz, .tgz or .zip is unpacked; anything else is a bare executable.
+	// A .tar.gz, .tgz, .tar.xz or .zip is unpacked; anything else is a bare executable.
 	Files map[Platform]string `toml:"files"`
 	// Roots names the directory in a platform's archive that is the Package, for
 	// an Upstream that lays out its archives differently for each. It leaves out
@@ -98,9 +98,10 @@ const (
 	GoSite       Site = "go.dev"
 	AdoptiumSite Site = "adoptium.net" // Eclipse Temurin, a build of Java
 	DotnetSite   Site = "dotnet.microsoft.com"
+	ZigSite      Site = "ziglang.org"
 )
 
-var sites = []Site{NodeSite, GoSite, AdoptiumSite, DotnetSite}
+var sites = []Site{NodeSite, GoSite, AdoptiumSite, DotnetSite, ZigSite}
 
 // ShellPlaceholder stands for the Shell in arguments that generate completions.
 const ShellPlaceholder = "{shell}"
