@@ -3,7 +3,12 @@ name: CI
 on:
   push:
     branches: [master]
+    paths: &paths
+      - "**"
+      - "!**.md"
+      - "README.md" # a test compares it with the Recipes
   pull_request:
+    paths: *paths
   workflow_call: # by release.yml
 
 permissions:
