@@ -1,0 +1,14 @@
+[github]
+repo = "gitleaks/gitleaks"
+tag = "v{version}"
+
+[files]
+macos-arm64 = "gitleaks_{version}_darwin_arm64.tar.gz"
+linux-x86_64 = "gitleaks_{version}_linux_x64.tar.gz"
+linux-arm64 = "gitleaks_{version}_linux_arm64.tar.gz"
+
+[commands]
+gitleaks = "gitleaks"
+
+[generate-completions]
+gitleaks = ["completion", "{shell}"]

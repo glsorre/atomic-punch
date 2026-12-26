@@ -43,6 +43,7 @@ it has a known security problem that nobody is fixing.
 | `helm`, `kubectl` | Support for the sites that publish their builds, which are not on GitHub Releases |
 | `restic` | Unpacking `.bz2` |
 | `rust-analyzer` | Unpacking `.gz` |
+| `opentofu` | Asking GitHub for fewer releases at a time: they have about 160 files each, and GitHub sometimes fails to list 100 of them at once |
 | `hugo` | A macOS build in an archive, rather than an installer |
 
 ## Declined

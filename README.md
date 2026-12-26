@@ -75,6 +75,7 @@ Rolled back ripgrep from 16.0.0 to 14.1.1
 | Name | What it is |
 |---|---|
 | [`actionlint`](https://github.com/rhysd/actionlint) | Find mistakes in GitHub Actions workflows |
+| [`age`](https://github.com/FiloSottile/age) | Encrypt files with small keys or passphrases |
 | [`atuin`](https://github.com/atuinsh/atuin) | Searchable shell history |
 | [`bat`](https://github.com/sharkdp/bat) | `cat` with syntax highlighting |
 | [`biome`](https://github.com/biomejs/biome) | Format and lint JavaScript, TypeScript, CSS and more |
@@ -92,6 +93,7 @@ Rolled back ripgrep from 16.0.0 to 14.1.1
 | [`fzf`](https://github.com/junegunn/fzf) | Fuzzy finder for any list |
 | [`gh`](https://github.com/cli/cli) | GitHub on the command line |
 | [`git-lfs`](https://github.com/git-lfs/git-lfs) | Large files in Git |
+| [`gitleaks`](https://github.com/gitleaks/gitleaks) | Find secrets in Git repositories and files |
 | [`glow`](https://github.com/charmbracelet/glow) | Read Markdown in the terminal |
 | [`go`](https://go.dev) | The Go programming language |
 | [`helix`](https://github.com/helix-editor/helix) | The Helix editor, `hx` |
@@ -100,6 +102,9 @@ Rolled back ripgrep from 16.0.0 to 14.1.1
 | [`jj`](https://github.com/jj-vcs/jj) | Jujutsu, a version control system that works with Git |
 | [`jq`](https://github.com/jqlang/jq) | Query and transform JSON |
 | [`just`](https://github.com/casey/just) | Save and run a project's commands |
+| [`k9s`](https://github.com/derailed/k9s) | Kubernetes clusters in a terminal interface |
+| [`kind`](https://github.com/kubernetes-sigs/kind) | Run local Kubernetes clusters in Docker or Podman |
+| [`lazydocker`](https://github.com/jesseduffield/lazydocker) | Docker in a terminal interface |
 | [`lazygit`](https://github.com/jesseduffield/lazygit) | Git in a terminal interface |
 | [`lsd`](https://github.com/lsd-rs/lsd) | `ls` with colours and icons |
 | [`neovim`](https://github.com/neovim/neovim) | The Neovim editor, `nvim` |
@@ -115,8 +120,10 @@ Rolled back ripgrep from 16.0.0 to 14.1.1
 | [`sd`](https://github.com/chmln/sd) | A simpler `sed` for find and replace |
 | [`shellcheck`](https://github.com/koalaman/shellcheck) | Find mistakes in shell scripts |
 | [`shfmt`](https://github.com/mvdan/sh) | Format shell scripts |
+| [`sops`](https://github.com/getsops/sops) | Edit encrypted files of secrets, with keys from `age`, PGP or the cloud |
 | [`starship`](https://github.com/starship/starship) | A prompt for any shell |
 | [`tealdeer`](https://github.com/tealdeer-rs/tealdeer) | Short examples of how to use commands, `tldr` |
+| [`trivy`](https://github.com/aquasecurity/trivy) | Find vulnerabilities and misconfigurations in images, files and clusters |
 | [`typst`](https://github.com/typst/typst) | Typeset documents from markup |
 | [`uv`](https://github.com/astral-sh/uv) | Python packages and projects |
 | [`watchexec`](https://github.com/watchexec/watchexec) | Run a command when files change |

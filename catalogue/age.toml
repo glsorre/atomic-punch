@@ -1,0 +1,20 @@
+# age 1.3.1 and older are left out, since they lack some of these commands.
+# The man pages are only in the source code, not in the archives.
+[github]
+repo = "FiloSottile/age"
+tag = "v{version}"
+
+[files]
+macos-arm64 = "age-v{version}-darwin-arm64.tar.gz"
+linux-x86_64 = "age-v{version}-linux-amd64.tar.gz"
+linux-arm64 = "age-v{version}-linux-arm64.tar.gz"
+
+# age looks for its plugins on the PATH.
+[commands]
+age = "age"
+age-keygen = "age-keygen"
+age-inspect = "age-inspect"
+age-plugin-batchpass = "age-plugin-batchpass"
+age-plugin-pq = "age-plugin-pq"
+age-plugin-tag = "age-plugin-tag"
+age-plugin-tagpq = "age-plugin-tagpq"
