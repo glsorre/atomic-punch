@@ -1,4 +1,4 @@
-// Package sitetest is a fake of the sites where Node and Go publish, so tests
+// Package sitetest is a fake of the sites where Node, Go and Java publish, so tests
 // do not depend on live Upstreams.
 package sitetest
 
@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"net/http"
 	"net/http/httptest"
+	"strconv"
 	"strings"
 	"sync"
 	"testing"
@@ -15,8 +16,8 @@ import (
 
 // Release is one release on a site.
 type Release struct {
-	Version string // without "v" or "go"
-	LTS     bool   // for Node only
+	Version string // without "v", "go" or "jdk-"
+	LTS     bool   // for Node and Java only
 	Files   []File
 }
 
@@ -55,6 +56,21 @@ func StartGo(t *testing.T, releases ...Release) *Server {
 	s := &Server{releases: releases}
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /{$}", s.goIndex)
+	mux.HandleFunc("GET /{file}", s.download)
+	return s.start(t, mux)
+}
+
+// adoptiumPage is how many releases the fake has on a page.
+const adoptiumPage = 2
+
+// StartAdoptium serves releases, in the given order, like Adoptium's API. As
+// there, several of them can be parts of one release.
+func StartAdoptium(t *testing.T, releases ...Release) *Server {
+	t.Helper()
+	s := &Server{releases: releases}
+	mux := http.NewServeMux()
+	mux.HandleFunc("GET /info/available_releases", s.adoptiumLines)
+	mux.HandleFunc("GET /assets/version/{range}", s.adoptiumReleases)
 	mux.HandleFunc("GET /{file}", s.download)
 	return s.start(t, mux)
 }
@@ -152,6 +168,54 @@ func (s *Server) goIndex(w http.ResponseWriter, req *http.Request) {
 		})
 	}
 	json.NewEncoder(w).Encode(index)
+}
+
+func (s *Server) adoptiumLines(w http.ResponseWriter, _ *http.Request) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.requests++
+	lts := []int{}
+	for _, r := range s.releases {
+		if r.LTS {
+			major, _ := strconv.Atoi(strings.FieldsFunc(r.Version, func(c rune) bool { return c == '.' || c == '+' })[0])
+			lts = append(lts, major)
+		}
+	}
+	json.NewEncoder(w).Encode(map[string]any{"available_lts_releases": lts})
+}
+
+func (s *Server) adoptiumReleases(w http.ResponseWriter, req *http.Request) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.requests++
+	for key, want := range map[string]string{"vendor": "eclipse", "image_type": "jdk", "heap_size": "normal",
+		"jvm_impl": "hotspot", "project": "jdk", "release_type": "ga", "sort_order": "DESC"} {
+		if req.FormValue(key) != want {
+			http.Error(w, "the real API would add other builds, or order them otherwise", http.StatusBadRequest)
+			return
+		}
+	}
+	page, _ := strconv.Atoi(req.FormValue("page"))
+	start := min(page*adoptiumPage, len(s.releases))
+	end := min(start+adoptiumPage, len(s.releases))
+	if end < len(s.releases) {
+		w.Header().Set("Link", fmt.Sprintf(`<http://%s%s?page=%d>; rel="next"`, req.Host, req.URL.Path, page+1))
+	}
+	listed := []map[string]any{}
+	for _, r := range s.releases[start:end] {
+		name := "jdk-" + r.Version
+		if strings.HasPrefix(r.Version, "8u") {
+			name = "jdk" + r.Version
+		}
+		binaries := []map[string]any{}
+		for _, f := range r.Files {
+			binaries = append(binaries, map[string]any{"package": map[string]any{
+				"name": f.Name, "link": "http://" + req.Host + "/" + f.Name, "checksum": f.sha256(),
+			}})
+		}
+		listed = append(listed, map[string]any{"release_name": name, "binaries": binaries})
+	}
+	json.NewEncoder(w).Encode(listed)
 }
 
 func (s *Server) download(w http.ResponseWriter, req *http.Request) {

@@ -55,6 +55,7 @@ func check(ctx context.Context, recipes string) (err error) {
 		GitHubToken: token,
 		NodeURL:     upstream.NodeURL,
 		GoURL:       upstream.GoURL,
+		AdoptiumURL: upstream.AdoptiumURL,
 		Platform:    recipe.CurrentPlatform(),
 		SearchPath:  os.Getenv("PATH"),
 		Now:         time.Now,

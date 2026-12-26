@@ -19,6 +19,10 @@ var (
 	golang = recipe.Recipe{Name: "go", Site: recipe.GoSite, Files: map[recipe.Platform]string{
 		recipe.MacOSARM64: "go{version}.darwin-arm64.tar.gz",
 	}}
+	java = recipe.Recipe{Name: "java", Site: recipe.AdoptiumSite, Files: map[recipe.Platform]string{
+		recipe.MacOSARM64: "OpenJDK*-jdk_aarch64_mac_hotspot_{version}_*.tar.gz",
+		recipe.LinuxX8664: "OpenJDK*-jdk_x64_linux_hotspot_{version}_*.tar.gz",
+	}}
 )
 
 func nodeRelease(version string, lts bool) sitetest.Release {
@@ -31,6 +35,14 @@ func goRelease(version string) sitetest.Release {
 	return sitetest.Release{Version: version, Files: []sitetest.File{
 		{Name: "go" + version + ".darwin-arm64.tar.gz", Content: "hello"},
 	}}
+}
+
+func javaRelease(version string, lts bool, files ...string) sitetest.Release {
+	r := sitetest.Release{Version: version, LTS: lts}
+	for _, name := range files {
+		r.Files = append(r.Files, sitetest.File{Name: name, Content: "hello"})
+	}
+	return r
 }
 
 func versions(releases []upstream.Release) []string {
@@ -116,10 +128,55 @@ func TestGoReleasesComeFromItsIndexWithChecksums(t *testing.T) {
 	}
 }
 
+func TestJavaReleasesHaveNoBuildNumber(t *testing.T) {
+	server := sitetest.StartAdoptium(t,
+		// One release can be listed in parts.
+		javaRelease("27.0.1.0.2+1", false, "OpenJDK27U-jdk_aarch64_mac_hotspot_27.0.1.0.2_1.tar.gz"),
+		javaRelease("27.0.1.0.2+1", false, "OpenJDK27U-jdk_x64_linux_hotspot_27.0.1.0.2_1.tar.gz"),
+		javaRelease("25.0.5.1+2", true, "OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.5.1_2.tar.gz",
+			"OpenJDK25U-jdk_x64_alpine-linux_hotspot_25.0.5.1_2.tar.gz"),
+		javaRelease("25.0.5+8", true, "OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.5_8.tar.gz"),
+		javaRelease("24.0.1+9.1", false), // has no files for any platform
+		// The newest build of a version comes first.
+		javaRelease("22.0.1+8", false, "OpenJDK22U-jdk_aarch64_mac_hotspot_22.0.1_8.tar.gz"),
+		javaRelease("22.0.1+1", false, "OpenJDK22U-jdk_aarch64_mac_hotspot_22.0.1_1.tar.gz"),
+		javaRelease("17+35", true, "OpenJDK17-jdk_x64_linux_hotspot_17_35.tar.gz"),
+		javaRelease("8u514-b01", true, "OpenJDK8U-jdk_x64_linux_hotspot_8u514b01.tar.gz"),
+	)
+	client := upstream.Client{AdoptiumURL: server.URL}
+	got, err := client.Releases(t.Context(), java)
+	if err != nil {
+		t.Fatal(err)
+	}
+	expectVersions(t, versions(got), "27.0.1.0.2", "25.0.5.1", "25.0.5", "22.0.1", "17")
+	for i, want := range []bool{false, true, true, false, true} {
+		if got[i].LTS != want {
+			t.Errorf("got LTS %t for %s, want %t", got[i].LTS, got[i].Version, want)
+		}
+	}
+	if len(got[0].Files) != 2 {
+		t.Errorf("got files %v for 27.0.1.0.2, want both parts", got[0].Files)
+	}
+	want := upstream.File{
+		Name:   "OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.5.1_2.tar.gz",
+		URL:    server.URL + "/OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.5.1_2.tar.gz",
+		SHA256: helloSHA256,
+	}
+	if file := got[1].Files[recipe.MacOSARM64]; file != want || len(got[1].Files) != 1 {
+		t.Errorf("got files %+v, want only %+v", got[1].Files, want)
+	}
+	if name := got[3].Files[recipe.MacOSARM64].Name; !strings.HasSuffix(name, "22.0.1_8.tar.gz") {
+		t.Errorf("got %s, want the newest build", name)
+	}
+	if _, ok, err := client.Release(t.Context(), java, "25.0.5"); err != nil || !ok {
+		t.Errorf("Release(25.0.5) returned ok %t and error %v", ok, err)
+	}
+}
+
 func TestSiteFailureNamesTheSite(t *testing.T) {
 	server := sitetest.StartGo(t)
-	client := upstream.Client{NodeURL: server.URL + "/nosuch", GoURL: server.URL + "/nosuch"}
-	for site, r := range map[string]recipe.Recipe{"nodejs.org": node, "go.dev": golang} {
+	client := upstream.Client{NodeURL: server.URL + "/nosuch", GoURL: server.URL + "/nosuch", AdoptiumURL: server.URL + "/nosuch"}
+	for site, r := range map[string]recipe.Recipe{"nodejs.org": node, "go.dev": golang, "adoptium.net": java} {
 		if _, err := client.Releases(t.Context(), r); err == nil || !strings.Contains(err.Error(), site) {
 			t.Errorf("got error %v, want one naming %s", err, site)
 		}

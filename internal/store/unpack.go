@@ -181,6 +181,16 @@ func withoutTopDirectory(dir string) (string, error) {
 	return dir, nil
 }
 
+// enterRoot returns the directory called name within tree, for use as a tree of
+// its own. No symlink in tree may lead outside it.
+func enterRoot(tree, name string) (string, error) {
+	root := filepath.Join(tree, name)
+	if info, err := os.Lstat(root); err != nil || !info.IsDir() {
+		return "", fmt.Errorf("the Recipe's root is missing: the archive has no directory %s", name)
+	}
+	return root, checkSymlinks(root)
+}
+
 // checkSymlinks reports an error if a symlink leads outside tree. It runs once
 // everything is in place, because where one leads can depend on another. A link
 // to something the archive does not contain is harmless and allowed.

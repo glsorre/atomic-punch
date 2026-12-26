@@ -4,6 +4,7 @@
 //	<root>/packages/<name>/<version>/  one directory per version: the active one
 //	                                   and at most one previous one
 //	<root>/packages/<name>/current     link to the active version
+//	                                   (the README has users set JAVA_HOME to it)
 //	<root>/packages/<name>/unfinished  link to the earlier version while a switch
 //	                                   to another is under way
 //	<root>/packages/<name>/incoming    link to the new version during such a switch,
@@ -77,7 +78,10 @@ type Release struct {
 	Source string
 	// Origin is the Upstream if the Recipe is from the Personal Catalogue, or
 	// else "". It tells an Override's versions from those that it replaces.
-	Origin   string
+	Origin string
+	// Root is the directory in the archive that is the Package, or "" for all of
+	// it, as in recipe.Recipe.Roots.
+	Root     string
 	Commands map[string]string // each command's path within the Package
 	// The rest is as in recipe.Recipe.
 	Man                 []string
@@ -313,6 +317,11 @@ func (s Store) fetch(ctx context.Context, r Release, isRecorded bool, download f
 	tree, err = unpack(ctx, file, r.FileName, unpacked, r.Name)
 	if err != nil {
 		return "", err
+	}
+	if r.Root != "" {
+		if tree, err = enterRoot(tree, r.Root); err != nil {
+			return "", fmt.Errorf("unpacking %s: %w", r.FileName, err)
+		}
 	}
 	if err := checkCommandsRun(tree, r.Commands); err != nil {
 		return "", err
