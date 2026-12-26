@@ -406,6 +406,191 @@
         }
       ]
     },
+    "age": {
+      "recipe": "# age 1.3.1 and older are left out, since they lack some of these commands.\n# The man pages are only in the source code, not in the archives.\n[github]\nrepo = \"FiloSottile/age\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"age-v{version}-darwin-arm64.tar.gz\"\nlinux-x86_64 = \"age-v{version}-linux-amd64.tar.gz\"\nlinux-arm64 = \"age-v{version}-linux-arm64.tar.gz\"\n\n# age looks for its plugins on the PATH.\n[commands]\nage = \"age\"\nage-keygen = \"age-keygen\"\nage-inspect = \"age-inspect\"\nage-plugin-batchpass = \"age-plugin-batchpass\"\nage-plugin-pq = \"age-plugin-pq\"\nage-plugin-tag = \"age-plugin-tag\"\nage-plugin-tagpq = \"age-plugin-tagpq\"\n",
+      "releases": [
+        {
+          "version": "1.4.0",
+          "files": {
+            "linux-arm64": {
+              "name": "age-v1.4.0-linux-arm64.tar.gz",
+              "url": "https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-linux-arm64.tar.gz",
+              "sha256": "2d6f8a8c3eb30f365103993601a71fce71e57eeccf6a4c43c42192f899eab436"
+            },
+            "linux-x86_64": {
+              "name": "age-v1.4.0-linux-amd64.tar.gz",
+              "url": "https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-linux-amd64.tar.gz",
+              "sha256": "63d2f666efd5456eff86c956449ecb322f2b6eb6c5a5af4714ebb318650867cd"
+            },
+            "macos-arm64": {
+              "name": "age-v1.4.0-darwin-arm64.tar.gz",
+              "url": "https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-darwin-arm64.tar.gz",
+              "sha256": "4df1e454ac5385da12332df159e74c1c834cd59aac80dc084d0dcac3a9ce4876"
+            }
+          }
+        },
+        {
+          "version": "1.3.2",
+          "files": {
+            "linux-arm64": {
+              "name": "age-v1.3.2-linux-arm64.tar.gz",
+              "url": "https://github.com/FiloSottile/age/releases/download/v1.3.2/age-v1.3.2-linux-arm64.tar.gz",
+              "sha256": "6b8dc4333c53a5a57c9e5834e3a48f92605d7154014cd07269ff3327db5d37f4"
+            },
+            "linux-x86_64": {
+              "name": "age-v1.3.2-linux-amd64.tar.gz",
+              "url": "https://github.com/FiloSottile/age/releases/download/v1.3.2/age-v1.3.2-linux-amd64.tar.gz",
+              "sha256": "cbe24006683f8eb669266162894b9a522a1af52f2665fbc63a4bb032ed26ac10"
+            },
+            "macos-arm64": {
+              "name": "age-v1.3.2-darwin-arm64.tar.gz",
+              "url": "https://github.com/FiloSottile/age/releases/download/v1.3.2/age-v1.3.2-darwin-arm64.tar.gz",
+              "sha256": "e2020b073c44f692685a24d6abc378817eb81ffaaf49fd0531ef8565f767f2f5"
+            }
+          }
+        },
+        {
+          "version": "1.3.1",
+          "files": {
+            "linux-arm64": {
+              "name": "age-v1.3.1-linux-arm64.tar.gz",
+              "url": "https://github.com/FiloSottile/age/releases/download/v1.3.1/age-v1.3.1-linux-arm64.tar.gz",
+              "sha256": "c6878a324421b69e3e20b00ba17c04bc5c6dab0030cfe55bf8f68fa8d9e9093a"
+            },
+            "linux-x86_64": {
+              "name": "age-v1.3.1-linux-amd64.tar.gz",
+              "url": "https://github.com/FiloSottile/age/releases/download/v1.3.1/age-v1.3.1-linux-amd64.tar.gz",
+              "sha256": "bdc69c09cbdd6cf8b1f333d372a1f58247b3a33146406333e30c0f26e8f51377"
+            },
+            "macos-arm64": {
+              "name": "age-v1.3.1-darwin-arm64.tar.gz",
+              "url": "https://github.com/FiloSottile/age/releases/download/v1.3.1/age-v1.3.1-darwin-arm64.tar.gz",
+              "sha256": "01120ea2cbf0463d4c6bd767f99f3271bbed1cdc8a9aa718a76ba1fe4f01998b"
+            }
+          }
+        },
+        {
+          "version": "1.3.0",
+          "files": {
+            "linux-arm64": {
+              "name": "age-v1.3.0-linux-arm64.tar.gz",
+              "url": "https://github.com/FiloSottile/age/releases/download/v1.3.0/age-v1.3.0-linux-arm64.tar.gz",
+              "sha256": "5c78a4de6aa89e86045e4c05fec5773f3c419a5c209cd7cb381fec0f5e8fa936"
+            },
+            "linux-x86_64": {
+              "name": "age-v1.3.0-linux-amd64.tar.gz",
+              "url": "https://github.com/FiloSottile/age/releases/download/v1.3.0/age-v1.3.0-linux-amd64.tar.gz",
+              "sha256": "2635f17e469b8c829055151dcbf77effe1fbefe182cb7b308aee5d0e5d923aae"
+            },
+            "macos-arm64": {
+              "name": "age-v1.3.0-darwin-arm64.tar.gz",
+              "url": "https://github.com/FiloSottile/age/releases/download/v1.3.0/age-v1.3.0-darwin-arm64.tar.gz",
+              "sha256": "4cd58304a79fbcd554d5ba99ec1cba872cf7ef84b9ac34ebbc5e77bd1fa9f5f6"
+            }
+          }
+        },
+        {
+          "version": "1.2.1",
+          "files": {
+            "linux-arm64": {
+              "name": "age-v1.2.1-linux-arm64.tar.gz",
+              "url": "https://github.com/FiloSottile/age/releases/download/v1.2.1/age-v1.2.1-linux-arm64.tar.gz",
+              "sha256": "57fd79a7ece5fe501f351b9dd51a82fbee1ea8db65a8839db17f5c080245e99f"
+            },
+            "linux-x86_64": {
+              "name": "age-v1.2.1-linux-amd64.tar.gz",
+              "url": "https://github.com/FiloSottile/age/releases/download/v1.2.1/age-v1.2.1-linux-amd64.tar.gz",
+              "sha256": "7df45a6cc87d4da11cc03a539a7470c15b1041ab2b396af088fe9990f7c79d50"
+            },
+            "macos-arm64": {
+              "name": "age-v1.2.1-darwin-arm64.tar.gz",
+              "url": "https://github.com/FiloSottile/age/releases/download/v1.2.1/age-v1.2.1-darwin-arm64.tar.gz",
+              "sha256": "cf79875bd5970dc2dac60c87fa50cee1ff1f9a41b0eb273f65e174aff37c367a"
+            }
+          }
+        },
+        {
+          "version": "1.2.0",
+          "files": {
+            "linux-arm64": {
+              "name": "age-v1.2.0-linux-arm64.tar.gz",
+              "url": "https://github.com/FiloSottile/age/releases/download/v1.2.0/age-v1.2.0-linux-arm64.tar.gz",
+              "sha256": "d25a81f3ac011884009d18362eeb8154ce1bca4d151834c35c718654bd6c6353"
+            },
+            "linux-x86_64": {
+              "name": "age-v1.2.0-linux-amd64.tar.gz",
+              "url": "https://github.com/FiloSottile/age/releases/download/v1.2.0/age-v1.2.0-linux-amd64.tar.gz",
+              "sha256": "2ae71cb3ea761118937a944083f057cfd42f0ef11d197ce72fc2b8780d50c4ef"
+            },
+            "macos-arm64": {
+              "name": "age-v1.2.0-darwin-arm64.tar.gz",
+              "url": "https://github.com/FiloSottile/age/releases/download/v1.2.0/age-v1.2.0-darwin-arm64.tar.gz",
+              "sha256": "f9dbc0726394f509e3d515a0bef5ffc02d8e59a818bfffc0f4acd826405af292"
+            }
+          }
+        },
+        {
+          "version": "1.1.1",
+          "files": {
+            "linux-arm64": {
+              "name": "age-v1.1.1-linux-arm64.tar.gz",
+              "url": "https://github.com/FiloSottile/age/releases/download/v1.1.1/age-v1.1.1-linux-arm64.tar.gz",
+              "sha256": "f0dbf4364f5ba44e37ad85af9fdd3716bd410018ce344d317b174d206b03e6fc"
+            },
+            "linux-x86_64": {
+              "name": "age-v1.1.1-linux-amd64.tar.gz",
+              "url": "https://github.com/FiloSottile/age/releases/download/v1.1.1/age-v1.1.1-linux-amd64.tar.gz",
+              "sha256": "cf16cbb108fc56e2064b00ba2b65d9fb1b8d7002ca5e38260ee1cc34f6aaa8f9"
+            },
+            "macos-arm64": {
+              "name": "age-v1.1.1-darwin-arm64.tar.gz",
+              "url": "https://github.com/FiloSottile/age/releases/download/v1.1.1/age-v1.1.1-darwin-arm64.tar.gz",
+              "sha256": "83d21b5c9fa9995973652c36f9e71ed63cc3bc2083c4b178682e5eafb38bf4e0"
+            }
+          }
+        },
+        {
+          "version": "1.1.0",
+          "files": {
+            "linux-arm64": {
+              "name": "age-v1.1.0-linux-arm64.tar.gz",
+              "url": "https://github.com/FiloSottile/age/releases/download/v1.1.0/age-v1.1.0-linux-arm64.tar.gz",
+              "sha256": "f9d150a82dc98429898178f551a81f6b09cdb89901153be4e043a588695fd4b4"
+            },
+            "linux-x86_64": {
+              "name": "age-v1.1.0-linux-amd64.tar.gz",
+              "url": "https://github.com/FiloSottile/age/releases/download/v1.1.0/age-v1.1.0-linux-amd64.tar.gz",
+              "sha256": "1dcf106131c4e1d449bd9a241edb9041afef3b8b28c472fcd98a4bbbab6509a0"
+            },
+            "macos-arm64": {
+              "name": "age-v1.1.0-darwin-arm64.tar.gz",
+              "url": "https://github.com/FiloSottile/age/releases/download/v1.1.0/age-v1.1.0-darwin-arm64.tar.gz",
+              "sha256": "bd2f57b0391ac0aaebfa742c4320fec58596cd3dc35180c4f9631f57b7588120"
+            }
+          }
+        },
+        {
+          "version": "1.0.0",
+          "files": {
+            "linux-arm64": {
+              "name": "age-v1.0.0-linux-arm64.tar.gz",
+              "url": "https://github.com/FiloSottile/age/releases/download/v1.0.0/age-v1.0.0-linux-arm64.tar.gz",
+              "sha256": "6c82aa1d406e5a401ec3bb344cd406626478be74d5ae628f192d907cd78af981"
+            },
+            "linux-x86_64": {
+              "name": "age-v1.0.0-linux-amd64.tar.gz",
+              "url": "https://github.com/FiloSottile/age/releases/download/v1.0.0/age-v1.0.0-linux-amd64.tar.gz",
+              "sha256": "6414f71ce947fbbea1314f6e9786c5d48436ebc76c3fd6167bf018e432b3b669"
+            },
+            "macos-arm64": {
+              "name": "age-v1.0.0-darwin-arm64.tar.gz",
+              "url": "https://github.com/FiloSottile/age/releases/download/v1.0.0/age-v1.0.0-darwin-arm64.tar.gz",
+              "sha256": "ff8aec04b2b92815259f185f3fe5478da42f1c35023a1d27371af394b4eb8622"
+            }
+          }
+        }
+      ]
+    },
     "atuin": {
       "recipe": "[github]\nrepo = \"atuinsh/atuin\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"atuin-aarch64-apple-darwin.tar.gz\"\nlinux-x86_64 = \"atuin-x86_64-unknown-linux-gnu.tar.gz\"\nlinux-arm64 = \"atuin-aarch64-unknown-linux-gnu.tar.gz\"\n\n[commands]\natuin = \"atuin\"\n\n[generate-completions]\natuin = [\"gen-completions\", \"--shell\", \"{shell}\"]\n",
       "releases": [
@@ -4862,6 +5047,26 @@
       "recipe": "# fzf --bash, --zsh and --fish print key bindings too, for a startup file to load, so\n# they are not linked as completions.\n[github]\nrepo = \"junegunn/fzf\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"fzf-{version}-darwin_arm64.tar.gz\"\nlinux-x86_64 = \"fzf-{version}-linux_amd64.tar.gz\"\nlinux-arm64 = \"fzf-{version}-linux_arm64.tar.gz\"\n\n[commands]\nfzf = \"fzf\"\n",
       "releases": [
         {
+          "version": "0.77.0",
+          "files": {
+            "linux-arm64": {
+              "name": "fzf-0.77.0-linux_arm64.tar.gz",
+              "url": "https://github.com/junegunn/fzf/releases/download/v0.77.0/fzf-0.77.0-linux_arm64.tar.gz",
+              "sha256": "9411e9793b2f01e355b01ff20e9ebf31eed485b8ff85c9fd9ce0e8ef22f52c3e"
+            },
+            "linux-x86_64": {
+              "name": "fzf-0.77.0-linux_amd64.tar.gz",
+              "url": "https://github.com/junegunn/fzf/releases/download/v0.77.0/fzf-0.77.0-linux_amd64.tar.gz",
+              "sha256": "20d43040c0e5f188a0c7b24590dd77b7a8ad511dadd37407312ecbdeb7a28831"
+            },
+            "macos-arm64": {
+              "name": "fzf-0.77.0-darwin_arm64.tar.gz",
+              "url": "https://github.com/junegunn/fzf/releases/download/v0.77.0/fzf-0.77.0-darwin_arm64.tar.gz",
+              "sha256": "f43e590fdba241a84b4414fce7d81dba0dce74fd03a4e58ce27f9598940d9483"
+            }
+          }
+        },
+        {
           "version": "0.76.0",
           "files": {
             "linux-arm64": {
@@ -5238,26 +5443,6 @@
               "name": "fzf-0.65.1-darwin_arm64.tar.gz",
               "url": "https://github.com/junegunn/fzf/releases/download/v0.65.1/fzf-0.65.1-darwin_arm64.tar.gz",
               "sha256": "2fc1de9545e49efce63a7c1f8cd2616c0c112478867d5a99e5b24570038a57a1"
-            }
-          }
-        },
-        {
-          "version": "0.65.0",
-          "files": {
-            "linux-arm64": {
-              "name": "fzf-0.65.0-linux_arm64.tar.gz",
-              "url": "https://github.com/junegunn/fzf/releases/download/v0.65.0/fzf-0.65.0-linux_arm64.tar.gz",
-              "sha256": "10fa2aa653fe031fbcb008a7737ba4c2d5f519bb8a2702726b13696d959a7891"
-            },
-            "linux-x86_64": {
-              "name": "fzf-0.65.0-linux_amd64.tar.gz",
-              "url": "https://github.com/junegunn/fzf/releases/download/v0.65.0/fzf-0.65.0-linux_amd64.tar.gz",
-              "sha256": "eeb492ae609e437a648bec0d0b09647d97c648bfd910b95987ffa64577a5a665"
-            },
-            "macos-arm64": {
-              "name": "fzf-0.65.0-darwin_arm64.tar.gz",
-              "url": "https://github.com/junegunn/fzf/releases/download/v0.65.0/fzf-0.65.0-darwin_arm64.tar.gz",
-              "sha256": "9e4dfe01a67020a19861c881fd2ffbb8dd19b118b15e82e8fae83c578ca61ab7"
             }
           }
         }
@@ -6083,6 +6268,411 @@
               "name": "git-lfs-linux-amd64-v2.12.1.tar.gz",
               "url": "https://github.com/git-lfs/git-lfs/releases/download/v2.12.1/git-lfs-linux-amd64-v2.12.1.tar.gz",
               "sha256": "f1ad07284dfdefaca96fbd047b804dd95731332c90ae79acc30a5ab575a42c5c"
+            }
+          }
+        }
+      ]
+    },
+    "gitleaks": {
+      "recipe": "[github]\nrepo = \"gitleaks/gitleaks\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"gitleaks_{version}_darwin_arm64.tar.gz\"\nlinux-x86_64 = \"gitleaks_{version}_linux_x64.tar.gz\"\nlinux-arm64 = \"gitleaks_{version}_linux_arm64.tar.gz\"\n\n[commands]\ngitleaks = \"gitleaks\"\n\n[generate-completions]\ngitleaks = [\"completion\", \"{shell}\"]\n",
+      "releases": [
+        {
+          "version": "8.30.1",
+          "files": {
+            "linux-arm64": {
+              "name": "gitleaks_8.30.1_linux_arm64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_arm64.tar.gz",
+              "sha256": "e4a487ee7ccd7d3a7f7ec08657610aa3606637dab924210b3aee62570fb4b080"
+            },
+            "linux-x86_64": {
+              "name": "gitleaks_8.30.1_linux_x64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz",
+              "sha256": "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
+            },
+            "macos-arm64": {
+              "name": "gitleaks_8.30.1_darwin_arm64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_darwin_arm64.tar.gz",
+              "sha256": "b40ab0ae55c505963e365f271a8d3846efbc170aa17f2607f13df610a9aeb6a5"
+            }
+          }
+        },
+        {
+          "version": "8.30.0",
+          "files": {
+            "linux-arm64": {
+              "name": "gitleaks_8.30.0_linux_arm64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.30.0/gitleaks_8.30.0_linux_arm64.tar.gz",
+              "sha256": "b4cbbb6ddf7d1b2a603088cd03a4e3f7ce48ee7fd449b51f7de6ee2906f5fa2f"
+            },
+            "linux-x86_64": {
+              "name": "gitleaks_8.30.0_linux_x64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.30.0/gitleaks_8.30.0_linux_x64.tar.gz",
+              "sha256": "79a3ab579b53f71efd634f3aaf7e04a0fa0cf206b7ed434638d1547a2470a66e"
+            },
+            "macos-arm64": {
+              "name": "gitleaks_8.30.0_darwin_arm64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.30.0/gitleaks_8.30.0_darwin_arm64.tar.gz",
+              "sha256": "b251ab2bcd4cd8ba9e56ff37698c033ebf38582b477d21ebd86586d927cf87e7"
+            }
+          }
+        },
+        {
+          "version": "8.29.1",
+          "files": {
+            "linux-arm64": {
+              "name": "gitleaks_8.29.1_linux_arm64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.29.1/gitleaks_8.29.1_linux_arm64.tar.gz",
+              "sha256": "691f826ce7c1c564c9c02d0f9025e8e70803e3816707a4be6224408a06a81eaa"
+            },
+            "linux-x86_64": {
+              "name": "gitleaks_8.29.1_linux_x64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.29.1/gitleaks_8.29.1_linux_x64.tar.gz",
+              "sha256": "e4eb209d04e20339d77122a3bdf9cd41351255cfb27ebcb75e85325e04f88924"
+            },
+            "macos-arm64": {
+              "name": "gitleaks_8.29.1_darwin_arm64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.29.1/gitleaks_8.29.1_darwin_arm64.tar.gz",
+              "sha256": "69836c841d7e648fb30ff4846f8c3587855c5754ed02b8510caaf6008f65d177"
+            }
+          }
+        },
+        {
+          "version": "8.29.0",
+          "files": {
+            "linux-arm64": {
+              "name": "gitleaks_8.29.0_linux_arm64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.29.0/gitleaks_8.29.0_linux_arm64.tar.gz",
+              "sha256": "4c811a7c23296c7163ebab166ec67cd8a31eb9922caf06a7cac4d6dd872e4159"
+            },
+            "linux-x86_64": {
+              "name": "gitleaks_8.29.0_linux_x64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.29.0/gitleaks_8.29.0_linux_x64.tar.gz",
+              "sha256": "39e07ad810336fd0ae80d0bd61c60d0521f628173e7583583b5df4a38738522c"
+            },
+            "macos-arm64": {
+              "name": "gitleaks_8.29.0_darwin_arm64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.29.0/gitleaks_8.29.0_darwin_arm64.tar.gz",
+              "sha256": "e85fa832ea341fb05485bf483e55e9d421f473348f0ede51b5212e0e5c19b7c4"
+            }
+          }
+        },
+        {
+          "version": "8.28.0",
+          "files": {
+            "linux-arm64": {
+              "name": "gitleaks_8.28.0_linux_arm64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.28.0/gitleaks_8.28.0_linux_arm64.tar.gz",
+              "sha256": "eff65261156100e5d94a6b3dec313d532fddfe19ae1590bf7a2b4f2699128356"
+            },
+            "linux-x86_64": {
+              "name": "gitleaks_8.28.0_linux_x64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.28.0/gitleaks_8.28.0_linux_x64.tar.gz",
+              "sha256": "a65b5253807a68ac0cafa4414031fd740aeb55f54fb7e55f386acb52e6a840eb"
+            },
+            "macos-arm64": {
+              "name": "gitleaks_8.28.0_darwin_arm64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.28.0/gitleaks_8.28.0_darwin_arm64.tar.gz",
+              "sha256": "d942f3ad147250c9edbaab3fed9e482f98d3b59ba10ae97b8d75647e3ade492c"
+            }
+          }
+        },
+        {
+          "version": "8.27.2",
+          "files": {
+            "linux-arm64": {
+              "name": "gitleaks_8.27.2_linux_arm64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.27.2/gitleaks_8.27.2_linux_arm64.tar.gz",
+              "sha256": "fd59a77b3d898ab14782264bf7a22db457871db56debc5d7ac3e30b64b379921"
+            },
+            "linux-x86_64": {
+              "name": "gitleaks_8.27.2_linux_x64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.27.2/gitleaks_8.27.2_linux_x64.tar.gz",
+              "sha256": "141c3b2dede46d8b3a53b47116da756bd223decc0374797559a6b50ecba5590c"
+            },
+            "macos-arm64": {
+              "name": "gitleaks_8.27.2_darwin_arm64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.27.2/gitleaks_8.27.2_darwin_arm64.tar.gz",
+              "sha256": "ae969ca6b04c8621bae4dbb707cb4293264904c0e890901f0643c266d5e02bea"
+            }
+          }
+        },
+        {
+          "version": "8.27.1",
+          "files": {
+            "linux-arm64": {
+              "name": "gitleaks_8.27.1_linux_arm64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.27.1/gitleaks_8.27.1_linux_arm64.tar.gz",
+              "sha256": "4ae6f6b7538d99c8c51e0aa93cec21dc6da96763f0aa69e7bb08af75b46dfc02"
+            },
+            "linux-x86_64": {
+              "name": "gitleaks_8.27.1_linux_x64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.27.1/gitleaks_8.27.1_linux_x64.tar.gz",
+              "sha256": "2efef1dbdb2c4f887cedc76724ec0e2186086665b14a22c737f5fe64c02d2a97"
+            },
+            "macos-arm64": {
+              "name": "gitleaks_8.27.1_darwin_arm64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.27.1/gitleaks_8.27.1_darwin_arm64.tar.gz",
+              "sha256": "b8d04377a2ff66bf910b66cc58ac8b0f8ba765764f88714a5f8ba45c2e9329c0"
+            }
+          }
+        },
+        {
+          "version": "8.27.0",
+          "files": {
+            "linux-arm64": {
+              "name": "gitleaks_8.27.0_linux_arm64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.27.0/gitleaks_8.27.0_linux_arm64.tar.gz",
+              "sha256": "7df9471047e31316b2b0e21314c6ef0f1704dfbb8220c3b755cfcb9f849510eb"
+            },
+            "linux-x86_64": {
+              "name": "gitleaks_8.27.0_linux_x64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.27.0/gitleaks_8.27.0_linux_x64.tar.gz",
+              "sha256": "ba75459d765ebc9e940c0123a2d41a29e87be674b5ecaaacd5f82f26009255d5"
+            },
+            "macos-arm64": {
+              "name": "gitleaks_8.27.0_darwin_arm64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.27.0/gitleaks_8.27.0_darwin_arm64.tar.gz",
+              "sha256": "809884f52dd94a462dcda6c2c8508c52446db69dd4dc7e1f1e3b14e4eeae9d4f"
+            }
+          }
+        },
+        {
+          "version": "8.26.0",
+          "files": {
+            "linux-arm64": {
+              "name": "gitleaks_8.26.0_linux_arm64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.26.0/gitleaks_8.26.0_linux_arm64.tar.gz",
+              "sha256": "5f1f97ada8c297c2a49ff31114f3c66ad49af27c2404fe013da3dc21e82da98c"
+            },
+            "linux-x86_64": {
+              "name": "gitleaks_8.26.0_linux_x64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.26.0/gitleaks_8.26.0_linux_x64.tar.gz",
+              "sha256": "32faa8a77f6ce4b483921072ea89f78a794ad1d96471f2ad6e01ad3b0ebafa00"
+            },
+            "macos-arm64": {
+              "name": "gitleaks_8.26.0_darwin_arm64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.26.0/gitleaks_8.26.0_darwin_arm64.tar.gz",
+              "sha256": "cbd2a497c43612c6925a3cef93798355d3ba87de2aa5cfe6bded122ec5c918ab"
+            }
+          }
+        },
+        {
+          "version": "8.25.1",
+          "files": {
+            "linux-arm64": {
+              "name": "gitleaks_8.25.1_linux_arm64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.25.1/gitleaks_8.25.1_linux_arm64.tar.gz",
+              "sha256": "262811de1ef1e328eba99a976d9df8a9def2fb04f6f977ab1120d8710cadb354"
+            },
+            "linux-x86_64": {
+              "name": "gitleaks_8.25.1_linux_x64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.25.1/gitleaks_8.25.1_linux_x64.tar.gz",
+              "sha256": "3000d057342489827ee127310771873000b658f2987be7bbd21968ab7443913a"
+            },
+            "macos-arm64": {
+              "name": "gitleaks_8.25.1_darwin_arm64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.25.1/gitleaks_8.25.1_darwin_arm64.tar.gz",
+              "sha256": "f6452d4e5bbf10a19cb2472d119420befd3d49e228f6effd8e6a15533a7fa93a"
+            }
+          }
+        },
+        {
+          "version": "8.25.0",
+          "files": {
+            "linux-arm64": {
+              "name": "gitleaks_8.25.0_linux_arm64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.25.0/gitleaks_8.25.0_linux_arm64.tar.gz",
+              "sha256": "390f67bbc18b1bda3bb7e1c052fad7e1a9df1287037c28ace27e23d9c68a6923"
+            },
+            "linux-x86_64": {
+              "name": "gitleaks_8.25.0_linux_x64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.25.0/gitleaks_8.25.0_linux_x64.tar.gz",
+              "sha256": "ad50ede2cc7985a42240ffcad32c5f67e50446db8e6ed347d0eebc71d36c2f6d"
+            },
+            "macos-arm64": {
+              "name": "gitleaks_8.25.0_darwin_arm64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.25.0/gitleaks_8.25.0_darwin_arm64.tar.gz",
+              "sha256": "35fdd4dbadbfc812a4a5928cd5e9323e15dfa2adbfa83574c5899cd2f5678a71"
+            }
+          }
+        },
+        {
+          "version": "8.24.3",
+          "files": {
+            "linux-arm64": {
+              "name": "gitleaks_8.24.3_linux_arm64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.24.3/gitleaks_8.24.3_linux_arm64.tar.gz",
+              "sha256": "5f2edbe1f49f7b920f9e06e90759947d3c5dfc16f752fb93aaafc17e9d14cf07"
+            },
+            "linux-x86_64": {
+              "name": "gitleaks_8.24.3_linux_x64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.24.3/gitleaks_8.24.3_linux_x64.tar.gz",
+              "sha256": "9991e0b2903da4c8f6122b5c3186448b927a5da4deef1fe45271c3793f4ee29c"
+            },
+            "macos-arm64": {
+              "name": "gitleaks_8.24.3_darwin_arm64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.24.3/gitleaks_8.24.3_darwin_arm64.tar.gz",
+              "sha256": "b90f13bb8c90ab72083d9b0c842e39dafb82c0e5c3f872f407366b7a58909013"
+            }
+          }
+        },
+        {
+          "version": "8.24.2",
+          "files": {
+            "linux-arm64": {
+              "name": "gitleaks_8.24.2_linux_arm64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.24.2/gitleaks_8.24.2_linux_arm64.tar.gz",
+              "sha256": "574a6d52573c61173add7ddb5e3cc68c0e82cb0735818a1eeb9a0a2de1643fbc"
+            },
+            "linux-x86_64": {
+              "name": "gitleaks_8.24.2_linux_x64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.24.2/gitleaks_8.24.2_linux_x64.tar.gz",
+              "sha256": "fa0500f6b7e41d28791ebc680f5dd9899cd42b58629218a5f041efa899151a8e"
+            },
+            "macos-arm64": {
+              "name": "gitleaks_8.24.2_darwin_arm64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.24.2/gitleaks_8.24.2_darwin_arm64.tar.gz",
+              "sha256": "90d13686937ac7429b97a3acbf1e1d0ce90d92ae2d0cf46a690bd8ae5230bea0"
+            }
+          }
+        },
+        {
+          "version": "8.24.0",
+          "files": {
+            "linux-arm64": {
+              "name": "gitleaks_8.24.0_linux_arm64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.24.0/gitleaks_8.24.0_linux_arm64.tar.gz",
+              "sha256": "3755cc9b81f2466ad308f722a064ca04df27f59d551396183efe07978fef8fcb"
+            },
+            "linux-x86_64": {
+              "name": "gitleaks_8.24.0_linux_x64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.24.0/gitleaks_8.24.0_linux_x64.tar.gz",
+              "sha256": "cb49b7de5ee986510fe8666ca0273a6cc15eb82571f2f14832c9e8920751f3a4"
+            },
+            "macos-arm64": {
+              "name": "gitleaks_8.24.0_darwin_arm64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.24.0/gitleaks_8.24.0_darwin_arm64.tar.gz",
+              "sha256": "a3d281867df087ded8c2f9afd35d61ff923a25e64caa127b720991ee433d763b"
+            }
+          }
+        },
+        {
+          "version": "8.23.3",
+          "files": {
+            "linux-arm64": {
+              "name": "gitleaks_8.23.3_linux_arm64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.23.3/gitleaks_8.23.3_linux_arm64.tar.gz",
+              "sha256": "da070bbe1f2489674d212cfbfb4627336246529868d9c054a0e6b794f48f86a8"
+            },
+            "linux-x86_64": {
+              "name": "gitleaks_8.23.3_linux_x64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.23.3/gitleaks_8.23.3_linux_x64.tar.gz",
+              "sha256": "73a35edc2285afd689e712b8e0ebad3f2eaf94b0d67cd6e1f0ec693ac751bb4a"
+            },
+            "macos-arm64": {
+              "name": "gitleaks_8.23.3_darwin_arm64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.23.3/gitleaks_8.23.3_darwin_arm64.tar.gz",
+              "sha256": "3dc9a2779d8a5982ab920d0329cd73d4010c7a5d923ac5fe264cf16832c80d22"
+            }
+          }
+        },
+        {
+          "version": "8.23.2",
+          "files": {
+            "linux-arm64": {
+              "name": "gitleaks_8.23.2_linux_arm64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.23.2/gitleaks_8.23.2_linux_arm64.tar.gz",
+              "sha256": "02b782d21e095b1bb9bb1294bbc3e9f9ff854bd298e5a2e4cc605b8500c574d8"
+            },
+            "linux-x86_64": {
+              "name": "gitleaks_8.23.2_linux_x64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.23.2/gitleaks_8.23.2_linux_x64.tar.gz",
+              "sha256": "5d73b332b17936427bff36524e341cd3c3ea0034c6008106238f413a403bd476"
+            },
+            "macos-arm64": {
+              "name": "gitleaks_8.23.2_darwin_arm64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.23.2/gitleaks_8.23.2_darwin_arm64.tar.gz",
+              "sha256": "1895317d7ed6a06853601f31cfc9400e42fbd55b13113bcecda30a3a88dd648a"
+            }
+          }
+        },
+        {
+          "version": "8.23.1",
+          "files": {
+            "linux-arm64": {
+              "name": "gitleaks_8.23.1_linux_arm64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.23.1/gitleaks_8.23.1_linux_arm64.tar.gz",
+              "sha256": "23774e6fdf4be9268fb966b59ab2aebcd83a83bdacb81822e044475fa250e430"
+            },
+            "linux-x86_64": {
+              "name": "gitleaks_8.23.1_linux_x64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.23.1/gitleaks_8.23.1_linux_x64.tar.gz",
+              "sha256": "6fac0fe2602d8aeaf5135b7a957bbac27984b1ad14def0574be0e115e3d73252"
+            },
+            "macos-arm64": {
+              "name": "gitleaks_8.23.1_darwin_arm64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.23.1/gitleaks_8.23.1_darwin_arm64.tar.gz",
+              "sha256": "f8228c6b444acb4d6e6a1c30d28e762a01f2a338c1aed151570637d8a609bcf2"
+            }
+          }
+        },
+        {
+          "version": "8.23.0",
+          "files": {
+            "linux-arm64": {
+              "name": "gitleaks_8.23.0_linux_arm64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.23.0/gitleaks_8.23.0_linux_arm64.tar.gz",
+              "sha256": "8a921ff79e8d69349742981ea2c72f02a0a132e633da9d45036714ff676a7625"
+            },
+            "linux-x86_64": {
+              "name": "gitleaks_8.23.0_linux_x64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.23.0/gitleaks_8.23.0_linux_x64.tar.gz",
+              "sha256": "d1c542f88efe2383469fef9c9bdddc809408ed8b5ba808b262720c03fddd8f8e"
+            },
+            "macos-arm64": {
+              "name": "gitleaks_8.23.0_darwin_arm64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.23.0/gitleaks_8.23.0_darwin_arm64.tar.gz",
+              "sha256": "9f02a8a0cb4731d2c9a134493d9a46035cdee5f81e1bebf11c4c1df0fd925ec8"
+            }
+          }
+        },
+        {
+          "version": "8.22.1",
+          "files": {
+            "linux-arm64": {
+              "name": "gitleaks_8.22.1_linux_arm64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.22.1/gitleaks_8.22.1_linux_arm64.tar.gz",
+              "sha256": "598a495a402aa31d10322df04c1deebcd73c586bf7dda1d6df53572280250a85"
+            },
+            "linux-x86_64": {
+              "name": "gitleaks_8.22.1_linux_x64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.22.1/gitleaks_8.22.1_linux_x64.tar.gz",
+              "sha256": "2f92ab3b8e08319ac30836c32b90818e01519c3a4982771e4f45a7f5607872f7"
+            },
+            "macos-arm64": {
+              "name": "gitleaks_8.22.1_darwin_arm64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.22.1/gitleaks_8.22.1_darwin_arm64.tar.gz",
+              "sha256": "6673ddc9791eb4675f46f522c68d774adf56e488c60c357efa25ef7a455abeaa"
+            }
+          }
+        },
+        {
+          "version": "8.22.0",
+          "files": {
+            "linux-arm64": {
+              "name": "gitleaks_8.22.0_linux_arm64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.22.0/gitleaks_8.22.0_linux_arm64.tar.gz",
+              "sha256": "3f95fef7e361adafed2b1bb9c591ba3bc6b595b4f296b346257301b7bf04be15"
+            },
+            "linux-x86_64": {
+              "name": "gitleaks_8.22.0_linux_x64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.22.0/gitleaks_8.22.0_linux_x64.tar.gz",
+              "sha256": "ad66410e1e0bf262f864b6837b09cfa585f6b5816164023ee64847d3f7415eed"
+            },
+            "macos-arm64": {
+              "name": "gitleaks_8.22.0_darwin_arm64.tar.gz",
+              "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.22.0/gitleaks_8.22.0_darwin_arm64.tar.gz",
+              "sha256": "853fd7d0e1717f91d126ecefe9abadce43c2bb0fc542bf27203c7c5119939585"
             }
           }
         }
@@ -8704,6 +9294,1216 @@
               "name": "just-0.11.2-x86_64-unknown-linux-musl.tar.gz",
               "url": "https://github.com/casey/just/releases/download/0.11.2/just-0.11.2-x86_64-unknown-linux-musl.tar.gz",
               "sha256": "5cd03d96518dd67eb691f6783293c62d610fc63ee0a9ba5223f4c1383c2a4661"
+            }
+          }
+        }
+      ]
+    },
+    "k9s": {
+      "recipe": "[github]\nrepo = \"derailed/k9s\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"k9s_Darwin_arm64.tar.gz\"\nlinux-x86_64 = \"k9s_Linux_amd64.tar.gz\"\nlinux-arm64 = \"k9s_Linux_arm64.tar.gz\"\n\n[commands]\nk9s = \"k9s\"\n\n[generate-completions]\nk9s = [\"completion\", \"{shell}\"]\n",
+      "releases": [
+        {
+          "version": "0.60.0",
+          "files": {
+            "linux-arm64": {
+              "name": "k9s_Linux_arm64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.60.0/k9s_Linux_arm64.tar.gz",
+              "sha256": "02f77292730706f30448a7ed30024558505b889a8d04d0a33fbb89ee9a1d3acc"
+            },
+            "linux-x86_64": {
+              "name": "k9s_Linux_amd64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.60.0/k9s_Linux_amd64.tar.gz",
+              "sha256": "5a85507b091a02d5891c90c2265d94f3ceb87b37bd9104f463fb919e7d71c53d"
+            },
+            "macos-arm64": {
+              "name": "k9s_Darwin_arm64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.60.0/k9s_Darwin_arm64.tar.gz",
+              "sha256": "5a4c07e8c3192791ff0a84b1a61741ae3991830bf01b5d4753d0427af147a3ed"
+            }
+          }
+        },
+        {
+          "version": "0.51.0",
+          "files": {
+            "linux-arm64": {
+              "name": "k9s_Linux_arm64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.51.0/k9s_Linux_arm64.tar.gz",
+              "sha256": "3ee05c82e5f9198928a4e86133608ba6a2c10a2244d6a7789e820f78319d640c"
+            },
+            "linux-x86_64": {
+              "name": "k9s_Linux_amd64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.51.0/k9s_Linux_amd64.tar.gz",
+              "sha256": "c3752ad51a5a4015a113819c4eeb6e55a4d0e4b8e652494797532f6fc8161dd7"
+            },
+            "macos-arm64": {
+              "name": "k9s_Darwin_arm64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.51.0/k9s_Darwin_arm64.tar.gz",
+              "sha256": "9b8c0e8f461e5d33aeee43a67f5ef4aff646a008a786887b8266cbb153c610cc"
+            }
+          }
+        },
+        {
+          "version": "0.50.18",
+          "files": {
+            "linux-arm64": {
+              "name": "k9s_Linux_arm64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.50.18/k9s_Linux_arm64.tar.gz",
+              "sha256": "d3dcc051d6be26ee911c00f583412802ebe203a189e51bc079332cb410c83b38"
+            },
+            "linux-x86_64": {
+              "name": "k9s_Linux_amd64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.50.18/k9s_Linux_amd64.tar.gz",
+              "sha256": "0b697ed4aa80997f7de4deeed6f1fba73df191b28bf691b1f28d2f45fa2a9e9b"
+            },
+            "macos-arm64": {
+              "name": "k9s_Darwin_arm64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.50.18/k9s_Darwin_arm64.tar.gz",
+              "sha256": "68ff1541c60620466989019e86101805c1b6c70a746b1561261a403801f7fd48"
+            }
+          }
+        },
+        {
+          "version": "0.50.17",
+          "files": {
+            "linux-arm64": {
+              "name": "k9s_Linux_arm64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.50.17/k9s_Linux_arm64.tar.gz",
+              "sha256": "98e5bb90aecb6e5ae189b747e3ff595ea4f9616fe666ad628266d2826f8764b3"
+            },
+            "linux-x86_64": {
+              "name": "k9s_Linux_amd64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.50.17/k9s_Linux_amd64.tar.gz",
+              "sha256": "657d0d5ce95922507b44e544b65d3f7bc93c23b967c10f68fa012e3e6fc29e91"
+            },
+            "macos-arm64": {
+              "name": "k9s_Darwin_arm64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.50.17/k9s_Darwin_arm64.tar.gz",
+              "sha256": "f503c4a9ae0a32f4bfdd8ad73a0f2f0d5e29f0766287b7ade83bcce906d450b7"
+            }
+          }
+        },
+        {
+          "version": "0.50.16",
+          "files": {
+            "linux-arm64": {
+              "name": "k9s_Linux_arm64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.50.16/k9s_Linux_arm64.tar.gz",
+              "sha256": "7f3b414bc5e6b584fbcb97f9f4f5b2c67a51cdffcbccb95adcadbaeab904e98e"
+            },
+            "linux-x86_64": {
+              "name": "k9s_Linux_amd64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.50.16/k9s_Linux_amd64.tar.gz",
+              "sha256": "bda09dc030a08987fe2b3bed678b15b52f23d6705e872d561932d4ca07db7818"
+            },
+            "macos-arm64": {
+              "name": "k9s_Darwin_arm64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.50.16/k9s_Darwin_arm64.tar.gz",
+              "sha256": "83e3adcf479af1a816fc3907e751d4a7b2b0a6d2ea742d88e23356d8f0a45bc3"
+            }
+          }
+        },
+        {
+          "version": "0.50.15",
+          "files": {
+            "linux-arm64": {
+              "name": "k9s_Linux_arm64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.50.15/k9s_Linux_arm64.tar.gz",
+              "sha256": "938d8a4deaebeeeab01a0ba521a5a3aea675dd3119e801a5099d5bd0bf0a1b58"
+            },
+            "linux-x86_64": {
+              "name": "k9s_Linux_amd64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.50.15/k9s_Linux_amd64.tar.gz",
+              "sha256": "c66513543ad8ae7a82856a6dd767d28d11b5abcdcd78d67added0934b6433d34"
+            },
+            "macos-arm64": {
+              "name": "k9s_Darwin_arm64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.50.15/k9s_Darwin_arm64.tar.gz",
+              "sha256": "3f9c9b1c0208e2da5ae98e619771d3a7055baf8efdc7b95e072cac6767faabae"
+            }
+          }
+        },
+        {
+          "version": "0.50.14",
+          "files": {
+            "linux-arm64": {
+              "name": "k9s_Linux_arm64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.50.14/k9s_Linux_arm64.tar.gz",
+              "sha256": "42f7d8b294d67a423ab7029327cd0fce8cfe3db61f47de3cd90f2bc1ffc4e069"
+            },
+            "linux-x86_64": {
+              "name": "k9s_Linux_amd64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.50.14/k9s_Linux_amd64.tar.gz",
+              "sha256": "0466564fa0e8a492499a4401dba54e6c9c6c34a98ee0a3125189c91f80a1a85d"
+            },
+            "macos-arm64": {
+              "name": "k9s_Darwin_arm64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.50.14/k9s_Darwin_arm64.tar.gz",
+              "sha256": "4917be4f015d27016c18de65d1bb14f562bf1811f87fdc01b0d57e6899b79f4d"
+            }
+          }
+        },
+        {
+          "version": "0.50.13",
+          "files": {
+            "linux-arm64": {
+              "name": "k9s_Linux_arm64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.50.13/k9s_Linux_arm64.tar.gz",
+              "sha256": "52610fd5bcb3d0e998965f6d600d5a7bf5ef5971ce66ccb43dff16a7d10f1985"
+            },
+            "linux-x86_64": {
+              "name": "k9s_Linux_amd64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.50.13/k9s_Linux_amd64.tar.gz",
+              "sha256": "fceab00e9f7b47d5f3fcccccc2ffd5a15090fdb2345d45938828a1f6114e9a5e"
+            },
+            "macos-arm64": {
+              "name": "k9s_Darwin_arm64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.50.13/k9s_Darwin_arm64.tar.gz",
+              "sha256": "8ede5ecebfe23cfd9de1e0734c12f47640bc3c0a4ec838bda7acf688659beccf"
+            }
+          }
+        },
+        {
+          "version": "0.50.12",
+          "files": {
+            "linux-arm64": {
+              "name": "k9s_Linux_arm64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.50.12/k9s_Linux_arm64.tar.gz",
+              "sha256": "271d06fa71a5faba90db57abcf4ef608f2440769f445d64bc1a39d2b1fa5c2c0"
+            },
+            "linux-x86_64": {
+              "name": "k9s_Linux_amd64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.50.12/k9s_Linux_amd64.tar.gz",
+              "sha256": "b45d5399ed6a222c37dcb44632319b9c96c7995263ada4ef75289fdd78a48df7"
+            },
+            "macos-arm64": {
+              "name": "k9s_Darwin_arm64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.50.12/k9s_Darwin_arm64.tar.gz",
+              "sha256": "509f78bbceb1444fb397fae61586325ecfbc3bd6663e8490ba5c2599523771e5"
+            }
+          }
+        },
+        {
+          "version": "0.50.11",
+          "files": {
+            "linux-arm64": {
+              "name": "k9s_Linux_arm64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.50.11/k9s_Linux_arm64.tar.gz",
+              "sha256": "86c7113ac5c91253c3a36508f87250d3c81d0e3cfc60e44a25c714ae7a7e0f7b"
+            },
+            "linux-x86_64": {
+              "name": "k9s_Linux_amd64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.50.11/k9s_Linux_amd64.tar.gz",
+              "sha256": "7258b2037827002a88469989547d7daaf422b719b43b7154e5ea8062211ff382"
+            },
+            "macos-arm64": {
+              "name": "k9s_Darwin_arm64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.50.11/k9s_Darwin_arm64.tar.gz",
+              "sha256": "ab51859576f0328a16e8544dfac2196f65837d2b34c87c100e1deb09af699188"
+            }
+          }
+        },
+        {
+          "version": "0.50.10",
+          "files": {
+            "linux-arm64": {
+              "name": "k9s_Linux_arm64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.50.10/k9s_Linux_arm64.tar.gz",
+              "sha256": "6aaf8024159c9ec9a4436a12698f65ea026b94e9c378dc436cfa4ad5693eda74"
+            },
+            "linux-x86_64": {
+              "name": "k9s_Linux_amd64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.50.10/k9s_Linux_amd64.tar.gz",
+              "sha256": "eeb79d0f95e880a5b6c80c8bbcfb4a630fc95f5ab43e853390664caf96e81452"
+            },
+            "macos-arm64": {
+              "name": "k9s_Darwin_arm64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.50.10/k9s_Darwin_arm64.tar.gz",
+              "sha256": "caec596090e6cac4f49be1e77314e5a240523238ca85482cd4e8a47c17c81ffc"
+            }
+          }
+        },
+        {
+          "version": "0.50.9",
+          "files": {
+            "linux-arm64": {
+              "name": "k9s_Linux_arm64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.50.9/k9s_Linux_arm64.tar.gz",
+              "sha256": "147e696b608da9a300b9db6b35fd6dfc0713ce8c64865e550c90452696bb779a"
+            },
+            "linux-x86_64": {
+              "name": "k9s_Linux_amd64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.50.9/k9s_Linux_amd64.tar.gz",
+              "sha256": "5e625efa26c3e14256cf29d242179b32129183b549937ec62d0ad9be1bfe2ca4"
+            },
+            "macos-arm64": {
+              "name": "k9s_Darwin_arm64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.50.9/k9s_Darwin_arm64.tar.gz",
+              "sha256": "30a91c1b91a52086f34a0a24c6b4ee8477fc360cd4d3c4d413a514ff2f308bd9"
+            }
+          }
+        },
+        {
+          "version": "0.50.8",
+          "files": {
+            "linux-arm64": {
+              "name": "k9s_Linux_arm64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.50.8/k9s_Linux_arm64.tar.gz",
+              "sha256": "9db3090dd49810719933c84ae0321b348655bf1bd6516561dfb255f7cb9a6730"
+            },
+            "linux-x86_64": {
+              "name": "k9s_Linux_amd64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.50.8/k9s_Linux_amd64.tar.gz",
+              "sha256": "7d09c84723a7ccd19a07f7638d07fe8cc66b01c63ccd7393285bf65d4104a013"
+            },
+            "macos-arm64": {
+              "name": "k9s_Darwin_arm64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.50.8/k9s_Darwin_arm64.tar.gz",
+              "sha256": "0150e7c08364d9ecd59b406a0cd17fdc2881a25fdadf02d464527ae3d4be15d5"
+            }
+          }
+        },
+        {
+          "version": "0.50.7",
+          "files": {
+            "linux-arm64": {
+              "name": "k9s_Linux_arm64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.50.7/k9s_Linux_arm64.tar.gz",
+              "sha256": "39ca43367170228017a28543c738dbc3b614fdd5e2b13b24074371314b8ca67e"
+            },
+            "linux-x86_64": {
+              "name": "k9s_Linux_amd64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.50.7/k9s_Linux_amd64.tar.gz",
+              "sha256": "33c7699c6d71544c6704f78be928eca3445262cf462b2ac110a3284f67eb1c7b"
+            },
+            "macos-arm64": {
+              "name": "k9s_Darwin_arm64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.50.7/k9s_Darwin_arm64.tar.gz",
+              "sha256": "e5a9ba649c589db9afcc9bdcd746b38dcc2a094d42732686c8c1c971b8ce2770"
+            }
+          }
+        },
+        {
+          "version": "0.50.6",
+          "files": {
+            "linux-arm64": {
+              "name": "k9s_Linux_arm64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.50.6/k9s_Linux_arm64.tar.gz",
+              "sha256": "fc5b3e3ceb3418807ec1393572643e2d2262d08dfd71a8292a4c5b17a1e50875"
+            },
+            "linux-x86_64": {
+              "name": "k9s_Linux_amd64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.50.6/k9s_Linux_amd64.tar.gz",
+              "sha256": "5fc98f2dcf1d8fac6251f5a1ae1dc6fe7fe2b2d43b13bb3039e51ad492e2a70e"
+            },
+            "macos-arm64": {
+              "name": "k9s_Darwin_arm64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.50.6/k9s_Darwin_arm64.tar.gz",
+              "sha256": "09f4ff8c81b29f64691297d5f5d021246186f13f7bba021f1375e0996bc04bc7"
+            }
+          }
+        },
+        {
+          "version": "0.50.5",
+          "files": {
+            "linux-arm64": {
+              "name": "k9s_Linux_arm64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.50.5/k9s_Linux_arm64.tar.gz",
+              "sha256": "0024ed9b8ee1b0cdc5a24c314cf89eff82dc0ff893be96aee61ab85d7ef5f91b"
+            },
+            "linux-x86_64": {
+              "name": "k9s_Linux_amd64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.50.5/k9s_Linux_amd64.tar.gz",
+              "sha256": "f7c42a380a172b943dd1e7da4ebfb9c9b5abc40d2c3d25c5abe550aa974a13ba"
+            },
+            "macos-arm64": {
+              "name": "k9s_Darwin_arm64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.50.5/k9s_Darwin_arm64.tar.gz",
+              "sha256": "e8133f1b51702675976bc2214621251465777573dd1b5ce4858062d824cbd679"
+            }
+          }
+        },
+        {
+          "version": "0.50.4",
+          "files": {
+            "linux-arm64": {
+              "name": "k9s_Linux_arm64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.50.4/k9s_Linux_arm64.tar.gz",
+              "sha256": "697a1e934f4cf19168895da86381db977a8f6004ada4510ef73bc3651c77b44a"
+            },
+            "linux-x86_64": {
+              "name": "k9s_Linux_amd64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.50.4/k9s_Linux_amd64.tar.gz",
+              "sha256": "1b658c6188339c9f8f271a22339b62d2653da0d636c855629019588d57e5570d"
+            },
+            "macos-arm64": {
+              "name": "k9s_Darwin_arm64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.50.4/k9s_Darwin_arm64.tar.gz",
+              "sha256": "4a715a859990eef9f99ad145586467219a1989f33dda522e2a043a512f47fd71"
+            }
+          }
+        },
+        {
+          "version": "0.50.3",
+          "files": {
+            "linux-arm64": {
+              "name": "k9s_Linux_arm64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.50.3/k9s_Linux_arm64.tar.gz",
+              "sha256": "6d8a272742257e6dae7a4903bb571a738fcdfddd207a047fec1c5c65ef8bd553"
+            },
+            "linux-x86_64": {
+              "name": "k9s_Linux_amd64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.50.3/k9s_Linux_amd64.tar.gz",
+              "sha256": "dea642a914d31ab1e11e8027326587dcaa11e697c4d17713fbc8019f95415bbd"
+            },
+            "macos-arm64": {
+              "name": "k9s_Darwin_arm64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.50.3/k9s_Darwin_arm64.tar.gz",
+              "sha256": "f1631993802c063e7445730bac8f172f9a6cc7145685b7fa479e3edafecf37e8"
+            }
+          }
+        },
+        {
+          "version": "0.50.2",
+          "files": {
+            "linux-arm64": {
+              "name": "k9s_Linux_arm64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.50.2/k9s_Linux_arm64.tar.gz",
+              "sha256": "768cfa067134545d94c177110dce45c0e5913af023a85178fe3eb39340b0f410"
+            },
+            "linux-x86_64": {
+              "name": "k9s_Linux_amd64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.50.2/k9s_Linux_amd64.tar.gz",
+              "sha256": "7d3d420fb0085f6c069a032e71a67de8b152daea94abdaafcb16ade3e30f22e2"
+            },
+            "macos-arm64": {
+              "name": "k9s_Darwin_arm64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.50.2/k9s_Darwin_arm64.tar.gz",
+              "sha256": "c5c79522fca10bdc53b4cafe9354ec25ecacfeac19cba24815afd8b352cb7b02"
+            }
+          }
+        },
+        {
+          "version": "0.50.1",
+          "files": {
+            "linux-arm64": {
+              "name": "k9s_Linux_arm64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.50.1/k9s_Linux_arm64.tar.gz",
+              "sha256": "c93a1138b600657eb72cc7bc8fccbb5f4c0ac346deffe24f870adc4b1de12f77"
+            },
+            "linux-x86_64": {
+              "name": "k9s_Linux_amd64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.50.1/k9s_Linux_amd64.tar.gz",
+              "sha256": "a4ae730d100b6732804971ed14ad374f3cfe30ca024627bfcf74e987d7d943c6"
+            },
+            "macos-arm64": {
+              "name": "k9s_Darwin_arm64.tar.gz",
+              "url": "https://github.com/derailed/k9s/releases/download/v0.50.1/k9s_Darwin_arm64.tar.gz",
+              "sha256": "13713ad51429f20ffea0a24d9dfb7b7e37b5f42097e359175868b09ac1a92db2"
+            }
+          }
+        }
+      ]
+    },
+    "kind": {
+      "recipe": "[github]\nrepo = \"kubernetes-sigs/kind\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"kind-darwin-arm64\"\nlinux-x86_64 = \"kind-linux-amd64\"\nlinux-arm64 = \"kind-linux-arm64\"\n\n[commands]\nkind = \"kind\"\n\n[generate-completions]\nkind = [\"completion\", \"{shell}\"]\n",
+      "releases": [
+        {
+          "version": "0.33.0",
+          "files": {
+            "linux-arm64": {
+              "name": "kind-linux-arm64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.33.0/kind-linux-arm64",
+              "sha256": "20022bee6cfcd5086cb7234d218e3454e6090022f2a8f55d1fa7fcf42c3867a2"
+            },
+            "linux-x86_64": {
+              "name": "kind-linux-amd64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.33.0/kind-linux-amd64",
+              "sha256": "aee6151561422756b764a4ae28e7f44cda5af5a9eead3cc9985112b1de8d8e0d"
+            },
+            "macos-arm64": {
+              "name": "kind-darwin-arm64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.33.0/kind-darwin-arm64",
+              "sha256": "0c8c7dbe5e23594a198b786c4bc13dacc101fa6196b0cb0b23a1ca44e61f4b4f"
+            }
+          }
+        },
+        {
+          "version": "0.32.0",
+          "files": {
+            "linux-arm64": {
+              "name": "kind-linux-arm64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.32.0/kind-linux-arm64",
+              "sha256": "b92cd615e97585de8ddade28ed5cd7feb4248d717c233eea5b03c37298900f5d"
+            },
+            "linux-x86_64": {
+              "name": "kind-linux-amd64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.32.0/kind-linux-amd64",
+              "sha256": "50030de23cf40a18505f20426f6a8506bedf13c6e509244bd1fa9463721b0f54"
+            },
+            "macos-arm64": {
+              "name": "kind-darwin-arm64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.32.0/kind-darwin-arm64",
+              "sha256": "dca67911095a110c2b5c36e26df6cac860c602033e456c0db47be498cdef1ebb"
+            }
+          }
+        },
+        {
+          "version": "0.31.0",
+          "files": {
+            "linux-arm64": {
+              "name": "kind-linux-arm64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.31.0/kind-linux-arm64",
+              "sha256": "8e1014e87c34901cc422a1445866835d1e666f2a61301c27e722bdeab5a1f7e4"
+            },
+            "linux-x86_64": {
+              "name": "kind-linux-amd64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.31.0/kind-linux-amd64",
+              "sha256": "eb244cbafcc157dff60cf68693c14c9a75c4e6e6fedaf9cd71c58117cb93e3fa"
+            },
+            "macos-arm64": {
+              "name": "kind-darwin-arm64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.31.0/kind-darwin-arm64",
+              "sha256": "88bf554fe9da6311c9f8c2d082613c002911a476f6b5090e9420b35d84e70c5c"
+            }
+          }
+        },
+        {
+          "version": "0.30.0",
+          "files": {
+            "linux-arm64": {
+              "name": "kind-linux-arm64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.30.0/kind-linux-arm64",
+              "sha256": "7ea2de9d2d190022ed4a8a4e3ac0636c8a455e460b9a13ccf19f15d07f4f00eb"
+            },
+            "linux-x86_64": {
+              "name": "kind-linux-amd64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.30.0/kind-linux-amd64",
+              "sha256": "517ab7fc89ddeed5fa65abf71530d90648d9638ef0c4cde22c2c11f8097b8889"
+            },
+            "macos-arm64": {
+              "name": "kind-darwin-arm64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.30.0/kind-darwin-arm64",
+              "sha256": "ceaf40df1d1551c481fb50e3deb5c3deecad5fd599df5469626b70ddf52a1518"
+            }
+          }
+        },
+        {
+          "version": "0.29.0",
+          "files": {
+            "linux-arm64": {
+              "name": "kind-linux-arm64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.29.0/kind-linux-arm64",
+              "sha256": "03d45095dbd9cc1689f179a3e5e5da24b77c2d1b257d7645abf1b4174bebcf2a"
+            },
+            "linux-x86_64": {
+              "name": "kind-linux-amd64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.29.0/kind-linux-amd64",
+              "sha256": "c72eda46430f065fb45c5f70e7c957cc9209402ef309294821978677c8fb3284"
+            },
+            "macos-arm64": {
+              "name": "kind-darwin-arm64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.29.0/kind-darwin-arm64",
+              "sha256": "314d8f1428842fd1ba2110fd0052a0f0b3ab5773ab1bdcdad1ff036e913310c9"
+            }
+          }
+        },
+        {
+          "version": "0.28.0",
+          "files": {
+            "linux-arm64": {
+              "name": "kind-linux-arm64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.28.0/kind-linux-arm64",
+              "sha256": "9fc6fbcdddbfdd1d1648a8da0d1f9e09dbd772f01ba815403a2641920db2620f"
+            },
+            "linux-x86_64": {
+              "name": "kind-linux-amd64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.28.0/kind-linux-amd64",
+              "sha256": "d7413a42ca28b4afc14c7125a18f386e4e7f007241f776434a93b65c95807b65"
+            },
+            "macos-arm64": {
+              "name": "kind-darwin-arm64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.28.0/kind-darwin-arm64",
+              "sha256": "e32f3b56e80ba0da0d3eec56ac9865ca64326c28e2fdbb5424e263baff8bced9"
+            }
+          }
+        },
+        {
+          "version": "0.27.0",
+          "files": {
+            "linux-arm64": {
+              "name": "kind-linux-arm64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.27.0/kind-linux-arm64",
+              "sha256": "5e4507a41c69679562610b1be82ba4f80693a7826f4e9c6e39236169a3e4f9d0"
+            },
+            "linux-x86_64": {
+              "name": "kind-linux-amd64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.27.0/kind-linux-amd64",
+              "sha256": "a6875aaea358acf0ac07786b1a6755d08fd640f4c79b7a2e46681cc13f49a04b"
+            },
+            "macos-arm64": {
+              "name": "kind-darwin-arm64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.27.0/kind-darwin-arm64",
+              "sha256": "5240ca1acb587e1d0386532dd8c3373d81f5173b5af322919fc56f0cdd646596"
+            }
+          }
+        },
+        {
+          "version": "0.26.0",
+          "files": {
+            "linux-arm64": {
+              "name": "kind-linux-arm64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.26.0/kind-linux-arm64",
+              "sha256": "53fffdc37bd7149ccea440b1bdde2464f517d2c462dc8913ad37e7939e7f422d"
+            },
+            "linux-x86_64": {
+              "name": "kind-linux-amd64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.26.0/kind-linux-amd64",
+              "sha256": "d445b44c28297bc23fd67e51cc24bb294ae7b977712be2d4d312883d0835829b"
+            },
+            "macos-arm64": {
+              "name": "kind-darwin-arm64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.26.0/kind-darwin-arm64",
+              "sha256": "e5bf92d8d46017e23482bfe266929d4d82e6f8c754e216c105cb7fbea937bea2"
+            }
+          }
+        },
+        {
+          "version": "0.25.0",
+          "files": {
+            "linux-arm64": {
+              "name": "kind-linux-arm64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.25.0/kind-linux-arm64",
+              "sha256": "06e544e3f12ea54de5962ceaecd97513a25dbab4168a44f03f01833349afdda3"
+            },
+            "linux-x86_64": {
+              "name": "kind-linux-amd64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.25.0/kind-linux-amd64",
+              "sha256": "b22ff7e5c02b8011e82cc3223d069d178b9e1543f1deb21e936d11764780a3d8"
+            },
+            "macos-arm64": {
+              "name": "kind-darwin-arm64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.25.0/kind-darwin-arm64",
+              "sha256": "222701bb72ff596928c57b3c64ca3e0b969d593ef24ccc790f9c17904e7b63ea"
+            }
+          }
+        },
+        {
+          "version": "0.24.0",
+          "files": {
+            "linux-arm64": {
+              "name": "kind-linux-arm64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.24.0/kind-linux-arm64",
+              "sha256": "2968808d916e12d0a25c56d07c9a1c987163f972513fa8a94a2125a69f9c50eb"
+            },
+            "linux-x86_64": {
+              "name": "kind-linux-amd64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.24.0/kind-linux-amd64",
+              "sha256": "b89aada5a39d620da3fcd16435b7f28d858927dd53f92cbac77686b0588b600d"
+            },
+            "macos-arm64": {
+              "name": "kind-darwin-arm64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.24.0/kind-darwin-arm64",
+              "sha256": "8e34f2edc7efc5c7c160487251848a954cd60ccd52b56a3fc360eaab33543fc0"
+            }
+          }
+        },
+        {
+          "version": "0.23.0",
+          "files": {
+            "linux-arm64": {
+              "name": "kind-linux-arm64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.23.0/kind-linux-arm64",
+              "sha256": "a416d6c311882337f0e56910e4a2e1f8c106ec70c22cbf0ac1dd8f33c1e284fe"
+            },
+            "linux-x86_64": {
+              "name": "kind-linux-amd64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.23.0/kind-linux-amd64",
+              "sha256": "1d86e3069ffbe3da9f1a918618aecbc778e00c75f838882d0dfa2d363bc4a68c"
+            },
+            "macos-arm64": {
+              "name": "kind-darwin-arm64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.23.0/kind-darwin-arm64",
+              "sha256": "68ec87c1e1ea2a708df883f4b94091150d19552d7b344e80ca59f449b301c2a0"
+            }
+          }
+        },
+        {
+          "version": "0.22.0",
+          "files": {
+            "linux-arm64": {
+              "name": "kind-linux-arm64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.22.0/kind-linux-arm64",
+              "sha256": "4431805115da3b54290e3e976fe2db9a7e703f116177aace6735dfa1d8a4f3fe"
+            },
+            "linux-x86_64": {
+              "name": "kind-linux-amd64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.22.0/kind-linux-amd64",
+              "sha256": "e4264d7ee07ca642fe52818d7c0ed188b193c214889dd055c929dbcb968d1f62"
+            },
+            "macos-arm64": {
+              "name": "kind-darwin-arm64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.22.0/kind-darwin-arm64",
+              "sha256": "c8dd3b287965150ae4db668294edc48229116e95d94620c306d8fae932ee633f"
+            }
+          }
+        },
+        {
+          "version": "0.21.0",
+          "files": {
+            "linux-arm64": {
+              "name": "kind-linux-arm64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.21.0/kind-linux-arm64",
+              "sha256": "d56d98fe8a22b5a9a12e35d5ff7be254ae419b0cfe93b6241d0d14ece8f5adc8"
+            },
+            "linux-x86_64": {
+              "name": "kind-linux-amd64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.21.0/kind-linux-amd64",
+              "sha256": "7bf22d258142eaa0e53899ded3ad06bae1b3e8ae5425a5e4dc5c8f9f263094a7"
+            },
+            "macos-arm64": {
+              "name": "kind-darwin-arm64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.21.0/kind-darwin-arm64",
+              "sha256": "d9c7c5d0cf6b9953be73207a0ad798ec6f015305b1aa6ee9f61468b222acbf99"
+            }
+          }
+        },
+        {
+          "version": "0.20.0",
+          "files": {
+            "linux-arm64": {
+              "name": "kind-linux-arm64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.20.0/kind-linux-arm64",
+              "sha256": "639f7808443559aa30c3642d9913b1615d611a071e34f122340afeda97b8f422"
+            },
+            "linux-x86_64": {
+              "name": "kind-linux-amd64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.20.0/kind-linux-amd64",
+              "sha256": "513a7213d6d3332dd9ef27c24dab35e5ef10a04fa27274fe1c14d8a246493ded"
+            },
+            "macos-arm64": {
+              "name": "kind-darwin-arm64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.20.0/kind-darwin-arm64",
+              "sha256": "8df041a5cae55471f3b039c3c9942226eb909821af63b5677fc80904caffaabf"
+            }
+          }
+        },
+        {
+          "version": "0.19.0",
+          "files": {
+            "linux-arm64": {
+              "name": "kind-linux-arm64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.19.0/kind-linux-arm64",
+              "sha256": "1326f87d766e6108c4e140238b55a588721ea612c3ab2c242ed291da3d9f7608"
+            },
+            "linux-x86_64": {
+              "name": "kind-linux-amd64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.19.0/kind-linux-amd64",
+              "sha256": "b543dca8440de4273be19ad818dcdfcf12ad1f767c962242fcccdb383dff893b"
+            },
+            "macos-arm64": {
+              "name": "kind-darwin-arm64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.19.0/kind-darwin-arm64",
+              "sha256": "2628c53ddf4a2de19950df0452176e400e33b8c83834afab93651c2b6f9546bd"
+            }
+          }
+        },
+        {
+          "version": "0.18.0",
+          "files": {
+            "linux-arm64": {
+              "name": "kind-linux-arm64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.18.0/kind-linux-arm64",
+              "sha256": "9c0320ac39b1f82f1011ae4e4ceb9c9865b528f59839b4d4eff7ab2804fac5f2"
+            },
+            "linux-x86_64": {
+              "name": "kind-linux-amd64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.18.0/kind-linux-amd64",
+              "sha256": "705c722b0a87c9068e183f6d8baecd155a97a9683949ca837c2a500c9aa95c63"
+            },
+            "macos-arm64": {
+              "name": "kind-darwin-arm64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.18.0/kind-darwin-arm64",
+              "sha256": "96e0765d385c4e5457dc95dc49f66d385727885dfe1ad77520af0a32b7f8ccb2"
+            }
+          }
+        },
+        {
+          "version": "0.17.0",
+          "files": {
+            "linux-arm64": {
+              "name": "kind-linux-arm64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.17.0/kind-linux-arm64",
+              "sha256": "24ae8c7ef46c3c1ec7167a8c210979233b42dacd2426f1e86fc89021632333e6"
+            },
+            "linux-x86_64": {
+              "name": "kind-linux-amd64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.17.0/kind-linux-amd64",
+              "sha256": "a8c045856db33f839908b6acb90dc8ec397253ffdaef7baf058f5a542e009b9c"
+            },
+            "macos-arm64": {
+              "name": "kind-darwin-arm64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.17.0/kind-darwin-arm64",
+              "sha256": "b9afee2707e711fb5d39049a361972f8c44ee7ce6145cafd0f7e4b47ceec1409"
+            }
+          }
+        },
+        {
+          "version": "0.16.0",
+          "files": {
+            "linux-arm64": {
+              "name": "kind-linux-arm64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.16.0/kind-linux-arm64",
+              "sha256": "d40e33e9bc4b14796029aaa1e5773511dfb48b728d34f8676c52e0e8c2ceaf88"
+            },
+            "linux-x86_64": {
+              "name": "kind-linux-amd64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.16.0/kind-linux-amd64",
+              "sha256": "a9438c56776bde1637ec763f3e450078258b791aaa631b8211b7ed3e4f50d089"
+            },
+            "macos-arm64": {
+              "name": "kind-darwin-arm64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.16.0/kind-darwin-arm64",
+              "sha256": "3e8ac912f24066f8de8fbaed471b76307484afa8165193ee797b622beba54d0a"
+            }
+          }
+        },
+        {
+          "version": "0.15.0",
+          "files": {
+            "linux-arm64": {
+              "name": "kind-linux-arm64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.15.0/kind-linux-arm64",
+              "sha256": "ef5d60cc030f113b926d7caf323a43d804e62b3f20e546b59cf615e2571c4868"
+            },
+            "linux-x86_64": {
+              "name": "kind-linux-amd64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.15.0/kind-linux-amd64",
+              "sha256": "278a19e4a17cdb7ecc115085d058212e012f11ff93a3465cff34ec0cf9f5d89b"
+            },
+            "macos-arm64": {
+              "name": "kind-darwin-arm64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.15.0/kind-darwin-arm64",
+              "sha256": "303b78486b62c41fdf18d5f91422d68d29adbb784fd3e40e75ce3582ce06e36e"
+            }
+          }
+        },
+        {
+          "version": "0.14.0",
+          "files": {
+            "linux-arm64": {
+              "name": "kind-linux-arm64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.14.0/kind-linux-arm64",
+              "sha256": "95c9601f21fdb2c286442339d5e370149b4fe2fc7c49f615647e4e27bdfb17e2"
+            },
+            "linux-x86_64": {
+              "name": "kind-linux-amd64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.14.0/kind-linux-amd64",
+              "sha256": "af5e8331f2165feab52ec2ae07c427c7b66f4ad044d09f253004a20252524c8b"
+            },
+            "macos-arm64": {
+              "name": "kind-darwin-arm64",
+              "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.14.0/kind-darwin-arm64",
+              "sha256": "bdbb6e94bc8c846b0a6a1df9f962fe58950d92b26852fd6ebdc48fabb229932c"
+            }
+          }
+        }
+      ]
+    },
+    "lazydocker": {
+      "recipe": "[github]\nrepo = \"jesseduffield/lazydocker\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"lazydocker_{version}_Darwin_arm64.tar.gz\"\nlinux-x86_64 = \"lazydocker_{version}_Linux_x86_64.tar.gz\"\nlinux-arm64 = \"lazydocker_{version}_Linux_arm64.tar.gz\"\n\n[commands]\nlazydocker = \"lazydocker\"\n",
+      "releases": [
+        {
+          "version": "0.25.2",
+          "files": {
+            "linux-arm64": {
+              "name": "lazydocker_0.25.2_Linux_arm64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.25.2/lazydocker_0.25.2_Linux_arm64.tar.gz",
+              "sha256": "005c38b685aaa557e7d646d83a3dadb5024340eeed8c6a2e1949eee6f530de23"
+            },
+            "linux-x86_64": {
+              "name": "lazydocker_0.25.2_Linux_x86_64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.25.2/lazydocker_0.25.2_Linux_x86_64.tar.gz",
+              "sha256": "0d9dbfc26068b218e7ed84b104748cadc6e3cf733c0afd35465306fb39b9523c"
+            },
+            "macos-arm64": {
+              "name": "lazydocker_0.25.2_Darwin_arm64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.25.2/lazydocker_0.25.2_Darwin_arm64.tar.gz",
+              "sha256": "4a54d7b4abdf255b2bce9806641eac5568d5b7fbc820c1b5d3f9e34ea1367d60"
+            }
+          }
+        },
+        {
+          "version": "0.25.0",
+          "files": {
+            "linux-arm64": {
+              "name": "lazydocker_0.25.0_Linux_arm64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.25.0/lazydocker_0.25.0_Linux_arm64.tar.gz",
+              "sha256": "75bf3df5ee3bfd8f20a98c009d6f6787d009f03385d0d56b2a2aea26bdb7c287"
+            },
+            "linux-x86_64": {
+              "name": "lazydocker_0.25.0_Linux_x86_64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.25.0/lazydocker_0.25.0_Linux_x86_64.tar.gz",
+              "sha256": "9c17b1458b214af50168f5f5e981f1f9c4b34d13a22734b7318bf9a05132ff3d"
+            },
+            "macos-arm64": {
+              "name": "lazydocker_0.25.0_Darwin_arm64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.25.0/lazydocker_0.25.0_Darwin_arm64.tar.gz",
+              "sha256": "55f0573847bbfa68b0129e7e6922f5766f300ea3411f8b41e34044f86111fa1a"
+            }
+          }
+        },
+        {
+          "version": "0.24.4",
+          "files": {
+            "linux-arm64": {
+              "name": "lazydocker_0.24.4_Linux_arm64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.24.4/lazydocker_0.24.4_Linux_arm64.tar.gz",
+              "sha256": "0fcf85b736895f46daa38eec5871ef1ca3d1e38b20201b2811b26258faccf1c7"
+            },
+            "linux-x86_64": {
+              "name": "lazydocker_0.24.4_Linux_x86_64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.24.4/lazydocker_0.24.4_Linux_x86_64.tar.gz",
+              "sha256": "c47e6f4b61debde5422183c7eb446a704a92c58b4c35bbd128c722d8bf269a86"
+            },
+            "macos-arm64": {
+              "name": "lazydocker_0.24.4_Darwin_arm64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.24.4/lazydocker_0.24.4_Darwin_arm64.tar.gz",
+              "sha256": "4d0e6c42b34962713c0a22c5a841901c58b54a8d0791ba2ae8e4906985bac7f3"
+            }
+          }
+        },
+        {
+          "version": "0.24.3",
+          "files": {
+            "linux-arm64": {
+              "name": "lazydocker_0.24.3_Linux_arm64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.24.3/lazydocker_0.24.3_Linux_arm64.tar.gz",
+              "sha256": "fa233d7303f34bf2c71a8a53afd761852ad97c0dbeac4dbf806f8f06ef6e4c9e"
+            },
+            "linux-x86_64": {
+              "name": "lazydocker_0.24.3_Linux_x86_64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.24.3/lazydocker_0.24.3_Linux_x86_64.tar.gz",
+              "sha256": "39f81a138fbd3290b5b78fa22d73793f856a2323b39241644c4fcc197718cdb4"
+            },
+            "macos-arm64": {
+              "name": "lazydocker_0.24.3_Darwin_arm64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.24.3/lazydocker_0.24.3_Darwin_arm64.tar.gz",
+              "sha256": "685d1b24048f9958fbc7f5a7efea9c26d81a6164f432883079993253460e4879"
+            }
+          }
+        },
+        {
+          "version": "0.24.2",
+          "files": {
+            "linux-arm64": {
+              "name": "lazydocker_0.24.2_Linux_arm64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.24.2/lazydocker_0.24.2_Linux_arm64.tar.gz",
+              "sha256": "63c1c7e781914c7624cb30c826dd55b3b8797ce391b38ddd263eddeb999a463f"
+            },
+            "linux-x86_64": {
+              "name": "lazydocker_0.24.2_Linux_x86_64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.24.2/lazydocker_0.24.2_Linux_x86_64.tar.gz",
+              "sha256": "ab1e3ddc208fdd8ea1a1789cf3af5d83a8ed5c6a482788d09dfcd147adb2a2e4"
+            },
+            "macos-arm64": {
+              "name": "lazydocker_0.24.2_Darwin_arm64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.24.2/lazydocker_0.24.2_Darwin_arm64.tar.gz",
+              "sha256": "6b00cf2cc6d55c64363d715995732bdcc6997d30ceef2393dda2953f8c7ea3f3"
+            }
+          }
+        },
+        {
+          "version": "0.24.1",
+          "files": {
+            "linux-arm64": {
+              "name": "lazydocker_0.24.1_Linux_arm64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.24.1/lazydocker_0.24.1_Linux_arm64.tar.gz",
+              "sha256": "c38e715f2cb56440bec16e3744005522c1d13c47d2e3730572849dc69cefd8ae"
+            },
+            "linux-x86_64": {
+              "name": "lazydocker_0.24.1_Linux_x86_64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.24.1/lazydocker_0.24.1_Linux_x86_64.tar.gz",
+              "sha256": "461cacf618e1020dff1d7896248c1c1f2267d5c25fb529755e4b9c43c5d1d4a5"
+            },
+            "macos-arm64": {
+              "name": "lazydocker_0.24.1_Darwin_arm64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.24.1/lazydocker_0.24.1_Darwin_arm64.tar.gz",
+              "sha256": "55d8ff53d9bd36ee088393154442d3b93db787118be5ad0ae80c200d76311ec2"
+            }
+          }
+        },
+        {
+          "version": "0.24.0",
+          "files": {
+            "linux-arm64": {
+              "name": "lazydocker_0.24.0_Linux_arm64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.24.0/lazydocker_0.24.0_Linux_arm64.tar.gz",
+              "sha256": "69cef54262435d8e6262c41719b831866c0b1f4bd7e8bb5c4276d736f87ad885"
+            },
+            "linux-x86_64": {
+              "name": "lazydocker_0.24.0_Linux_x86_64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.24.0/lazydocker_0.24.0_Linux_x86_64.tar.gz",
+              "sha256": "be803bb8c3fadd1ca6e1973480fdf19a0127f2fe0bd4ddf1b965aeadac17398c"
+            },
+            "macos-arm64": {
+              "name": "lazydocker_0.24.0_Darwin_arm64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.24.0/lazydocker_0.24.0_Darwin_arm64.tar.gz",
+              "sha256": "85880d50b62f663c73fe6ed225a164c47abfb58ee6973a3fe7f2e2027b8522c6"
+            }
+          }
+        },
+        {
+          "version": "0.23.3",
+          "files": {
+            "linux-arm64": {
+              "name": "lazydocker_0.23.3_Linux_arm64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.23.3/lazydocker_0.23.3_Linux_arm64.tar.gz",
+              "sha256": "ae7bed0309289396d396b8502b2d78d153a4f8ce8add042f655332241e7eac31"
+            },
+            "linux-x86_64": {
+              "name": "lazydocker_0.23.3_Linux_x86_64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.23.3/lazydocker_0.23.3_Linux_x86_64.tar.gz",
+              "sha256": "1f3c7037326973b85cb85447b2574595103185f8ed067b605dd43cc201bc8786"
+            },
+            "macos-arm64": {
+              "name": "lazydocker_0.23.3_Darwin_arm64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.23.3/lazydocker_0.23.3_Darwin_arm64.tar.gz",
+              "sha256": "bec05ba604499e9352760d5a7bc0572d17c4689ad62fd51c032547f7bbee56cd"
+            }
+          }
+        },
+        {
+          "version": "0.23.1",
+          "files": {
+            "linux-arm64": {
+              "name": "lazydocker_0.23.1_Linux_arm64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.23.1/lazydocker_0.23.1_Linux_arm64.tar.gz",
+              "sha256": "c9813ea54c6ffc7d16dd86979da8ac2dbc90e70875e8aea723a6e0f84bd928fd"
+            },
+            "linux-x86_64": {
+              "name": "lazydocker_0.23.1_Linux_x86_64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.23.1/lazydocker_0.23.1_Linux_x86_64.tar.gz",
+              "sha256": "9759f1350eb5e7a417bdd4df65d866a8175a137bbe5bc3ef611ecd70aaaa9d3a"
+            },
+            "macos-arm64": {
+              "name": "lazydocker_0.23.1_Darwin_arm64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.23.1/lazydocker_0.23.1_Darwin_arm64.tar.gz",
+              "sha256": "50869eaa8c69c161924d849a6be91a06c3b4eb99e35d2c30b92ccde6ef688f81"
+            }
+          }
+        },
+        {
+          "version": "0.23.0",
+          "files": {
+            "linux-arm64": {
+              "name": "lazydocker_0.23.0_Linux_arm64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.23.0/lazydocker_0.23.0_Linux_arm64.tar.gz",
+              "sha256": "76d10b5816cbe5864b8eb33d573e34914a18255634d332613d00f47709ca85fc"
+            },
+            "linux-x86_64": {
+              "name": "lazydocker_0.23.0_Linux_x86_64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.23.0/lazydocker_0.23.0_Linux_x86_64.tar.gz",
+              "sha256": "99e370d5854c11ba4fb116175285b2d2f3d616d961f1d2699f5ff5b6800e3421"
+            },
+            "macos-arm64": {
+              "name": "lazydocker_0.23.0_Darwin_arm64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.23.0/lazydocker_0.23.0_Darwin_arm64.tar.gz",
+              "sha256": "20176b12c00ccf546aba61eddaea3d810e459ff833f5ef65fb175cf7e95b35b3"
+            }
+          }
+        },
+        {
+          "version": "0.21.1",
+          "files": {
+            "linux-arm64": {
+              "name": "lazydocker_0.21.1_Linux_arm64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.21.1/lazydocker_0.21.1_Linux_arm64.tar.gz",
+              "sha256": "d17bf2a7706eb06dda9a5f8fdc16ef75c8fda428e6bd1d312a61f70ad588797d"
+            },
+            "linux-x86_64": {
+              "name": "lazydocker_0.21.1_Linux_x86_64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.21.1/lazydocker_0.21.1_Linux_x86_64.tar.gz",
+              "sha256": "0dfad5e78701ea8e2a0ca68f38bb3d64b7e44698006aa1c9211ca47d2f567014"
+            },
+            "macos-arm64": {
+              "name": "lazydocker_0.21.1_Darwin_arm64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.21.1/lazydocker_0.21.1_Darwin_arm64.tar.gz",
+              "sha256": "6914274bcbe7e13a8a21fa938c84a62731b1164306e1d031ac4613a6cfebbe08"
+            }
+          }
+        },
+        {
+          "version": "0.21.0",
+          "files": {
+            "linux-arm64": {
+              "name": "lazydocker_0.21.0_Linux_arm64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.21.0/lazydocker_0.21.0_Linux_arm64.tar.gz",
+              "sha256": "a9ad42eed319ef1f958acd944b2044469a0210662084fc41d1df67b54c733f31"
+            },
+            "linux-x86_64": {
+              "name": "lazydocker_0.21.0_Linux_x86_64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.21.0/lazydocker_0.21.0_Linux_x86_64.tar.gz",
+              "sha256": "b81335d0584977b6853c9d671be957f886daa51819efeba2b0a8804ea21b34df"
+            },
+            "macos-arm64": {
+              "name": "lazydocker_0.21.0_Darwin_arm64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.21.0/lazydocker_0.21.0_Darwin_arm64.tar.gz",
+              "sha256": "78dfcd7a0a0e0fec2ce092ee97d930483eb902f4284a5419fa0bc14f83c6bd7e"
+            }
+          }
+        },
+        {
+          "version": "0.20.0",
+          "files": {
+            "linux-arm64": {
+              "name": "lazydocker_0.20.0_Linux_arm64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.20.0/lazydocker_0.20.0_Linux_arm64.tar.gz",
+              "sha256": "1c318e22be15ef2ae44ed83782e441f1c47db63f97db0aebe46c5f608f1b0400"
+            },
+            "linux-x86_64": {
+              "name": "lazydocker_0.20.0_Linux_x86_64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.20.0/lazydocker_0.20.0_Linux_x86_64.tar.gz",
+              "sha256": "b025ddbf607d97936382bd60d776fdf8bb2b42da4341e2a2022d821f314b79d3"
+            },
+            "macos-arm64": {
+              "name": "lazydocker_0.20.0_Darwin_arm64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.20.0/lazydocker_0.20.0_Darwin_arm64.tar.gz",
+              "sha256": "109ef95d21981950cd73250f05ad2487e7ddfb8c8b1439ce2a433a7061ad4589"
+            }
+          }
+        },
+        {
+          "version": "0.19.0",
+          "files": {
+            "linux-arm64": {
+              "name": "lazydocker_0.19.0_Linux_arm64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.19.0/lazydocker_0.19.0_Linux_arm64.tar.gz",
+              "sha256": "8189781279ba3162a54821199e8ad688e29d20d39bb2ee46e52dbd9a8f5d51aa"
+            },
+            "linux-x86_64": {
+              "name": "lazydocker_0.19.0_Linux_x86_64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.19.0/lazydocker_0.19.0_Linux_x86_64.tar.gz",
+              "sha256": "510e47f22faa1eaf1506ab13776908ae92ed4245306f94c439fb0aabcd32b443"
+            },
+            "macos-arm64": {
+              "name": "lazydocker_0.19.0_Darwin_arm64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.19.0/lazydocker_0.19.0_Darwin_arm64.tar.gz",
+              "sha256": "5d314c71aed0c3d3ed08e48f5dfb775e5b8523ad8f7dc96a06d9256c8c9636b2"
+            }
+          }
+        },
+        {
+          "version": "0.18.1",
+          "files": {
+            "linux-arm64": {
+              "name": "lazydocker_0.18.1_Linux_arm64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.18.1/lazydocker_0.18.1_Linux_arm64.tar.gz",
+              "sha256": "e6b64c5fd9fee45630175ecb19241b6589a9db10225d4da36de853d218815861"
+            },
+            "linux-x86_64": {
+              "name": "lazydocker_0.18.1_Linux_x86_64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.18.1/lazydocker_0.18.1_Linux_x86_64.tar.gz",
+              "sha256": "c42ac84b27c9c2a1508f61379dd730bd9006bfd5919b4776466f6f0e582a991a"
+            },
+            "macos-arm64": {
+              "name": "lazydocker_0.18.1_Darwin_arm64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.18.1/lazydocker_0.18.1_Darwin_arm64.tar.gz",
+              "sha256": "38eb31796be42721a99000b9c12876831413e33106c67461dcfee436922b900e"
+            }
+          }
+        },
+        {
+          "version": "0.18",
+          "files": {
+            "linux-arm64": {
+              "name": "lazydocker_0.18_Linux_arm64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.18/lazydocker_0.18_Linux_arm64.tar.gz",
+              "sha256": "58e9e0e8f35ea8bf83fa3c2912007d8256d32aaaac79ad18837a03f96f48bbc0"
+            },
+            "linux-x86_64": {
+              "name": "lazydocker_0.18_Linux_x86_64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.18/lazydocker_0.18_Linux_x86_64.tar.gz",
+              "sha256": "4f02fb1f1ffff8ba503e2497638532b104b198fad32ff52be7c9ef3808dd7869"
+            },
+            "macos-arm64": {
+              "name": "lazydocker_0.18_Darwin_arm64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.18/lazydocker_0.18_Darwin_arm64.tar.gz",
+              "sha256": "93e9da9fb4fd9e3c601f6474c8ca31c659e541386bf548622abd398fdf7f1410"
+            }
+          }
+        },
+        {
+          "version": "0.17.1",
+          "files": {
+            "linux-arm64": {
+              "name": "lazydocker_0.17.1_Linux_arm64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.17.1/lazydocker_0.17.1_Linux_arm64.tar.gz",
+              "sha256": "56d7e13db5034e3e7794daf9c714338630aee398f396dedf6236ca2abc71e265"
+            },
+            "linux-x86_64": {
+              "name": "lazydocker_0.17.1_Linux_x86_64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.17.1/lazydocker_0.17.1_Linux_x86_64.tar.gz",
+              "sha256": "e967a41d7a0dafca75813c135b8503549d80f3589096f7785272eb38f1bb8607"
+            },
+            "macos-arm64": {
+              "name": "lazydocker_0.17.1_Darwin_arm64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.17.1/lazydocker_0.17.1_Darwin_arm64.tar.gz",
+              "sha256": "bbbdcf55418d743fa08e64ba1787447131db9e5261255725d13be4f025f456e8"
+            }
+          }
+        },
+        {
+          "version": "0.17",
+          "files": {
+            "linux-arm64": {
+              "name": "lazydocker_0.17_Linux_arm64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.17/lazydocker_0.17_Linux_arm64.tar.gz",
+              "sha256": "b588882471259b3d113ca6e163a671f25c325bc6fcb5bd26a55d07778948639f"
+            },
+            "linux-x86_64": {
+              "name": "lazydocker_0.17_Linux_x86_64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.17/lazydocker_0.17_Linux_x86_64.tar.gz",
+              "sha256": "53c697952ef2d44d7b79f589f678ec9efb3298aea05f41e8d36280a580084f81"
+            },
+            "macos-arm64": {
+              "name": "lazydocker_0.17_Darwin_arm64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.17/lazydocker_0.17_Darwin_arm64.tar.gz",
+              "sha256": "ad806fd4be9a02fabbd94b8dca40e4a48c25150b364a0d409a904b9ba57eb0be"
+            }
+          }
+        },
+        {
+          "version": "0.16",
+          "files": {
+            "linux-arm64": {
+              "name": "lazydocker_0.16_Linux_arm64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.16/lazydocker_0.16_Linux_arm64.tar.gz",
+              "sha256": "8fb450236c5bd33c3a033e0b10b620ccaa4894258cbb5ce13d63a58876e80e9c"
+            },
+            "linux-x86_64": {
+              "name": "lazydocker_0.16_Linux_x86_64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.16/lazydocker_0.16_Linux_x86_64.tar.gz",
+              "sha256": "fc8f737b33ad2c7aead27d76977d9a66b2eb1caa71b1ae21f9dfd07723370db1"
+            },
+            "macos-arm64": {
+              "name": "lazydocker_0.16_Darwin_arm64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.16/lazydocker_0.16_Darwin_arm64.tar.gz",
+              "sha256": "1bbac144a689aa866c42f85224837fb7dbb91416c45953cf758224c64de96e08"
+            }
+          }
+        },
+        {
+          "version": "0.12",
+          "files": {
+            "linux-arm64": {
+              "name": "lazydocker_0.12_Linux_arm64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.12/lazydocker_0.12_Linux_arm64.tar.gz",
+              "sha256": "46a236c55ac143f72b7c01eedfb9317942b743f6fc1d6d00d80ca9b31b2eb5ab"
+            },
+            "linux-x86_64": {
+              "name": "lazydocker_0.12_Linux_x86_64.tar.gz",
+              "url": "https://github.com/jesseduffield/lazydocker/releases/download/v0.12/lazydocker_0.12_Linux_x86_64.tar.gz",
+              "sha256": "a52d6e33aceb88099ccecca76fce1122a0bda29aae704c1a727a98379d0271fc"
             }
           }
         }
@@ -14140,6 +15940,391 @@
         }
       ]
     },
+    "sops": {
+      "recipe": "# \"sops completion\" is left out: it knows bash and zsh but not fish, and a Recipe can\n# only generate completions for all of them.\n[github]\nrepo = \"getsops/sops\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"sops-v{version}.darwin.arm64\"\nlinux-x86_64 = \"sops-v{version}.linux.amd64\"\nlinux-arm64 = \"sops-v{version}.linux.arm64\"\n",
+      "releases": [
+        {
+          "version": "3.13.3",
+          "files": {
+            "linux-arm64": {
+              "name": "sops-v3.13.3.linux.arm64",
+              "url": "https://github.com/getsops/sops/releases/download/v3.13.3/sops-v3.13.3.linux.arm64",
+              "sha256": "53b0abacd38ef1b12a66d6c100956691b9cefce018d91f81e73ddf7438b94d77"
+            },
+            "linux-x86_64": {
+              "name": "sops-v3.13.3.linux.amd64",
+              "url": "https://github.com/getsops/sops/releases/download/v3.13.3/sops-v3.13.3.linux.amd64",
+              "sha256": "e5bec3346a873ae91d871550f3e698c1aad962aff462a080e40f25fde17fef6b"
+            },
+            "macos-arm64": {
+              "name": "sops-v3.13.3.darwin.arm64",
+              "url": "https://github.com/getsops/sops/releases/download/v3.13.3/sops-v3.13.3.darwin.arm64",
+              "sha256": "b97c0d434aab577dc40310e8d22ff9e45eef4c80638ab978daae9b4681c59286"
+            }
+          }
+        },
+        {
+          "version": "3.13.2",
+          "files": {
+            "linux-arm64": {
+              "name": "sops-v3.13.2.linux.arm64",
+              "url": "https://github.com/getsops/sops/releases/download/v3.13.2/sops-v3.13.2.linux.arm64",
+              "sha256": "78abf2e15c86250a1553ae6f53aba96be6b2a8126f160b1534959add3467ad76"
+            },
+            "linux-x86_64": {
+              "name": "sops-v3.13.2.linux.amd64",
+              "url": "https://github.com/getsops/sops/releases/download/v3.13.2/sops-v3.13.2.linux.amd64",
+              "sha256": "154dfe4cd70554bdd82b98e4cd4acf191d43d01ead6f00a73477aa44c4ac42ef"
+            },
+            "macos-arm64": {
+              "name": "sops-v3.13.2.darwin.arm64",
+              "url": "https://github.com/getsops/sops/releases/download/v3.13.2/sops-v3.13.2.darwin.arm64",
+              "sha256": "412c475b52f167f1facd75d564422ffd1fa5302aaa7a404bdf4e30087e04b5a8"
+            }
+          }
+        },
+        {
+          "version": "3.13.1",
+          "files": {
+            "linux-arm64": {
+              "name": "sops-v3.13.1.linux.arm64",
+              "url": "https://github.com/getsops/sops/releases/download/v3.13.1/sops-v3.13.1.linux.arm64",
+              "sha256": "19576fb1734dbf8fb77eda0cf0f3a2218f99bf4d33b814318e5e10d6babb9820"
+            },
+            "linux-x86_64": {
+              "name": "sops-v3.13.1.linux.amd64",
+              "url": "https://github.com/getsops/sops/releases/download/v3.13.1/sops-v3.13.1.linux.amd64",
+              "sha256": "620a9d7e3352ababeca6908cea24a6e8b14ce89a448ddbd3f94f1ef3398f470a"
+            },
+            "macos-arm64": {
+              "name": "sops-v3.13.1.darwin.arm64",
+              "url": "https://github.com/getsops/sops/releases/download/v3.13.1/sops-v3.13.1.darwin.arm64",
+              "sha256": "a2c0dd37eb031068af6ef213b78cfa67b7f1afd76c2e5cc404257f42bbc8367d"
+            }
+          }
+        },
+        {
+          "version": "3.13.0",
+          "files": {
+            "linux-arm64": {
+              "name": "sops-v3.13.0.linux.arm64",
+              "url": "https://github.com/getsops/sops/releases/download/v3.13.0/sops-v3.13.0.linux.arm64",
+              "sha256": "ca39dc61be763583c12690e4c55883449c6997274f5c24757f1fd86f7e47acd8"
+            },
+            "linux-x86_64": {
+              "name": "sops-v3.13.0.linux.amd64",
+              "url": "https://github.com/getsops/sops/releases/download/v3.13.0/sops-v3.13.0.linux.amd64",
+              "sha256": "f2e5ed5e57376789b0e12793adc848e54c2338906e51392246dd03461b320157"
+            },
+            "macos-arm64": {
+              "name": "sops-v3.13.0.darwin.arm64",
+              "url": "https://github.com/getsops/sops/releases/download/v3.13.0/sops-v3.13.0.darwin.arm64",
+              "sha256": "f2ec6a0f5f22aaef3723e5898d921751bc113834dd3d3b1af9c59ca18794069c"
+            }
+          }
+        },
+        {
+          "version": "3.12.2",
+          "files": {
+            "linux-arm64": {
+              "name": "sops-v3.12.2.linux.arm64",
+              "url": "https://github.com/getsops/sops/releases/download/v3.12.2/sops-v3.12.2.linux.arm64",
+              "sha256": "f66de6f528dca946e910d74fa36a62a7714c11d0db16bd3c9bd8acf73b66704b"
+            },
+            "linux-x86_64": {
+              "name": "sops-v3.12.2.linux.amd64",
+              "url": "https://github.com/getsops/sops/releases/download/v3.12.2/sops-v3.12.2.linux.amd64",
+              "sha256": "14e2e1ba3bef31e74b70cf0b674f6443c80f6c5f3df15d05ffc57c34851b4998"
+            },
+            "macos-arm64": {
+              "name": "sops-v3.12.2.darwin.arm64",
+              "url": "https://github.com/getsops/sops/releases/download/v3.12.2/sops-v3.12.2.darwin.arm64",
+              "sha256": "284edc64acf91ca249f227ffa2b444632656e4e1ac02baa26bed7051a7d51ce5"
+            }
+          }
+        },
+        {
+          "version": "3.12.1",
+          "files": {
+            "linux-arm64": {
+              "name": "sops-v3.12.1.linux.arm64",
+              "url": "https://github.com/getsops/sops/releases/download/v3.12.1/sops-v3.12.1.linux.arm64",
+              "sha256": "c7904d07bf1fb3ffdc329b0103ce70ff6a884aa7af7931427402bea0c09cc522"
+            },
+            "linux-x86_64": {
+              "name": "sops-v3.12.1.linux.amd64",
+              "url": "https://github.com/getsops/sops/releases/download/v3.12.1/sops-v3.12.1.linux.amd64",
+              "sha256": "cf3136d20a6004405c986a48e179c3c7a731f777fbf105a37bd5dac5c9047100"
+            },
+            "macos-arm64": {
+              "name": "sops-v3.12.1.darwin.arm64",
+              "url": "https://github.com/getsops/sops/releases/download/v3.12.1/sops-v3.12.1.darwin.arm64",
+              "sha256": "3a23c388e2d7b9beff306f4817d197698b1d9ddf01c10020470c94225435e901"
+            }
+          }
+        },
+        {
+          "version": "3.11.0",
+          "files": {
+            "linux-arm64": {
+              "name": "sops-v3.11.0.linux.arm64",
+              "url": "https://github.com/getsops/sops/releases/download/v3.11.0/sops-v3.11.0.linux.arm64",
+              "sha256": "c71d32f74b3a73ce283affe6ed36e221a8f1476c3d37963f60bd962fb1676681"
+            },
+            "linux-x86_64": {
+              "name": "sops-v3.11.0.linux.amd64",
+              "url": "https://github.com/getsops/sops/releases/download/v3.11.0/sops-v3.11.0.linux.amd64",
+              "sha256": "775f1384d55decfad228e7196a3f683791914f92a473f78fc47700531c29dfef"
+            },
+            "macos-arm64": {
+              "name": "sops-v3.11.0.darwin.arm64",
+              "url": "https://github.com/getsops/sops/releases/download/v3.11.0/sops-v3.11.0.darwin.arm64",
+              "sha256": "45e7562b1f5d022c4d7a4e4c3d1b7b1a7ee6c328356629286cfd18a394b00e7c"
+            }
+          }
+        },
+        {
+          "version": "3.10.2",
+          "files": {
+            "linux-arm64": {
+              "name": "sops-v3.10.2.linux.arm64",
+              "url": "https://github.com/getsops/sops/releases/download/v3.10.2/sops-v3.10.2.linux.arm64",
+              "sha256": "e91ddc04e6a78f5aed9e4fc347a279b539c43b74d99e6b8078e2f2f6f5b309f5"
+            },
+            "linux-x86_64": {
+              "name": "sops-v3.10.2.linux.amd64",
+              "url": "https://github.com/getsops/sops/releases/download/v3.10.2/sops-v3.10.2.linux.amd64",
+              "sha256": "79b0f844237bd4b0446e4dc884dbc1765fc7dedc3968f743d5949c6f2e701739"
+            },
+            "macos-arm64": {
+              "name": "sops-v3.10.2.darwin.arm64",
+              "url": "https://github.com/getsops/sops/releases/download/v3.10.2/sops-v3.10.2.darwin.arm64",
+              "sha256": "99702df79737162b986641afb8d98251acb16a52e6cab556a6b6f57c608c059a"
+            }
+          }
+        },
+        {
+          "version": "3.10.1",
+          "files": {
+            "linux-arm64": {
+              "name": "sops-v3.10.1.linux.arm64",
+              "url": "https://github.com/getsops/sops/releases/download/v3.10.1/sops-v3.10.1.linux.arm64",
+              "sha256": "1e82b1abc846b1e7763c9e4d817fb8f6bf740a44d9036935eff9423626a270cd"
+            },
+            "linux-x86_64": {
+              "name": "sops-v3.10.1.linux.amd64",
+              "url": "https://github.com/getsops/sops/releases/download/v3.10.1/sops-v3.10.1.linux.amd64",
+              "sha256": "1bc9fbce48e3fcc7e684d604d50f7c56721b6cd2d27f96ec74b8b56b5a96c942"
+            },
+            "macos-arm64": {
+              "name": "sops-v3.10.1.darwin.arm64",
+              "url": "https://github.com/getsops/sops/releases/download/v3.10.1/sops-v3.10.1.darwin.arm64",
+              "sha256": "e197a40869ece97400c2ca08f195c04d39945158558b2d4203791b24022fc467"
+            }
+          }
+        },
+        {
+          "version": "3.10.0",
+          "files": {
+            "linux-arm64": {
+              "name": "sops-v3.10.0.linux.arm64",
+              "url": "https://github.com/getsops/sops/releases/download/v3.10.0/sops-v3.10.0.linux.arm64",
+              "sha256": "a83210e62cc738d49c4f6dcefa940e4f7d61459cf35303aab2eec813aae2a919"
+            },
+            "linux-x86_64": {
+              "name": "sops-v3.10.0.linux.amd64",
+              "url": "https://github.com/getsops/sops/releases/download/v3.10.0/sops-v3.10.0.linux.amd64",
+              "sha256": "0aec146367f4a4cc825ae32f2db344cd41c162e96a47bfeae7fca4ca5d2e0712"
+            },
+            "macos-arm64": {
+              "name": "sops-v3.10.0.darwin.arm64",
+              "url": "https://github.com/getsops/sops/releases/download/v3.10.0/sops-v3.10.0.darwin.arm64",
+              "sha256": "0dcd4037a0f0e61abf04da2a628ea972a75e82c5ee6659a4b7bc10c13aa7a2b5"
+            }
+          }
+        },
+        {
+          "version": "3.9.4",
+          "files": {
+            "linux-arm64": {
+              "name": "sops-v3.9.4.linux.arm64",
+              "url": "https://github.com/getsops/sops/releases/download/v3.9.4/sops-v3.9.4.linux.arm64",
+              "sha256": "16564c6b181d88505d9e0dfef62771894293d85cde5884d9b1a843859eee174b"
+            },
+            "linux-x86_64": {
+              "name": "sops-v3.9.4.linux.amd64",
+              "url": "https://github.com/getsops/sops/releases/download/v3.9.4/sops-v3.9.4.linux.amd64",
+              "sha256": "5488e32bc471de7982ad895dd054bbab3ab91c417a118426134551e9626e4e85"
+            },
+            "macos-arm64": {
+              "name": "sops-v3.9.4.darwin.arm64",
+              "url": "https://github.com/getsops/sops/releases/download/v3.9.4/sops-v3.9.4.darwin.arm64",
+              "sha256": "51ee2c3ec2c4331cfe1c0c25168e1c4c8036900842700b9bb074dda92a6017f2"
+            }
+          }
+        },
+        {
+          "version": "3.9.3",
+          "files": {
+            "linux-arm64": {
+              "name": "sops-v3.9.3.linux.arm64",
+              "url": "https://github.com/getsops/sops/releases/download/v3.9.3/sops-v3.9.3.linux.arm64",
+              "sha256": "49515aba9264e507eab884ebf902098046b8922d32f588f9a2beecb4a601d2ef"
+            },
+            "linux-x86_64": {
+              "name": "sops-v3.9.3.linux.amd64",
+              "url": "https://github.com/getsops/sops/releases/download/v3.9.3/sops-v3.9.3.linux.amd64",
+              "sha256": "835ee92ef7269e1e40d69cbe5e1042975f3cd38044e8a0fa3c1a13543b7dcfaa"
+            },
+            "macos-arm64": {
+              "name": "sops-v3.9.3.darwin.arm64",
+              "url": "https://github.com/getsops/sops/releases/download/v3.9.3/sops-v3.9.3.darwin.arm64",
+              "sha256": "a087bd505b23dceb7debf60e02f4520c16fe32b02c0253c4e52821575f5d5027"
+            }
+          }
+        },
+        {
+          "version": "3.9.2",
+          "files": {
+            "linux-arm64": {
+              "name": "sops-v3.9.2.linux.arm64",
+              "url": "https://github.com/getsops/sops/releases/download/v3.9.2/sops-v3.9.2.linux.arm64",
+              "sha256": "07ff67d6ec28b2660c6bc2b065fa8f949dd51f15522e0770ebea781a0df00faf"
+            },
+            "linux-x86_64": {
+              "name": "sops-v3.9.2.linux.amd64",
+              "url": "https://github.com/getsops/sops/releases/download/v3.9.2/sops-v3.9.2.linux.amd64",
+              "sha256": "8d939bb53fe3f05b12ba4bec85c562e843b7fccba9a867cbfa626caa06a39eed"
+            },
+            "macos-arm64": {
+              "name": "sops-v3.9.2.darwin.arm64",
+              "url": "https://github.com/getsops/sops/releases/download/v3.9.2/sops-v3.9.2.darwin.arm64",
+              "sha256": "198c92c4f00bfa945bd29e0242a2c2d75b637fab225170916e5a098163c98e04"
+            }
+          }
+        },
+        {
+          "version": "3.9.1",
+          "files": {
+            "linux-arm64": {
+              "name": "sops-v3.9.1.linux.arm64",
+              "url": "https://github.com/getsops/sops/releases/download/v3.9.1/sops-v3.9.1.linux.arm64",
+              "sha256": "bc946fef11dbe199587adac567037b69374c4202f928ca138443539efc85b357"
+            },
+            "linux-x86_64": {
+              "name": "sops-v3.9.1.linux.amd64",
+              "url": "https://github.com/getsops/sops/releases/download/v3.9.1/sops-v3.9.1.linux.amd64",
+              "sha256": "cd795109851c3a483bbaa66d15d19ddb2227ac0352b39e25d96b67d51edb6225"
+            },
+            "macos-arm64": {
+              "name": "sops-v3.9.1.darwin.arm64",
+              "url": "https://github.com/getsops/sops/releases/download/v3.9.1/sops-v3.9.1.darwin.arm64",
+              "sha256": "0ab2cc54f0d8b8414dab83c18017ae3c005d405480b343c788a84fa4af5b19e3"
+            }
+          }
+        },
+        {
+          "version": "3.9.0",
+          "files": {
+            "linux-arm64": {
+              "name": "sops-v3.9.0.linux.arm64",
+              "url": "https://github.com/getsops/sops/releases/download/v3.9.0/sops-v3.9.0.linux.arm64",
+              "sha256": "596f26de6d4f7d1cc44f9e27bfea3192ef77f810f31f3f4132a417860ab91ebc"
+            },
+            "linux-x86_64": {
+              "name": "sops-v3.9.0.linux.amd64",
+              "url": "https://github.com/getsops/sops/releases/download/v3.9.0/sops-v3.9.0.linux.amd64",
+              "sha256": "0d65660fbe785647ff4f1764d7f69edf598f79d6d79ebbef4a501909b6ff6b82"
+            },
+            "macos-arm64": {
+              "name": "sops-v3.9.0.darwin.arm64",
+              "url": "https://github.com/getsops/sops/releases/download/v3.9.0/sops-v3.9.0.darwin.arm64",
+              "sha256": "72f9d59b825a20ac0019f370c18b3265608b1b0a271bc052f6007c45b95212fd"
+            }
+          }
+        },
+        {
+          "version": "3.8.1",
+          "files": {
+            "linux-arm64": {
+              "name": "sops-v3.8.1.linux.arm64",
+              "url": "https://github.com/getsops/sops/releases/download/v3.8.1/sops-v3.8.1.linux.arm64",
+              "sha256": "15b8e90ca80dc23125cd2925731035fdef20c749ba259df477d1dd103a06d621"
+            },
+            "linux-x86_64": {
+              "name": "sops-v3.8.1.linux.amd64",
+              "url": "https://github.com/getsops/sops/releases/download/v3.8.1/sops-v3.8.1.linux.amd64",
+              "sha256": "d6bf07fb61972127c9e0d622523124c2d81caf9f7971fb123228961021811697"
+            },
+            "macos-arm64": {
+              "name": "sops-v3.8.1.darwin.arm64",
+              "url": "https://github.com/getsops/sops/releases/download/v3.8.1/sops-v3.8.1.darwin.arm64",
+              "sha256": "b5d172960c135c7b8cd9719cee94283bccdf5c046c7563391eee8dd4882d6573"
+            }
+          }
+        },
+        {
+          "version": "3.8.0",
+          "files": {
+            "linux-arm64": {
+              "name": "sops-v3.8.0.linux.arm64",
+              "url": "https://github.com/getsops/sops/releases/download/v3.8.0/sops-v3.8.0.linux.arm64",
+              "sha256": "5ec31eaed635e154b59ff4b7c9b311b6e616bd4818a68899c2f9db00c81e3a63"
+            },
+            "linux-x86_64": {
+              "name": "sops-v3.8.0.linux.amd64",
+              "url": "https://github.com/getsops/sops/releases/download/v3.8.0/sops-v3.8.0.linux.amd64",
+              "sha256": "48fb4a6562014a9213be15b4991931266d040b9b64dba8dbcd07b902e90025c0"
+            },
+            "macos-arm64": {
+              "name": "sops-v3.8.0.darwin.arm64",
+              "url": "https://github.com/getsops/sops/releases/download/v3.8.0/sops-v3.8.0.darwin.arm64",
+              "sha256": "44d98ffd8622629adab069f5ad30ccada702c6cff11102f8be932f98cd04ae42"
+            }
+          }
+        },
+        {
+          "version": "3.7.3",
+          "files": {
+            "linux-arm64": {
+              "name": "sops-v3.7.3.linux.arm64",
+              "url": "https://github.com/getsops/sops/releases/download/v3.7.3/sops-v3.7.3.linux.arm64",
+              "sha256": "4945313ed0dfddba52a12ab460d750c91ead725d734039493da0285ad6c5f032"
+            },
+            "linux-x86_64": {
+              "name": "sops-v3.7.3.linux.amd64",
+              "url": "https://github.com/getsops/sops/releases/download/v3.7.3/sops-v3.7.3.linux.amd64",
+              "sha256": "53aec65e45f62a769ff24b7e5384f0c82d62668dd96ed56685f649da114b4dbb"
+            },
+            "macos-arm64": {
+              "name": "sops-v3.7.3.darwin.arm64",
+              "url": "https://github.com/getsops/sops/releases/download/v3.7.3/sops-v3.7.3.darwin.arm64",
+              "sha256": "be9ce265c7f3d3b534535d2a5ef7b41600bf2b8241b1a4f95e48804d20628b2e"
+            }
+          }
+        },
+        {
+          "version": "3.7.2",
+          "files": {
+            "linux-arm64": {
+              "name": "sops-v3.7.2.linux.arm64",
+              "url": "https://github.com/getsops/sops/releases/download/v3.7.2/sops-v3.7.2.linux.arm64",
+              "sha256": "86a6c48ec64255bd317d7cd52c601dc62e81be68ca07cdeb21a1e0809763647f"
+            },
+            "linux-x86_64": {
+              "name": "sops-v3.7.2.linux.amd64",
+              "url": "https://github.com/getsops/sops/releases/download/v3.7.2/sops-v3.7.2.linux.amd64",
+              "sha256": "0f54a5fc68f82d3dcb0d3310253f2259fef1902d48cfa0a8721b82803c575024"
+            },
+            "macos-arm64": {
+              "name": "sops-v3.7.2.darwin.arm64",
+              "url": "https://github.com/getsops/sops/releases/download/v3.7.2/sops-v3.7.2.darwin.arm64",
+              "sha256": "bd62e7411de7a88c20f20a663345f1d10ca8dcf4f57bcc5a4da395132869a06f"
+            }
+          }
+        }
+      ]
+    },
     "starship": {
       "recipe": "[github]\nrepo = \"starship/starship\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"starship-aarch64-apple-darwin.tar.gz\"\nlinux-x86_64 = \"starship-x86_64-unknown-linux-gnu.tar.gz\"\nlinux-arm64 = \"starship-aarch64-unknown-linux-musl.tar.gz\"\n\n[commands]\nstarship = \"starship\"\n\n[generate-completions]\nstarship = [\"completions\", \"{shell}\"]\n",
       "releases": [
@@ -14730,6 +16915,411 @@
               "name": "tealdeer-linux-x86_64-musl",
               "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.5.0/tealdeer-linux-x86_64-musl",
               "sha256": "3f74078ac78c0125ac60c7c0abb686512089789bb580ced5810539198d73a589"
+            }
+          }
+        }
+      ]
+    },
+    "trivy": {
+      "recipe": "[github]\nrepo = \"aquasecurity/trivy\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"trivy_{version}_macOS-ARM64.tar.gz\"\nlinux-x86_64 = \"trivy_{version}_Linux-64bit.tar.gz\"\nlinux-arm64 = \"trivy_{version}_Linux-ARM64.tar.gz\"\n\n[commands]\ntrivy = \"trivy\"\n\n[generate-completions]\ntrivy = [\"completion\", \"{shell}\"]\n",
+      "releases": [
+        {
+          "version": "0.77.0",
+          "files": {
+            "linux-arm64": {
+              "name": "trivy_0.77.0_Linux-ARM64.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_Linux-ARM64.tar.gz",
+              "sha256": "fd74c0251b136a68532f1cdbe38c3a52c2da1b4f11b0b81f643babfbc36ca595"
+            },
+            "linux-x86_64": {
+              "name": "trivy_0.77.0_Linux-64bit.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_Linux-64bit.tar.gz",
+              "sha256": "c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6"
+            },
+            "macos-arm64": {
+              "name": "trivy_0.77.0_macOS-ARM64.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_macOS-ARM64.tar.gz",
+              "sha256": "83a0ed9b360e31c07b9bdfed3dadea01136f83fbe3b7f6f57112b2aa033783c5"
+            }
+          }
+        },
+        {
+          "version": "0.76.2",
+          "files": {
+            "linux-arm64": {
+              "name": "trivy_0.76.2_Linux-ARM64.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.76.2/trivy_0.76.2_Linux-ARM64.tar.gz",
+              "sha256": "ab9d51f86e6a5fb936f605faff6b593ac51bc378fff4d3e8b9d58358b9c367c3"
+            },
+            "linux-x86_64": {
+              "name": "trivy_0.76.2_Linux-64bit.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.76.2/trivy_0.76.2_Linux-64bit.tar.gz",
+              "sha256": "bc0fc726e017b8927a62b2d3531d7a84ee01769daf5c99ed866dced54089fdbf"
+            },
+            "macos-arm64": {
+              "name": "trivy_0.76.2_macOS-ARM64.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.76.2/trivy_0.76.2_macOS-ARM64.tar.gz",
+              "sha256": "ae7ea358326960406b703c77b2ac490190797d80b306b5b50c2a27221da0a5b8"
+            }
+          }
+        },
+        {
+          "version": "0.76.1",
+          "files": {
+            "linux-arm64": {
+              "name": "trivy_0.76.1_Linux-ARM64.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.76.1/trivy_0.76.1_Linux-ARM64.tar.gz",
+              "sha256": "e174dff2a6dba5e3ae41f8d0537a6324405bd08132497340304c6b20e0f16a1f"
+            },
+            "linux-x86_64": {
+              "name": "trivy_0.76.1_Linux-64bit.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.76.1/trivy_0.76.1_Linux-64bit.tar.gz",
+              "sha256": "c7cbe3137fb8a48a17574bede3dd6beb16742d1e9772929940fc90082c39d9c0"
+            },
+            "macos-arm64": {
+              "name": "trivy_0.76.1_macOS-ARM64.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.76.1/trivy_0.76.1_macOS-ARM64.tar.gz",
+              "sha256": "11a9b6cd2752011b54f01ea4bd0dbfa9f0c41dc6538d5a3f9d23955f471bf4e5"
+            }
+          }
+        },
+        {
+          "version": "0.76.0",
+          "files": {
+            "linux-arm64": {
+              "name": "trivy_0.76.0_Linux-ARM64.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.76.0/trivy_0.76.0_Linux-ARM64.tar.gz",
+              "sha256": "aab21e677a7b7071fc79f1711480840754c18a1b9d9cefa7ccd06af63a0e8f4c"
+            },
+            "linux-x86_64": {
+              "name": "trivy_0.76.0_Linux-64bit.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.76.0/trivy_0.76.0_Linux-64bit.tar.gz",
+              "sha256": "e24b1c51293c1b15e4ba8d45bbc7891ba053f90278ec2698f3562c993e145fe7"
+            },
+            "macos-arm64": {
+              "name": "trivy_0.76.0_macOS-ARM64.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.76.0/trivy_0.76.0_macOS-ARM64.tar.gz",
+              "sha256": "e7ec0d21fe842553f59af99aba2efbcc822369fbaed27019c575408b6d135fce"
+            }
+          }
+        },
+        {
+          "version": "0.75.0",
+          "files": {
+            "linux-arm64": {
+              "name": "trivy_0.75.0_Linux-ARM64.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.75.0/trivy_0.75.0_Linux-ARM64.tar.gz",
+              "sha256": "a1ee9f6ffb7d112b64ff726a2a0717c21175c1114361391f4a132956751a13b3"
+            },
+            "linux-x86_64": {
+              "name": "trivy_0.75.0_Linux-64bit.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.75.0/trivy_0.75.0_Linux-64bit.tar.gz",
+              "sha256": "c6e65abddb348e25f10549df887045629cf28cc72453cd1c63acb717316b3f3f"
+            },
+            "macos-arm64": {
+              "name": "trivy_0.75.0_macOS-ARM64.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.75.0/trivy_0.75.0_macOS-ARM64.tar.gz",
+              "sha256": "4a77108cccf8e55c8d6823e1e759939a622277e66cd0daa3c1fc621ed69e4568"
+            }
+          }
+        },
+        {
+          "version": "0.74.0",
+          "files": {
+            "linux-arm64": {
+              "name": "trivy_0.74.0_Linux-ARM64.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.74.0/trivy_0.74.0_Linux-ARM64.tar.gz",
+              "sha256": "b94ce1976bbf3c15b514b605ee88be7c6d94a29be2302847ff01cb794d47aad5"
+            },
+            "linux-x86_64": {
+              "name": "trivy_0.74.0_Linux-64bit.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.74.0/trivy_0.74.0_Linux-64bit.tar.gz",
+              "sha256": "2ae6fe3ee734b7fdf11335663e18c75ea12dccc76062f09f164a3b0f8be4371a"
+            },
+            "macos-arm64": {
+              "name": "trivy_0.74.0_macOS-ARM64.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.74.0/trivy_0.74.0_macOS-ARM64.tar.gz",
+              "sha256": "1caada5e0e2091909357c7525d3aa76f4b660b13821bc143b190c7483e31cc11"
+            }
+          }
+        },
+        {
+          "version": "0.73.0",
+          "files": {
+            "linux-arm64": {
+              "name": "trivy_0.73.0_Linux-ARM64.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.73.0/trivy_0.73.0_Linux-ARM64.tar.gz",
+              "sha256": "13833d97e8a1a5367471c372a173180157f593bece570e20d5d925fef552f5dd"
+            },
+            "linux-x86_64": {
+              "name": "trivy_0.73.0_Linux-64bit.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.73.0/trivy_0.73.0_Linux-64bit.tar.gz",
+              "sha256": "2edd39da482bb4e9831962487b68f68e3928ec3137794757f54d00383d79547b"
+            },
+            "macos-arm64": {
+              "name": "trivy_0.73.0_macOS-ARM64.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.73.0/trivy_0.73.0_macOS-ARM64.tar.gz",
+              "sha256": "80cc25faaf6378e37701202d0b4f9f43d9e413d198d594ba60fdf559fe44a683"
+            }
+          }
+        },
+        {
+          "version": "0.72.0",
+          "files": {
+            "linux-arm64": {
+              "name": "trivy_0.72.0_Linux-ARM64.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.72.0/trivy_0.72.0_Linux-ARM64.tar.gz",
+              "sha256": "2ca2c023109c2db6b2b77366b6717291452d4531167377d95c79547f0c8e3467"
+            },
+            "linux-x86_64": {
+              "name": "trivy_0.72.0_Linux-64bit.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.72.0/trivy_0.72.0_Linux-64bit.tar.gz",
+              "sha256": "bbb64b9695866ce4a7a8f5c9592002c5961cab378577fa3f8a040df362b9b2ea"
+            },
+            "macos-arm64": {
+              "name": "trivy_0.72.0_macOS-ARM64.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.72.0/trivy_0.72.0_macOS-ARM64.tar.gz",
+              "sha256": "88f208680dc05da2b459e19b4f5aa2b4dc7c2117892ba4aab2ae63baba330016"
+            }
+          }
+        },
+        {
+          "version": "0.71.2",
+          "files": {
+            "linux-arm64": {
+              "name": "trivy_0.71.2_Linux-ARM64.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.71.2/trivy_0.71.2_Linux-ARM64.tar.gz",
+              "sha256": "fe1c7106e15a5365d485b098a8c338f91e3b7ba71cb0e4963b98a3a098763cfc"
+            },
+            "linux-x86_64": {
+              "name": "trivy_0.71.2_Linux-64bit.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.71.2/trivy_0.71.2_Linux-64bit.tar.gz",
+              "sha256": "0510e71e2fd39bf863856d499c8dc19feb4e7336546394c502a8f5cc7ab27460"
+            },
+            "macos-arm64": {
+              "name": "trivy_0.71.2_macOS-ARM64.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.71.2/trivy_0.71.2_macOS-ARM64.tar.gz",
+              "sha256": "a9f585cad53542a54ef286b5fa4199d081e5a061f8894635bdf3ce2608ece7a9"
+            }
+          }
+        },
+        {
+          "version": "0.71.1",
+          "files": {
+            "linux-arm64": {
+              "name": "trivy_0.71.1_Linux-ARM64.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.71.1/trivy_0.71.1_Linux-ARM64.tar.gz",
+              "sha256": "a7daaee66817d67a4963e8f9ddf15f5238ee021b55d3cd8695b1b7801afd34a7"
+            },
+            "linux-x86_64": {
+              "name": "trivy_0.71.1_Linux-64bit.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.71.1/trivy_0.71.1_Linux-64bit.tar.gz",
+              "sha256": "3cbae37cd440cd8676e5ce9207fe460b5641c7579a17e9d00f8894928c41a88d"
+            },
+            "macos-arm64": {
+              "name": "trivy_0.71.1_macOS-ARM64.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.71.1/trivy_0.71.1_macOS-ARM64.tar.gz",
+              "sha256": "5eb3576d4a41c9fa274dc8a62b2e6baebb2bf423eda908ed36d81d574e293c48"
+            }
+          }
+        },
+        {
+          "version": "0.71.0",
+          "files": {
+            "linux-arm64": {
+              "name": "trivy_0.71.0_Linux-ARM64.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.71.0/trivy_0.71.0_Linux-ARM64.tar.gz",
+              "sha256": "2561be394a3199c911f82fced606cbc05e1cb23eb6ce1da6935540adb76f4252"
+            },
+            "linux-x86_64": {
+              "name": "trivy_0.71.0_Linux-64bit.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.71.0/trivy_0.71.0_Linux-64bit.tar.gz",
+              "sha256": "30a3d22b23f88c233f1658f562fb477cae3b3e8b4761109d515b7698daf85814"
+            },
+            "macos-arm64": {
+              "name": "trivy_0.71.0_macOS-ARM64.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.71.0/trivy_0.71.0_macOS-ARM64.tar.gz",
+              "sha256": "95d4e896b120816edd0995a2df8adca26a8621b7bf62036a89b1d54a7b718a74"
+            }
+          }
+        },
+        {
+          "version": "0.70.0",
+          "files": {
+            "linux-arm64": {
+              "name": "trivy_0.70.0_Linux-ARM64.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.70.0/trivy_0.70.0_Linux-ARM64.tar.gz",
+              "sha256": "2f6bb988b553a1bbac6bdd1ce890f5e412439564e17522b88a4541b4f364fc8d"
+            },
+            "linux-x86_64": {
+              "name": "trivy_0.70.0_Linux-64bit.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.70.0/trivy_0.70.0_Linux-64bit.tar.gz",
+              "sha256": "8b4376d5d6befe5c24d503f10ff136d9e0c49f9127a4279fd110b727929a5aa9"
+            },
+            "macos-arm64": {
+              "name": "trivy_0.70.0_macOS-ARM64.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.70.0/trivy_0.70.0_macOS-ARM64.tar.gz",
+              "sha256": "68e543c51dcc96e1c344053a4fde9660cf602c25565d9f09dc17dd41e13b838a"
+            }
+          }
+        },
+        {
+          "version": "0.69.3",
+          "files": {
+            "linux-arm64": {
+              "name": "trivy_0.69.3_Linux-ARM64.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.69.3/trivy_0.69.3_Linux-ARM64.tar.gz",
+              "sha256": "7e3924a974e912e57b4a99f65ece7931f8079584dae12eb7845024f97087bdfd"
+            },
+            "linux-x86_64": {
+              "name": "trivy_0.69.3_Linux-64bit.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.69.3/trivy_0.69.3_Linux-64bit.tar.gz",
+              "sha256": "1816b632dfe529869c740c0913e36bd1629cb7688bd5634f4a858c1d57c88b75"
+            },
+            "macos-arm64": {
+              "name": "trivy_0.69.3_macOS-ARM64.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.69.3/trivy_0.69.3_macOS-ARM64.tar.gz",
+              "sha256": "a2f2179afd4f8bb265ca3c7aefb56a666bc4a9a411663bc0f22c3549fbc643a5"
+            }
+          }
+        },
+        {
+          "version": "0.69.2",
+          "files": {
+            "linux-arm64": {
+              "name": "trivy_0.69.2_Linux-ARM64.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.69.2/trivy_0.69.2_Linux-ARM64.tar.gz",
+              "sha256": "c73b97699c317b0d25532b3f188564b4e29d13d5472ce6f8eb078082546a6481"
+            },
+            "linux-x86_64": {
+              "name": "trivy_0.69.2_Linux-64bit.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.69.2/trivy_0.69.2_Linux-64bit.tar.gz",
+              "sha256": "affa59a1e37d86e4b8ab2cd02f0ab2e63d22f1bf9cf6a7aa326c884e25e26ce3"
+            },
+            "macos-arm64": {
+              "name": "trivy_0.69.2_macOS-ARM64.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.69.2/trivy_0.69.2_macOS-ARM64.tar.gz",
+              "sha256": "320c0e6af90b5733b9326da0834240e944c6f44091e50019abdf584237ff4d0c"
+            }
+          }
+        },
+        {
+          "version": "0.26.0",
+          "files": {
+            "linux-arm64": {
+              "name": "trivy_0.26.0_Linux-ARM64.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.26.0/trivy_0.26.0_Linux-ARM64.tar.gz",
+              "sha256": "b13224efe88209a75804a8c331b1e88ae786ec6bb87462a8cf54e9fed8cf3a84"
+            },
+            "linux-x86_64": {
+              "name": "trivy_0.26.0_Linux-64bit.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.26.0/trivy_0.26.0_Linux-64bit.tar.gz",
+              "sha256": "98fa7307a206d9218c9f2f80bee19ab9935bc905334430edbf5da7e6a7fd036e"
+            },
+            "macos-arm64": {
+              "name": "trivy_0.26.0_macOS-ARM64.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.26.0/trivy_0.26.0_macOS-ARM64.tar.gz",
+              "sha256": "77c6c100ab2e1e145104d42bae79860b97e15c2df17b5433b83def683ef1cfee"
+            }
+          }
+        },
+        {
+          "version": "0.25.4",
+          "files": {
+            "linux-arm64": {
+              "name": "trivy_0.25.4_Linux-ARM64.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.25.4/trivy_0.25.4_Linux-ARM64.tar.gz",
+              "sha256": "a299627305174da677e322ef519835d37aefaca11cae101beccc781b63c2ec91"
+            },
+            "linux-x86_64": {
+              "name": "trivy_0.25.4_Linux-64bit.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.25.4/trivy_0.25.4_Linux-64bit.tar.gz",
+              "sha256": "163ac63ee2dc89459b8ddf94880a408de95b087031ccd0533ebde5a631ab20f5"
+            },
+            "macos-arm64": {
+              "name": "trivy_0.25.4_macOS-ARM64.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.25.4/trivy_0.25.4_macOS-ARM64.tar.gz",
+              "sha256": "73a4f992bee5c71b98e3c376b2e951029ab88ed15687e4b802c385df98ddd670"
+            }
+          }
+        },
+        {
+          "version": "0.25.3",
+          "files": {
+            "linux-arm64": {
+              "name": "trivy_0.25.3_Linux-ARM64.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.25.3/trivy_0.25.3_Linux-ARM64.tar.gz",
+              "sha256": "02872dc28188cbcb2d4a650fb6e3b2f8e3cd115cb8b3d8d6a7a57e6630a0d072"
+            },
+            "linux-x86_64": {
+              "name": "trivy_0.25.3_Linux-64bit.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.25.3/trivy_0.25.3_Linux-64bit.tar.gz",
+              "sha256": "a99bd63ece7a82577e1ce5c1c13b3e6cf2556cae22920f4f13e87f03382b60a7"
+            },
+            "macos-arm64": {
+              "name": "trivy_0.25.3_macOS-ARM64.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.25.3/trivy_0.25.3_macOS-ARM64.tar.gz",
+              "sha256": "91b46bdbd8b32b8fb505ed21d04cc3a33619215242768666a1805d0e67da1e92"
+            }
+          }
+        },
+        {
+          "version": "0.25.2",
+          "files": {
+            "linux-arm64": {
+              "name": "trivy_0.25.2_Linux-ARM64.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.25.2/trivy_0.25.2_Linux-ARM64.tar.gz",
+              "sha256": "739a43fb50a4b823f0af9195684f1fdc3ec9e0bc82fd20f1fd606bbb039e8992"
+            },
+            "linux-x86_64": {
+              "name": "trivy_0.25.2_Linux-64bit.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.25.2/trivy_0.25.2_Linux-64bit.tar.gz",
+              "sha256": "64895bb3474c99c461b749e56ae538de26c2d09872130dc0ee936f9b7cbbf5cb"
+            },
+            "macos-arm64": {
+              "name": "trivy_0.25.2_macOS-ARM64.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.25.2/trivy_0.25.2_macOS-ARM64.tar.gz",
+              "sha256": "3c1169864a905bd7ce2c2195417665c20698dbc66d3044efbc5d4b04674f9813"
+            }
+          }
+        },
+        {
+          "version": "0.25.1",
+          "files": {
+            "linux-arm64": {
+              "name": "trivy_0.25.1_Linux-ARM64.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.25.1/trivy_0.25.1_Linux-ARM64.tar.gz",
+              "sha256": "d6cb067076864cf014a76a7369616b360d18a71b1c2d7529dca09efeb3c98b7e"
+            },
+            "linux-x86_64": {
+              "name": "trivy_0.25.1_Linux-64bit.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.25.1/trivy_0.25.1_Linux-64bit.tar.gz",
+              "sha256": "b695bd5a784b9667a191d7defec549b143cca05821b5d6a684bc66c7c71d512b"
+            },
+            "macos-arm64": {
+              "name": "trivy_0.25.1_macOS-ARM64.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.25.1/trivy_0.25.1_macOS-ARM64.tar.gz",
+              "sha256": "86368f86842473e2912a932153e1a3651aab76651b23b40bf36771defd43fc0c"
+            }
+          }
+        },
+        {
+          "version": "0.25.0",
+          "files": {
+            "linux-arm64": {
+              "name": "trivy_0.25.0_Linux-ARM64.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.25.0/trivy_0.25.0_Linux-ARM64.tar.gz",
+              "sha256": "a278e496a14779957e9015614cef112577d29e7f6900e5299a60bdf1f1999205"
+            },
+            "linux-x86_64": {
+              "name": "trivy_0.25.0_Linux-64bit.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.25.0/trivy_0.25.0_Linux-64bit.tar.gz",
+              "sha256": "43b52dea24fed84518606532f93f6bdae05039197bd0d137b2c438c020893649"
+            },
+            "macos-arm64": {
+              "name": "trivy_0.25.0_macOS-ARM64.tar.gz",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.25.0/trivy_0.25.0_macOS-ARM64.tar.gz",
+              "sha256": "3c24645875f928c37fea294b5abb82cb06ca87d9094c70f5d3b0fea563fc5b50"
             }
           }
         }
