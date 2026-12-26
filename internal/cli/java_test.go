@@ -109,7 +109,7 @@ func TestJavaFollowsTheNewestLTSUnlessALineIsAskedFor(t *testing.T) {
 	}
 
 	m.mustPunch("install", "java")
-	javaHome := filepath.Join(m.app.Home, "packages", "java", "current") // as the README has it
+	javaHome := filepath.Join(m.app.Home, "packages", "java", "current") // as users set it
 	site.SetReleases(javaRelease(t, "28", "30", false), javaRelease(t, "25.0.5.1", "2", true), javaRelease(t, "25.0.5", "8", true))
 	m.runJob()
 	m.mustPunch("upgrade", "--refresh")
