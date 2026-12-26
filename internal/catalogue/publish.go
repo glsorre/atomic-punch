@@ -187,7 +187,7 @@ const newestKept = 20
 // history selects the releases of r's Package to publish. They must be newest
 // first. For .NET, only the newest one of each supported major line is, since the
 // job must download every file, of about 225 MB, to compute its checksum. For Python,
-// whose lines are minor ones such as 3.12, the newest release of each of those is.
+// the older lines of which the newest release is kept are minor ones, such as 3.12.
 func history(r recipe.Recipe, releases []upstream.Release) []upstream.Release {
 	newest := newestKept
 	if r.Site == recipe.DotnetSite {

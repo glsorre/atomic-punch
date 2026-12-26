@@ -96,8 +96,8 @@ func (r Recipe) Upstream() string {
 	return "github.com/" + r.GitHub.Repo
 }
 
-// Site names an Upstream that publishes on its own site, with an index of
-// versions in its own format.
+// Site names an Upstream whose versions come from an index in its own format,
+// rather than from GitHub's API. Most publish on their own site.
 type Site string
 
 const (
