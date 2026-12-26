@@ -1,0 +1,14 @@
+[github]
+repo = "denoland/deno"
+tag = "v{version}"
+
+[files]
+macos-arm64 = "deno-aarch64-apple-darwin.zip"
+linux-x86_64 = "deno-x86_64-unknown-linux-gnu.zip"
+linux-arm64 = "deno-aarch64-unknown-linux-gnu.zip"
+
+[commands]
+deno = "deno"
+
+[generate-completions]
+deno = ["completions", "{shell}"]

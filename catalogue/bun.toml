@@ -1,0 +1,24 @@
+[github]
+repo = "oven-sh/bun"
+tag = "bun-v{version}"
+
+[files]
+macos-arm64 = "bun-darwin-aarch64.zip"
+linux-x86_64 = "bun-linux-x64.zip"
+linux-arm64 = "bun-linux-aarch64.zip"
+
+[commands]
+bun = "bun"
+bunx = "bun" # it tells by its name which of the two it is
+
+# "bun completions" takes the shell only from $SHELL, so have Bun run itself with
+# that set. Unless there is a bunx on the PATH, it also adds one next to itself or
+# in the user's home, so the PATH is where this bun was started, next to our bunx.
+[generate-completions]
+bun = ["-e", """
+const { exitCode } = Bun.spawnSync([process.execPath, "completions"], {
+  env: { ...process.env, SHELL: "{shell}", PATH: require("path").dirname(process.argv0) },
+  stdio: ["ignore", "inherit", "inherit"],
+});
+process.exit(exitCode);
+"""]

@@ -76,7 +76,9 @@ Rolled back ripgrep from 16.0.0 to 14.1.1
 |---|---|
 | [`atuin`](https://github.com/atuinsh/atuin) | Searchable shell history |
 | [`bat`](https://github.com/sharkdp/bat) | `cat` with syntax highlighting |
+| [`bun`](https://github.com/oven-sh/bun) | JavaScript runtime, bundler and package manager |
 | [`delta`](https://github.com/dandavison/delta) | Readable diffs for Git |
+| [`deno`](https://github.com/denoland/deno) | JavaScript and TypeScript runtime |
 | [`fd`](https://github.com/sharkdp/fd) | A simpler `find` |
 | [`gh`](https://github.com/cli/cli) | GitHub on the command line |
 | [`go`](https://go.dev) | The Go programming language |
