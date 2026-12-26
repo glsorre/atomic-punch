@@ -374,7 +374,8 @@ func (a App) upgrade(ctx context.Context, name string) error {
 // leaves a version within the Track only for one that is newer than that.
 //
 // Otherwise, a version from elsewhere than the Recipe now says is replaced even by
-// an older one: the user has added or removed an Override since.
+// an older one: the user has added or removed an Override since. So is one from a
+// line newer than the newest LTS release if the Track now follows LTS releases.
 func (a App) bringUpToDate(ctx context.Context, available recipes, active store.PackageVersion) error {
 	s := a.store()
 	installed, verb := true, "upgrade"
@@ -505,7 +506,7 @@ func exists(path string) bool {
 	return err == nil
 }
 
-// newest finds the newest release of a Package within track. It returns the
+// newest finds the newest release of a Package within track, as newestOf does. It returns the
 // version to avoid, if any, only if there is no other.
 //
 // It does not ask the Upstream about a Package from the Shared Catalogue (see

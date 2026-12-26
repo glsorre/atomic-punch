@@ -139,3 +139,26 @@ func TestRemovingAnotherPackageSaysNothingOfNPMGlobals(t *testing.T) {
 		t.Errorf("said %q", r.stderr)
 	}
 }
+
+// A user can replace the bundled npm with "npm install -g --force npm".
+func TestNPMThatReplacedTheBundledOneCanBeGivenUpWithoutNode(t *testing.T) {
+	m, _ := newNodeMachine(t, nodeRelease(t, "22.3.0", true))
+	m.mustPunch("install", "node")
+	global := filepath.Join(m.app.Home, "lib", "node_modules", "npm")
+	writeFile(t, filepath.Join(global, "cli.js"), "")
+	if err := os.Remove(m.command("npm")); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink("../lib/node_modules/npm/cli.js", m.command("npm")); err != nil {
+		t.Fatal(err)
+	}
+	m.mustPunch("remove", "node")
+	m.expectFailure([]string{"install", "node"}, "command npm", "npm uninstall -g npm", "delete "+global)
+
+	if err := os.RemoveAll(global); err != nil { // as told
+		t.Fatal(err)
+	}
+	m.mustPunch("install", "node")
+	m.npmInstall("cowsay")
+	m.expectGlobalPrints("cowsay", "22.3.0 cowsay")
+}

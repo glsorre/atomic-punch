@@ -14,7 +14,8 @@ import (
 // version of just those numbers.
 type Track string
 
-// Latest is the Track of the newest release.
+// Latest is the Track of the newest release, or of the newest LTS one if the
+// Upstream has those. Includes cannot tell, so callers must see to that.
 const Latest Track = "latest"
 
 var versionPattern = regexp.MustCompile(`^\d+(\.\d+)*$`)

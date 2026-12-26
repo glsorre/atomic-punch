@@ -19,7 +19,8 @@ func (s Store) npmGlobalsDir() string { return filepath.Join(s.Root, "lib", "nod
 
 // setUpNPM makes the npm in the directory npm use the Store's root as its global
 // prefix. It does so in npm's built-in configuration, which every other one
-// takes precedence over, so the user's own is neither changed nor overruled.
+// takes precedence over, so the user's own is neither changed nor overruled. The
+// prefix must be absolute: if the Store is moved, npm still uses the old place.
 func (s Store) setUpNPM(npm string) error {
 	if info, err := os.Stat(npm); err != nil || !info.IsDir() {
 		return errors.New("the Recipe's npm directory is missing from the Package")

@@ -20,7 +20,8 @@
 //
 // Each version directory has a .punch directory with a link to every command
 // (see metadata.go). The links in bin lead there through current, so they are
-// the same for every version, wherever it keeps its commands.
+// the same for every version, wherever it keeps its commands. Links of npm's are
+// among them, and lead to lib instead.
 //
 // A version directory only ever appears complete, and verified if there is a
 // checksum for it. The current link
@@ -590,7 +591,8 @@ func (s Store) checkIsFree(path, subject, name string) error {
 	}
 	if global, ok := s.linkedNPMGlobal(path); ok {
 		if isProvided(path) {
-			return fmt.Errorf("the %s already belongs to npm, which installed it with %s; to give it up, run npm uninstall -g %s", subject, global, global)
+			return fmt.Errorf("the %s already belongs to npm, which installed it with %s; to give it up, run npm uninstall -g %s, or delete %s if npm does not work",
+				subject, global, global, filepath.Join(s.npmGlobalsDir(), global))
 		}
 		return nil
 	}
