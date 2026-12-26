@@ -94,6 +94,14 @@ Rolled back ripgrep from 16.0.0 to 14.1.1
 
 ## Everyday tasks
 
+**Look around.** Run `punch` on its own for a full-screen view of what you have
+installed and what has a newer version. Press `/` to search the catalogue, and `q` to
+quit:
+
+```sh
+punch
+```
+
 **Find a tool**, by part of its name:
 
 ```sh

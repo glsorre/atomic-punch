@@ -13,6 +13,7 @@ import (
 	"text/tabwriter"
 	"time"
 
+	"github.com/glsorre/atomic-punch/internal/catalogue"
 	"github.com/glsorre/atomic-punch/internal/recipe"
 	"github.com/glsorre/atomic-punch/internal/store"
 	"github.com/glsorre/atomic-punch/internal/upstream"
@@ -25,6 +26,7 @@ import (
 const CatalogueVariable = "PUNCH_CATALOGUE"
 
 const usage = `Usage:
+  punch                            Browse Packages in a full-screen view
   punch install <name>[@version]   Install a Package and add it to the Wanted List
   punch remove <name>              Remove a Package, also from the Wanted List
   punch upgrade [name]             Upgrade one or all Packages within their Tracks
@@ -81,7 +83,8 @@ type App struct {
 	NodeURL    string // base URL of Node's releases
 	GoURL      string // base URL of Go's releases
 	Platform   recipe.Platform
-	SearchPath string // the user's PATH
+	SearchPath string    // the user's PATH
+	Stdin      io.Reader // used only by the full-screen view
 	Stdout     io.Writer
 	Stderr     io.Writer
 
@@ -89,7 +92,10 @@ type App struct {
 	SharedCatalogueURL string // where the Shared Catalogue is published
 	Now                func() time.Time
 
-	refresh bool // whether to refresh it even if the local copy is recent
+	refresh catalogue.Refresh // when to refresh the Catalogues
+	// onWarning, if set, gets the warnings instead of Stderr. The full-screen view
+	// sets it, since it has the terminal to itself.
+	onWarning func(message string)
 }
 
 // Run executes one command line, without the program name, and returns the
@@ -100,11 +106,13 @@ func (a App) Run(ctx context.Context, args []string) int {
 		command = args[0]
 	}
 	if i := slices.Index(args, refreshFlag); i > 0 && slices.Contains(refreshingCommands, command) {
-		a.refresh = true
+		a.refresh = catalogue.RefreshAlways
 		args = slices.Delete(slices.Clone(args), i, i+1)
 	}
 	var err error
 	switch {
+	case len(args) == 0 && a.hasTerminal():
+		err = a.browse(ctx)
 	case command == "install" && len(args) == 2:
 		err = a.install(ctx, args[1])
 	case command == "remove" && len(args) == 2:
@@ -144,7 +152,13 @@ func (a App) store() store.Store {
 	return store.Store{Root: a.Home, Warn: a.warn}
 }
 
-func (a App) warn(message string) { fmt.Fprintf(a.Stderr, "Warning: %s\n", message) }
+func (a App) warn(message string) {
+	if a.onWarning != nil {
+		a.onWarning(message)
+		return
+	}
+	fmt.Fprintf(a.Stderr, "Warning: %s\n", message)
+}
 
 // install takes a Package's name, which "@" and a Track may follow.
 func (a App) install(ctx context.Context, argument string) error {
@@ -373,122 +387,37 @@ func (a App) upgrade(ctx context.Context, name string) error {
 	return a.bringUpToDate(ctx, available, active[i])
 }
 
-// bringUpToDate replaces active, the active version of its Package, by the newest
-// one within the Track. If active.Version is "", the Package is not installed
-// yet. After a Rollback, it does not return to the version rolled back from, and
-// leaves a version within the Track only for one that is newer than that.
-//
-// Otherwise, a version from elsewhere than the Recipe now says is replaced even by
-// an older one: the user has added or removed an Override since. So is one from a
-// line newer than the newest LTS release if the Track now follows LTS releases.
+// bringUpToDate replaces active, the active version of its Package, by the one
+// that decide picks, if any. If active.Version is "", the Package is not
+// installed yet.
 func (a App) bringUpToDate(ctx context.Context, available recipes, active store.PackageVersion) error {
 	s := a.store()
-	installed, verb := true, "upgrade"
-	if active.Version == "" {
-		installed, verb = false, "install"
-	}
-	upToDate := func() error {
-		fmt.Fprintf(a.Stdout, "%s %s is up to date\n", active.Name, active.Version)
-		return nil
-	}
-	fail := func(err error) error { return fmt.Errorf("cannot %s %s: %w", verb, active.Name, err) }
 	if err := recipe.CheckName(active.Name); err != nil {
-		return fail(err) // the user may have edited the Wanted List
+		return cannotBringUpToDate(active, err) // the user may have edited the Wanted List
 	}
 	if err := s.FinishSwitch(active.Name); err != nil {
-		return fail(err)
+		return cannotBringUpToDate(active, err)
 	}
-	track, err := s.Track(active.Name)
+	d, err := a.decide(ctx, available, active)
+	a.noteOverride(d.recipe)
 	if err != nil {
-		return fail(err)
+		return err
 	}
-	origin := ""
-	if installed {
-		if origin, err = s.Origin(active); err != nil {
-			return fail(err)
-		}
-	}
-	r, findErr := available.find(active.Name)
-	hasMoved := installed && findErr == nil && r.origin() != origin
-	satisfied := installed && track.Includes(active.Version)
-	if track.IsExact() && satisfied && !hasMoved {
-		return upToDate()
-	}
-	skipped, err := s.Skipped(active.Name)
-	if err != nil {
-		return fail(err)
-	}
-	// The user may have turned to a Track without the skipped version since.
-	skips := skipped != "" && track.Includes(skipped)
-	staysRolledBack := func() error {
-		if !installed { // its files were deleted since
-			return fail(fmt.Errorf("you rolled back from %s, and there is nothing newer; use punch install to choose a version", skipped))
-		}
-		fmt.Fprintf(a.Stdout, "%s stays at %s: you rolled back from %s, and there is nothing newer\n", active.Name, active.Version, skipped)
+	if d.stays != "" {
+		fmt.Fprintln(a.Stdout, d.stays)
 		return nil
 	}
-	if track.IsExact() && skips {
-		return staysRolledBack()
-	}
-	if origin != "" && available.personalState == personalUnusable {
-		return fail(errors.New("it was installed from your Personal Catalogue, which cannot be used"))
-	}
-	if findErr != nil {
-		return fail(findErr)
-	}
-	a.noteOverride(r)
-	if hasMoved && !skips {
-		satisfied = false
-	}
-	// A version within the Track is worth keeping until there is one newer than
-	// the skipped one. Otherwise any other within the Track is better.
-	avoid := ""
-	if skips && !satisfied {
-		avoid = skipped
-	}
-	var release upstream.Release
-	if satisfied || skips {
-		release, err = a.newest(ctx, r, track, avoid)
-	} else {
-		release, err = a.newestAnywhere(ctx, r, track)
-	}
-	if errors.Is(err, errNotInHistory) { // so there is nothing newer to be had
-		if skips {
-			return staysRolledBack()
-		}
-		fmt.Fprintf(a.Stdout, "%s stays at %s: the Shared Catalogue no longer has a release %s\n", active.Name, active.Version, track)
-		return nil
-	}
+	r, version := d.recipe, d.release.Version
+	file, err := a.fileFor(ctx, r, d.release)
 	if err != nil {
-		return fail(err)
-	}
-	version := release.Version
-	if track == wanted.Latest && isBeyondLTS(active.Version, release) {
-		satisfied = false // the user has turned from that line to the newest LTS
-	}
-	if hasMoved && satisfied {
-		if upstream.CompareVersions(version, skipped) <= 0 {
-			return staysRolledBack()
-		}
-		satisfied = false
-	}
-	// The active version is newer if its Upstream has withdrawn it. It is
-	// outside the Track if the user has edited the Wanted List.
-	if satisfied && upstream.CompareVersions(version, active.Version) <= 0 {
-		return upToDate()
-	}
-	if skips && (version == skipped || satisfied && upstream.CompareVersions(version, skipped) < 0) {
-		return staysRolledBack()
-	}
-	file, err := a.fileFor(ctx, r, release)
-	if err != nil {
-		return fail(err)
+		return cannotBringUpToDate(active, err)
 	}
 	hadShare := exists(s.ShareDir())
-	if err := s.Upgrade(ctx, active.Version, storeRelease(r, version, file), track, a.downloader(ctx, file)); err != nil {
-		return fail(fmt.Errorf("installing %s: %w", version, err))
+	if err := s.Upgrade(ctx, active.Version, storeRelease(r, version, file), d.track, a.downloader(ctx, file)); err != nil {
+		return cannotBringUpToDate(active, fmt.Errorf("installing %s: %w", version, err))
 	}
-	if hasMoved {
+	installed := active.Version != ""
+	if d.hasMoved {
 		from := "the Shared Catalogue"
 		if r.isPersonal {
 			from = "your Personal Catalogue"
@@ -504,6 +433,127 @@ func (a App) bringUpToDate(ctx context.Context, available recipes, active store.
 	}
 	a.explainNewShare(hadShare)
 	return nil
+}
+
+// cannotBringUpToDate says that err keeps active from being brought up to date.
+func cannotBringUpToDate(active store.PackageVersion, err error) error {
+	verb := "upgrade"
+	if active.Version == "" {
+		verb = "install"
+	}
+	return fmt.Errorf("cannot %s %s: %w", verb, active.Name, err)
+}
+
+// decision is what is to be done to bring a Package up to date.
+type decision struct {
+	stays    string           // tells the user why the active version stays, or "" if release replaces it
+	release  upstream.Release // what to install, if stays is ""
+	track    wanted.Track
+	hasMoved bool // whether the active version is from elsewhere than the Recipe now says
+	// recipe is the one used, or the zero candidate if none was needed. It is set
+	// even if decide then fails.
+	recipe candidate
+}
+
+// decide picks what is to replace active, the active version of its Package: the
+// newest one within the Track. It changes nothing. If active.Version is "", the
+// Package is not installed yet. After a Rollback, it does not return to the
+// version rolled back from, and leaves a version within the Track only for one
+// that is newer than that.
+//
+// Otherwise, a version from elsewhere than the Recipe now says is replaced even by
+// an older one: the user has added or removed an Override since. So is one from a
+// line newer than the newest LTS release if the Track now follows LTS releases.
+func (a App) decide(ctx context.Context, available recipes, active store.PackageVersion) (d decision, err error) {
+	s := a.store()
+	installed := active.Version != ""
+	stay := func(format string, args ...any) (decision, error) {
+		d.stays = active.Name + " " + fmt.Sprintf(format, args...)
+		return d, nil
+	}
+	upToDate := func() (decision, error) { return stay("%s is up to date", active.Version) }
+	fail := func(err error) (decision, error) { return d, cannotBringUpToDate(active, err) }
+	d.track, err = s.Track(active.Name)
+	if err != nil {
+		return fail(err)
+	}
+	track := d.track
+	origin := ""
+	if installed {
+		if origin, err = s.Origin(active); err != nil {
+			return fail(err)
+		}
+	}
+	r, findErr := available.find(active.Name)
+	d.hasMoved = installed && findErr == nil && r.origin() != origin
+	satisfied := installed && track.Includes(active.Version)
+	if track.IsExact() && satisfied && !d.hasMoved {
+		return upToDate()
+	}
+	skipped, err := s.Skipped(active.Name)
+	if err != nil {
+		return fail(err)
+	}
+	// The user may have turned to a Track without the skipped version since.
+	skips := skipped != "" && track.Includes(skipped)
+	staysRolledBack := func() (decision, error) {
+		if !installed { // its files were deleted since
+			return fail(fmt.Errorf("you rolled back from %s, and there is nothing newer; use punch install to choose a version", skipped))
+		}
+		return stay("stays at %s: you rolled back from %s, and there is nothing newer", active.Version, skipped)
+	}
+	if track.IsExact() && skips {
+		return staysRolledBack()
+	}
+	if origin != "" && available.personalState == personalUnusable {
+		return fail(errors.New("it was installed from your Personal Catalogue, which cannot be used"))
+	}
+	if findErr != nil {
+		return fail(findErr)
+	}
+	d.recipe = r
+	if d.hasMoved && !skips {
+		satisfied = false
+	}
+	// A version within the Track is worth keeping until there is one newer than
+	// the skipped one. Otherwise any other within the Track is better.
+	avoid := ""
+	if skips && !satisfied {
+		avoid = skipped
+	}
+	if satisfied || skips {
+		d.release, err = a.newest(ctx, r, track, avoid)
+	} else {
+		d.release, err = a.newestAnywhere(ctx, r, track)
+	}
+	if errors.Is(err, errNotInHistory) { // so there is nothing newer to be had
+		if skips {
+			return staysRolledBack()
+		}
+		return stay("stays at %s: the Shared Catalogue no longer has a release %s", active.Version, track)
+	}
+	if err != nil {
+		return fail(err)
+	}
+	version := d.release.Version
+	if track == wanted.Latest && isBeyondLTS(active.Version, d.release) {
+		satisfied = false // the user has turned from that line to the newest LTS
+	}
+	if d.hasMoved && satisfied {
+		if upstream.CompareVersions(version, skipped) <= 0 {
+			return staysRolledBack()
+		}
+		satisfied = false
+	}
+	// The active version is newer if its Upstream has withdrawn it. It is
+	// outside the Track if the user has edited the Wanted List.
+	if satisfied && upstream.CompareVersions(version, active.Version) <= 0 {
+		return upToDate()
+	}
+	if skips && (version == skipped || satisfied && upstream.CompareVersions(version, skipped) < 0) {
+		return staysRolledBack()
+	}
+	return d, nil
 }
 
 func exists(path string) bool {

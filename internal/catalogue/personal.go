@@ -104,6 +104,11 @@ type PersonalSource struct {
 	Now      func() time.Time
 	// Warn tells the user about a problem that does not stop Load.
 	Warn func(message string)
+	// Offline, if set, is called if the git repository cannot be fetched.
+	Offline func()
+	// LeaveTerminal keeps git and what it runs, such as ssh, from asking the user
+	// anything on the terminal.
+	LeaveTerminal bool
 }
 
 // personalCopy is the content of the file at CopyPath.
@@ -115,11 +120,11 @@ type personalCopy struct {
 
 // Load returns the Personal Catalogue. A directory is read as it is. For a git
 // URL, it works like Local.Load.
-func (s PersonalSource) Load(ctx context.Context, force bool) (Personal, error) {
+func (s PersonalSource) Load(ctx context.Context, refresh Refresh) (Personal, error) {
 	var files recipeFiles
 	var err error
 	if isGitURL(s.Location) {
-		files, err = s.loadCopy(ctx, force)
+		files, err = s.loadCopy(ctx, refresh)
 	} else {
 		var dir string
 		if dir, err = s.dir(); err == nil {
@@ -151,15 +156,18 @@ func (s PersonalSource) dir() (string, error) {
 }
 
 // loadCopy returns the Recipes in the local copy, which it refreshes first if
-// that is due or force is set.
-func (s PersonalSource) loadCopy(ctx context.Context, force bool) (recipeFiles, error) {
+// that is due.
+func (s PersonalSource) loadCopy(ctx context.Context, refresh Refresh) (recipeFiles, error) {
 	kept, checked, readErr := s.readCopy()
-	if readErr == nil && !force && isCurrent(checked, s.Now()) {
-		return kept.Files, nil
+	if !refresh.isDue(checked, s.Now(), readErr) {
+		return kept.Files, readErr
 	}
 	refreshCtx, cancel := context.WithTimeout(ctx, refreshTimeout)
 	defer cancel()
-	fresh, err := fetchRecipes(refreshCtx, s.Location, kept)
+	fresh, err := fetchRecipes(refreshCtx, s.Location, kept, s.LeaveTerminal)
+	if err != nil && ctx.Err() == nil && s.Offline != nil {
+		s.Offline()
+	}
 	switch {
 	case err == nil:
 		if err := writeCopy(s.CopyPath, fresh, s.Now()); err != nil {

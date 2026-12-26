@@ -33,6 +33,28 @@ func isCurrent(checked, now time.Time) bool {
 	return 0 <= age && age <= maxAge
 }
 
+// Refresh says when to ask for a newer Catalogue than the local copy.
+type Refresh int
+
+const (
+	RefreshIfDue  Refresh = iota // if the local copy is over an hour old
+	RefreshAlways                // even if it is recent
+	RefreshNever                 // not even if there is no local copy, which is then an error
+)
+
+// isDue reports whether to ask for a newer Catalogue than a local copy that was
+// last checked at the given time, or that cannot be read because of readErr.
+func (r Refresh) isDue(checked, now time.Time, readErr error) bool {
+	switch r {
+	case RefreshAlways:
+		return true
+	case RefreshNever:
+		return false
+	default:
+		return readErr != nil || !isCurrent(checked, now)
+	}
+}
+
 // Local is this machine's copy of the published file. Its modification time is
 // when it was last known to be current.
 type Local struct {
@@ -41,6 +63,8 @@ type Local struct {
 	Now  func() time.Time
 	// Warn tells the user about a problem that does not stop Load.
 	Warn func(message string)
+	// Offline, if set, is called if the published file cannot be fetched.
+	Offline func()
 }
 
 // localCopy is the content of the file at Path. Keeping both in one file means
@@ -51,12 +75,12 @@ type localCopy struct {
 }
 
 // Load returns the Shared Catalogue. It first refreshes the local copy if that is
-// over an hour old or force is set, downloading it only if it changed. If that
-// fails, it warns and returns the local copy as it is.
-func (l Local) Load(ctx context.Context, force bool) (Shared, error) {
+// due, downloading it only if it changed. If that fails, it warns and returns the
+// local copy as it is.
+func (l Local) Load(ctx context.Context, refresh Refresh) (Shared, error) {
 	kept, etag, checked, readErr := l.read()
-	if readErr == nil && !force && isCurrent(checked, l.Now()) {
-		return kept, nil
+	if !refresh.isDue(checked, l.Now(), readErr) {
+		return kept, readErr
 	}
 	refreshCtx, cancel := context.WithTimeout(ctx, refreshTimeout)
 	defer cancel()
@@ -66,6 +90,9 @@ func (l Local) Load(ctx context.Context, force bool) (Shared, error) {
 			l.Warn(fmt.Sprintf("cannot mark the local copy of the Shared Catalogue as current: %v", err))
 		}
 		return kept, nil
+	}
+	if err != nil && ctx.Err() == nil && l.Offline != nil {
+		l.Offline()
 	}
 	var fresh Shared
 	if err == nil {

@@ -22,7 +22,9 @@ type recipes struct {
 	personal catalogue.Personal
 	// personalState says how far personal can be relied on.
 	personalState personalState
-	platform      recipe.Platform
+	// isOffline is whether a Catalogue was due to be refreshed but could not be.
+	isOffline bool
+	platform  recipe.Platform
 }
 
 type personalState int
@@ -69,10 +71,11 @@ func (a App) openRecipes(ctx context.Context) (recipes, error) {
 	}
 	var err error
 	available.shared, err = catalogue.Local{
-		Path: filepath.Join(a.Home, "shared-catalogue.json"),
-		URL:  a.SharedCatalogueURL,
-		Now:  a.Now,
-		Warn: a.warn,
+		Path:    filepath.Join(a.Home, "shared-catalogue.json"),
+		URL:     a.SharedCatalogueURL,
+		Now:     a.Now,
+		Warn:    a.warn,
+		Offline: func() { available.isOffline = true },
 	}.Load(ctx, a.refresh)
 	if err != nil {
 		return available, err
@@ -96,6 +99,9 @@ func (a App) addPersonal(ctx context.Context, available *recipes) error {
 			CopyPath: filepath.Join(a.Home, "personal-catalogue.json"),
 			Now:      a.Now,
 			Warn:     a.warn,
+			Offline:  func() { available.isOffline = true },
+
+			LeaveTerminal: a.onWarning != nil,
 		}.Load(ctx, a.refresh)
 	}
 	if ctx.Err() != nil {
@@ -160,19 +166,12 @@ func (a App) search(ctx context.Context, text string) error {
 	if err != nil {
 		return err
 	}
-	names := slices.AppendSeq(available.personal.Names(), maps.Keys(available.shared.Packages))
-	slices.Sort(names)
-	names = slices.Compact(names)
-	if available.dir != "" {
-		if names, err = recipe.Names(available.dir); err != nil {
-			return err
-		}
+	names, err := available.search(text)
+	if err != nil {
+		return err
 	}
-	names = slices.DeleteFunc(names, func(name string) bool {
-		return !strings.Contains(name, strings.ToLower(text))
-	})
 	if len(names) == 0 {
-		return fmt.Errorf("no Package matches %q", text)
+		return noMatch(text)
 	}
 	table := tabwriter.NewWriter(a.Stdout, 0, 0, 2, ' ', 0)
 	for _, name := range names {
@@ -183,6 +182,23 @@ func (a App) search(ctx context.Context, text string) error {
 		fmt.Fprintf(table, "%s\t%s\n", name, available.describe(name))
 	}
 	return table.Flush()
+}
+
+func noMatch(text string) error { return fmt.Errorf("no Package matches %q", text) }
+
+// search returns the names of the Packages whose name contains text, in order.
+func (available recipes) search(text string) ([]string, error) {
+	names := slices.AppendSeq(available.personal.Names(), maps.Keys(available.shared.Packages))
+	if available.dir != "" {
+		var err error
+		if names, err = recipe.Names(available.dir); err != nil {
+			return nil, err
+		}
+	}
+	slices.Sort(names)
+	return slices.DeleteFunc(slices.Compact(names), func(name string) bool {
+		return !strings.Contains(name, strings.ToLower(text))
+	}), nil
 }
 
 // describe tells what install would pick for a Package: the newest version in

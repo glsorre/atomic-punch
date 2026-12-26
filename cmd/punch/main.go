@@ -42,6 +42,7 @@ func main() {
 		GoURL:      upstream.GoURL,
 		Platform:   recipe.CurrentPlatform(),
 		SearchPath: os.Getenv("PATH"),
+		Stdin:      os.Stdin,
 		Stdout:     os.Stdout,
 		Stderr:     os.Stderr,
 

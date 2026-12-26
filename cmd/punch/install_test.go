@@ -43,9 +43,19 @@ func newCleanMachine(t *testing.T) *cleanMachine {
 	return m
 }
 
-// build returns a punch program of the given version, as the release workflow
-// builds it but for where its Shared Catalogue is.
+// build returns the content of the file that program builds.
 func (m *cleanMachine) build(version string) string {
+	m.t.Helper()
+	program, err := os.ReadFile(m.program(version))
+	if err != nil {
+		m.t.Fatal(err)
+	}
+	return string(program)
+}
+
+// program builds a punch program of the given version, as the release workflow
+// does but for where its Shared Catalogue is, and returns its path.
+func (m *cleanMachine) program(version string) string {
 	m.t.Helper()
 	path := filepath.Join(m.t.TempDir(), "punch")
 	flags := fmt.Sprintf("-X main.version=%s -X main.sharedCatalogueURL=%s", version, m.catalogueURL)
@@ -53,11 +63,7 @@ func (m *cleanMachine) build(version string) string {
 	if out, err := build.CombinedOutput(); err != nil {
 		m.t.Fatalf("building punch: %v\n%s", err, out)
 	}
-	program, err := os.ReadFile(path)
-	if err != nil {
-		m.t.Fatal(err)
-	}
-	return string(program)
+	return path
 }
 
 // punchRelease has program for this platform, and its checksum in SHA256SUMS.
