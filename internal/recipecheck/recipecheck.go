@@ -58,7 +58,8 @@ git show :hello.bin | grep '^oid sha256:'
 	"helix": `
 hx --health rust | grep 'Highlight queries:.*✓'
 `,
-	// nu looks for plugins next to itself. It needs to have added one when it starts.
+	// On macOS, nu looks for plugins next to the link that it was started through. It
+	// can only use one that was added before it started.
 	"nushell": `
 nu --plugin-config "$PWD/plugins" -c 'plugin add nu_plugin_inc'
 test "$(nu --plugin-config "$PWD/plugins" -c '"1.2.3" | inc --patch')" = 1.2.4
