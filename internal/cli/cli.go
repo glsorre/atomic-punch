@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"maps"
 	"os"
 	"path/filepath"
 	"slices"
@@ -194,7 +195,7 @@ func (a App) install(ctx context.Context, argument string) error {
 		return err
 	}
 	version := release.Version
-	file, err := a.fileFor(ctx, r, release)
+	release, err = a.withFiles(ctx, r, release)
 	if err != nil {
 		return err
 	}
@@ -204,7 +205,7 @@ func (a App) install(ctx context.Context, argument string) error {
 		return err
 	}
 	hadShare := exists(s.ShareDir())
-	err = s.Install(ctx, storeRelease(r, version, a.Platform, file), track, a.downloader(ctx, file))
+	err = s.Install(ctx, storeRelease(r, release, a.Platform), track, a.downloader(ctx, release))
 	if err != nil {
 		return fmt.Errorf("installing %s %s: %w", r.Name, version, err)
 	}
@@ -236,28 +237,44 @@ func (a App) explainNewShare(hadShare bool) {
 	}
 }
 
-// storeRelease is what the Store must know to install file, which is for platform,
-// as a version of r.
-func storeRelease(r candidate, version string, platform recipe.Platform, file upstream.File) store.Release {
+// storeRelease is what the Store must know to install a release of r, which must
+// have a file for platform.
+func storeRelease(r candidate, release upstream.Release, platform recipe.Platform) store.Release {
+	file := release.Files[platform]
+	var extra []store.ExtraFile
+	for _, path := range slices.Sorted(maps.Keys(release.Extra)) {
+		extra = append(extra, store.ExtraFile{Path: path, FileName: release.Extra[path].Name, SHA256: release.Extra[path].SHA256})
+	}
 	return store.Release{
-		PackageVersion:      store.PackageVersion{Name: r.Name, Version: version},
+		PackageVersion:      store.PackageVersion{Name: r.Name, Version: release.Version},
 		FileName:            file.Name,
 		SHA256:              file.SHA256,
 		IsVerified:          file.SHA512 != "",
-		Source:              r.source(version),
+		Source:              r.source(release.Version),
 		Origin:              r.origin(),
 		Root:                r.Roots[platform],
 		Merge:               r.Merge,
+		Extra:               extra,
 		Commands:            r.Commands,
-		Man:                 r.Man,
+		Man:                 slices.Concat(r.Man, r.PlatformMan[platform]),
 		Completions:         r.Completions,
 		GenerateCompletions: r.GenerateCompletions,
+		CompletionShells:    r.CompletionShells,
+		GenerateMan:         r.GenerateMan,
 		NPM:                 r.NPM,
 	}
 }
 
-func (a App) downloader(ctx context.Context, file upstream.File) func() (io.ReadCloser, error) {
-	return func() (io.ReadCloser, error) {
+// downloader returns a function that downloads a file of a release: the one for this
+// platform or an extra one.
+func (a App) downloader(ctx context.Context, release upstream.Release) func(fileName string) (io.ReadCloser, error) {
+	return func(fileName string) (io.ReadCloser, error) {
+		files := append(slices.Collect(maps.Values(release.Extra)), release.Files[a.Platform])
+		i := slices.IndexFunc(files, func(file upstream.File) bool { return file.Name == fileName })
+		if i < 0 {
+			return nil, fmt.Errorf("the release has no file %s", fileName)
+		}
+		file := files[i]
 		fmt.Fprintf(a.Stderr, "Downloading %s\n", file.URL)
 		content, err := upstream.Download(ctx, file)
 		if err != nil || a.onDownload == nil {
@@ -426,12 +443,12 @@ func (a App) bringUpToDate(ctx context.Context, available recipes, active store.
 		return nil
 	}
 	r, version := d.recipe, d.release.Version
-	file, err := a.fileFor(ctx, r, d.release)
+	release, err := a.withFiles(ctx, r, d.release)
 	if err != nil {
 		return cannotBringUpToDate(active, err)
 	}
 	hadShare := exists(s.ShareDir())
-	if err := s.Upgrade(ctx, active.Version, storeRelease(r, version, a.Platform, file), d.track, a.downloader(ctx, file)); err != nil {
+	if err := s.Upgrade(ctx, active.Version, storeRelease(r, release, a.Platform), d.track, a.downloader(ctx, release)); err != nil {
 		return cannotBringUpToDate(active, fmt.Errorf("installing %s: %w", version, err))
 	}
 	installed := active.Version != ""
@@ -662,18 +679,19 @@ func (a App) hasBuild(release upstream.Release) bool {
 	return ok
 }
 
-// fileFor returns the file of a release of r for this platform.
-func (a App) fileFor(ctx context.Context, r candidate, release upstream.Release) (upstream.File, error) {
+// withFiles returns a release of r with every checksum that is published. It fails
+// if the release has no file for this platform.
+func (a App) withFiles(ctx context.Context, r candidate, release upstream.Release) (upstream.Release, error) {
 	if a.hasBuild(release) {
 		var err error
 		if release, err = a.client().WithChecksums(ctx, r.Recipe, release); err != nil {
-			return upstream.File{}, err
+			return upstream.Release{}, err
 		}
 	}
 	if !a.hasBuild(release) { // Rust's manifest may just have shown so
-		return upstream.File{}, fmt.Errorf("%s %s has no build for %s", r.Name, release.Version, a.Platform)
+		return upstream.Release{}, fmt.Errorf("%s %s has no build for %s", r.Name, release.Version, a.Platform)
 	}
-	return release.Files[a.Platform], nil
+	return release, nil
 }
 
 func (a App) remove(name string) error { return a.removeWith(a.store().Remove, name) }

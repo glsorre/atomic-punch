@@ -22,7 +22,9 @@ import (
 // directory has the same layout in .punch/share, and the links in <root>/share
 // lead there through current.
 //
-// They are extras: a problem with one is a warning and never fails an install.
+// The Package works without them: a problem with one is a warning and never fails an
+// install. But a Release's extra files, which may have them, must be verified, and so
+// a problem with downloading or adding one of those does.
 
 // ShareDir is the directory that man and the shells must be told about.
 func (s Store) ShareDir() string { return filepath.Join(s.Root, "share") }
@@ -78,7 +80,11 @@ func (s Store) addShared(ctx context.Context, tree string, r Release) error {
 		}
 	}
 	for _, command := range slices.Sorted(maps.Keys(r.GenerateCompletions)) {
-		for _, shell := range recipe.Shells {
+		shells, ok := r.CompletionShells[command]
+		if !ok {
+			shells = recipe.Shells
+		}
+		for _, shell := range shells {
 			err := s.generateCompletions(ctx, tree, command, r.GenerateCompletions[command], shell)
 			if ctx.Err() != nil {
 				return ctx.Err()
@@ -88,6 +94,15 @@ func (s Store) addShared(ctx context.Context, tree string, r Release) error {
 			}
 		}
 	}
+	for _, command := range slices.Sorted(maps.Keys(r.GenerateMan)) {
+		err := s.generateMan(ctx, tree, command, r.GenerateMan[command])
+		if ctx.Err() != nil {
+			return ctx.Err()
+		}
+		if err != nil {
+			s.Warn(fmt.Sprintf("no man pages for %s: %v", command, err))
+		}
+	}
 	return nil
 }
 
@@ -95,18 +110,88 @@ func (s Store) addShared(ctx context.Context, tree string, r Release) error {
 // runs.
 const generateTimeout = 30 * time.Second
 
-// generateCompletions runs one of the Package's commands, without a shell, and
-// keeps what it prints in .punch/share.
+// generateCompletions keeps the completions that a command prints in .punch/share.
 func (s Store) generateCompletions(ctx context.Context, tree, command string, args []string, shell recipe.Shell) error {
-	program, err := filepath.Abs(filepath.Join(tree, commandsDir, command))
+	output, err := s.generate(ctx, tree, command, args, recipe.ShellPlaceholder, string(shell))
 	if err != nil {
 		return err
+	}
+	return keepPrinted(tree, output, completionPath(command, shell))
+}
+
+// generateMan keeps the man pages that a command prints or writes in .punch/share.
+func (s Store) generateMan(ctx context.Context, tree, command string, args []string) error {
+	dir, err := os.MkdirTemp(s.stagingDir(), "man-")
+	if err != nil {
+		return err
+	}
+	if dir, err = filepath.Abs(dir); err != nil {
+		return err
+	}
+	output, err := s.generate(ctx, tree, command, args, recipe.DirectoryPlaceholder, dir)
+	if err != nil {
+		return err
+	}
+	if !slices.ContainsFunc(args, func(arg string) bool { return strings.Contains(arg, recipe.DirectoryPlaceholder) }) {
+		return keepPrinted(tree, output, manPath(command+".1"))
+	}
+	found := false
+	err = walkFiles(dir, func(path string) error {
+		info, err := os.Lstat(path)
+		if err != nil || !info.Mode().IsRegular() || !recipe.IsManPage(path) {
+			return err
+		}
+		found = true
+		page, err := newSharedFile(tree, manPath(path))
+		if err != nil {
+			s.Warn(fmt.Sprintf("skipping the man page %s: %v", filepath.Base(path), err))
+			return nil
+		}
+		return os.Rename(path, page)
+	})
+	if err == nil && !found {
+		err = errors.New("the command wrote none")
+	}
+	return err
+}
+
+// keepPrinted writes what a command printed to its place in .punch/share.
+func keepPrinted(tree string, output []byte, sharedPath string) error {
+	if len(output) == 0 {
+		return errors.New("generating them printed nothing")
+	}
+	file, err := newSharedFile(tree, sharedPath)
+	if err != nil {
+		return err
+	}
+	return os.WriteFile(file, output, 0o644)
+}
+
+// newSharedFile returns where in tree a generated file belongs, and makes its
+// directory. It fails if there is a file already: writing to a link to a bundled
+// one would change the Package.
+func newSharedFile(tree, sharedPath string) (string, error) {
+	file := filepath.Join(tree, shareDir, sharedPath)
+	if _, err := os.Lstat(file); err == nil {
+		return "", fmt.Errorf("the Package already has %s", filepath.Base(file))
+	} else if !errors.Is(err, fs.ErrNotExist) {
+		return "", err
+	}
+	return file, os.MkdirAll(filepath.Dir(file), 0o755)
+}
+
+// generate runs one of the Package's commands, without a shell, and returns what
+// it prints. In args, value takes the place of placeholder.
+func (s Store) generate(ctx context.Context, tree, command string, args []string, placeholder, value string) ([]byte, error) {
+	program, err := filepath.Abs(filepath.Join(tree, commandsDir, command))
+	if err != nil {
+		return nil, err
 	}
 	ctx, cancel := context.WithTimeout(ctx, generateTimeout)
 	defer cancel()
 	expanded := make([]string, len(args))
 	for i, arg := range args {
-		expanded[i] = strings.ReplaceAll(arg, recipe.ShellPlaceholder, string(shell))
+		expanded[i] = strings.ReplaceAll(arg, placeholder, value)
 	}
 	run := exec.CommandContext(ctx, program, expanded...)
 	run.Dir = s.stagingDir()    // not wherever the user happens to be
@@ -116,23 +201,16 @@ func (s Store) generateCompletions(ctx context.Context, tree, command string, ar
 	}
 	output, err := run.Output()
 	if ctx.Err() != nil {
-		return fmt.Errorf("generating them took longer than %v", generateTimeout)
+		return nil, fmt.Errorf("generating them took longer than %v", generateTimeout)
 	}
 	if exit, ok := errors.AsType[*exec.ExitError](err); ok {
 		message, _, _ := strings.Cut(strings.TrimSpace(string(exit.Stderr)), "\n")
-		return fmt.Errorf("generating them failed: %w: %s", err, message)
+		return nil, fmt.Errorf("generating them failed: %w: %s", err, message)
 	}
 	if err != nil {
-		return fmt.Errorf("generating them failed: %w", err)
+		return nil, fmt.Errorf("generating them failed: %w", err)
 	}
-	if len(output) == 0 {
-		return errors.New("generating them printed nothing")
-	}
-	file := filepath.Join(tree, shareDir, completionPath(command, shell))
-	if err := os.MkdirAll(filepath.Dir(file), 0o755); err != nil {
-		return err
-	}
-	return os.WriteFile(file, output, 0o644)
+	return output, nil
 }
 
 // shareBundled links a file of the Package into its .punch/share directory.

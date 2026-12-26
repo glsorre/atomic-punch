@@ -13,6 +13,7 @@ import (
 	"os"
 	"path"
 	"path/filepath"
+	"slices"
 	"strings"
 
 	"github.com/ulikunitz/xz"
@@ -31,6 +32,9 @@ func unpack(ctx context.Context, source, fileName, dir, packageName string) (tre
 		return "", err
 	}
 	defer root.Close()
+	if !isArchive(fileName) {
+		return dir, unpackBare(source, root, packageName)
+	}
 	switch {
 	case strings.HasSuffix(fileName, ".tar.gz"), strings.HasSuffix(fileName, ".tgz"):
 		err = unpackTar(ctx, source, root, func(r io.Reader) (io.Reader, error) { return gzip.NewReader(r) })
@@ -39,7 +43,7 @@ func unpack(ctx context.Context, source, fileName, dir, packageName string) (tre
 	case strings.HasSuffix(fileName, ".zip"):
 		err = unpackZip(ctx, source, root)
 	default:
-		return dir, unpackBare(source, root, packageName)
+		err = errors.New("unsupported archive format")
 	}
 	if err != nil {
 		return "", fmt.Errorf("unpacking %s: %w", fileName, err)
@@ -51,6 +55,32 @@ func unpack(ctx context.Context, source, fileName, dir, packageName string) (tre
 		return "", fmt.Errorf("unpacking %s: %w", fileName, err)
 	}
 	return tree, nil
+}
+
+// isArchive reports whether unpack can unpack a file of that name.
+func isArchive(fileName string) bool {
+	return slices.ContainsFunc([]string{".tar.gz", ".tgz", ".tar.xz", ".zip"}, func(extension string) bool {
+		return strings.HasSuffix(fileName, extension)
+	})
+}
+
+// addToTree moves the file or directory at source to the path name in tree, where
+// there must be nothing yet. No symlink on the way there may lead outside tree.
+func addToTree(tree, source, name string) error {
+	root, err := os.OpenRoot(tree)
+	if err != nil {
+		return err
+	}
+	defer root.Close()
+	if err := makeParent(root, name); err != nil {
+		return err
+	}
+	if _, err := root.Lstat(name); err == nil {
+		return fmt.Errorf("the Package already has %s", name)
+	} else if !errors.Is(err, fs.ErrNotExist) {
+		return err
+	}
+	return os.Rename(source, filepath.Join(tree, name))
 }
 
 func unpackBare(source string, root *os.Root, name string) error {

@@ -19,3 +19,6 @@ the Shared Catalogue's workflow.
 - A Recipe needs a release that has its files. If you rename the files in
   `catalogue/punch.toml`, publish a release with the new names first, and only then
   push the Recipe to `master`.
+- An older `punch` cannot install or upgrade a Package whose Recipe has a key that it
+  does not know. If a Recipe needs new code, release that first, and only then push
+  the Recipe to `master`. Say in the README which version it needs.

@@ -68,6 +68,12 @@ type Recipe struct {
 	// Files directly in such a directory are about the component, and are not kept.
 	// Nor is what is outside of them all.
 	Merge []string `toml:"merge"`
+	// ExtraFiles adds other files of the release to the Package. It maps the path
+	// within the Package where each belongs to its name, which may contain
+	// VersionPlaceholder. An archive is unpacked as those in Files are, and the path
+	// is that of its directory. Only an Upstream on GitHub can have them. A release
+	// that lacks one can be installed without it.
+	ExtraFiles map[string]string `toml:"extra-files"`
 	// Commands maps each command to its path within the Package. The path
 	// leaves out an archive's top directory if everything is inside that one,
 	// and a bare executable's path is the Package's name. If a Recipe has no
@@ -76,12 +82,22 @@ type Recipe struct {
 	// Man holds the man pages' paths within the Package, as path.Match
 	// patterns. Each ends in the manual section, such as "doc/*.1".
 	Man []string `toml:"man"`
+	// PlatformMan has man pages that only a platform's file has, or has elsewhere
+	// than the others do. They are in addition to Man.
+	PlatformMan map[Platform][]string `toml:"platform-man"`
 	// Completions maps a command to its bundled completion file for each shell.
 	Completions map[string]map[Shell]string `toml:"completions"`
 	// GenerateCompletions is for commands with no bundled completions. It maps
 	// a command to the arguments, containing ShellPlaceholder, that make it
-	// print them. This is the only thing that a Recipe can run.
+	// print them. This and GenerateMan are the only things that a Recipe can run.
 	GenerateCompletions map[string][]string `toml:"generate-completions"`
+	// CompletionShells names the shells that a command in GenerateCompletions can
+	// print completions for, if those are not all of Shells.
+	CompletionShells map[string][]Shell `toml:"completion-shells"`
+	// GenerateMan is for man pages that the Package does not have as files. It maps
+	// a command to the arguments that make it write them to DirectoryPlaceholder. If
+	// they do not contain that, the command prints a single page, its own.
+	GenerateMan map[string][]string `toml:"generate-man"`
 	// NPM is the path within the Package of the npm that it bundles, if any.
 	// That npm is set up to install global programs outside the Package.
 	NPM string `toml:"npm"`
@@ -118,6 +134,10 @@ var sites = []Site{NodeSite, GoSite, AdoptiumSite, DotnetSite, ZigSite, RustSite
 // ShellPlaceholder stands for the Shell in arguments that generate completions.
 const ShellPlaceholder = "{shell}"
 
+// DirectoryPlaceholder stands for an empty directory in arguments that generate man
+// pages. Subdirectories may be made in it.
+const DirectoryPlaceholder = "{directory}"
+
 // Shell names a shell that commands can have completions for.
 type Shell string
 
@@ -141,6 +161,10 @@ var (
 	commandPattern = regexp.MustCompile(`^\w[\w.+-]*$`)
 	manPattern     = regexp.MustCompile(`\.[1-9](\.gz)?$`)
 )
+
+// IsManPage reports whether a file or pattern ends in a manual section, such as
+// "demo.1" or "demo.1.gz".
+func IsManPage(name string) bool { return manPattern.MatchString(name) }
 
 // Parse reads the Recipe for the Package called name.
 func Parse(name, text string) (Recipe, error) {
@@ -198,6 +222,17 @@ func (r Recipe) validate() error {
 			return fmt.Errorf("merge must have paths within the archive, got %q", pattern)
 		}
 	}
+	for path, file := range r.ExtraFiles {
+		if r.Site != "" {
+			return errors.New("extra-files is only for an Upstream on GitHub")
+		}
+		if !isWithinPackage(path) {
+			return fmt.Errorf("extra-files must have paths within the Package, got %q", path)
+		}
+		if file == "" {
+			return fmt.Errorf("extra-files.%q is empty", path)
+		}
+	}
 	for command, path := range r.Commands {
 		if !commandPattern.MatchString(command) {
 			return fmt.Errorf("commands has an invalid command name %q", command)
@@ -206,12 +241,15 @@ func (r Recipe) validate() error {
 			return fmt.Errorf("commands.%s must be a path within the Package, got %q", command, path)
 		}
 	}
-	for _, pattern := range r.Man {
-		if _, err := path.Match(pattern, ""); err != nil {
-			return fmt.Errorf("man has an invalid pattern %q", pattern)
+	if err := validateMan("man", r.Man); err != nil {
+		return err
+	}
+	for platform, patterns := range r.PlatformMan {
+		if _, ok := r.Files[platform]; !ok {
+			return fmt.Errorf("platform-man.%s is not for one of the Recipe's files", platform)
 		}
-		if !isWithinPackage(pattern) || !manPattern.MatchString(pattern) {
-			return fmt.Errorf("man must have paths within the Package that end in a section such as \".1\", got %q", pattern)
+		if err := validateMan(fmt.Sprintf("platform-man.%s", platform), patterns); err != nil {
+			return err
 		}
 	}
 	for command, files := range r.Completions {
@@ -236,6 +274,40 @@ func (r Recipe) validate() error {
 		}
 		if !strings.Contains(strings.Join(args, " "), ShellPlaceholder) {
 			return fmt.Errorf("generate-completions.%s must contain %s", command, ShellPlaceholder)
+		}
+	}
+	for command, shells := range r.CompletionShells {
+		if _, ok := r.GenerateCompletions[command]; !ok {
+			return fmt.Errorf("completion-shells.%s is not one of the commands in generate-completions", command)
+		}
+		if len(shells) == 0 {
+			return fmt.Errorf("completion-shells.%s is empty", command)
+		}
+		for _, shell := range shells {
+			if !slices.Contains(Shells, shell) {
+				return fmt.Errorf("completion-shells.%s names an unsupported shell %q", command, shell)
+			}
+		}
+	}
+	for command, args := range r.GenerateMan {
+		if _, ok := r.Commands[command]; !ok {
+			return fmt.Errorf("generate-man.%s is not one of the Recipe's commands", command)
+		}
+		if len(args) == 0 {
+			return fmt.Errorf("generate-man.%s has no arguments", command)
+		}
+	}
+	return nil
+}
+
+// validateMan checks the patterns for man pages that the Recipe has under key.
+func validateMan(key string, patterns []string) error {
+	for _, pattern := range patterns {
+		if _, err := path.Match(pattern, ""); err != nil {
+			return fmt.Errorf("%s has an invalid pattern %q", key, pattern)
+		}
+		if !isWithinPackage(pattern) || !IsManPage(pattern) {
+			return fmt.Errorf("%s must have paths within the Package that end in a section such as \".1\", got %q", key, pattern)
 		}
 	}
 	return nil

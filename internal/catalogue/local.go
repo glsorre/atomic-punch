@@ -7,9 +7,11 @@ import (
 	"fmt"
 	"io"
 	"io/fs"
+	"maps"
 	"net/http"
 	"os"
 	"path/filepath"
+	"slices"
 	"time"
 )
 
@@ -207,7 +209,8 @@ func parseUsable(text []byte) (Shared, error) {
 	}
 	for name, p := range shared.Packages {
 		for _, release := range p.Releases {
-			for _, file := range release.Files {
+			files := slices.AppendSeq(slices.Collect(maps.Values(release.Files)), maps.Values(release.Extra))
+			for _, file := range files {
 				if file.SHA256 == "" {
 					return Shared{}, fmt.Errorf("the Shared Catalogue has no checksum for %s %s", name, release.Version)
 				}

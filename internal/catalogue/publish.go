@@ -146,6 +146,13 @@ func resolve(ctx context.Context, client upstream.Client, path, name string, che
 			}
 			release.Files[platform] = file
 		}
+		for path, file := range release.Extra {
+			file.SHA256, err = checksums.verify(ctx, name+"/"+release.Version+"/"+file.Name, file)
+			if err != nil {
+				return Package{}, err
+			}
+			release.Extra[path] = file
+		}
 	}
 	return Package{Recipe: string(text), Releases: releases}, nil
 }

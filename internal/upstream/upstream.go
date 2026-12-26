@@ -49,6 +49,9 @@ type Release struct {
 	// is only known for DotnetSite.
 	EndOfLife bool                     `json:"-"`
 	Files     map[recipe.Platform]File `json:"files"`
+	// Extra has the files of recipe.Recipe.ExtraFiles that the release has, by
+	// their path within the Package.
+	Extra map[string]File `json:"extra,omitempty"`
 }
 
 // File is a downloadable file. The checksums are lowercase hex. SHA256 is empty
@@ -313,21 +316,40 @@ func (l githubRelease) release(r recipe.Recipe) (release Release, ok bool) {
 		return Release{}, false
 	}
 	files := l.filesFor(r, version)
-	return Release{Version: version, Files: files}, len(files) > 0
+	return Release{Version: version, Files: files, Extra: l.extraFor(r, version)}, len(files) > 0
 }
 
 func (l githubRelease) filesFor(r recipe.Recipe, version string) map[recipe.Platform]File {
 	files := map[recipe.Platform]File{}
 	for platform := range r.Files {
-		name := fileName(r, platform, version)
-		for _, asset := range l.Assets {
-			if asset.Name == name {
-				sha256, _ := strings.CutPrefix(asset.Digest, "sha256:")
-				files[platform] = File{Name: name, URL: asset.URL, SHA256: sha256}
-			}
+		if file, ok := l.file(fileName(r, platform, version)); ok {
+			files[platform] = file
 		}
 	}
 	return files
+}
+
+func (l githubRelease) extraFor(r recipe.Recipe, version string) map[string]File {
+	var extra map[string]File
+	for path, pattern := range r.ExtraFiles {
+		if file, ok := l.file(strings.ReplaceAll(pattern, recipe.VersionPlaceholder, version)); ok {
+			if extra == nil {
+				extra = map[string]File{}
+			}
+			extra[path] = file
+		}
+	}
+	return extra
+}
+
+func (l githubRelease) file(name string) (file File, ok bool) {
+	for _, asset := range l.Assets {
+		if asset.Name == name {
+			sha256, _ := strings.CutPrefix(asset.Digest, "sha256:")
+			return File{Name: name, URL: asset.URL, SHA256: sha256}, true
+		}
+	}
+	return File{}, false
 }
 
 // versionPattern accepts only dotted numbers, which rules out moving tags such

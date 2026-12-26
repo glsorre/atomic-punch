@@ -104,6 +104,15 @@ func fingerprint(tree string, r Release) (string, error) {
 	if len(r.Merge) > 0 { // as above
 		fmt.Fprintf(hash, "merge %q\n", r.Merge)
 	}
+	for _, extra := range r.Extra { // as above
+		fmt.Fprintf(hash, "extra %q %q %s\n", extra.Path, extra.FileName, extra.SHA256)
+	}
+	if len(r.CompletionShells) > 0 { // as above
+		fmt.Fprintf(hash, "completion-shells %q\n", r.CompletionShells)
+	}
+	if len(r.GenerateMan) > 0 { // as above
+		fmt.Fprintf(hash, "generate-man %q\n", r.GenerateMan)
+	}
 	err := filepath.WalkDir(tree, func(path string, entry fs.DirEntry, err error) error {
 		if err != nil {
 			return err

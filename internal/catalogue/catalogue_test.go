@@ -317,3 +317,26 @@ func TestUnusableInputLeavesTheFileAlone(t *testing.T) {
 		}
 	})
 }
+
+func TestExtraFilesArePublishedWithChecksums(t *testing.T) {
+	withExtra := func(content string) githubtest.Release {
+		r := release("v1.0.0", "hello")
+		r.Files = append(r.Files, githubtest.File{Name: "pages-1.0.0", Content: content, NoDigest: true})
+		return r
+	}
+	j := newJob(t, withExtra("world"))
+	j.addRecipe("demo", demoRecipe+"[extra-files]\n\"man/demo.1\" = \"pages-{version}\"\n")
+	j.mustRun()
+	want := upstream.File{Name: "pages-1.0.0", URL: j.github.URL + "/download/acme/demo/v1.0.0/pages-1.0.0", SHA256: worldSHA256}
+	if got := j.published().Packages["demo"].Releases[0].Extra["man/demo.1"]; got != want {
+		t.Errorf("got file %+v, want %+v", got, want)
+	}
+
+	swapped := withExtra("swapped")
+	swapped.Files[1].NoDigest = false
+	j.github.SetReleases(swapped)
+	expectError(t, j.run(), "demo/1.0.0/pages-1.0.0", "changed")
+	if got := j.published().Packages["demo"].Releases[0].Extra["man/demo.1"]; got != want {
+		t.Errorf("after the file was swapped, got %+v, want %+v", got, want)
+	}
+}

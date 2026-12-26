@@ -86,12 +86,30 @@ type Release struct {
 	// it, as in recipe.Recipe.Roots.
 	Root     string
 	Merge    []string          // as in recipe.Recipe
+	Extra    []ExtraFile       // in order of Path
 	Commands map[string]string // each command's path within the Package
+	Man      []string          // as in recipe.Recipe, with those for the platform
 	// The rest is as in recipe.Recipe.
-	Man                 []string
 	Completions         map[string]map[recipe.Shell]string
 	GenerateCompletions map[string][]string
+	CompletionShells    map[string][]recipe.Shell
+	GenerateMan         map[string][]string
 	NPM                 string
+}
+
+// ExtraFile is another file of a Release, as in recipe.Recipe.ExtraFiles.
+type ExtraFile struct {
+	Path     string // where it belongs within the Package
+	FileName string // tells an archive from any other file
+	SHA256   string // "" if none is published
+
+	isRecorded  bool // whether SHA256 comes from the record of checksums
+	isFirstSeen bool // whether there is no checksum to compare the file with
+}
+
+// extraRelease returns what identifies the download of one of r's extra files.
+func (r Release) extraRelease(extra ExtraFile) Release {
+	return Release{PackageVersion: r.PackageVersion, FileName: extra.FileName, SHA256: extra.SHA256, Source: r.Source, Origin: r.Origin}
 }
 
 // BinDir is the directory that belongs on the user's PATH.
@@ -118,12 +136,12 @@ func (s Store) currentLink(name string) string {
 }
 
 // Install makes r the active version of its Package and records track in the
-// Wanted List. It calls download only if that version is not on disk intact, and
-// rejects content that does not match r.SHA256. If that is empty, it records the
-// checksum it sees, which later downloads must match, and warns unless
-// r.IsVerified. The version that was active becomes the only previous one kept. On
+// Wanted List. It calls download only if that version is not on disk intact, with
+// r.FileName and then that of each extra file. It rejects content that does not
+// match the file's SHA256. If that is empty, it records the checksum it sees, which
+// later downloads must match, and warns unless r.IsVerified. The version that was active becomes the only previous one kept. On
 // failure the active version and the Wanted List stay as they were.
-func (s Store) Install(ctx context.Context, r Release, track wanted.Track, download func() (io.ReadCloser, error)) error {
+func (s Store) Install(ctx context.Context, r Release, track wanted.Track, download func(fileName string) (io.ReadCloser, error)) error {
 	return s.install(ctx, r, download, func() (*wanted.Change, error) {
 		return s.wantedList().Set(r.Name, track)
 	})
@@ -133,7 +151,7 @@ func (s Store) Install(ctx context.Context, r Release, track wanted.Track, downl
 // no longer the active version of r's Package, as Active has it or "" for none,
 // or track no longer its Track: the caller chose r for those, before the Store
 // was locked.
-func (s Store) Upgrade(ctx context.Context, from string, r Release, track wanted.Track, download func() (io.ReadCloser, error)) error {
+func (s Store) Upgrade(ctx context.Context, from string, r Release, track wanted.Track, download func(fileName string) (io.ReadCloser, error)) error {
 	return s.install(ctx, r, download, func() (*wanted.Change, error) {
 		active, err := s.active(r.Name)
 		if err != nil {
@@ -156,7 +174,7 @@ func (s Store) Upgrade(ctx context.Context, from string, r Release, track wanted
 // install makes r the active version of its Package. It calls prepare both
 // before the download and after it, to check that the install may go ahead and
 // get the Change to the Wanted List that goes with it, and commits the later one.
-func (s Store) install(ctx context.Context, r Release, download func() (io.ReadCloser, error), prepare func() (*wanted.Change, error)) error {
+func (s Store) install(ctx context.Context, r Release, download func(fileName string) (io.ReadCloser, error), prepare func() (*wanted.Change, error)) error {
 	done, err := s.begin()
 	if err != nil {
 		return err
@@ -177,6 +195,14 @@ func (s Store) install(ctx context.Context, r Release, download func() (io.ReadC
 	r, isRecorded, err := s.applyRecord(r)
 	if err != nil {
 		return err
+	}
+	r.Extra = slices.Clone(r.Extra)
+	for i, extra := range r.Extra {
+		recorded, isRecorded, err := s.applyRecord(r.extraRelease(extra))
+		if err != nil {
+			return err
+		}
+		r.Extra[i].SHA256, r.Extra[i].isRecorded, r.Extra[i].isFirstSeen = recorded.SHA256, isRecorded, recorded.SHA256 == ""
 	}
 	var tree string
 	if !s.isIntact(r) {
@@ -290,30 +316,14 @@ func (s Store) lock() (unlock func() error, err error) {
 }
 
 // fetch downloads r and unpacks it in the staging directory. The tree it returns
-// is complete, and verified if r has a checksum or IsVerified. It records the
-// checksum, unless isRecorded says that r's comes from the record.
-func (s Store) fetch(ctx context.Context, r Release, isRecorded bool, download func() (io.ReadCloser, error)) (tree string, err error) {
-	content, err := download()
-	if err != nil {
-		return "", err
-	}
-	defer content.Close()
+// is complete, and verified if r has a checksum or IsVerified. So are its extra
+// files. It records each checksum that does not come from the record, as
+// isRecorded says of r's own.
+func (s Store) fetch(ctx context.Context, r Release, isRecorded bool, download func(fileName string) (io.ReadCloser, error)) (tree string, err error) {
 	file := filepath.Join(s.stagingDir(), "download")
-	gotSHA256, err := save(file, content)
-	if err != nil {
-		return "", err
-	}
 	isFirstSeen := r.SHA256 == ""
-	switch {
-	case isFirstSeen:
-		if !r.IsVerified {
-			s.Warn(fmt.Sprintf("%s %s cannot be verified, since its Upstream publishes no SHA-256 checksum. Later downloads must match the one seen now, %s", r.Name, r.Version, gotSHA256))
-		}
-		r.SHA256 = gotSHA256
-	case gotSHA256 != r.SHA256 && isRecorded:
-		return "", s.mismatchWithRecord(r, r.SHA256, "the downloaded file has "+gotSHA256)
-	case gotSHA256 != r.SHA256:
-		return "", fmt.Errorf("checksum mismatch: expected SHA-256 %s, downloaded file has %s", r.SHA256, gotSHA256)
+	if r.SHA256, err = s.saveVerified(r, r.Name+" "+r.Version, isRecorded, file, download); err != nil {
+		return "", err
 	}
 
 	unpacked := filepath.Join(s.stagingDir(), "unpacked")
@@ -336,6 +346,16 @@ func (s Store) fetch(ctx context.Context, r Release, isRecorded bool, download f
 		}
 		tree = merged
 	}
+	for i, extra := range r.Extra {
+		if r.Extra[i].SHA256, err = s.addExtra(ctx, tree, r, extra, download); err != nil {
+			return "", fmt.Errorf("adding %s: %w", extra.FileName, err)
+		}
+	}
+	if len(r.Extra) > 0 { // where a symlink leads may depend on them
+		if err := checkSymlinks(tree); err != nil {
+			return "", fmt.Errorf("adding the extra files: %w", err)
+		}
+	}
 	if err := checkCommandsRun(tree, r.Commands); err != nil {
 		return "", err
 	}
@@ -347,7 +367,65 @@ func (s Store) fetch(ctx context.Context, r Release, isRecorded bool, download f
 			return "", err
 		}
 	}
+	for _, extra := range r.Extra {
+		if extra.isRecorded {
+			continue
+		}
+		if err := s.recordChecksum(r.extraRelease(extra), !extra.isFirstSeen); err != nil {
+			return "", err
+		}
+	}
 	return tree, nil
+}
+
+// saveVerified downloads r's file to path and returns its checksum, which must be
+// r.SHA256 if there is one. The user is told about a file without one as subject.
+func (s Store) saveVerified(r Release, subject string, isRecorded bool, path string, download func(fileName string) (io.ReadCloser, error)) (sha256 string, err error) {
+	content, err := download(r.FileName)
+	if err != nil {
+		return "", err
+	}
+	defer content.Close()
+	got, err := save(path, content)
+	if err != nil {
+		return "", err
+	}
+	switch {
+	case r.SHA256 == "":
+		if !r.IsVerified {
+			s.Warn(fmt.Sprintf("%s cannot be verified, since its Upstream publishes no SHA-256 checksum. Later downloads must match the one seen now, %s", subject, got))
+		}
+	case got != r.SHA256 && isRecorded:
+		return "", s.mismatchWithRecord(r, r.SHA256, "the downloaded file has "+got)
+	case got != r.SHA256:
+		return "", fmt.Errorf("checksum mismatch: expected SHA-256 %s, downloaded file has %s", r.SHA256, got)
+	}
+	return got, nil
+}
+
+// addExtra downloads one of r's extra files, puts it into tree and returns its
+// checksum.
+func (s Store) addExtra(ctx context.Context, tree string, r Release, extra ExtraFile, download func(fileName string) (io.ReadCloser, error)) (sha256 string, err error) {
+	dir, err := os.MkdirTemp(s.stagingDir(), "extra-")
+	if err != nil {
+		return "", err
+	}
+	added := filepath.Join(dir, "download")
+	subject := fmt.Sprintf("%s %s's file %s", r.Name, r.Version, extra.FileName)
+	sha256, err = s.saveVerified(r.extraRelease(extra), subject, extra.isRecorded, added, download)
+	if err != nil {
+		return "", err
+	}
+	if isArchive(extra.FileName) {
+		unpacked := filepath.Join(dir, "unpacked")
+		if err := os.Mkdir(unpacked, 0o755); err != nil {
+			return "", err
+		}
+		if added, err = unpack(ctx, added, extra.FileName, unpacked, r.Name); err != nil {
+			return "", err
+		}
+	}
+	return sha256, addToTree(tree, added, extra.Path)
 }
 
 // place moves a fetched tree to where p belongs. A copy that is there already
