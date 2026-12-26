@@ -63,9 +63,10 @@ type Recipe struct {
 	Roots map[Platform]string `toml:"roots"`
 	// Merge names the directories in an archive whose contents together are the
 	// Package, for an Upstream that keeps each component in one of its own. They are
-	// path.Match patterns, each for exactly one directory within the root. Files
-	// directly in such a directory are about the component, and are not kept. Nor is
-	// what is outside of them all.
+	// path.Match patterns, each for exactly one directory, and leave out the top
+	// directory as Roots does. If the platform has a root, they are within that.
+	// Files directly in such a directory are about the component, and are not kept.
+	// Nor is what is outside of them all.
 	Merge []string `toml:"merge"`
 	// Commands maps each command to its path within the Package. The path
 	// leaves out an archive's top directory if everything is inside that one,

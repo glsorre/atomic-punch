@@ -669,7 +669,7 @@ func (a App) fileFor(ctx context.Context, r candidate, release upstream.Release)
 			return upstream.File{}, err
 		}
 	}
-	if !a.hasBuild(release) { // which may only have turned out just now
+	if !a.hasBuild(release) { // Rust's manifest may just have shown so
 		return upstream.File{}, fmt.Errorf("%s %s has no build for %s", r.Name, release.Version, a.Platform)
 	}
 	return release.Files[a.Platform], nil

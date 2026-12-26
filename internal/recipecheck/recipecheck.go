@@ -57,7 +57,9 @@ zig cc -o hello hello.c
 test "$(./hello)" = Hello
 `,
 	// The first program is badly formatted, and has a return that clippy objects to.
+	// cargo would prefer the cargo-fmt of a rustup in its usual CARGO_HOME.
 	"rust": `
+export CARGO_HOME="$PWD/cargo-home"
 cargo new --vcs none hello
 cd hello
 echo 'fn hello()->&'"'static"' str{return "Hello";} fn main(){println!("{}",hello());}' > src/main.rs

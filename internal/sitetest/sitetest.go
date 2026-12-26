@@ -353,7 +353,7 @@ func (s *Server) rustManifests(w http.ResponseWriter, _ *http.Request) {
 	list("2016-04-12", "nightly")
 	list("2016-04-12", "beta")
 	for _, r := range s.releases {
-		list("2026-12-22", r.Version)
+		list("2026-12-22", r.Version) // an earlier attempt at the same release
 		list(rustDate, "stable")
 		list(rustDate, r.Version)
 		list(rustDate, r.Version[:strings.LastIndex(r.Version, ".")])

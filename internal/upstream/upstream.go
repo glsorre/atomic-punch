@@ -63,7 +63,7 @@ type File struct {
 
 // Releases returns every installable release, newest version first.
 // Prereleases, moving tags and releases with none of the Recipe's files are
-// left out.
+// left out. For RustSite, a file may turn out not to exist: see WithChecksums.
 func (c Client) Releases(ctx context.Context, r recipe.Recipe) ([]Release, error) {
 	var releases []Release
 	var err error
@@ -101,7 +101,7 @@ func (c Client) Release(ctx context.Context, r recipe.Recipe, version string) (r
 	var releases []Release
 	if r.Site == recipe.DotnetSite {
 		releases, err = c.dotnetReleasesInLineOf(ctx, r, version)
-	} else { // the site can only list every version
+	} else { // this lists every version
 		releases, err = c.Releases(ctx, r)
 	}
 	if err != nil {
@@ -118,7 +118,8 @@ func (c Client) Release(ctx context.Context, r recipe.Recipe, version string) (r
 // apart from its index. It asks for them only if one is missing. For RustSite, it
 // also leaves out the files that turn out not to exist.
 func (c Client) WithChecksums(ctx context.Context, r recipe.Recipe, release Release) (Release, error) {
-	if r.Site != recipe.NodeSite && r.Site != recipe.RustSite || !slices.ContainsFunc(slices.Collect(maps.Values(release.Files)), func(f File) bool { return f.SHA256 == "" }) {
+	hasOwnRequest := r.Site == recipe.NodeSite || r.Site == recipe.RustSite
+	if !hasOwnRequest || !slices.ContainsFunc(slices.Collect(maps.Values(release.Files)), func(f File) bool { return f.SHA256 == "" }) {
 		return release, nil
 	}
 	fail := func(err error) (Release, error) {

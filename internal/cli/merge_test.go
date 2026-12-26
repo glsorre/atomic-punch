@@ -19,12 +19,13 @@ func TestMergedDirectoriesBecomeThePackage(t *testing.T) {
 		entry{name: "demo-1/data-mac/manifest.in", mode: 0o644, content: "of data"},
 		entry{name: "demo-1/data-mac/share/greeting", mode: 0o644, content: "hello"},
 		entry{name: "demo-1/data-mac/share/doc/data", mode: 0o644},
+		entry{name: "demo-1/data-mac/data", link: "share"},
 		entry{name: "demo-1/extra/share/extra", mode: 0o644},
 	)))
 	m.mustPunch("install", "demo")
 	m.expectPrints("demo", "hello")
 	dir := filepath.Join(m.app.Home, "packages", "demo", "1.0.0")
-	for _, name := range []string{"share/doc/demo", "share/doc/data"} {
+	for _, name := range []string{"share/doc/demo", "share/doc/data", "data/greeting"} {
 		if _, err := os.Stat(filepath.Join(dir, name)); err != nil {
 			t.Errorf("a merged file is missing: %v", err)
 		}

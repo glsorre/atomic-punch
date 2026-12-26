@@ -79,7 +79,7 @@ func (c Client) nodeReleases(ctx context.Context, r recipe.Recipe) ([]Release, e
 
 // nodeChecksums returns the checksum of every file of a Node release, by name.
 func (c Client) nodeChecksums(ctx context.Context, version string) (map[string]string, error) {
-	body, err := getText(ctx, c.NodeURL+"/v"+version+"/SHASUMS256.txt")
+	body, err := getBody(ctx, c.NodeURL+"/v"+version+"/SHASUMS256.txt")
 	if err != nil {
 		return nil, err
 	}
@@ -94,8 +94,9 @@ func (c Client) nodeChecksums(ctx context.Context, version string) (map[string]s
 	return checksums, lines.Err()
 }
 
-// getText returns the response from url, which the caller must close.
-func getText(ctx context.Context, url string) (io.ReadCloser, error) {
+// getBody returns the body of the response from url, which the caller must close. It
+// fails for any status but 200.
+func getBody(ctx context.Context, url string) (io.ReadCloser, error) {
 	resp, err := get(ctx, url, nil)
 	if err != nil {
 		return nil, err
@@ -356,7 +357,7 @@ var rustManifestPattern = regexp.MustCompile(`/channel-rust-(\d+\.\d+\.\d+)\.tom
 // only names yet, one for every platform: what a release really has takes a request
 // for its manifest, of almost 1 MB.
 func (c Client) rustReleases(ctx context.Context, r recipe.Recipe) ([]Release, error) {
-	body, err := getText(ctx, c.RustURL+"/manifests.txt")
+	body, err := getBody(ctx, c.RustURL+"/manifests.txt")
 	if err != nil {
 		return nil, err
 	}
@@ -382,7 +383,7 @@ func (c Client) rustReleases(ctx context.Context, r recipe.Recipe) ([]Release, e
 
 // rustFiles returns the files that a Rust release has according to its manifest.
 func (c Client) rustFiles(ctx context.Context, r recipe.Recipe, version string) (map[recipe.Platform]File, error) {
-	body, err := getText(ctx, c.RustURL+"/dist/channel-rust-"+version+".toml")
+	body, err := getBody(ctx, c.RustURL+"/dist/channel-rust-"+version+".toml")
 	if err != nil {
 		return nil, err
 	}

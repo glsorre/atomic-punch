@@ -54,12 +54,11 @@ func TestDotnetOutsideTheHistoryIsVerifiedWithItsSHA512(t *testing.T) {
 	bad := sdk(t, "10.0.115", true)
 	bad.Files[0].SHA512 = "abcd"
 	m, _ := newDotnetMachine(t, sdk(t, "10.0.405", true), sdk(t, "10.0.116", true), bad, old)
-	for _, want := range []string{"10.0.116", "9.0.321"} {
-		track := strings.TrimSuffix(want, ".0.321") // the old one by its line
-		if r := m.mustPunch("install", "dotnet@"+track); strings.Contains(r.stderr, "Warning") {
+	for _, tt := range []struct{ track, want string }{{"10.0.116", "10.0.116"}, {"9", "9.0.321"}} {
+		if r := m.mustPunch("install", "dotnet@"+tt.track); strings.Contains(r.stderr, "Warning") {
 			t.Errorf("warned although the file was verified: %q", r.stderr)
 		}
-		m.expectPrints("dotnet", "dotnet "+want)
+		m.expectPrints("dotnet", "dotnet "+tt.want)
 	}
 	m.expectFailure([]string{"install", "dotnet@10.0.115"}, "checksum mismatch", "SHA-512 abcd")
 	m.expectListed("dotnet", "9.0.321")

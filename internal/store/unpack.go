@@ -212,8 +212,8 @@ func enterRoot(tree, name string) (string, error) {
 }
 
 // mergeDirectories moves the contents of the directories in tree that match
-// patterns, as in recipe.Recipe.Merge, into a new directory merged. No symlink may
-// lead outside that one.
+// patterns, as in recipe.Recipe.Merge, into the new directory merged. No symlink
+// there may lead outside merged.
 func mergeDirectories(tree string, patterns []string, merged string) error {
 	if err := os.Mkdir(merged, 0o755); err != nil {
 		return err
@@ -224,7 +224,7 @@ func mergeDirectories(tree string, patterns []string, merged string) error {
 			return err
 		}
 		if len(found) != 1 {
-			return fmt.Errorf("the Recipe merges %s, which matches %d directories in the archive instead of one", pattern, len(found))
+			return fmt.Errorf("the Recipe merges %s, which matches %d names in the archive instead of one", pattern, len(found))
 		}
 		dir := filepath.Join(tree, found[0])
 		if info, err := os.Lstat(dir); err != nil || !info.IsDir() {
@@ -235,7 +235,7 @@ func mergeDirectories(tree string, patterns []string, merged string) error {
 			return err
 		}
 		for _, entry := range entries {
-			if !entry.IsDir() {
+			if entry.Type().IsRegular() {
 				continue
 			}
 			if err := moveInto(merged, dir, entry.Name()); err != nil {

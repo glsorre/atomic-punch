@@ -174,10 +174,10 @@ func TestCargoMustFormatLintAndRunAProgram(t *testing.T) {
 		t.Errorf("%v\n%s", err, output)
 	}
 	for name, change := range map[string][2]string{
-		"formats nothing":       {"touch formatted", "true"},
-		"always finds a format": {"[ -f formatted ]", "true"},
-		"lints nothing":         {"! grep -q 'return' src/main.rs", "true"},
-		"runs nothing":          {"echo Hello", "true"},
+		"formats nothing":    {"touch formatted", "true"},
+		"accepts any format": {"[ -f formatted ]", "true"},
+		"lints nothing":      {"! grep -q 'return' src/main.rs", "true"},
+		"runs nothing":       {"echo Hello", "true"},
 	} {
 		programs := map[string]string{"rust": onlyVersion, "cargo": strings.Replace(cargo, change[0], change[1], 1)}
 		if _, err := check(t, "", programs); err == nil || !strings.Contains(err.Error(), "rust: trying it out: ") {
