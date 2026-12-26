@@ -81,7 +81,7 @@ func (c Client) Release(ctx context.Context, r recipe.Recipe, version string) (r
 	if r.Site == "" {
 		return c.githubRelease(ctx, r, version)
 	}
-	// The site's index has every version anyway.
+	// The sites can only list every version.
 	releases, err := c.Releases(ctx, r)
 	if err != nil {
 		return Release{}, false, err

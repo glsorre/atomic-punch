@@ -43,9 +43,9 @@ const commandTimeout = time.Minute
 
 // Run installs every Package in the directory app.Catalogue, all into app.Home,
 // so that two that provide the same command are found too. It runs the commands
-// of each, then the trials of those that have one, and logs what everything prints. The error names every failure. A
-// warning is one: it means that something the Recipe promises, such as a man
-// page, is missing.
+// of each, then the trials of those that have one, and logs what everything
+// prints. The error names every failure. A warning is one: it means that
+// something the Recipe promises, such as a man page, is missing.
 func Run(ctx context.Context, app cli.App, log io.Writer) error {
 	// Unlike recipe.Names, this includes files whose name is not valid, which
 	// then fail to install.

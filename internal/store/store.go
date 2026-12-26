@@ -4,7 +4,7 @@
 //	<root>/packages/<name>/<version>/  one directory per version: the active one
 //	                                   and at most one previous one
 //	<root>/packages/<name>/current     link to the active version
-//	                                   (the README has users set JAVA_HOME to it)
+//	                                   (users set JAVA_HOME to it, so it must stay)
 //	<root>/packages/<name>/unfinished  link to the earlier version while a switch
 //	                                   to another is under way
 //	<root>/packages/<name>/incoming    link to the new version during such a switch,

@@ -182,7 +182,7 @@ func withoutTopDirectory(dir string) (string, error) {
 }
 
 // enterRoot returns the directory called name within tree, for use as a tree of
-// its own. No symlink in tree may lead outside it.
+// its own. No symlink in that directory may lead outside it.
 func enterRoot(tree, name string) (string, error) {
 	root := filepath.Join(tree, name)
 	if info, err := os.Lstat(root); err != nil || !info.IsDir() {
