@@ -1,0 +1,13 @@
+man = ["man/actionlint.1"]
+
+[github]
+repo = "rhysd/actionlint"
+tag = "v{version}"
+
+[files]
+macos-arm64 = "actionlint_{version}_darwin_arm64.tar.gz"
+linux-x86_64 = "actionlint_{version}_linux_amd64.tar.gz"
+linux-arm64 = "actionlint_{version}_linux_arm64.tar.gz"
+
+[commands]
+actionlint = "actionlint"

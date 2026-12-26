@@ -1,0 +1,19 @@
+man = ["watchexec.1"]
+
+[github]
+repo = "watchexec/watchexec"
+tag = "v{version}"
+
+# The gnu build for arm64 needs a newer glibc than Debian 12 and Ubuntu 22.04 have.
+[files]
+macos-arm64 = "watchexec-{version}-aarch64-apple-darwin.tar.xz"
+linux-x86_64 = "watchexec-{version}-x86_64-unknown-linux-musl.tar.xz"
+linux-arm64 = "watchexec-{version}-aarch64-unknown-linux-musl.tar.xz"
+
+[commands]
+watchexec = "watchexec"
+
+[completions.watchexec]
+bash = "completions/bash"
+zsh = "completions/zsh"
+fish = "completions/fish"

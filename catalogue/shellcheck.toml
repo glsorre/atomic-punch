@@ -1,0 +1,13 @@
+man = ["shellcheck.1"]
+
+[github]
+repo = "koalaman/shellcheck"
+tag = "v{version}"
+
+[files]
+macos-arm64 = "shellcheck-v{version}.darwin.aarch64.tar.gz"
+linux-x86_64 = "shellcheck-v{version}.linux.x86_64.tar.gz"
+linux-arm64 = "shellcheck-v{version}.linux.aarch64.tar.gz"
+
+[commands]
+shellcheck = "shellcheck"

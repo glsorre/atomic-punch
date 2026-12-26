@@ -1,0 +1,31 @@
+# The man pages are left out: the archive for linux-arm64 has none, and a Recipe cannot
+# name them for the other platforms only.
+[github]
+repo = "Kitware/CMake"
+tag = "v{version}"
+
+[files]
+macos-arm64 = "cmake-{version}-macos-universal.tar.gz"
+linux-x86_64 = "cmake-{version}-linux-x86_64.tar.gz"
+linux-arm64 = "cmake-{version}-linux-aarch64.tar.gz"
+
+[roots]
+macos-arm64 = "CMake.app/Contents"
+
+# cmake-gui is left out: macOS kills it outside of the CMake.app directory, which this
+# Recipe must leave out for the commands to have the same paths on every platform.
+[commands]
+cmake = "bin/cmake"
+ctest = "bin/ctest"
+cpack = "bin/cpack"
+ccmake = "bin/ccmake"
+
+# There are none for zsh and fish.
+[completions.cmake]
+bash = "share/bash-completion/completions/cmake"
+
+[completions.ctest]
+bash = "share/bash-completion/completions/ctest"
+
+[completions.cpack]
+bash = "share/bash-completion/completions/cpack"

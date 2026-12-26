@@ -1,0 +1,14 @@
+[github]
+repo = "astral-sh/ruff"
+tag = "{version}"
+
+[files]
+macos-arm64 = "ruff-aarch64-apple-darwin.tar.gz"
+linux-x86_64 = "ruff-x86_64-unknown-linux-gnu.tar.gz"
+linux-arm64 = "ruff-aarch64-unknown-linux-gnu.tar.gz"
+
+[commands]
+ruff = "ruff"
+
+[generate-completions]
+ruff = ["generate-shell-completion", "{shell}"]

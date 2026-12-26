@@ -1,0 +1,8 @@
+[github]
+repo = "mvdan/sh"
+tag = "v{version}"
+
+[files]
+macos-arm64 = "shfmt_v{version}_darwin_arm64"
+linux-x86_64 = "shfmt_v{version}_linux_amd64"
+linux-arm64 = "shfmt_v{version}_linux_arm64"
