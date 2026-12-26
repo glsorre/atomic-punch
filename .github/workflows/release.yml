@@ -1,0 +1,70 @@
+# Publishes a release of punch when a tag such as v1.2.3 is pushed. install.sh and
+# catalogue/punch.toml rely on the names of its files.
+#
+# Never move a tag that was released: the Shared Catalogue rejects a file whose
+# checksum changed. Release a new version instead.
+name: Release
+
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    uses: ./.github/workflows/ci.yml
+
+  build:
+    strategy:
+      matrix:
+        include:
+          - platform: macos-arm64
+            runner: macos-latest
+          - platform: linux-x86_64
+            runner: ubuntu-24.04
+          - platform: linux-arm64
+            runner: ubuntu-24.04-arm
+    name: build ${{ matrix.platform }}
+    runs-on: ${{ matrix.runner }}
+    env:
+      FILE: punch-${{ matrix.platform }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - name: Build punch
+        env:
+          CGO_ENABLED: "0" # else it would need the runner's glibc or a newer one
+        run: |
+          version=${GITHUB_REF_NAME#v}
+          go build -trimpath -ldflags "-s -w -X main.version=$version" -o "$FILE" ./cmd/punch
+          test "$("./$FILE" --version)" = "punch $version"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ env.FILE }}
+          path: ${{ env.FILE }}
+          if-no-files-found: error
+
+  publish:
+    needs: [test, build]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: write # to start the Shared Catalogue's workflow
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          merge-multiple: true
+      - name: Publish the release
+        run: |
+          sha256sum punch-* | tee SHA256SUMS
+          test "$(wc -l < SHA256SUMS)" -eq 3
+          gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes punch-* SHA256SUMS
+      - name: Put it in the Shared Catalogue
+        run: gh workflow run shared-catalogue.yml --ref master

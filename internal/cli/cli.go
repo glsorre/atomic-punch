@@ -33,6 +33,7 @@ const usage = `Usage:
                                    --prune removes Packages that are not on it
   punch list                       List installed Packages
   punch search <text>              List available Packages whose name contains text
+  punch --version                  Show the version of punch itself
 
 The version sets the Package's Track. With none, it follows the newest release,
 which for Node is the newest LTS one;
@@ -72,6 +73,7 @@ var refreshingCommands = []string{"install", "upgrade", "sync", "search"}
 
 // App is the punch command and its surroundings.
 type App struct {
+	Version    string // of punch itself
 	Home       string // where Packages are installed, normally ~/.punch
 	UserHome   string // the home directory, for which "~" stands in punch.toml
 	Catalogue  string // directory of Recipes to use instead of all Catalogues, if not empty
@@ -121,6 +123,8 @@ func (a App) Run(ctx context.Context, args []string) int {
 		err = a.search(ctx, args[1])
 	case command == "list" && len(args) == 1:
 		err = a.list()
+	case command == "--version" && len(args) == 1:
+		fmt.Fprintf(a.Stdout, "punch %s\n", a.Version)
 	case command == "help" || command == "--help" || command == "-h":
 		fmt.Fprint(a.Stdout, usage+"\n")
 		fmt.Fprintf(a.Stdout, shellSetup, a.store().ShareDir())

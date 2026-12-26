@@ -1,0 +1,8 @@
+[github]
+repo = "glsorre/atomic-punch"
+tag = "v{version}"
+
+[files]
+macos-arm64 = "punch-macos-arm64"
+linux-x86_64 = "punch-linux-x86_64"
+linux-arm64 = "punch-linux-arm64"

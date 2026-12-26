@@ -345,3 +345,11 @@ func readFile(t *testing.T, path string) string {
 	}
 	return string(content)
 }
+
+func TestPunchReportsItsVersion(t *testing.T) {
+	m := newMachine(t)
+	m.app.Version = "1.2.3"
+	if got := m.mustPunch("--version").stdout; got != "punch 1.2.3\n" {
+		t.Errorf("punch --version printed %q", got)
+	}
+}

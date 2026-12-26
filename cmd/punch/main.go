@@ -16,6 +16,13 @@ import (
 	"github.com/glsorre/atomic-punch/internal/upstream"
 )
 
+// These are variables so that a build can set them with -ldflags "-X main.<name>=".
+var (
+	version = "dev" // the release workflow sets it
+	// sharedCatalogueURL is set by tests only.
+	sharedCatalogueURL = catalogue.SharedURL
+)
+
 func main() {
 	home, err := os.UserHomeDir()
 	if err != nil {
@@ -26,6 +33,7 @@ func main() {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 	app := cli.App{
+		Version:    version,
 		Home:       filepath.Join(home, ".punch"),
 		UserHome:   home,
 		Catalogue:  os.Getenv(cli.CatalogueVariable),
@@ -37,7 +45,7 @@ func main() {
 		Stdout:     os.Stdout,
 		Stderr:     os.Stderr,
 
-		SharedCatalogueURL: catalogue.SharedURL,
+		SharedCatalogueURL: sharedCatalogueURL,
 		Now:                time.Now,
 	}
 	os.Exit(app.Run(ctx, os.Args[1:]))
