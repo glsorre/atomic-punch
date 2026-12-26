@@ -436,6 +436,411 @@
         }
       ]
     },
+    "go": {
+      "recipe": "site = \"go.dev\"\n\n[files]\nmacos-arm64 = \"go{version}.darwin-arm64.tar.gz\"\nlinux-x86_64 = \"go{version}.linux-amd64.tar.gz\"\nlinux-arm64 = \"go{version}.linux-arm64.tar.gz\"\n\n[commands]\ngo = \"bin/go\"\ngofmt = \"bin/gofmt\"\n",
+      "releases": [
+        {
+          "version": "1.27.5",
+          "files": {
+            "linux-arm64": {
+              "name": "go1.27.5.linux-arm64.tar.gz",
+              "url": "https://go.dev/dl/go1.27.5.linux-arm64.tar.gz",
+              "sha256": "6646f0fca41f88090aef3ebbfc2b93a80b33c329f16f8a140302809eea0ebbdb"
+            },
+            "linux-x86_64": {
+              "name": "go1.27.5.linux-amd64.tar.gz",
+              "url": "https://go.dev/dl/go1.27.5.linux-amd64.tar.gz",
+              "sha256": "174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91"
+            },
+            "macos-arm64": {
+              "name": "go1.27.5.darwin-arm64.tar.gz",
+              "url": "https://go.dev/dl/go1.27.5.darwin-arm64.tar.gz",
+              "sha256": "fc3e42ad253316ca380b8c79650e5949a2070035240bcba14020400eef19d2b0"
+            }
+          }
+        },
+        {
+          "version": "1.27.4",
+          "files": {
+            "linux-arm64": {
+              "name": "go1.27.4.linux-arm64.tar.gz",
+              "url": "https://go.dev/dl/go1.27.4.linux-arm64.tar.gz",
+              "sha256": "3392582988a273a87ab5043ee1b2c9c17a2c3c00580bf9326c47a2e0aaaeac92"
+            },
+            "linux-x86_64": {
+              "name": "go1.27.4.linux-amd64.tar.gz",
+              "url": "https://go.dev/dl/go1.27.4.linux-amd64.tar.gz",
+              "sha256": "7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840"
+            },
+            "macos-arm64": {
+              "name": "go1.27.4.darwin-arm64.tar.gz",
+              "url": "https://go.dev/dl/go1.27.4.darwin-arm64.tar.gz",
+              "sha256": "91a44a2b8a716600ad94a4f143e156116620db8828086a6e3602291be9bd0bb4"
+            }
+          }
+        },
+        {
+          "version": "1.27.3",
+          "files": {
+            "linux-arm64": {
+              "name": "go1.27.3.linux-arm64.tar.gz",
+              "url": "https://go.dev/dl/go1.27.3.linux-arm64.tar.gz",
+              "sha256": "a06e99309dbcbdca1a8ccd2282c3ee146e55930886e26b4f1193269587165f49"
+            },
+            "linux-x86_64": {
+              "name": "go1.27.3.linux-amd64.tar.gz",
+              "url": "https://go.dev/dl/go1.27.3.linux-amd64.tar.gz",
+              "sha256": "65efbc80fdc1fa2cd2631cad5b481777a68e8725f34e89f50fc6ac714e379b40"
+            },
+            "macos-arm64": {
+              "name": "go1.27.3.darwin-arm64.tar.gz",
+              "url": "https://go.dev/dl/go1.27.3.darwin-arm64.tar.gz",
+              "sha256": "dd3908cf20959d798c1e06ebe5b72213f0505ce01373b40ce3110975a6cd99c2"
+            }
+          }
+        },
+        {
+          "version": "1.27.2",
+          "files": {
+            "linux-arm64": {
+              "name": "go1.27.2.linux-arm64.tar.gz",
+              "url": "https://go.dev/dl/go1.27.2.linux-arm64.tar.gz",
+              "sha256": "94f3e30b8e374bc285e7dadc11e0865726b9bc6e85b841ccceaabc0214c6b7c8"
+            },
+            "linux-x86_64": {
+              "name": "go1.27.2.linux-amd64.tar.gz",
+              "url": "https://go.dev/dl/go1.27.2.linux-amd64.tar.gz",
+              "sha256": "ecbadb99091a3f46e31f5f934b068b1864eafa7995211b39eaddf76996045fe5"
+            },
+            "macos-arm64": {
+              "name": "go1.27.2.darwin-arm64.tar.gz",
+              "url": "https://go.dev/dl/go1.27.2.darwin-arm64.tar.gz",
+              "sha256": "76812b213b1b2302c978d28fa52fa92d541704b9e7d9d5db8002c50e4018c4c5"
+            }
+          }
+        },
+        {
+          "version": "1.27.1",
+          "files": {
+            "linux-arm64": {
+              "name": "go1.27.1.linux-arm64.tar.gz",
+              "url": "https://go.dev/dl/go1.27.1.linux-arm64.tar.gz",
+              "sha256": "3450b45a3f9ee8568792736a5c5e70a1f2e9b36c35a8f74958c03e51d7d92bec"
+            },
+            "linux-x86_64": {
+              "name": "go1.27.1.linux-amd64.tar.gz",
+              "url": "https://go.dev/dl/go1.27.1.linux-amd64.tar.gz",
+              "sha256": "63d339f0da5ab53635a56f2490a7984dfe12dfcff22ad749f63edaf590168445"
+            },
+            "macos-arm64": {
+              "name": "go1.27.1.darwin-arm64.tar.gz",
+              "url": "https://go.dev/dl/go1.27.1.darwin-arm64.tar.gz",
+              "sha256": "ee215d57e0ec269c60cc9ceca68e6bda321ba9ee5afe24f4b0988703c2d87d12"
+            }
+          }
+        },
+        {
+          "version": "1.27.0",
+          "files": {
+            "linux-arm64": {
+              "name": "go1.27.0.linux-arm64.tar.gz",
+              "url": "https://go.dev/dl/go1.27.0.linux-arm64.tar.gz",
+              "sha256": "51798d2c42d0e1c6ed7fd9f48728b4193abac9e8aad6dbac2fe96a81f5909bda"
+            },
+            "linux-x86_64": {
+              "name": "go1.27.0.linux-amd64.tar.gz",
+              "url": "https://go.dev/dl/go1.27.0.linux-amd64.tar.gz",
+              "sha256": "675c26c449cbb18fc24b74650de1eabbae6e16f64326fd85a283fb3b58280685"
+            },
+            "macos-arm64": {
+              "name": "go1.27.0.darwin-arm64.tar.gz",
+              "url": "https://go.dev/dl/go1.27.0.darwin-arm64.tar.gz",
+              "sha256": "90493b3bbd5e10f91d12153198bf1994fd756399b4fec93b49b0c6e2acdeeb3e"
+            }
+          }
+        },
+        {
+          "version": "1.26.12",
+          "files": {
+            "linux-arm64": {
+              "name": "go1.26.12.linux-arm64.tar.gz",
+              "url": "https://go.dev/dl/go1.26.12.linux-arm64.tar.gz",
+              "sha256": "f9d17b1a3568a74cf5ff519f43de64dd6b90460fb0fc875324b3df8aba991428"
+            },
+            "linux-x86_64": {
+              "name": "go1.26.12.linux-amd64.tar.gz",
+              "url": "https://go.dev/dl/go1.26.12.linux-amd64.tar.gz",
+              "sha256": "625e6b3f7170876645a980a9c5813c1bba8b3182ba2d06f002b8dcbb599b9f1f"
+            },
+            "macos-arm64": {
+              "name": "go1.26.12.darwin-arm64.tar.gz",
+              "url": "https://go.dev/dl/go1.26.12.darwin-arm64.tar.gz",
+              "sha256": "8b4ad658d0e26c675a8ea1577dd19720e0abaa71d1b74745fb780e271889674d"
+            }
+          }
+        },
+        {
+          "version": "1.26.11",
+          "files": {
+            "linux-arm64": {
+              "name": "go1.26.11.linux-arm64.tar.gz",
+              "url": "https://go.dev/dl/go1.26.11.linux-arm64.tar.gz",
+              "sha256": "6c2f29b458b5add0835f18b776f69c8881a6d88428f1484a6da55755e620757e"
+            },
+            "linux-x86_64": {
+              "name": "go1.26.11.linux-amd64.tar.gz",
+              "url": "https://go.dev/dl/go1.26.11.linux-amd64.tar.gz",
+              "sha256": "9849f4e04ee35303714e34fbc3ac8ab44ea3e448a95aa182f91e3b9b79c710ec"
+            },
+            "macos-arm64": {
+              "name": "go1.26.11.darwin-arm64.tar.gz",
+              "url": "https://go.dev/dl/go1.26.11.darwin-arm64.tar.gz",
+              "sha256": "e3a42e67a7a8acf450ebada2b074c7ca863000ca514907b7185b45e8f5cdff57"
+            }
+          }
+        },
+        {
+          "version": "1.26.10",
+          "files": {
+            "linux-arm64": {
+              "name": "go1.26.10.linux-arm64.tar.gz",
+              "url": "https://go.dev/dl/go1.26.10.linux-arm64.tar.gz",
+              "sha256": "3f4227ce7b206a513e794f1393adb473a07b46e94d18bd15d1c684bbb7319797"
+            },
+            "linux-x86_64": {
+              "name": "go1.26.10.linux-amd64.tar.gz",
+              "url": "https://go.dev/dl/go1.26.10.linux-amd64.tar.gz",
+              "sha256": "ccfe7ae822d2c2f41f4fe7c956199967a4dac22d0ee0d2b2bfdb440aab3b20c5"
+            },
+            "macos-arm64": {
+              "name": "go1.26.10.darwin-arm64.tar.gz",
+              "url": "https://go.dev/dl/go1.26.10.darwin-arm64.tar.gz",
+              "sha256": "0b5183492292ada170f9b561a834863808dd02edba599e4ad0e89899330020b3"
+            }
+          }
+        },
+        {
+          "version": "1.26.9",
+          "files": {
+            "linux-arm64": {
+              "name": "go1.26.9.linux-arm64.tar.gz",
+              "url": "https://go.dev/dl/go1.26.9.linux-arm64.tar.gz",
+              "sha256": "4a97373d49fcacdcf3694fea368a500b00ee3e963974f3e7514132717632f052"
+            },
+            "linux-x86_64": {
+              "name": "go1.26.9.linux-amd64.tar.gz",
+              "url": "https://go.dev/dl/go1.26.9.linux-amd64.tar.gz",
+              "sha256": "42d158b4d8f7b61ac0a830567c940a86098fb7aac52e467a5ebec03ef5cc2f8d"
+            },
+            "macos-arm64": {
+              "name": "go1.26.9.darwin-arm64.tar.gz",
+              "url": "https://go.dev/dl/go1.26.9.darwin-arm64.tar.gz",
+              "sha256": "f9bb7c0a02506c5d9bf0d1eb1f7ee6c7684f844ae49558308a0427b830e022cc"
+            }
+          }
+        },
+        {
+          "version": "1.26.8",
+          "files": {
+            "linux-arm64": {
+              "name": "go1.26.8.linux-arm64.tar.gz",
+              "url": "https://go.dev/dl/go1.26.8.linux-arm64.tar.gz",
+              "sha256": "211ffced9dcb9633a55eac6364816ec0ddd951389a740e88fa8b3337971bdda0"
+            },
+            "linux-x86_64": {
+              "name": "go1.26.8.linux-amd64.tar.gz",
+              "url": "https://go.dev/dl/go1.26.8.linux-amd64.tar.gz",
+              "sha256": "d0f743b33e8d8945e6b1f432edd15785c70507121d6e2a723b21285eddf8b57b"
+            },
+            "macos-arm64": {
+              "name": "go1.26.8.darwin-arm64.tar.gz",
+              "url": "https://go.dev/dl/go1.26.8.darwin-arm64.tar.gz",
+              "sha256": "a012b25b571bd0138a03dcd25375ceba866fe5ca822f426d2c66a4de56fd3f4b"
+            }
+          }
+        },
+        {
+          "version": "1.26.7",
+          "files": {
+            "linux-arm64": {
+              "name": "go1.26.7.linux-arm64.tar.gz",
+              "url": "https://go.dev/dl/go1.26.7.linux-arm64.tar.gz",
+              "sha256": "5a4ec883379d51ee9ce1040d5e87f8d35e20387574dd8c947feb01eabc3c1b37"
+            },
+            "linux-x86_64": {
+              "name": "go1.26.7.linux-amd64.tar.gz",
+              "url": "https://go.dev/dl/go1.26.7.linux-amd64.tar.gz",
+              "sha256": "ffb5f8de10c62550dfddab66b36b57030721e0a44a3218e9e1181d7b59f121ca"
+            },
+            "macos-arm64": {
+              "name": "go1.26.7.darwin-arm64.tar.gz",
+              "url": "https://go.dev/dl/go1.26.7.darwin-arm64.tar.gz",
+              "sha256": "020a1e8224811be75163e920bc77e0926a1390a6aeea19bdcf23f74b9d749f6d"
+            }
+          }
+        },
+        {
+          "version": "1.26.6",
+          "files": {
+            "linux-arm64": {
+              "name": "go1.26.6.linux-arm64.tar.gz",
+              "url": "https://go.dev/dl/go1.26.6.linux-arm64.tar.gz",
+              "sha256": "d0507e9e9d7fe012aae570108cbd76c15de879e17130ab8cb90d4d7445cb1f2e"
+            },
+            "linux-x86_64": {
+              "name": "go1.26.6.linux-amd64.tar.gz",
+              "url": "https://go.dev/dl/go1.26.6.linux-amd64.tar.gz",
+              "sha256": "708effb774be8237570d0add163225abbdfaf4fca28b2611df167beba4feef89"
+            },
+            "macos-arm64": {
+              "name": "go1.26.6.darwin-arm64.tar.gz",
+              "url": "https://go.dev/dl/go1.26.6.darwin-arm64.tar.gz",
+              "sha256": "2dc95ce4675829f2df0e86b28bcef3283635902062a5f0580ca659bf570f3204"
+            }
+          }
+        },
+        {
+          "version": "1.26.5",
+          "files": {
+            "linux-arm64": {
+              "name": "go1.26.5.linux-arm64.tar.gz",
+              "url": "https://go.dev/dl/go1.26.5.linux-arm64.tar.gz",
+              "sha256": "fe4789e92b1f33358680864bbe8704289e7bb5fc207d80623c308935bd696d49"
+            },
+            "linux-x86_64": {
+              "name": "go1.26.5.linux-amd64.tar.gz",
+              "url": "https://go.dev/dl/go1.26.5.linux-amd64.tar.gz",
+              "sha256": "5c2c3b16caefa1d968a94c1daca04a7ca301a496d9b086e17ad77bb81393f053"
+            },
+            "macos-arm64": {
+              "name": "go1.26.5.darwin-arm64.tar.gz",
+              "url": "https://go.dev/dl/go1.26.5.darwin-arm64.tar.gz",
+              "sha256": "efb87ff28af9a188d0536ef5d42e63dd52ba8263cd7344a993cc48dd11dedb6a"
+            }
+          }
+        },
+        {
+          "version": "1.26.4",
+          "files": {
+            "linux-arm64": {
+              "name": "go1.26.4.linux-arm64.tar.gz",
+              "url": "https://go.dev/dl/go1.26.4.linux-arm64.tar.gz",
+              "sha256": "ef758ae7c6cf9267c9c0ef080b8965f453d89ab2d25d9eb22de4405925238768"
+            },
+            "linux-x86_64": {
+              "name": "go1.26.4.linux-amd64.tar.gz",
+              "url": "https://go.dev/dl/go1.26.4.linux-amd64.tar.gz",
+              "sha256": "1153d3d50e0ac764b447adfe05c2bcf08e889d42a02e0fe0259bd47f6733ad7f"
+            },
+            "macos-arm64": {
+              "name": "go1.26.4.darwin-arm64.tar.gz",
+              "url": "https://go.dev/dl/go1.26.4.darwin-arm64.tar.gz",
+              "sha256": "b62ad2b6d7d2464f12a5bcad7ff47f19d08325773b5efd21610e445a05a9bf53"
+            }
+          }
+        },
+        {
+          "version": "1.26.3",
+          "files": {
+            "linux-arm64": {
+              "name": "go1.26.3.linux-arm64.tar.gz",
+              "url": "https://go.dev/dl/go1.26.3.linux-arm64.tar.gz",
+              "sha256": "9d89a3ea57d141c2b22d70083f2c8459ba3890f2d9e818e7e933b75614936565"
+            },
+            "linux-x86_64": {
+              "name": "go1.26.3.linux-amd64.tar.gz",
+              "url": "https://go.dev/dl/go1.26.3.linux-amd64.tar.gz",
+              "sha256": "2b2cfc7148493da5e73981bffbf3353af381d5f93e789c82c79aff64962eb556"
+            },
+            "macos-arm64": {
+              "name": "go1.26.3.darwin-arm64.tar.gz",
+              "url": "https://go.dev/dl/go1.26.3.darwin-arm64.tar.gz",
+              "sha256": "875cf54a15311eee2c99b9dd67c68c4a49351d489ab622bf2cfd28c8f2078d3c"
+            }
+          }
+        },
+        {
+          "version": "1.26.2",
+          "files": {
+            "linux-arm64": {
+              "name": "go1.26.2.linux-arm64.tar.gz",
+              "url": "https://go.dev/dl/go1.26.2.linux-arm64.tar.gz",
+              "sha256": "c958a1fe1b361391db163a485e21f5f228142d6f8b584f6bef89b26f66dc5b23"
+            },
+            "linux-x86_64": {
+              "name": "go1.26.2.linux-amd64.tar.gz",
+              "url": "https://go.dev/dl/go1.26.2.linux-amd64.tar.gz",
+              "sha256": "990e6b4bbba816dc3ee129eaeaf4b42f17c2800b88a2166c265ac1a200262282"
+            },
+            "macos-arm64": {
+              "name": "go1.26.2.darwin-arm64.tar.gz",
+              "url": "https://go.dev/dl/go1.26.2.darwin-arm64.tar.gz",
+              "sha256": "32af1522bf3e3ff3975864780a429cc0b41d190ec7bf90faa661d6d64566e7af"
+            }
+          }
+        },
+        {
+          "version": "1.26.1",
+          "files": {
+            "linux-arm64": {
+              "name": "go1.26.1.linux-arm64.tar.gz",
+              "url": "https://go.dev/dl/go1.26.1.linux-arm64.tar.gz",
+              "sha256": "a290581cfe4fe28ddd737dde3095f3dbeb7f2e4065cab4eae44dfc53b760c2f7"
+            },
+            "linux-x86_64": {
+              "name": "go1.26.1.linux-amd64.tar.gz",
+              "url": "https://go.dev/dl/go1.26.1.linux-amd64.tar.gz",
+              "sha256": "031f088e5d955bab8657ede27ad4e3bc5b7c1ba281f05f245bcc304f327c987a"
+            },
+            "macos-arm64": {
+              "name": "go1.26.1.darwin-arm64.tar.gz",
+              "url": "https://go.dev/dl/go1.26.1.darwin-arm64.tar.gz",
+              "sha256": "353df43a7811ce284c8938b5f3c7df40b7bfb6f56cb165b150bc40b5e2dd541f"
+            }
+          }
+        },
+        {
+          "version": "1.26.0",
+          "files": {
+            "linux-arm64": {
+              "name": "go1.26.0.linux-arm64.tar.gz",
+              "url": "https://go.dev/dl/go1.26.0.linux-arm64.tar.gz",
+              "sha256": "bd03b743eb6eb4193ea3c3fd3956546bf0e3ca5b7076c8226334afe6b75704cd"
+            },
+            "linux-x86_64": {
+              "name": "go1.26.0.linux-amd64.tar.gz",
+              "url": "https://go.dev/dl/go1.26.0.linux-amd64.tar.gz",
+              "sha256": "aac1b08a0fb0c4e0a7c1555beb7b59180b05dfc5a3d62e40e9de90cd42f88235"
+            },
+            "macos-arm64": {
+              "name": "go1.26.0.darwin-arm64.tar.gz",
+              "url": "https://go.dev/dl/go1.26.0.darwin-arm64.tar.gz",
+              "sha256": "b1640525dfe68f066d56f200bef7bf4dce955a1a893bd061de6754c211431023"
+            }
+          }
+        },
+        {
+          "version": "1.25.14",
+          "files": {
+            "linux-arm64": {
+              "name": "go1.25.14.linux-arm64.tar.gz",
+              "url": "https://go.dev/dl/go1.25.14.linux-arm64.tar.gz",
+              "sha256": "9bf234ea70ffec9347fdf6b22ce4add51717d3386a38a441e8c8743fceb5eaee"
+            },
+            "linux-x86_64": {
+              "name": "go1.25.14.linux-amd64.tar.gz",
+              "url": "https://go.dev/dl/go1.25.14.linux-amd64.tar.gz",
+              "sha256": "a21ae5633a269bcd7e90cf767e48225633795e99d831742cbf3397064fee7712"
+            },
+            "macos-arm64": {
+              "name": "go1.25.14.darwin-arm64.tar.gz",
+              "url": "https://go.dev/dl/go1.25.14.darwin-arm64.tar.gz",
+              "sha256": "5b26c0b6f308240fca2614fb02f622cfcc8c0cc3b69c78bba4845489a4590259"
+            }
+          }
+        }
+      ]
+    },
     "jq": {
       "recipe": "[github]\nrepo = \"jqlang/jq\"\ntag = \"jq-{version}\"\n\n[files]\nmacos-arm64 = \"jq-macos-arm64\"\nlinux-x86_64 = \"jq-linux-amd64\"\nlinux-arm64 = \"jq-linux-arm64\"\n",
       "releases": [
@@ -921,6 +1326,817 @@
               "name": "nvim-macos-arm64.tar.gz",
               "url": "https://github.com/neovim/neovim/releases/download/v0.10.2/nvim-macos-arm64.tar.gz",
               "sha256": "cd3e2e97fee285c41016cece51e67e8174df1dc577b89bc04063b2068ccdaea0"
+            }
+          }
+        }
+      ]
+    },
+    "node": {
+      "recipe": "site = \"nodejs.org\"\nman = [\"share/man/man1/node.1\", \"lib/node_modules/npm/man/man1/*.1\"]\nnpm = \"lib/node_modules/npm\"\n\n[files]\nmacos-arm64 = \"node-v{version}-darwin-arm64.tar.gz\"\nlinux-x86_64 = \"node-v{version}-linux-x64.tar.gz\"\nlinux-arm64 = \"node-v{version}-linux-arm64.tar.gz\"\n\n[commands]\nnode = \"bin/node\"\nnpm = \"bin/npm\"\nnpx = \"bin/npx\"\n",
+      "releases": [
+        {
+          "version": "26.15.1",
+          "lts": true,
+          "files": {
+            "linux-arm64": {
+              "name": "node-v26.15.1-linux-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.15.1/node-v26.15.1-linux-arm64.tar.gz",
+              "sha256": "445cbe20f8dd106dabd470c81bcb0f7758684dac81dc2b68dffcb8af6de927b5"
+            },
+            "linux-x86_64": {
+              "name": "node-v26.15.1-linux-x64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.15.1/node-v26.15.1-linux-x64.tar.gz",
+              "sha256": "1866b4e5a0116e006cdffd40c32980429760613406df18fa5e8900efd0a662cd"
+            },
+            "macos-arm64": {
+              "name": "node-v26.15.1-darwin-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.15.1/node-v26.15.1-darwin-arm64.tar.gz",
+              "sha256": "61736b6519adcc3142aba5a7cffe0763cd750f96b58a27ea4c95f109d9fe6515"
+            }
+          }
+        },
+        {
+          "version": "26.15.0",
+          "lts": true,
+          "files": {
+            "linux-arm64": {
+              "name": "node-v26.15.0-linux-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.15.0/node-v26.15.0-linux-arm64.tar.gz",
+              "sha256": "7fee839b2ac4e5f1ed4cf56c2e484b317e9ca8e06b7829fa10ba465a98251e67"
+            },
+            "linux-x86_64": {
+              "name": "node-v26.15.0-linux-x64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.15.0/node-v26.15.0-linux-x64.tar.gz",
+              "sha256": "a531f5c08156828506cb0db029ef0ed4c4411482a2961763bcb1408ff2dbc0c0"
+            },
+            "macos-arm64": {
+              "name": "node-v26.15.0-darwin-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.15.0/node-v26.15.0-darwin-arm64.tar.gz",
+              "sha256": "6de622de10ad1bd66a25d6d5d9cef09aafc9b9985a79e83dfa0d52f0c93be406"
+            }
+          }
+        },
+        {
+          "version": "26.14.0",
+          "lts": true,
+          "files": {
+            "linux-arm64": {
+              "name": "node-v26.14.0-linux-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.14.0/node-v26.14.0-linux-arm64.tar.gz",
+              "sha256": "206121672327663b8b41d73a3a72bd412f4e5d336aad55cbdb3abe4af06787c7"
+            },
+            "linux-x86_64": {
+              "name": "node-v26.14.0-linux-x64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.14.0/node-v26.14.0-linux-x64.tar.gz",
+              "sha256": "a7fa9204c3f21869de0e3e6658ad8fbd119ade99de373d5791c3b72a7f34341c"
+            },
+            "macos-arm64": {
+              "name": "node-v26.14.0-darwin-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.14.0/node-v26.14.0-darwin-arm64.tar.gz",
+              "sha256": "1c65aaa7d4f1a86e3448f09c536ea45f6e23e2ef472390eee080e9a8deb9a1fe"
+            }
+          }
+        },
+        {
+          "version": "26.13.1",
+          "lts": true,
+          "files": {
+            "linux-arm64": {
+              "name": "node-v26.13.1-linux-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.13.1/node-v26.13.1-linux-arm64.tar.gz",
+              "sha256": "80a330b35415382878df18d41afbd106ea89bfb3be0087d6608e289a14c5cc7d"
+            },
+            "linux-x86_64": {
+              "name": "node-v26.13.1-linux-x64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.13.1/node-v26.13.1-linux-x64.tar.gz",
+              "sha256": "518674de2b621728a5e4486f5fb3b7d2900bb3cc4aa97969edaa463db99f9778"
+            },
+            "macos-arm64": {
+              "name": "node-v26.13.1-darwin-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.13.1/node-v26.13.1-darwin-arm64.tar.gz",
+              "sha256": "aec2514ea1ceb2ba52455e9ec65986f6749a06dd759e5db2a72e6889668c9735"
+            }
+          }
+        },
+        {
+          "version": "26.13.0",
+          "lts": true,
+          "files": {
+            "linux-arm64": {
+              "name": "node-v26.13.0-linux-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.13.0/node-v26.13.0-linux-arm64.tar.gz",
+              "sha256": "439e9c438acdf6a6ffe47418da709153d66c4bed812e30a473faacb107dd2791"
+            },
+            "linux-x86_64": {
+              "name": "node-v26.13.0-linux-x64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.13.0/node-v26.13.0-linux-x64.tar.gz",
+              "sha256": "5848553868b402d3fabb5b09270649977780a390f832155721025a08b5104455"
+            },
+            "macos-arm64": {
+              "name": "node-v26.13.0-darwin-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.13.0/node-v26.13.0-darwin-arm64.tar.gz",
+              "sha256": "d38bd5e5a2ddce6bbb5ce45e46e208337da4d51fffe611e567fd32073d6439f6"
+            }
+          }
+        },
+        {
+          "version": "26.12.1",
+          "files": {
+            "linux-arm64": {
+              "name": "node-v26.12.1-linux-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.12.1/node-v26.12.1-linux-arm64.tar.gz",
+              "sha256": "a6c01af459dd8972ab3fb08ee5da81244d26ba8c4944a62d5bbba8c597ae154f"
+            },
+            "linux-x86_64": {
+              "name": "node-v26.12.1-linux-x64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.12.1/node-v26.12.1-linux-x64.tar.gz",
+              "sha256": "0fd1eb7770598f52a21995edf6ed35fc690400fa437c2386af329519e9143132"
+            },
+            "macos-arm64": {
+              "name": "node-v26.12.1-darwin-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.12.1/node-v26.12.1-darwin-arm64.tar.gz",
+              "sha256": "1901d539912c02afa10d1cc126943a8855a7eedebe830119463470db5e6c59e8"
+            }
+          }
+        },
+        {
+          "version": "26.12.0",
+          "files": {
+            "linux-arm64": {
+              "name": "node-v26.12.0-linux-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.12.0/node-v26.12.0-linux-arm64.tar.gz",
+              "sha256": "ec53c915c3fdd8786c5685abd25ae3fe9fba0692307f9811d7caaadea1bcaf03"
+            },
+            "linux-x86_64": {
+              "name": "node-v26.12.0-linux-x64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.12.0/node-v26.12.0-linux-x64.tar.gz",
+              "sha256": "d9f88af72ad34f7ddf8e67289829f1698f54b6254f7d4f54b7453117ff1a3d2c"
+            },
+            "macos-arm64": {
+              "name": "node-v26.12.0-darwin-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.12.0/node-v26.12.0-darwin-arm64.tar.gz",
+              "sha256": "2a154d4a5458930e0a2d6a1ecf64eddf5a2b3e1c13636b609c2ecb042e8c4553"
+            }
+          }
+        },
+        {
+          "version": "26.11.1",
+          "files": {
+            "linux-arm64": {
+              "name": "node-v26.11.1-linux-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.11.1/node-v26.11.1-linux-arm64.tar.gz",
+              "sha256": "170454fb022f5e9b5f6cc76c25fa32ef5100895be44eb04e92f9780591491bbf"
+            },
+            "linux-x86_64": {
+              "name": "node-v26.11.1-linux-x64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.11.1/node-v26.11.1-linux-x64.tar.gz",
+              "sha256": "15fc043a51a5783f2f4b634561091658f5a7f0e3db03f997dca3a8033a33e45b"
+            },
+            "macos-arm64": {
+              "name": "node-v26.11.1-darwin-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.11.1/node-v26.11.1-darwin-arm64.tar.gz",
+              "sha256": "d916511b55965e91be7a88e17f88d895b6793ceaba3e6c9b194aefe51c2c65ac"
+            }
+          }
+        },
+        {
+          "version": "26.11.0",
+          "files": {
+            "linux-arm64": {
+              "name": "node-v26.11.0-linux-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.11.0/node-v26.11.0-linux-arm64.tar.gz",
+              "sha256": "990bbeaf592bfae995def6c5b43b89bb5ddd222305c91251e3b9d9bfc7c120bc"
+            },
+            "linux-x86_64": {
+              "name": "node-v26.11.0-linux-x64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.11.0/node-v26.11.0-linux-x64.tar.gz",
+              "sha256": "2dcdf1a51a055e3ac1027ce5a01c2409ec7fa016b99e25e58a939568a9e0b6ad"
+            },
+            "macos-arm64": {
+              "name": "node-v26.11.0-darwin-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.11.0/node-v26.11.0-darwin-arm64.tar.gz",
+              "sha256": "1b51d948058a5a0f4d83723d395786f13a647565ca4dfdeac37dafa95040e5f3"
+            }
+          }
+        },
+        {
+          "version": "26.10.0",
+          "files": {
+            "linux-arm64": {
+              "name": "node-v26.10.0-linux-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.10.0/node-v26.10.0-linux-arm64.tar.gz",
+              "sha256": "423a41bff8e2a2fa15e702fefe2919ef95823b2378744daccb8439302534b44f"
+            },
+            "linux-x86_64": {
+              "name": "node-v26.10.0-linux-x64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.10.0/node-v26.10.0-linux-x64.tar.gz",
+              "sha256": "cb5c9ce9c80d7b8821e3a258543c71b939138cf17c74d5cc44bbe85d6dbc5ad8"
+            },
+            "macos-arm64": {
+              "name": "node-v26.10.0-darwin-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.10.0/node-v26.10.0-darwin-arm64.tar.gz",
+              "sha256": "751fdf7439f115d87ee2a8f3f18c065b6151852068e3e666ac60ac2996f75ac9"
+            }
+          }
+        },
+        {
+          "version": "26.9.0",
+          "files": {
+            "linux-arm64": {
+              "name": "node-v26.9.0-linux-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.9.0/node-v26.9.0-linux-arm64.tar.gz",
+              "sha256": "d5077591aa38b48d90bf9b3ac10da8d2f40dce289b20294913c58c19f153eb12"
+            },
+            "linux-x86_64": {
+              "name": "node-v26.9.0-linux-x64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.9.0/node-v26.9.0-linux-x64.tar.gz",
+              "sha256": "03d9104fc4f19652e74480fed11c023d75981464b7292f21a601c3f95ce7d90d"
+            },
+            "macos-arm64": {
+              "name": "node-v26.9.0-darwin-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.9.0/node-v26.9.0-darwin-arm64.tar.gz",
+              "sha256": "6f3de7ed853ee283b4bf24b6e426618f1d357401ce5815db1866eb85eb4b05d9"
+            }
+          }
+        },
+        {
+          "version": "26.8.2",
+          "files": {
+            "linux-arm64": {
+              "name": "node-v26.8.2-linux-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.8.2/node-v26.8.2-linux-arm64.tar.gz",
+              "sha256": "746cdbf21565b4ea06f77642bb0e85466de8bb722242be2c5e006f272c361c63"
+            },
+            "linux-x86_64": {
+              "name": "node-v26.8.2-linux-x64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.8.2/node-v26.8.2-linux-x64.tar.gz",
+              "sha256": "badb3fe6a61b85e1352ca6564dc56b8b7bd5ecd5c474c52acc21dd0cdd586f35"
+            },
+            "macos-arm64": {
+              "name": "node-v26.8.2-darwin-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.8.2/node-v26.8.2-darwin-arm64.tar.gz",
+              "sha256": "974b6d5fb2fc7c33ff2354db0902b4e91c2de01ec8acc6de48e543c97e18c9e1"
+            }
+          }
+        },
+        {
+          "version": "26.8.1",
+          "files": {
+            "linux-arm64": {
+              "name": "node-v26.8.1-linux-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.8.1/node-v26.8.1-linux-arm64.tar.gz",
+              "sha256": "d5f973ce975e4bd03e6c2038260f7e9201615aa8e1ee293c72f8dcc2a6d9fddb"
+            },
+            "linux-x86_64": {
+              "name": "node-v26.8.1-linux-x64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.8.1/node-v26.8.1-linux-x64.tar.gz",
+              "sha256": "b2b76660fa4ded4e0b2a41ee3c0c651cd52ea8170ead91ebac1e147ac3d55643"
+            },
+            "macos-arm64": {
+              "name": "node-v26.8.1-darwin-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.8.1/node-v26.8.1-darwin-arm64.tar.gz",
+              "sha256": "6e577fd0d9db776db82306629e441a9dace416702622aebdd171c9dfaa41f4d2"
+            }
+          }
+        },
+        {
+          "version": "26.8.0",
+          "files": {
+            "linux-arm64": {
+              "name": "node-v26.8.0-linux-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.8.0/node-v26.8.0-linux-arm64.tar.gz",
+              "sha256": "c358e4c9bd4cd1a4521fa2ae140c88637a3679fc3e99cd1aa6bca1ec5131f13f"
+            },
+            "linux-x86_64": {
+              "name": "node-v26.8.0-linux-x64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.8.0/node-v26.8.0-linux-x64.tar.gz",
+              "sha256": "32fcdc8e2e2cc54fbcd6c8cc96ca5bd2e70019ac23000cbd6ccc5663de111b33"
+            },
+            "macos-arm64": {
+              "name": "node-v26.8.0-darwin-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.8.0/node-v26.8.0-darwin-arm64.tar.gz",
+              "sha256": "d6516f067a433cd979b27dfdb0bad88ce97f47be33b713d04c8361b1502f19c6"
+            }
+          }
+        },
+        {
+          "version": "26.7.0",
+          "files": {
+            "linux-arm64": {
+              "name": "node-v26.7.0-linux-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.7.0/node-v26.7.0-linux-arm64.tar.gz",
+              "sha256": "925aa6157dd37542d0d7f2e28b7bf61e7b39284411210b0498bc3788db4aef68"
+            },
+            "linux-x86_64": {
+              "name": "node-v26.7.0-linux-x64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.7.0/node-v26.7.0-linux-x64.tar.gz",
+              "sha256": "bd6b6c31e377bad9ad579bed72e5bc11f4c879ac9452ad51d30e646ea3d828df"
+            },
+            "macos-arm64": {
+              "name": "node-v26.7.0-darwin-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.7.0/node-v26.7.0-darwin-arm64.tar.gz",
+              "sha256": "7ee659a7768e641bbfd5360940660b8e8fd0052f77488f365562bac522fc15d4"
+            }
+          }
+        },
+        {
+          "version": "26.6.0",
+          "files": {
+            "linux-arm64": {
+              "name": "node-v26.6.0-linux-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.6.0/node-v26.6.0-linux-arm64.tar.gz",
+              "sha256": "51c59de738843677a3c97bccbdbf9895141cb308bf25a95daeafd1aade09f0d5"
+            },
+            "linux-x86_64": {
+              "name": "node-v26.6.0-linux-x64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.6.0/node-v26.6.0-linux-x64.tar.gz",
+              "sha256": "714f352a7539c5ce09af15e440cbaadbe935bb23ba23fcee66b066d00a063822"
+            },
+            "macos-arm64": {
+              "name": "node-v26.6.0-darwin-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.6.0/node-v26.6.0-darwin-arm64.tar.gz",
+              "sha256": "75480cd43b6fcb35d8e772dd18983fbd9f691b2f03b1c94393206098e9944b5e"
+            }
+          }
+        },
+        {
+          "version": "26.5.1",
+          "files": {
+            "linux-arm64": {
+              "name": "node-v26.5.1-linux-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.5.1/node-v26.5.1-linux-arm64.tar.gz",
+              "sha256": "21194bbf41c18d9ec277545c4d14cce8597d57a9d9f494c323d8121a25de33e8"
+            },
+            "linux-x86_64": {
+              "name": "node-v26.5.1-linux-x64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.5.1/node-v26.5.1-linux-x64.tar.gz",
+              "sha256": "2b07f09c218d473a26442bff5a90151f53f7b7c0a23bad244eda2c26303a2ba7"
+            },
+            "macos-arm64": {
+              "name": "node-v26.5.1-darwin-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.5.1/node-v26.5.1-darwin-arm64.tar.gz",
+              "sha256": "f4387df0b46556516d19abf2f2d6806481ac8368aa7f9d96bafed422a56a1d01"
+            }
+          }
+        },
+        {
+          "version": "26.5.0",
+          "files": {
+            "linux-arm64": {
+              "name": "node-v26.5.0-linux-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.5.0/node-v26.5.0-linux-arm64.tar.gz",
+              "sha256": "308e5fe89a82461ba5a6cf15ff5221b2cdbd7ae87600aa72bb3c3fbdc66412d1"
+            },
+            "linux-x86_64": {
+              "name": "node-v26.5.0-linux-x64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.5.0/node-v26.5.0-linux-x64.tar.gz",
+              "sha256": "22b5f47ad6ae78837e4c2b846019965ce1a06ba143de176102294a1bf44fc677"
+            },
+            "macos-arm64": {
+              "name": "node-v26.5.0-darwin-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.5.0/node-v26.5.0-darwin-arm64.tar.gz",
+              "sha256": "ee920559aaa2391569cff4d737e3b83963430e3a14dedd91bfe0ff53171b5af9"
+            }
+          }
+        },
+        {
+          "version": "26.4.0",
+          "files": {
+            "linux-arm64": {
+              "name": "node-v26.4.0-linux-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.4.0/node-v26.4.0-linux-arm64.tar.gz",
+              "sha256": "773d9ec67266838270ddc105c2548ae8aaff28bc8fe6f34c55d1094043c4165e"
+            },
+            "linux-x86_64": {
+              "name": "node-v26.4.0-linux-x64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.4.0/node-v26.4.0-linux-x64.tar.gz",
+              "sha256": "f221dab30d0e9d544332f06fbee2c62186c97d864d5cac8482dba34f1e38b8dc"
+            },
+            "macos-arm64": {
+              "name": "node-v26.4.0-darwin-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.4.0/node-v26.4.0-darwin-arm64.tar.gz",
+              "sha256": "4f4fbcacf6b1ff1a95deedba7bd7b2d79efecaa53a8ecb0530546dc9063fefbc"
+            }
+          }
+        },
+        {
+          "version": "26.3.1",
+          "files": {
+            "linux-arm64": {
+              "name": "node-v26.3.1-linux-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.3.1/node-v26.3.1-linux-arm64.tar.gz",
+              "sha256": "2f0829b201e9db20996ae15bce62138df1e3d317775b005778b05cf7b19714f1"
+            },
+            "linux-x86_64": {
+              "name": "node-v26.3.1-linux-x64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.3.1/node-v26.3.1-linux-x64.tar.gz",
+              "sha256": "e892cd615e637edebcf22f9653d80fba63167ad6754d20881fd52cc37be81441"
+            },
+            "macos-arm64": {
+              "name": "node-v26.3.1-darwin-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v26.3.1/node-v26.3.1-darwin-arm64.tar.gz",
+              "sha256": "3f624ab0d774553c0d28b968e141d8c676a35a2811fb0b7b356ba9cbdce15f74"
+            }
+          }
+        },
+        {
+          "version": "25.9.0",
+          "files": {
+            "linux-arm64": {
+              "name": "node-v25.9.0-linux-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v25.9.0/node-v25.9.0-linux-arm64.tar.gz",
+              "sha256": "8fb4283301b8c720fc9f18bffff0f659e72cc14d0cf207a3bb411808aaa73a57"
+            },
+            "linux-x86_64": {
+              "name": "node-v25.9.0-linux-x64.tar.gz",
+              "url": "https://nodejs.org/dist/v25.9.0/node-v25.9.0-linux-x64.tar.gz",
+              "sha256": "134e55b2408448a219760fe04dc44d6851f9de8a79549021ffd870e9082d9e7b"
+            },
+            "macos-arm64": {
+              "name": "node-v25.9.0-darwin-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v25.9.0/node-v25.9.0-darwin-arm64.tar.gz",
+              "sha256": "e479f3c469d3d9303a44f00a8ea37a3788395d171bb8059c48a4bbbd2e371b59"
+            }
+          }
+        },
+        {
+          "version": "24.24.0",
+          "lts": true,
+          "files": {
+            "linux-arm64": {
+              "name": "node-v24.24.0-linux-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v24.24.0/node-v24.24.0-linux-arm64.tar.gz",
+              "sha256": "b6f6681e3560e4d61ffbcd6686e25640624276f4b6b28015647bbeee0fb9a5a8"
+            },
+            "linux-x86_64": {
+              "name": "node-v24.24.0-linux-x64.tar.gz",
+              "url": "https://nodejs.org/dist/v24.24.0/node-v24.24.0-linux-x64.tar.gz",
+              "sha256": "dde10a3a9dc4b3a942ecd0aef322dd9ed3ad869eebe7988cfba8101efd6ea937"
+            },
+            "macos-arm64": {
+              "name": "node-v24.24.0-darwin-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v24.24.0/node-v24.24.0-darwin-arm64.tar.gz",
+              "sha256": "a729e07b7a04780eaf657544ab0a6d6c25a64a06f835cbc4caf50d9fe4126e14"
+            }
+          }
+        },
+        {
+          "version": "23.11.1",
+          "files": {
+            "linux-arm64": {
+              "name": "node-v23.11.1-linux-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v23.11.1/node-v23.11.1-linux-arm64.tar.gz",
+              "sha256": "277316a0b0ae3f50eb2cd57b74fa8a07f4d17fe0433468a790e6e47da297a9f6"
+            },
+            "linux-x86_64": {
+              "name": "node-v23.11.1-linux-x64.tar.gz",
+              "url": "https://nodejs.org/dist/v23.11.1/node-v23.11.1-linux-x64.tar.gz",
+              "sha256": "a2029c2b0cb05d10248e887c5df3f8547b7ab4aaa4e63b8e4da03e72f478140e"
+            },
+            "macos-arm64": {
+              "name": "node-v23.11.1-darwin-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v23.11.1/node-v23.11.1-darwin-arm64.tar.gz",
+              "sha256": "255509d2c4fe8e1d6fefb950ad8db285ed75ba543e18744d83dc139f978e404d"
+            }
+          }
+        },
+        {
+          "version": "22.24.0",
+          "lts": true,
+          "files": {
+            "linux-arm64": {
+              "name": "node-v22.24.0-linux-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v22.24.0/node-v22.24.0-linux-arm64.tar.gz",
+              "sha256": "c43161714546e5d65752727747aa2cec49248b03429bc26d406a8c1b097cee85"
+            },
+            "linux-x86_64": {
+              "name": "node-v22.24.0-linux-x64.tar.gz",
+              "url": "https://nodejs.org/dist/v22.24.0/node-v22.24.0-linux-x64.tar.gz",
+              "sha256": "041b90ba23e6cdf953295aa9eb437e4eba1e161eb492d52b63c1860ae428a463"
+            },
+            "macos-arm64": {
+              "name": "node-v22.24.0-darwin-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v22.24.0/node-v22.24.0-darwin-arm64.tar.gz",
+              "sha256": "3c50870c74752340f1413be9b5005f1b1d71dbbe8e1a890a9425568614a75b5b"
+            }
+          }
+        },
+        {
+          "version": "21.7.3",
+          "files": {
+            "linux-arm64": {
+              "name": "node-v21.7.3-linux-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v21.7.3/node-v21.7.3-linux-arm64.tar.gz",
+              "sha256": "15390ba8509b71c0051e61f75a6fdb0a2eb38318c03a01bf60c93d33d414d138"
+            },
+            "linux-x86_64": {
+              "name": "node-v21.7.3-linux-x64.tar.gz",
+              "url": "https://nodejs.org/dist/v21.7.3/node-v21.7.3-linux-x64.tar.gz",
+              "sha256": "a64cbb12282cb60d35743ef4f51561f8d89946a5f0a484f99168f4de602d7c3d"
+            },
+            "macos-arm64": {
+              "name": "node-v21.7.3-darwin-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v21.7.3/node-v21.7.3-darwin-arm64.tar.gz",
+              "sha256": "165d3ba3500cfc8708f85d3815aaaa21ce418164c933d5419c30825ccad3a99c"
+            }
+          }
+        },
+        {
+          "version": "20.20.2",
+          "lts": true,
+          "files": {
+            "linux-arm64": {
+              "name": "node-v20.20.2-linux-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v20.20.2/node-v20.20.2-linux-arm64.tar.gz",
+              "sha256": "47ef73d543ecf6eb19435f6c03a0ac4809b3bf0dd6b26c7c571efc2a6572a74d"
+            },
+            "linux-x86_64": {
+              "name": "node-v20.20.2-linux-x64.tar.gz",
+              "url": "https://nodejs.org/dist/v20.20.2/node-v20.20.2-linux-x64.tar.gz",
+              "sha256": "19e56f0825510207dd904f087fe52faa0a4eb6b2aab5f0ea7a33830d04888b8b"
+            },
+            "macos-arm64": {
+              "name": "node-v20.20.2-darwin-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v20.20.2/node-v20.20.2-darwin-arm64.tar.gz",
+              "sha256": "466e05f3477c20dfb723054dfebffe55bc74660ee77f612166fca121dacb65b6"
+            }
+          }
+        },
+        {
+          "version": "19.9.0",
+          "files": {
+            "linux-arm64": {
+              "name": "node-v19.9.0-linux-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v19.9.0/node-v19.9.0-linux-arm64.tar.gz",
+              "sha256": "1ebddd6ac062270ac895233b78eb0feabc5fd08ea88502dfede626f4a1b4b037"
+            },
+            "linux-x86_64": {
+              "name": "node-v19.9.0-linux-x64.tar.gz",
+              "url": "https://nodejs.org/dist/v19.9.0/node-v19.9.0-linux-x64.tar.gz",
+              "sha256": "15168a298d150335c098f19449f9baef0b0758466723fafc23ef209156dae604"
+            },
+            "macos-arm64": {
+              "name": "node-v19.9.0-darwin-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v19.9.0/node-v19.9.0-darwin-arm64.tar.gz",
+              "sha256": "13f7f0e57a2123e55a3172b65e08bc2a51fb52bf366a83d7dda12456ebdc3da0"
+            }
+          }
+        },
+        {
+          "version": "18.20.8",
+          "lts": true,
+          "files": {
+            "linux-arm64": {
+              "name": "node-v18.20.8-linux-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v18.20.8/node-v18.20.8-linux-arm64.tar.gz",
+              "sha256": "2e3dfc51154e6fea9fc86a90c4ea8f3ecb8b60acaf7367c4b76691da192571c1"
+            },
+            "linux-x86_64": {
+              "name": "node-v18.20.8-linux-x64.tar.gz",
+              "url": "https://nodejs.org/dist/v18.20.8/node-v18.20.8-linux-x64.tar.gz",
+              "sha256": "27a9f3f14d5e99ad05a07ed3524ba3ee92f8ff8b6db5ff80b00f9feb5ec8097a"
+            },
+            "macos-arm64": {
+              "name": "node-v18.20.8-darwin-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v18.20.8/node-v18.20.8-darwin-arm64.tar.gz",
+              "sha256": "bae4965d29d29bd32f96364eefbe3bca576a03e917ddbb70b9330d75f2cacd76"
+            }
+          }
+        },
+        {
+          "version": "17.9.1",
+          "files": {
+            "linux-arm64": {
+              "name": "node-v17.9.1-linux-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v17.9.1/node-v17.9.1-linux-arm64.tar.gz",
+              "sha256": "88c65d4ae06f55dfd651ea647640b2ace9fbd469517ea58de8719d4e95618955"
+            },
+            "linux-x86_64": {
+              "name": "node-v17.9.1-linux-x64.tar.gz",
+              "url": "https://nodejs.org/dist/v17.9.1/node-v17.9.1-linux-x64.tar.gz",
+              "sha256": "efa39656f3a9761b5696dbd68efdff3a9be3ce00004171be53250a8a6f120272"
+            },
+            "macos-arm64": {
+              "name": "node-v17.9.1-darwin-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v17.9.1/node-v17.9.1-darwin-arm64.tar.gz",
+              "sha256": "d6add5bbe10203a76d9ed964a2e5075a45aaf76137dbf3ee772fe6a679a34f36"
+            }
+          }
+        },
+        {
+          "version": "16.20.2",
+          "lts": true,
+          "files": {
+            "linux-arm64": {
+              "name": "node-v16.20.2-linux-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v16.20.2/node-v16.20.2-linux-arm64.tar.gz",
+              "sha256": "b6945fcc9ad220386bb814bfae7137189fd17297f2959a744105e1bee006035a"
+            },
+            "linux-x86_64": {
+              "name": "node-v16.20.2-linux-x64.tar.gz",
+              "url": "https://nodejs.org/dist/v16.20.2/node-v16.20.2-linux-x64.tar.gz",
+              "sha256": "c9193e6c414891694759febe846f4f023bf48410a6924a8b1520c46565859665"
+            },
+            "macos-arm64": {
+              "name": "node-v16.20.2-darwin-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v16.20.2/node-v16.20.2-darwin-arm64.tar.gz",
+              "sha256": "6a5c4108475871362d742b988566f3fe307f6a67ce14634eb3fbceb4f9eea88c"
+            }
+          }
+        },
+        {
+          "version": "15.14.0",
+          "files": {
+            "linux-arm64": {
+              "name": "node-v15.14.0-linux-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v15.14.0/node-v15.14.0-linux-arm64.tar.gz",
+              "sha256": "6d5e0074fe4a45d444bc581aa1fd7ce7081b8491b0f785414a6e5cc30c42854a"
+            },
+            "linux-x86_64": {
+              "name": "node-v15.14.0-linux-x64.tar.gz",
+              "url": "https://nodejs.org/dist/v15.14.0/node-v15.14.0-linux-x64.tar.gz",
+              "sha256": "23f8adb7afbd9969f0f9b8b2da0ba3e0a9db57c547aa0c5e0885f0b2aae6081c"
+            }
+          }
+        },
+        {
+          "version": "14.21.3",
+          "lts": true,
+          "files": {
+            "linux-arm64": {
+              "name": "node-v14.21.3-linux-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v14.21.3/node-v14.21.3-linux-arm64.tar.gz",
+              "sha256": "044b7ec3fea04cd3815d26901ee37203dcc942688b72ee6eac96f6a1ca3cc63f"
+            },
+            "linux-x86_64": {
+              "name": "node-v14.21.3-linux-x64.tar.gz",
+              "url": "https://nodejs.org/dist/v14.21.3/node-v14.21.3-linux-x64.tar.gz",
+              "sha256": "bef2685d9469058c1229cc7789e171861044fe3f70316ec744e9bf3609cd45ed"
+            }
+          }
+        },
+        {
+          "version": "13.14.0",
+          "files": {
+            "linux-arm64": {
+              "name": "node-v13.14.0-linux-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v13.14.0/node-v13.14.0-linux-arm64.tar.gz",
+              "sha256": "4603cc724f3f0551407f1ea41b8fbae83492e80c02d16360cb9722500364f447"
+            },
+            "linux-x86_64": {
+              "name": "node-v13.14.0-linux-x64.tar.gz",
+              "url": "https://nodejs.org/dist/v13.14.0/node-v13.14.0-linux-x64.tar.gz",
+              "sha256": "230717f6e14f4acbb0846d58c224be6acb8da59b0db1de52c77d2bf90315cfaa"
+            }
+          }
+        },
+        {
+          "version": "12.22.12",
+          "lts": true,
+          "files": {
+            "linux-arm64": {
+              "name": "node-v12.22.12-linux-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v12.22.12/node-v12.22.12-linux-arm64.tar.gz",
+              "sha256": "91aefa690914b7f24250f3c0b560b42c6d306315d40009c96b5a6940115895fe"
+            },
+            "linux-x86_64": {
+              "name": "node-v12.22.12-linux-x64.tar.gz",
+              "url": "https://nodejs.org/dist/v12.22.12/node-v12.22.12-linux-x64.tar.gz",
+              "sha256": "ff92a45c4d03e8e270bec1ab337b8fff6e9de293dabfe7e8936a41f2fb0b202e"
+            }
+          }
+        },
+        {
+          "version": "11.15.0",
+          "files": {
+            "linux-arm64": {
+              "name": "node-v11.15.0-linux-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v11.15.0/node-v11.15.0-linux-arm64.tar.gz",
+              "sha256": "78237456386d66ac2143a25530dd5b39326a874079ba7c0676a4639e894567c4"
+            },
+            "linux-x86_64": {
+              "name": "node-v11.15.0-linux-x64.tar.gz",
+              "url": "https://nodejs.org/dist/v11.15.0/node-v11.15.0-linux-x64.tar.gz",
+              "sha256": "98bd18051cbdb39bbcda1ab169ca3fd3935d87e9cfc36e1b6fd6f609d46856bb"
+            }
+          }
+        },
+        {
+          "version": "10.24.1",
+          "lts": true,
+          "files": {
+            "linux-arm64": {
+              "name": "node-v10.24.1-linux-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v10.24.1/node-v10.24.1-linux-arm64.tar.gz",
+              "sha256": "0ae4931d0ea779ecb237c1fc9f4a27271b0054b1efabc783863478913fe6caa6"
+            },
+            "linux-x86_64": {
+              "name": "node-v10.24.1-linux-x64.tar.gz",
+              "url": "https://nodejs.org/dist/v10.24.1/node-v10.24.1-linux-x64.tar.gz",
+              "sha256": "7a70083a73719a3c7846533923d5c4e955405c2b4ba1c1abd95ed21ae8b52775"
+            }
+          }
+        },
+        {
+          "version": "9.11.2",
+          "files": {
+            "linux-arm64": {
+              "name": "node-v9.11.2-linux-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v9.11.2/node-v9.11.2-linux-arm64.tar.gz",
+              "sha256": "78f600a8690ae34aac8079142c77bb0f0f09c6ddea2272b9a135285610ad71d1"
+            },
+            "linux-x86_64": {
+              "name": "node-v9.11.2-linux-x64.tar.gz",
+              "url": "https://nodejs.org/dist/v9.11.2/node-v9.11.2-linux-x64.tar.gz",
+              "sha256": "bbb46f86c64abe96ee98faa733424fc76f20a38d12f59bdcd60057efa5f1ce89"
+            }
+          }
+        },
+        {
+          "version": "8.17.0",
+          "lts": true,
+          "files": {
+            "linux-arm64": {
+              "name": "node-v8.17.0-linux-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v8.17.0/node-v8.17.0-linux-arm64.tar.gz",
+              "sha256": "a01ac6b731f78a65de73ac8b750cb945c1fd7b5465cddd1c72453c020b703ff3"
+            },
+            "linux-x86_64": {
+              "name": "node-v8.17.0-linux-x64.tar.gz",
+              "url": "https://nodejs.org/dist/v8.17.0/node-v8.17.0-linux-x64.tar.gz",
+              "sha256": "8b2c9e1f84317c4b02736c4c50db4dd2cd6c4f0ba910fa81f887c8c9294af596"
+            }
+          }
+        },
+        {
+          "version": "7.10.1",
+          "files": {
+            "linux-arm64": {
+              "name": "node-v7.10.1-linux-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v7.10.1/node-v7.10.1-linux-arm64.tar.gz",
+              "sha256": "157be398d666b0753d219b9f4cdd3517d4335ddb2c3800242d3934f191932920"
+            },
+            "linux-x86_64": {
+              "name": "node-v7.10.1-linux-x64.tar.gz",
+              "url": "https://nodejs.org/dist/v7.10.1/node-v7.10.1-linux-x64.tar.gz",
+              "sha256": "3e3609a836257eb9be9b6425fc398239ed023f11aacbbea12fb4d291cf64a196"
+            }
+          }
+        },
+        {
+          "version": "6.17.1",
+          "lts": true,
+          "files": {
+            "linux-arm64": {
+              "name": "node-v6.17.1-linux-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v6.17.1/node-v6.17.1-linux-arm64.tar.gz",
+              "sha256": "50b2d01026afc361925836ed4fa7ddd948d3102f1c2872a078fbce5ec7cceb8b"
+            },
+            "linux-x86_64": {
+              "name": "node-v6.17.1-linux-x64.tar.gz",
+              "url": "https://nodejs.org/dist/v6.17.1/node-v6.17.1-linux-x64.tar.gz",
+              "sha256": "6b2b0613f56e1630edcfc8e7800f87d5538cef09fce6a08f1cc35983181d96b2"
+            }
+          }
+        },
+        {
+          "version": "5.12.0",
+          "files": {
+            "linux-arm64": {
+              "name": "node-v5.12.0-linux-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v5.12.0/node-v5.12.0-linux-arm64.tar.gz",
+              "sha256": "db02351d2c205a3c60218f937a41a8b8d665f326e7dfa263954ab39f8a8a2bc3"
+            },
+            "linux-x86_64": {
+              "name": "node-v5.12.0-linux-x64.tar.gz",
+              "url": "https://nodejs.org/dist/v5.12.0/node-v5.12.0-linux-x64.tar.gz",
+              "sha256": "c0f459152aa87aba8a019a95899352170db0d8d52c860715c88356cb253fe2c4"
+            }
+          }
+        },
+        {
+          "version": "4.9.1",
+          "lts": true,
+          "files": {
+            "linux-arm64": {
+              "name": "node-v4.9.1-linux-arm64.tar.gz",
+              "url": "https://nodejs.org/dist/v4.9.1/node-v4.9.1-linux-arm64.tar.gz",
+              "sha256": "b61b9b19f584cdd198a7342966a269393e6ef79e1273e4f4940d872b929d8403"
+            },
+            "linux-x86_64": {
+              "name": "node-v4.9.1-linux-x64.tar.gz",
+              "url": "https://nodejs.org/dist/v4.9.1/node-v4.9.1-linux-x64.tar.gz",
+              "sha256": "7c86fac1b2dfd837396b716c3313eb4dd04da315d254dd2f0c8bdcaf41dc5de6"
+            }
+          }
+        },
+        {
+          "version": "0.12.18",
+          "files": {
+            "linux-x86_64": {
+              "name": "node-v0.12.18-linux-x64.tar.gz",
+              "url": "https://nodejs.org/dist/v0.12.18/node-v0.12.18-linux-x64.tar.gz",
+              "sha256": "990b3b39b6290000da1c9fdb5352c2e81fca4e6eeaecfce77c46b3cea1a68dba"
             }
           }
         }
