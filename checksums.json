@@ -519,6 +519,306 @@
     "url": "https://github.com/sharkdp/bat/releases/download/v0.27.0/bat-v0.27.0-x86_64-unknown-linux-gnu.tar.gz",
     "sha256": "0ac86f417ef02d5dc07ac641c84ee979d3781a6482656fa957b3803737955223"
   },
+  "bottom/0.11.3/bottom_aarch64-apple-darwin.tar.gz": {
+    "name": "bottom_aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.11.3/bottom_aarch64-apple-darwin.tar.gz",
+    "sha256": "631affa075b7e1a6944bc0882a43f0ca811c2c593a871247d2794d2881f65f93"
+  },
+  "bottom/0.11.3/bottom_aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "bottom_aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.11.3/bottom_aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "18fc9bc0afe2f4ca754a5f75df2bf4fd1b546c40ed32f6b10a82af8178b88445"
+  },
+  "bottom/0.11.3/bottom_x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "bottom_x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.11.3/bottom_x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "baf6ce33ea7f5ff8ce5255d51a88565cfec64efb414932bc4faea56541c5178d"
+  },
+  "bottom/0.11.4/bottom_aarch64-apple-darwin.tar.gz": {
+    "name": "bottom_aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.11.4/bottom_aarch64-apple-darwin.tar.gz",
+    "sha256": "fe5b2beb0eae230d87c9c5c33ad1c68bf59a3d1d7ba95a8473b0486d2222b9e0"
+  },
+  "bottom/0.11.4/bottom_aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "bottom_aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.11.4/bottom_aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "1c534b11adb3cd2172a49c5b950c98f4aca59928382a65ef125957b2a8936605"
+  },
+  "bottom/0.11.4/bottom_x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "bottom_x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.11.4/bottom_x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "26945b60822d7525d6f413a8ffb795afc4fdcb88effdc5f86423776c287c625d"
+  },
+  "bottom/0.12.0/bottom_aarch64-apple-darwin.tar.gz": {
+    "name": "bottom_aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.12.0/bottom_aarch64-apple-darwin.tar.gz",
+    "sha256": "4a1b092f247ed3a10a8e6c640513c175d0d28ffa654f27398a6680bfb1ee1237"
+  },
+  "bottom/0.12.0/bottom_aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "bottom_aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.12.0/bottom_aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "f26d673f5ffb1c5566c5f401c13411a5ab6a1f50c787e035b9bad6f7c0900411"
+  },
+  "bottom/0.12.0/bottom_x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "bottom_x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.12.0/bottom_x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "83bda93974a7c12e2021e18c39fd72927173bc46963df0367b3576fc2f4b01c1"
+  },
+  "bottom/0.12.1/bottom_aarch64-apple-darwin.tar.gz": {
+    "name": "bottom_aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.12.1/bottom_aarch64-apple-darwin.tar.gz",
+    "sha256": "1780eaa182b6669e6c3961d8dfcde6e577ef604da6691e7678240626bc1181bd"
+  },
+  "bottom/0.12.1/bottom_aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "bottom_aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.12.1/bottom_aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "14baceadb36b95b7b5d3510ac5607b083cff214570f6eb2df705b2809629ecd0"
+  },
+  "bottom/0.12.1/bottom_x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "bottom_x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.12.1/bottom_x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "1ea1dc6f6101fe48591837270bd0ed14f9efe38277c452c2d2d4fc4eb0dc86e0"
+  },
+  "bottom/0.12.2/bottom_aarch64-apple-darwin.tar.gz": {
+    "name": "bottom_aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.12.2/bottom_aarch64-apple-darwin.tar.gz",
+    "sha256": "a030d69249fcc6249035424c869fcca3eafff829db1778c266bb9c21da5af0f7"
+  },
+  "bottom/0.12.2/bottom_aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "bottom_aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.12.2/bottom_aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "a25d5ec808643fbd3aaf79da620b7a8b036cd9a46082a46a29e63d65f6a7ae4b"
+  },
+  "bottom/0.12.2/bottom_x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "bottom_x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.12.2/bottom_x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "fa483e67d0d6541b77130b591ea7305c1f3f1514a87613a825fa520da93f1e79"
+  },
+  "bottom/0.12.3/bottom_aarch64-apple-darwin.tar.gz": {
+    "name": "bottom_aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.12.3/bottom_aarch64-apple-darwin.tar.gz",
+    "sha256": "106e9493d20192d18dbe46d4c99f680d817c796724103ee258567070fcd16429"
+  },
+  "bottom/0.12.3/bottom_aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "bottom_aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.12.3/bottom_aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "5138f2fab99e267073ad542de0e3da85af842761e8083127161073d4a8ef25b2"
+  },
+  "bottom/0.12.3/bottom_x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "bottom_x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.12.3/bottom_x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "468131d586dee6f4cce23fae597646cfd032103ecf749a478acb9d236adab6d6"
+  },
+  "bottom/0.13.0/bottom_aarch64-apple-darwin.tar.gz": {
+    "name": "bottom_aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.13.0/bottom_aarch64-apple-darwin.tar.gz",
+    "sha256": "1769fd7746e0bb16c912ccb2fadeb912d88bb29e82f47561d2d2f34c0982f6f4"
+  },
+  "bottom/0.13.0/bottom_aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "bottom_aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.13.0/bottom_aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "2c2b68d487e3ffefa4c02ee233779d2a5bf576f3b6120cec75ed769262679ae9"
+  },
+  "bottom/0.13.0/bottom_x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "bottom_x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.13.0/bottom_x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "684e106887db097087ce5ddd5fe600a8186b478b539c77a04c2809290ac1f84b"
+  },
+  "bottom/0.14.0/bottom_aarch64-apple-darwin.tar.gz": {
+    "name": "bottom_aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.14.0/bottom_aarch64-apple-darwin.tar.gz",
+    "sha256": "fd9c24fa4ebba04ab97f01313a839232a2be7072a7237f71c5b9b0b0f12f4ff6"
+  },
+  "bottom/0.14.0/bottom_aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "bottom_aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.14.0/bottom_aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "1c5571b600f3efd0965619dbf0a1858e0d4d76a95e2ebc4085528991df17ef24"
+  },
+  "bottom/0.14.0/bottom_x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "bottom_x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.14.0/bottom_x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "6cd7be7183d64927ec2011a78e9bb865207196a398ecd67596c2a6e8812bca90"
+  },
+  "bottom/0.14.1/bottom_aarch64-apple-darwin.tar.gz": {
+    "name": "bottom_aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.14.1/bottom_aarch64-apple-darwin.tar.gz",
+    "sha256": "1e7f03acb9189a4ad79c20fdef0bd7163265fa56ab75fc54b19f1dde5aaea5ae"
+  },
+  "bottom/0.14.1/bottom_aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "bottom_aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.14.1/bottom_aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "151edd191339800738cfca18d8bee633c1f36be534c399bf8c8afa1f12404f3f"
+  },
+  "bottom/0.14.1/bottom_x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "bottom_x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.14.1/bottom_x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "6fa44652759372054b5bc469a75c9bab38be37ff6bd087193a6c8f5855ede5dc"
+  },
+  "bottom/0.14.2/bottom_aarch64-apple-darwin.tar.gz": {
+    "name": "bottom_aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.14.2/bottom_aarch64-apple-darwin.tar.gz",
+    "sha256": "69cdfe0fbf3f3a3efba9f54b9a89f740b24344b4cfa3efb6857a4e76ace8cf6a"
+  },
+  "bottom/0.14.2/bottom_aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "bottom_aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.14.2/bottom_aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "86d3c07f47b173958c7b2016d12ac67609b85b7236a4793164f7d07cc299a6cb"
+  },
+  "bottom/0.14.2/bottom_x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "bottom_x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.14.2/bottom_x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "48e6e40aabbeb31cdd34333208d16102aa190125dfed70b28d89ed20f43803ae"
+  },
+  "bottom/0.14.3/bottom_aarch64-apple-darwin.tar.gz": {
+    "name": "bottom_aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.14.3/bottom_aarch64-apple-darwin.tar.gz",
+    "sha256": "ef37c83382359e3b098e1311e3ea933c4f5d0e3042709887a68c102d607c973d"
+  },
+  "bottom/0.14.3/bottom_aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "bottom_aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.14.3/bottom_aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "51a112b221066734bee1fbfea5603e5e083a9713b9b0f5cf62c84dc6ddc3a095"
+  },
+  "bottom/0.14.3/bottom_x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "bottom_x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.14.3/bottom_x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "09961b35e7a0dbd29c89940d884ab771ddecb738e38cafe2bc421f7908349c51"
+  },
+  "bottom/0.14.4/bottom_aarch64-apple-darwin.tar.gz": {
+    "name": "bottom_aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.14.4/bottom_aarch64-apple-darwin.tar.gz",
+    "sha256": "26133f4dffdda2ba019e50766e4ecbba877043c75625d9eddb2b701416b3a4c6"
+  },
+  "bottom/0.14.4/bottom_aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "bottom_aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.14.4/bottom_aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "8e3e20669fe05e31182c2e10adc3ee272faadaf53945e459bd698dae9252b0a3"
+  },
+  "bottom/0.14.4/bottom_x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "bottom_x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.14.4/bottom_x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "cb821b7a0d4203eba3cb6eaf1c3a4ebf19b50a9b47052f8afd0afa05ce7a5ddf"
+  },
+  "bottom/0.14.5/bottom_aarch64-apple-darwin.tar.gz": {
+    "name": "bottom_aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.14.5/bottom_aarch64-apple-darwin.tar.gz",
+    "sha256": "a39bde80615954489f08960bf48292b733e57e2dd141e2f4d61a12f11a7461c0"
+  },
+  "bottom/0.14.5/bottom_aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "bottom_aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.14.5/bottom_aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "892e54eaadddbbea9c6307d17748b819f1ef91f0d018aa26acf4ae86f6d1f7d0"
+  },
+  "bottom/0.14.5/bottom_x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "bottom_x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.14.5/bottom_x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "004a9cc1c5f71f07bbe0a35969596d8308f2ee4edcd55a77d0c3f1fc5c59eb7d"
+  },
+  "bottom/0.14.6/bottom_aarch64-apple-darwin.tar.gz": {
+    "name": "bottom_aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.14.6/bottom_aarch64-apple-darwin.tar.gz",
+    "sha256": "f599b679e447e76f96fe6923d82870a87af082a5211e7389067c6572c337240e"
+  },
+  "bottom/0.14.6/bottom_aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "bottom_aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.14.6/bottom_aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "c10fd1bf0eddb481d0e8c0513bb915f5981103486bf25745ee06efd4d400c698"
+  },
+  "bottom/0.14.6/bottom_x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "bottom_x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.14.6/bottom_x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "574c4f99a89b5ac71fb9c6f0cd947c9642ab08d7f62dcefd368c36ce79d4ec28"
+  },
+  "bottom/0.14.7/bottom_aarch64-apple-darwin.tar.gz": {
+    "name": "bottom_aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.14.7/bottom_aarch64-apple-darwin.tar.gz",
+    "sha256": "aaf5c61c0c29b35a205fe1cff590d900716ea61e7d7c5efc8a3ebfbf624a81a2"
+  },
+  "bottom/0.14.7/bottom_aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "bottom_aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.14.7/bottom_aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "c75e6c8f4d71f315fac38f3a48303caf9bd8bd1066ff4ef5f3bd0fac9ee5b959"
+  },
+  "bottom/0.14.7/bottom_x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "bottom_x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.14.7/bottom_x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "60d772f8227793ef205c2bb52e396e26c328cd910e96026cd3009c3c68f37c27"
+  },
+  "bottom/0.14.8/bottom_aarch64-apple-darwin.tar.gz": {
+    "name": "bottom_aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.14.8/bottom_aarch64-apple-darwin.tar.gz",
+    "sha256": "60138a19944eeb8cb177fea4f4d6d042d3971828de0418b034618d6837d62c1a"
+  },
+  "bottom/0.14.8/bottom_aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "bottom_aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.14.8/bottom_aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "b53846cead73625ddba566717fb22ad509a50371956afca987f26445121c94e0"
+  },
+  "bottom/0.14.8/bottom_x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "bottom_x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.14.8/bottom_x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "1e29fb2b0230c8285665d107fc370493e61369433d9e0b9398f6bec19624fa50"
+  },
+  "bottom/0.14.9/bottom_aarch64-apple-darwin.tar.gz": {
+    "name": "bottom_aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.14.9/bottom_aarch64-apple-darwin.tar.gz",
+    "sha256": "28358e19a3d62b3778fc0d1778b0028a682059145c9ac38ac5076bf124d77714"
+  },
+  "bottom/0.14.9/bottom_aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "bottom_aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.14.9/bottom_aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "a6a0a0dda426b31b2c72e15a26c7e97c2224aafdd66f60632e34ee464a64ec8f"
+  },
+  "bottom/0.14.9/bottom_x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "bottom_x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.14.9/bottom_x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "e0c325829e8bdcea25a8a7651da05dbb6f1fc109ac5d2f0187867d3d5d9c0df8"
+  },
+  "bottom/0.15.0/bottom_aarch64-apple-darwin.tar.gz": {
+    "name": "bottom_aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.15.0/bottom_aarch64-apple-darwin.tar.gz",
+    "sha256": "6d83c9eba811dd139392fa5b04baa75225c6aa120dad36a070e636660db023fd"
+  },
+  "bottom/0.15.0/bottom_aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "bottom_aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.15.0/bottom_aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "93221c07d549750e5cfac2a76f70e5d792c744958ecc466bbeb9d3bef34288b6"
+  },
+  "bottom/0.15.0/bottom_x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "bottom_x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.15.0/bottom_x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "051888e0e064aa037728efed3fcf77820714f8f4dc7bea2b0179d40c54400c26"
+  },
+  "bottom/0.16.0/bottom_aarch64-apple-darwin.tar.gz": {
+    "name": "bottom_aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.16.0/bottom_aarch64-apple-darwin.tar.gz",
+    "sha256": "fcfe9c14dcc9d0e84958e1dd3c0521f03dbbb1057475458bc800a2d00805de0e"
+  },
+  "bottom/0.16.0/bottom_aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "bottom_aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.16.0/bottom_aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "875cf8a077804e81ba5c8248bc06a88bf0afde434bb93d8accf00264d577c50c"
+  },
+  "bottom/0.16.0/bottom_x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "bottom_x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.16.0/bottom_x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "4d81e693b797f73e9c12afbf10d808ca03d0ebfc3d3c9ea0dfaae849508dcf2c"
+  },
+  "bottom/0.16.1/bottom_aarch64-apple-darwin.tar.gz": {
+    "name": "bottom_aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.16.1/bottom_aarch64-apple-darwin.tar.gz",
+    "sha256": "9bd941113c315444957d1b672214841ec5b28f7ce1929f7d515e33f051ae3580"
+  },
+  "bottom/0.16.1/bottom_aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "bottom_aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.16.1/bottom_aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "0db49818f061daaf60883c22a3af9005d1a7cf7297130f0c6c3d326d1c274f7b"
+  },
+  "bottom/0.16.1/bottom_x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "bottom_x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/ClementTsang/bottom/releases/download/0.16.1/bottom_x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "7e0b3307950d458a97dd0a764a1c9a9427d61eb43d8e314e092059149f325b16"
+  },
   "bun/0.8.1/bun-darwin-aarch64.zip": {
     "name": "bun-darwin-aarch64.zip",
     "url": "https://github.com/oven-sh/bun/releases/download/bun-v0.8.1/bun-darwin-aarch64.zip",
@@ -1434,6 +1734,331 @@
     "url": "https://github.com/denoland/deno/releases/download/v2.9.9/deno-x86_64-unknown-linux-gnu.zip",
     "sha256": "96d071a7efe3104f3aab665ea4cfd7be8268a9b0e1ecdb4648b0108da91dd909"
   },
+  "difftastic/0.71.0/difft-0.71.0-aarch64-apple-darwin.tar.gz": {
+    "name": "difft-0.71.0-aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/Wilfred/difftastic/releases/download/0.71.0/difft-0.71.0-aarch64-apple-darwin.tar.gz",
+    "sha256": "92acf8890543b6d6f436a87a7a5ec64f82a4b8dbe3a7e564c1e5cbfe60823bc7"
+  },
+  "difftastic/0.71.0/difft-0.71.0-aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "difft-0.71.0-aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/Wilfred/difftastic/releases/download/0.71.0/difft-0.71.0-aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "5f046098b36ff985d0f99fec6f22cf74961db60386ff9d40df39fd99660aae2c"
+  },
+  "difftastic/0.71.0/difft-0.71.0-x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "difft-0.71.0-x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/Wilfred/difftastic/releases/download/0.71.0/difft-0.71.0-x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "61aea5394a53c56f144637cf39b3a0c0dafa27769731745e5851ff276e6478da"
+  },
+  "difftastic/0.72.0/difft-0.72.0-aarch64-apple-darwin.tar.gz": {
+    "name": "difft-0.72.0-aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/Wilfred/difftastic/releases/download/0.72.0/difft-0.72.0-aarch64-apple-darwin.tar.gz",
+    "sha256": "959ce3e4b661663a6bb0b79de5e03051897e521e99c1b85f3c810b54f025ec93"
+  },
+  "difftastic/0.72.0/difft-0.72.0-aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "difft-0.72.0-aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/Wilfred/difftastic/releases/download/0.72.0/difft-0.72.0-aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "0993a82a6708a24adc6c6b8de366924728ed08f537a5b488940082c8edc79353"
+  },
+  "difftastic/0.72.0/difft-0.72.0-x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "difft-0.72.0-x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/Wilfred/difftastic/releases/download/0.72.0/difft-0.72.0-x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "33ea1f003081e9f2422299a434e6040c89085bd9f102b08f3fe30393720d5d4a"
+  },
+  "direnv/2.27.0/direnv.linux-amd64": {
+    "name": "direnv.linux-amd64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.27.0/direnv.linux-amd64",
+    "sha256": "86172548fbd738a852350b4633a67d93ead042df5fa2e61787677a1010f01b3d"
+  },
+  "direnv/2.27.0/direnv.linux-arm64": {
+    "name": "direnv.linux-arm64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.27.0/direnv.linux-arm64",
+    "sha256": "4b29068a239da7b6401bf894a22f88cffbdb80ba8f38dfb06d22033bcf14f004"
+  },
+  "direnv/2.28.0/direnv.darwin-arm64": {
+    "name": "direnv.darwin-arm64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.28.0/direnv.darwin-arm64",
+    "sha256": "54ef585dd38299b692839bb335e1bdddbfb65f671ae49f7164699a285594989d"
+  },
+  "direnv/2.28.0/direnv.linux-amd64": {
+    "name": "direnv.linux-amd64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.28.0/direnv.linux-amd64",
+    "sha256": "74ed5e5b29b56331c9ed821b633f2ebcc9bd8c94d068ae1274c36be597991b18"
+  },
+  "direnv/2.28.0/direnv.linux-arm64": {
+    "name": "direnv.linux-arm64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.28.0/direnv.linux-arm64",
+    "sha256": "5828312615d176ee56526d8f23bbacd4967cad4a17d4de718342912ee439886c"
+  },
+  "direnv/2.29.0/direnv.darwin-arm64": {
+    "name": "direnv.darwin-arm64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.29.0/direnv.darwin-arm64",
+    "sha256": "c3e08fcb57880cb3a5ca741442449869c541486fdaf96eed6abb8a1748d61716"
+  },
+  "direnv/2.29.0/direnv.linux-amd64": {
+    "name": "direnv.linux-amd64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.29.0/direnv.linux-amd64",
+    "sha256": "330c8ab6f58fbfd188188992cdba20ff7da18e6c11abb1681d01ccc2d9675ef4"
+  },
+  "direnv/2.29.0/direnv.linux-arm64": {
+    "name": "direnv.linux-arm64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.29.0/direnv.linux-arm64",
+    "sha256": "f2666030f0979c88d22ff9a23f0cbacaadf0dfd5b2f21792fa548e65bdb1dcae"
+  },
+  "direnv/2.30.0/direnv.darwin-arm64": {
+    "name": "direnv.darwin-arm64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.30.0/direnv.darwin-arm64",
+    "sha256": "9ef4c5e234e285d0a07f215d01a37ecdb54fef19f7da82961d503670f6084c59"
+  },
+  "direnv/2.30.0/direnv.linux-amd64": {
+    "name": "direnv.linux-amd64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.30.0/direnv.linux-amd64",
+    "sha256": "6b4e0d5638107972f182d56940e82557d356404f671d163d3bf39e4d4acc2965"
+  },
+  "direnv/2.30.0/direnv.linux-arm64": {
+    "name": "direnv.linux-arm64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.30.0/direnv.linux-arm64",
+    "sha256": "097694b4bcd579a95dea878b7b3e037891748d8dda6d82e120fff930d6324edf"
+  },
+  "direnv/2.30.1/direnv.darwin-arm64": {
+    "name": "direnv.darwin-arm64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.30.1/direnv.darwin-arm64",
+    "sha256": "613201f76a67b6d3fbbd3fd98010050a6da30e0c7d0b5e574f255f94a5368621"
+  },
+  "direnv/2.30.1/direnv.linux-amd64": {
+    "name": "direnv.linux-amd64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.30.1/direnv.linux-amd64",
+    "sha256": "a02c78a4f0e485e36101f1362b6b75a3ee6d4fa88d83345649f776b44cce026a"
+  },
+  "direnv/2.30.1/direnv.linux-arm64": {
+    "name": "direnv.linux-arm64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.30.1/direnv.linux-arm64",
+    "sha256": "d5c2586f9440294b8712ac9f56d566103c12664bc08e8eaffb62cdd4748a5c67"
+  },
+  "direnv/2.30.2/direnv.darwin-arm64": {
+    "name": "direnv.darwin-arm64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.30.2/direnv.darwin-arm64",
+    "sha256": "138417587afac8b995d9f6e6996466b1c5d6b6cb7802d3c5623e12f7bd66b227"
+  },
+  "direnv/2.30.2/direnv.linux-amd64": {
+    "name": "direnv.linux-amd64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.30.2/direnv.linux-amd64",
+    "sha256": "830412ecfe3bf0c8de1f0185972cba8f27694276af2aa846dd2517cb48d217e9"
+  },
+  "direnv/2.30.2/direnv.linux-arm64": {
+    "name": "direnv.linux-arm64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.30.2/direnv.linux-arm64",
+    "sha256": "d27fd269aa350762f2772d45fddbf61d09ba829551ff18acbd36ccb666e4340e"
+  },
+  "direnv/2.30.3/direnv.darwin-arm64": {
+    "name": "direnv.darwin-arm64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.30.3/direnv.darwin-arm64",
+    "sha256": "7046b4c56ae65f036c362e60d27f4dc0b96dfaf5918360ed0d6fe4e898a48a94"
+  },
+  "direnv/2.30.3/direnv.linux-amd64": {
+    "name": "direnv.linux-amd64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.30.3/direnv.linux-amd64",
+    "sha256": "5571fd7879bb340c3392005abf82480567df8e0eb2c42a279e17ab5c0c0e8918"
+  },
+  "direnv/2.30.3/direnv.linux-arm64": {
+    "name": "direnv.linux-arm64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.30.3/direnv.linux-arm64",
+    "sha256": "f8c16e75415da36d846db69c3767f17784b4324a96a78f16f29a90e47d017119"
+  },
+  "direnv/2.31.0/direnv.darwin-arm64": {
+    "name": "direnv.darwin-arm64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.31.0/direnv.darwin-arm64",
+    "sha256": "f2f3dc137ebd316c9376749ea9f000d39b2dc4a690061280b7478f220a811509"
+  },
+  "direnv/2.31.0/direnv.linux-amd64": {
+    "name": "direnv.linux-amd64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.31.0/direnv.linux-amd64",
+    "sha256": "c3a99cd5f9d58230bfbf0b45faea32e9d3636492b5f7709577262e8d150d9913"
+  },
+  "direnv/2.31.0/direnv.linux-arm64": {
+    "name": "direnv.linux-arm64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.31.0/direnv.linux-arm64",
+    "sha256": "bdea8be40445e50d13fa11c185c25c81597d60bd7aea8c8757785c874651f32d"
+  },
+  "direnv/2.32.0/direnv.darwin-arm64": {
+    "name": "direnv.darwin-arm64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.32.0/direnv.darwin-arm64",
+    "sha256": "30f6e3b7dc30d8aa1035a0e0c92ec8b5bf4fced3c122476eae85f70786a85979"
+  },
+  "direnv/2.32.0/direnv.linux-amd64": {
+    "name": "direnv.linux-amd64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.32.0/direnv.linux-amd64",
+    "sha256": "670d7ba02c513afc0c156a74da5832d4caf1be09eaa3116ac63361bb573f6a99"
+  },
+  "direnv/2.32.0/direnv.linux-arm64": {
+    "name": "direnv.linux-arm64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.32.0/direnv.linux-arm64",
+    "sha256": "d4e471e0e230a9ba19a5cd8d7f64494428efd3497a182c2ad48bef732d01346f"
+  },
+  "direnv/2.32.1/direnv.darwin-arm64": {
+    "name": "direnv.darwin-arm64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.32.1/direnv.darwin-arm64",
+    "sha256": "d68cc3ff84752a0d5b0a3d98238b5a79cdc51bb527c159eced8f0115b27e0ea4"
+  },
+  "direnv/2.32.1/direnv.linux-amd64": {
+    "name": "direnv.linux-amd64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.32.1/direnv.linux-amd64",
+    "sha256": "650d4698e8281a91d045aa0adc6cd45dc94e07957de5f64a8acda27cc431f634"
+  },
+  "direnv/2.32.1/direnv.linux-arm64": {
+    "name": "direnv.linux-arm64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.32.1/direnv.linux-arm64",
+    "sha256": "0249e2d1fbbac8752c6d2d515c117519b3f10799253d13a0867dddb07106e5cd"
+  },
+  "direnv/2.32.2/direnv.darwin-arm64": {
+    "name": "direnv.darwin-arm64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.32.2/direnv.darwin-arm64",
+    "sha256": "abc3f8efbab1203d17c8b50e9879ac56e9ba62819873b5f80d1acf4ee64bd0c3"
+  },
+  "direnv/2.32.2/direnv.linux-amd64": {
+    "name": "direnv.linux-amd64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.32.2/direnv.linux-amd64",
+    "sha256": "43e7200746d526aec6f37e689dcced23d5e42cfac7022e301d6b37420d625663"
+  },
+  "direnv/2.32.2/direnv.linux-arm64": {
+    "name": "direnv.linux-arm64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.32.2/direnv.linux-arm64",
+    "sha256": "ac7c8a96f2643fbb421e17b89d8914d5615aedfe65cfdd44560905b6addf5442"
+  },
+  "direnv/2.32.3/direnv.darwin-arm64": {
+    "name": "direnv.darwin-arm64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.32.3/direnv.darwin-arm64",
+    "sha256": "dd053025ecae958118b3db2292721464e68da4fb319b80905a4cebba5ba9f069"
+  },
+  "direnv/2.32.3/direnv.linux-amd64": {
+    "name": "direnv.linux-amd64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.32.3/direnv.linux-amd64",
+    "sha256": "c0443e4600e4b93ec253e663fff18b5fb490cc555b1fc72f0ab22beaa2bb9810"
+  },
+  "direnv/2.32.3/direnv.linux-arm64": {
+    "name": "direnv.linux-arm64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.32.3/direnv.linux-arm64",
+    "sha256": "785684d2b228bcb1e3977545f0215966a5124cdffcf7a01a90cf1bf1aee71483"
+  },
+  "direnv/2.33.0/direnv.darwin-arm64": {
+    "name": "direnv.darwin-arm64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.33.0/direnv.darwin-arm64",
+    "sha256": "669f9d54f3282ca345543ab2915ffd71efbd9fe91874fc3bd67fee38d2df2d37"
+  },
+  "direnv/2.33.0/direnv.linux-amd64": {
+    "name": "direnv.linux-amd64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.33.0/direnv.linux-amd64",
+    "sha256": "d87d620bb600269c39466b72bd0dfbefa8a3c10aac73ac58266614daf6c7b3f5"
+  },
+  "direnv/2.33.0/direnv.linux-arm64": {
+    "name": "direnv.linux-arm64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.33.0/direnv.linux-arm64",
+    "sha256": "9beb8aef4d14f501fd6ecc63380c32716da1566cca2febdc01076b743b2950db"
+  },
+  "direnv/2.34.0/direnv.darwin-arm64": {
+    "name": "direnv.darwin-arm64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.34.0/direnv.darwin-arm64",
+    "sha256": "f26668f6aa8aeb59bf609d068a346d390b7d32293904aaec88fbb71bdcf78d29"
+  },
+  "direnv/2.34.0/direnv.linux-amd64": {
+    "name": "direnv.linux-amd64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.34.0/direnv.linux-amd64",
+    "sha256": "f7f2c814c2eae48641e4bde9bf11f463e309c8f7e3737f96c78588150e1dce25"
+  },
+  "direnv/2.34.0/direnv.linux-arm64": {
+    "name": "direnv.linux-arm64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.34.0/direnv.linux-arm64",
+    "sha256": "ab34f12471841a048a343190426b434547bf2b9d258b1c8303dbdaca0d0a34aa"
+  },
+  "direnv/2.35.0/direnv.darwin-arm64": {
+    "name": "direnv.darwin-arm64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.35.0/direnv.darwin-arm64",
+    "sha256": "edf7087c1a123f5a77424865a17139fbf776a3a25a2184da7c2fca227ad7a704"
+  },
+  "direnv/2.35.0/direnv.linux-amd64": {
+    "name": "direnv.linux-amd64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.35.0/direnv.linux-amd64",
+    "sha256": "55c294f4376397c68b1f659f049fb104dc2ecd0fcb15a15949d7f748e3f70b66"
+  },
+  "direnv/2.35.0/direnv.linux-arm64": {
+    "name": "direnv.linux-arm64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.35.0/direnv.linux-arm64",
+    "sha256": "b7b49853c7c822714a922a53d6dffded516f72b9a0324d029975a83662e065c2"
+  },
+  "direnv/2.36.0/direnv.darwin-arm64": {
+    "name": "direnv.darwin-arm64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.36.0/direnv.darwin-arm64",
+    "sha256": "3647eec0cd072a19dda33a279b262ad8ab7af609b87ff3c55530a0e91ac8cb4f"
+  },
+  "direnv/2.36.0/direnv.linux-amd64": {
+    "name": "direnv.linux-amd64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.36.0/direnv.linux-amd64",
+    "sha256": "604f3dc51f05620d7ea8d8360b3a18d72ccc842a181edabca4d7bd75b6784f88"
+  },
+  "direnv/2.36.0/direnv.linux-arm64": {
+    "name": "direnv.linux-arm64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.36.0/direnv.linux-arm64",
+    "sha256": "c00a71cdb6ebb28e8232e70a7147dfab40c6f694406729c2d0430bdba79fce10"
+  },
+  "direnv/2.37.0/direnv.darwin-arm64": {
+    "name": "direnv.darwin-arm64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.37.0/direnv.darwin-arm64",
+    "sha256": "d644369085ae989c573e98d3b7ab1a4b0e2c0c012542b26abe7d8f929b01b83d"
+  },
+  "direnv/2.37.0/direnv.linux-amd64": {
+    "name": "direnv.linux-amd64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.37.0/direnv.linux-amd64",
+    "sha256": "2d97ce8832569ca0975cddb49c5625483b1eea22d01ffc7d9c87a2c92bf6e9e5"
+  },
+  "direnv/2.37.0/direnv.linux-arm64": {
+    "name": "direnv.linux-arm64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.37.0/direnv.linux-arm64",
+    "sha256": "c1135ad75471552fb030ad64737ca2eb42ca6a90331282fbbce0b216077bac76"
+  },
+  "direnv/2.37.1/direnv.darwin-arm64": {
+    "name": "direnv.darwin-arm64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.37.1/direnv.darwin-arm64",
+    "sha256": "4f569f3a36732bfd8b8fea7bfcc6ad87a59745c109022164d0ca4832451d5369"
+  },
+  "direnv/2.37.1/direnv.linux-amd64": {
+    "name": "direnv.linux-amd64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.37.1/direnv.linux-amd64",
+    "sha256": "1f1b93dd6f38523fde26dfac96151ef9d31a374e3005cd3345fb93555ae0c9b5"
+  },
+  "direnv/2.37.1/direnv.linux-arm64": {
+    "name": "direnv.linux-arm64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.37.1/direnv.linux-arm64",
+    "sha256": "2a9cef8d73521d6a3ec3f2871c4b747b8c4cc038628c1b57a7efa42b393a2d82"
+  },
+  "direnv/2.38.1/direnv.darwin-arm64": {
+    "name": "direnv.darwin-arm64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.38.1/direnv.darwin-arm64",
+    "sha256": "e7819f1b8ef73cc2d96e7b938b0c56aeff052d3872deae6daad0b16bd700386c"
+  },
+  "direnv/2.38.1/direnv.linux-amd64": {
+    "name": "direnv.linux-amd64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.38.1/direnv.linux-amd64",
+    "sha256": "a19470b6d93afeb226b89b1dabf95a5e559533905122be235ed35408e9983b3c"
+  },
+  "direnv/2.38.1/direnv.linux-arm64": {
+    "name": "direnv.linux-arm64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.38.1/direnv.linux-arm64",
+    "sha256": "a5deedd4165c94e629a4f3faf74fc0425d3c34a2fcee438a95d628a5f41f5bd8"
+  },
+  "direnv/2.38.2/direnv.darwin-arm64": {
+    "name": "direnv.darwin-arm64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.38.2/direnv.darwin-arm64",
+    "sha256": "30443c413e74614a53deb90234e9c97661b1041a0f4aca601ceb482a578ae8b6"
+  },
+  "direnv/2.38.2/direnv.linux-amd64": {
+    "name": "direnv.linux-amd64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.38.2/direnv.linux-amd64",
+    "sha256": "148820a187930d36ca6a204504e5cdb30d8396cd1a97e64c3b3f10d793c11247"
+  },
+  "direnv/2.38.2/direnv.linux-arm64": {
+    "name": "direnv.linux-arm64",
+    "url": "https://github.com/direnv/direnv/releases/download/v2.38.2/direnv.linux-arm64",
+    "sha256": "ec2a32dbe2f19dd085bd9315a1b4ea88b55ec288aa7eabe8723490baf466cb23"
+  },
   "dotnet/10.0.405/dotnet-sdk-linux-arm64.tar.gz": {
     "name": "dotnet-sdk-linux-arm64.tar.gz",
     "url": "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.405/dotnet-sdk-10.0.405-linux-arm64.tar.gz",
@@ -1469,6 +2094,226 @@
     "url": "https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.101/dotnet-sdk-11.0.101-osx-arm64.tar.gz",
     "sha256": "16e112174b7fb592eee2d0acd1c1cc9191ff4f365fc1b16fb6c2f55ea82de041",
     "sha512": "17157f56307df0688f6c9fc0d1ef7904288b7c61b61a05c7cd046056aa22ba6421ab4b2f8dd9ad5baba7a4292e80f4a92e0f028c6c57b62d6853d285b5fdfbd1"
+  },
+  "dust/0.8.1/dust-v0.8.1-aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "dust-v0.8.1-aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/bootandy/dust/releases/download/v0.8.1/dust-v0.8.1-aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "4ef4aa9bcaf8aa055c15a57ff62c5567738783ca98063af65dc6e33ea126e43e"
+  },
+  "dust/0.8.1/dust-v0.8.1-x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "dust-v0.8.1-x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/bootandy/dust/releases/download/v0.8.1/dust-v0.8.1-x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "c7aeb6ca5662caaa0b51e8bd6e1fecfd00a02520befb5c847eea3426b58d392c"
+  },
+  "dust/0.8.2/dust-v0.8.2-aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "dust-v0.8.2-aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/bootandy/dust/releases/download/v0.8.2/dust-v0.8.2-aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "a4731ded044d2fe5a28b04877eb06d815e480eadc668feedfbd6d7e385d75b57"
+  },
+  "dust/0.8.2/dust-v0.8.2-x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "dust-v0.8.2-x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/bootandy/dust/releases/download/v0.8.2/dust-v0.8.2-x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "4a31755f54ea4feb637dc75cbc908af3582b8feedce63282f10b51537ad1e6e3"
+  },
+  "dust/0.8.3/dust-v0.8.3-aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "dust-v0.8.3-aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/bootandy/dust/releases/download/v0.8.3/dust-v0.8.3-aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "62b6de4bbbbc6db5755d641ac87a6850ee6508aa3b69a7ca298037dd014eb4e1"
+  },
+  "dust/0.8.3/dust-v0.8.3-x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "dust-v0.8.3-x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/bootandy/dust/releases/download/v0.8.3/dust-v0.8.3-x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "729698f59d7062434fabf7c360b03e9c9be948475179bd2e578b1fbda2e82054"
+  },
+  "dust/0.8.4/dust-v0.8.4-aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "dust-v0.8.4-aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/bootandy/dust/releases/download/v0.8.4/dust-v0.8.4-aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "60a1ce8918399119ae5d9d3f946a1745985035441729beef8a0c7375be0fe545"
+  },
+  "dust/0.8.4/dust-v0.8.4-x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "dust-v0.8.4-x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/bootandy/dust/releases/download/v0.8.4/dust-v0.8.4-x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "14c43521ba84651a5631b426cdd121b4525b8c111f7583efedc4c548c4bfeeee"
+  },
+  "dust/0.8.5/dust-v0.8.5-aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "dust-v0.8.5-aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/bootandy/dust/releases/download/v0.8.5/dust-v0.8.5-aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "6398c22098bc3cb139e8cb9da1f31299f8e7e3f28940015575be9f3254e88e11"
+  },
+  "dust/0.8.5/dust-v0.8.5-x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "dust-v0.8.5-x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/bootandy/dust/releases/download/v0.8.5/dust-v0.8.5-x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "eeeb06b2f560c611338368373c75e9857b111b9ee43f49770ee8736da761df98"
+  },
+  "dust/0.8.6/dust-v0.8.6-aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "dust-v0.8.6-aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/bootandy/dust/releases/download/v0.8.6/dust-v0.8.6-aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "beae0cdafcc8e7fce469ba2e5b63c1ced8d15487da031d6b71fb3b4884747808"
+  },
+  "dust/0.8.6/dust-v0.8.6-x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "dust-v0.8.6-x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/bootandy/dust/releases/download/v0.8.6/dust-v0.8.6-x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "55eb48d006a8d2997721d1caf1f7701a904037b62c40884ceac5f61c49189077"
+  },
+  "dust/0.9.0/dust-v0.9.0-aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "dust-v0.9.0-aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/bootandy/dust/releases/download/v0.9.0/dust-v0.9.0-aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "0aa0497912a12b421a3442aaca65dcedbf37dba034727f7f8a00d404e51d7275"
+  },
+  "dust/0.9.0/dust-v0.9.0-x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "dust-v0.9.0-x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/bootandy/dust/releases/download/v0.9.0/dust-v0.9.0-x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "ce53c70f508a0bf82293bd1e3ae51c817063fa140139d4941be0724b617955da"
+  },
+  "dust/1.0.0/dust-v1.0.0-aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "dust-v1.0.0-aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/bootandy/dust/releases/download/v1.0.0/dust-v1.0.0-aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "83d04601dd836740b09e086f62f075f9d56149e685ca28c459fedb2e7548dac7"
+  },
+  "dust/1.0.0/dust-v1.0.0-x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "dust-v1.0.0-x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/bootandy/dust/releases/download/v1.0.0/dust-v1.0.0-x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "db38632f6fac611c13f562971ee983a87aaa8434e180adce3255d2b3aa696915"
+  },
+  "dust/1.1.0/dust-v1.1.0-aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "dust-v1.1.0-aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/bootandy/dust/releases/download/v1.1.0/dust-v1.1.0-aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "e840e8b8ce27b76a7a39bf7eecf0d76c21483ddf910707cc642e569ba6c8f960"
+  },
+  "dust/1.1.0/dust-v1.1.0-x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "dust-v1.1.0-x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/bootandy/dust/releases/download/v1.1.0/dust-v1.1.0-x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "77e1a98cb92c0ab1da6a8673f0e1f6f4a0521ccb1fc641096fa82d7949cead64"
+  },
+  "dust/1.1.1/dust-v1.1.1-aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "dust-v1.1.1-aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/bootandy/dust/releases/download/v1.1.1/dust-v1.1.1-aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "ec2ca52e4013b25929100cb66fd872918e9c8abd36c7efa0315df0015534174d"
+  },
+  "dust/1.1.1/dust-v1.1.1-x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "dust-v1.1.1-x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/bootandy/dust/releases/download/v1.1.1/dust-v1.1.1-x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "8eaffb4d5b861f9afc0e19970ccd392833a7881dc31da9b6de55250f3d33a69e"
+  },
+  "dust/1.1.2/dust-v1.1.2-aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "dust-v1.1.2-aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/bootandy/dust/releases/download/v1.1.2/dust-v1.1.2-aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "7fb053bf5b886b48577643a707adc72dadc8fdbcc9174f9583795c6282a46290"
+  },
+  "dust/1.1.2/dust-v1.1.2-x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "dust-v1.1.2-x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/bootandy/dust/releases/download/v1.1.2/dust-v1.1.2-x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "297b7ee84ab2f49bde54ffe47ce8656fd4937ce576eef7f627294bd1a0d70211"
+  },
+  "dust/1.2.0/dust-v1.2.0-aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "dust-v1.2.0-aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/bootandy/dust/releases/download/v1.2.0/dust-v1.2.0-aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "50fe6f36c46fcb26cbd50856863e44df7040f6f6cd5790a975558865a5a1dfec"
+  },
+  "dust/1.2.0/dust-v1.2.0-x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "dust-v1.2.0-x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/bootandy/dust/releases/download/v1.2.0/dust-v1.2.0-x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "c4bac8dfe91311ba0794b393ea0ec4a0eaa838bf974c6dc353dac4cd1140dc9a"
+  },
+  "dust/1.2.1/dust-v1.2.1-aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "dust-v1.2.1-aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/bootandy/dust/releases/download/v1.2.1/dust-v1.2.1-aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "331ca615f1e3df1b7a68cd165e1bde8f4752703f01ecb83ce2cada6f8787e47b"
+  },
+  "dust/1.2.1/dust-v1.2.1-x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "dust-v1.2.1-x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/bootandy/dust/releases/download/v1.2.1/dust-v1.2.1-x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "686d633d3120a80f563a52545b913e73b938ff8cf09a356ef689fbf867ea6aad"
+  },
+  "dust/1.2.2/dust-v1.2.2-aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "dust-v1.2.2-aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/bootandy/dust/releases/download/v1.2.2/dust-v1.2.2-aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "f6f3f5569ef8bf5d0a3e13460f30a7adc7fe149462f15a17967ac67947b105b9"
+  },
+  "dust/1.2.2/dust-v1.2.2-x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "dust-v1.2.2-x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/bootandy/dust/releases/download/v1.2.2/dust-v1.2.2-x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "c1472fb0336faf900af6671e85f1141924d6b6d0774d6b1e561ef5191f13034e"
+  },
+  "dust/1.2.3/dust-v1.2.3-aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "dust-v1.2.3-aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/bootandy/dust/releases/download/v1.2.3/dust-v1.2.3-aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "b6b78d8874635c18e651d69d95618f9e1eb9ecabcfc49338bc0f06ed43c7837a"
+  },
+  "dust/1.2.3/dust-v1.2.3-x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "dust-v1.2.3-x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/bootandy/dust/releases/download/v1.2.3/dust-v1.2.3-x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "f6a590a958a7fd1529fea7ae99b36be10158aa3a0ec0d686d83cc0ee89e9a142"
+  },
+  "dust/1.2.4/dust-v1.2.4-aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "dust-v1.2.4-aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/bootandy/dust/releases/download/v1.2.4/dust-v1.2.4-aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "1903296e662a80a504b132525c9360b503de3b900970e1245268605fc65e366d"
+  },
+  "dust/1.2.4/dust-v1.2.4-x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "dust-v1.2.4-x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/bootandy/dust/releases/download/v1.2.4/dust-v1.2.4-x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "707cfdbfb9d2dc536f8c3853815bbe98a01012f2772463835edae06816551160"
+  },
+  "dust/1.2.5/dust-v1.2.5-aarch64-apple-darwin.tar.gz": {
+    "name": "dust-v1.2.5-aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/bootandy/dust/releases/download/v1.2.5/dust-v1.2.5-aarch64-apple-darwin.tar.gz",
+    "sha256": "7f17449fecff70cce61e6060fac490dfe66b1b40ee1639bc1f72d121b846e364"
+  },
+  "dust/1.2.5/dust-v1.2.5-aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "dust-v1.2.5-aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/bootandy/dust/releases/download/v1.2.5/dust-v1.2.5-aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "83b8d5b068bdbfd1952a55c8419e77c413d1c084ce7f7369d28f9be36d66dd6a"
+  },
+  "dust/1.2.5/dust-v1.2.5-x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "dust-v1.2.5-x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/bootandy/dust/releases/download/v1.2.5/dust-v1.2.5-x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "64b16f5c10cc4c25d2eaa144e9d2d44b3ed8f72ee63b3bc0a92c85e21e9e0932"
+  },
+  "dust/1.2.6/dust-v1.2.6-aarch64-apple-darwin.tar.gz": {
+    "name": "dust-v1.2.6-aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/bootandy/dust/releases/download/v1.2.6/dust-v1.2.6-aarch64-apple-darwin.tar.gz",
+    "sha256": "5c37ee0d353165c73aedd6b21b9133182221efe08f9a5e76c082d9d6d5a0935d"
+  },
+  "dust/1.2.6/dust-v1.2.6-aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "dust-v1.2.6-aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/bootandy/dust/releases/download/v1.2.6/dust-v1.2.6-aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "ec6a63bc275a33000443d444fd5424e56745aa995bc88e1080cd951e5e9e5cbf"
+  },
+  "dust/1.2.6/dust-v1.2.6-x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "dust-v1.2.6-x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/bootandy/dust/releases/download/v1.2.6/dust-v1.2.6-x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "14f788707aad217667f6812cf1a9639bf5c861a2ee815d486cffc36051f5e759"
+  },
+  "dust/1.2.7/dust-v1.2.7-aarch64-apple-darwin.tar.gz": {
+    "name": "dust-v1.2.7-aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/bootandy/dust/releases/download/v1.2.7/dust-v1.2.7-aarch64-apple-darwin.tar.gz",
+    "sha256": "38e1b3b4e5e6a5cdb044b5fdb32ea45f18dc78276711796214806f20f7705a99"
+  },
+  "dust/1.2.7/dust-v1.2.7-aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "dust-v1.2.7-aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/bootandy/dust/releases/download/v1.2.7/dust-v1.2.7-aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "64496fe9e56dabb379308b3a079816818f6022d0b93638d06206a9144ca795d9"
+  },
+  "dust/1.2.7/dust-v1.2.7-x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "dust-v1.2.7-x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/bootandy/dust/releases/download/v1.2.7/dust-v1.2.7-x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "ec3bf712c660dcaa5578b996741f5cca36b30c021c1e4b49352b11137a95a96e"
+  },
+  "dust/1.2.8/dust-v1.2.8-aarch64-apple-darwin.tar.gz": {
+    "name": "dust-v1.2.8-aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/bootandy/dust/releases/download/v1.2.8/dust-v1.2.8-aarch64-apple-darwin.tar.gz",
+    "sha256": "829b1223d968ec84b7e0f2374971f77a9b7443d99a7dfbbaa68bc374a0fe8a93"
+  },
+  "dust/1.2.8/dust-v1.2.8-aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "dust-v1.2.8-aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/bootandy/dust/releases/download/v1.2.8/dust-v1.2.8-aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "261b5232d35313ae02e2a7488be4413fddae8e520a1f6866895a759008130b73"
+  },
+  "dust/1.2.8/dust-v1.2.8-x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "dust-v1.2.8-x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/bootandy/dust/releases/download/v1.2.8/dust-v1.2.8-x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "e727d3c1d7891038a14443657c09586fa33ad77757816709129b0b06cd165c02"
   },
   "fd/10.0.0/fd-v10.0.0-aarch64-unknown-linux-gnu.tar.gz": {
     "name": "fd-v10.0.0-aarch64-unknown-linux-gnu.tar.gz",
@@ -1724,6 +2569,306 @@
     "name": "fd-v9.0.0-x86_64-unknown-linux-gnu.tar.gz",
     "url": "https://github.com/sharkdp/fd/releases/download/v9.0.0/fd-v9.0.0-x86_64-unknown-linux-gnu.tar.gz",
     "sha256": "a92f77c76bca0db49810ed2333332356a2b7c6f6f19e842373e6ecfd4c180a67"
+  },
+  "fzf/0.65.0/fzf-0.65.0-darwin_arm64.tar.gz": {
+    "name": "fzf-0.65.0-darwin_arm64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.65.0/fzf-0.65.0-darwin_arm64.tar.gz",
+    "sha256": "9e4dfe01a67020a19861c881fd2ffbb8dd19b118b15e82e8fae83c578ca61ab7"
+  },
+  "fzf/0.65.0/fzf-0.65.0-linux_amd64.tar.gz": {
+    "name": "fzf-0.65.0-linux_amd64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.65.0/fzf-0.65.0-linux_amd64.tar.gz",
+    "sha256": "eeb492ae609e437a648bec0d0b09647d97c648bfd910b95987ffa64577a5a665"
+  },
+  "fzf/0.65.0/fzf-0.65.0-linux_arm64.tar.gz": {
+    "name": "fzf-0.65.0-linux_arm64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.65.0/fzf-0.65.0-linux_arm64.tar.gz",
+    "sha256": "10fa2aa653fe031fbcb008a7737ba4c2d5f519bb8a2702726b13696d959a7891"
+  },
+  "fzf/0.65.1/fzf-0.65.1-darwin_arm64.tar.gz": {
+    "name": "fzf-0.65.1-darwin_arm64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.65.1/fzf-0.65.1-darwin_arm64.tar.gz",
+    "sha256": "2fc1de9545e49efce63a7c1f8cd2616c0c112478867d5a99e5b24570038a57a1"
+  },
+  "fzf/0.65.1/fzf-0.65.1-linux_amd64.tar.gz": {
+    "name": "fzf-0.65.1-linux_amd64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.65.1/fzf-0.65.1-linux_amd64.tar.gz",
+    "sha256": "b1ee29f7dac89c6dc501300d930580fdee93f42317e16aae656cfaedbd09f2a4"
+  },
+  "fzf/0.65.1/fzf-0.65.1-linux_arm64.tar.gz": {
+    "name": "fzf-0.65.1-linux_arm64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.65.1/fzf-0.65.1-linux_arm64.tar.gz",
+    "sha256": "218bbc9ff8bca05d3d6f562e946dbbaf87bb6a6c48e8d65fba6568ad0ee87d6e"
+  },
+  "fzf/0.65.2/fzf-0.65.2-darwin_arm64.tar.gz": {
+    "name": "fzf-0.65.2-darwin_arm64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.65.2/fzf-0.65.2-darwin_arm64.tar.gz",
+    "sha256": "a1464f1d4b75c3a92975f67055f9e407800ed35820ea7d73f2afb90aeb0491e8"
+  },
+  "fzf/0.65.2/fzf-0.65.2-linux_amd64.tar.gz": {
+    "name": "fzf-0.65.2-linux_amd64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.65.2/fzf-0.65.2-linux_amd64.tar.gz",
+    "sha256": "5eb8efc0e94aa559f84ea83eeba99bea7dce818e63f92b4b62e60663220f1c14"
+  },
+  "fzf/0.65.2/fzf-0.65.2-linux_arm64.tar.gz": {
+    "name": "fzf-0.65.2-linux_arm64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.65.2/fzf-0.65.2-linux_arm64.tar.gz",
+    "sha256": "097347160595bf03a426d2abe0a17e14ca060540ddfc0ea45c0a9be62bb29a2b"
+  },
+  "fzf/0.66.0/fzf-0.66.0-darwin_arm64.tar.gz": {
+    "name": "fzf-0.66.0-darwin_arm64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.66.0/fzf-0.66.0-darwin_arm64.tar.gz",
+    "sha256": "b64a9862f30f3d4568c0433dd5a23bc626fa1ede2c6e1a5e8e680bbf96725ea6"
+  },
+  "fzf/0.66.0/fzf-0.66.0-linux_amd64.tar.gz": {
+    "name": "fzf-0.66.0-linux_amd64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.66.0/fzf-0.66.0-linux_amd64.tar.gz",
+    "sha256": "362d5f92187560a87338b427dbe573d1e1bf8b4fb4bab1f44aca6a8f7fe8070f"
+  },
+  "fzf/0.66.0/fzf-0.66.0-linux_arm64.tar.gz": {
+    "name": "fzf-0.66.0-linux_arm64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.66.0/fzf-0.66.0-linux_arm64.tar.gz",
+    "sha256": "e0ebb2e4d2549cc4c693d80cb6cd16467652ab2385b2ebbb5cbaee3b63fd2904"
+  },
+  "fzf/0.66.1/fzf-0.66.1-darwin_arm64.tar.gz": {
+    "name": "fzf-0.66.1-darwin_arm64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.66.1/fzf-0.66.1-darwin_arm64.tar.gz",
+    "sha256": "0f44db428cb65a0b646e99a506422a59f4b2fc3d3973b35387f78bba48c79c16"
+  },
+  "fzf/0.66.1/fzf-0.66.1-linux_amd64.tar.gz": {
+    "name": "fzf-0.66.1-linux_amd64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.66.1/fzf-0.66.1-linux_amd64.tar.gz",
+    "sha256": "eca8d793061283122d79ff81baf996535c0bfbf7058253142aaf2578e56943ef"
+  },
+  "fzf/0.66.1/fzf-0.66.1-linux_arm64.tar.gz": {
+    "name": "fzf-0.66.1-linux_arm64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.66.1/fzf-0.66.1-linux_arm64.tar.gz",
+    "sha256": "b099ee8468d91d12c0feef1801409d441d0e0cd44ec47e0c265952aa14e4fc0f"
+  },
+  "fzf/0.67.0/fzf-0.67.0-darwin_arm64.tar.gz": {
+    "name": "fzf-0.67.0-darwin_arm64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.67.0/fzf-0.67.0-darwin_arm64.tar.gz",
+    "sha256": "b7f34c964d8e52c471c933cef8ec43dc71997c266cafafd1b013bed10fc229a1"
+  },
+  "fzf/0.67.0/fzf-0.67.0-linux_amd64.tar.gz": {
+    "name": "fzf-0.67.0-linux_amd64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.67.0/fzf-0.67.0-linux_amd64.tar.gz",
+    "sha256": "4be08018ca37b32518c608741933ea335a406de3558242b60619e98f25be2be1"
+  },
+  "fzf/0.67.0/fzf-0.67.0-linux_arm64.tar.gz": {
+    "name": "fzf-0.67.0-linux_arm64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.67.0/fzf-0.67.0-linux_arm64.tar.gz",
+    "sha256": "7071f48c2ac0f2bc992d6d33cc36fd675a579a98cc976dda699eea07dd5e9c58"
+  },
+  "fzf/0.68.0/fzf-0.68.0-darwin_arm64.tar.gz": {
+    "name": "fzf-0.68.0-darwin_arm64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.68.0/fzf-0.68.0-darwin_arm64.tar.gz",
+    "sha256": "1817524989b3987ebc67d16acbc5526cb51dfbc52ca62babe37c96d9d09a227b"
+  },
+  "fzf/0.68.0/fzf-0.68.0-linux_amd64.tar.gz": {
+    "name": "fzf-0.68.0-linux_amd64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.68.0/fzf-0.68.0-linux_amd64.tar.gz",
+    "sha256": "545004a69eb65bb9adf32000971105ac21aea54bbecb618c55414d21b823fe95"
+  },
+  "fzf/0.68.0/fzf-0.68.0-linux_arm64.tar.gz": {
+    "name": "fzf-0.68.0-linux_arm64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.68.0/fzf-0.68.0-linux_arm64.tar.gz",
+    "sha256": "dad9cc3b617305d504dbbf8812c4c9970a6dc7efdce9b5eacbd130d1f1dbc05d"
+  },
+  "fzf/0.70.0/fzf-0.70.0-darwin_arm64.tar.gz": {
+    "name": "fzf-0.70.0-darwin_arm64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.70.0/fzf-0.70.0-darwin_arm64.tar.gz",
+    "sha256": "75f4905c2e3d00666d81dffdd001bb2a9a8e0ad4e4ac8cecfc17a7401b99e6e4"
+  },
+  "fzf/0.70.0/fzf-0.70.0-linux_amd64.tar.gz": {
+    "name": "fzf-0.70.0-linux_amd64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.70.0/fzf-0.70.0-linux_amd64.tar.gz",
+    "sha256": "8fd0e0b93bdf64ba90081ffb6658d77ea5a024c122b36852b1de30f9d2733754"
+  },
+  "fzf/0.70.0/fzf-0.70.0-linux_arm64.tar.gz": {
+    "name": "fzf-0.70.0-linux_arm64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.70.0/fzf-0.70.0-linux_arm64.tar.gz",
+    "sha256": "90a07a13b61f56dd59ccfd0f0bf05070e9cec067713d313fa2607aab2dc0e422"
+  },
+  "fzf/0.71.0/fzf-0.71.0-darwin_arm64.tar.gz": {
+    "name": "fzf-0.71.0-darwin_arm64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.71.0/fzf-0.71.0-darwin_arm64.tar.gz",
+    "sha256": "02dfb11de8773cb79aa4fc5bfc77e75c6604ee14728bc849fc162dd91a9714c4"
+  },
+  "fzf/0.71.0/fzf-0.71.0-linux_amd64.tar.gz": {
+    "name": "fzf-0.71.0-linux_amd64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.71.0/fzf-0.71.0-linux_amd64.tar.gz",
+    "sha256": "22639bb38489dbca8acef57850cbb50231ab714d0e8e855ac52fae8b41233df4"
+  },
+  "fzf/0.71.0/fzf-0.71.0-linux_arm64.tar.gz": {
+    "name": "fzf-0.71.0-linux_arm64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.71.0/fzf-0.71.0-linux_arm64.tar.gz",
+    "sha256": "98b7d322efae9c37e4bfbbab1cbcd8722eb742d9399511f96375feb40cc35d1d"
+  },
+  "fzf/0.72.0/fzf-0.72.0-darwin_arm64.tar.gz": {
+    "name": "fzf-0.72.0-darwin_arm64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.72.0/fzf-0.72.0-darwin_arm64.tar.gz",
+    "sha256": "4cbf87e8e8a342614c1e3e74670ceb18c2af998c4d4d0c379cfee9b520774e90"
+  },
+  "fzf/0.72.0/fzf-0.72.0-linux_amd64.tar.gz": {
+    "name": "fzf-0.72.0-linux_amd64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.72.0/fzf-0.72.0-linux_amd64.tar.gz",
+    "sha256": "0e58e4bd0b3c5d68c56b54c460a6863d0de79633ed18d388575a960ab447b006"
+  },
+  "fzf/0.72.0/fzf-0.72.0-linux_arm64.tar.gz": {
+    "name": "fzf-0.72.0-linux_arm64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.72.0/fzf-0.72.0-linux_arm64.tar.gz",
+    "sha256": "a0a5b50730f568c5f08b8dbba1e6e598db253e1856d371290086786b889b996b"
+  },
+  "fzf/0.73.0/fzf-0.73.0-darwin_arm64.tar.gz": {
+    "name": "fzf-0.73.0-darwin_arm64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.73.0/fzf-0.73.0-darwin_arm64.tar.gz",
+    "sha256": "7ebbb24c98969d10d9abf7f3fa99601fa5c192f0086ee7a75d68d321a878a25e"
+  },
+  "fzf/0.73.0/fzf-0.73.0-linux_amd64.tar.gz": {
+    "name": "fzf-0.73.0-linux_amd64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.73.0/fzf-0.73.0-linux_amd64.tar.gz",
+    "sha256": "f0e7068285b63163af5276d134b9bc7c37fbbf3a49441fca64ae2df424c2ff8d"
+  },
+  "fzf/0.73.0/fzf-0.73.0-linux_arm64.tar.gz": {
+    "name": "fzf-0.73.0-linux_arm64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.73.0/fzf-0.73.0-linux_arm64.tar.gz",
+    "sha256": "ffec94e3b8cad3b8fc803056c87c90dd4ee8c94d5dfd6b59fb0054d5ad945314"
+  },
+  "fzf/0.73.1/fzf-0.73.1-darwin_arm64.tar.gz": {
+    "name": "fzf-0.73.1-darwin_arm64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.73.1/fzf-0.73.1-darwin_arm64.tar.gz",
+    "sha256": "d27fd68c04fb9b42f7c73a3f7d38069a74d308e40174f64a072c747213e97286"
+  },
+  "fzf/0.73.1/fzf-0.73.1-linux_amd64.tar.gz": {
+    "name": "fzf-0.73.1-linux_amd64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.73.1/fzf-0.73.1-linux_amd64.tar.gz",
+    "sha256": "f3252c2c366bc1700d3c85781ec8c9695998927ac127870eb049ceea2d540f8a"
+  },
+  "fzf/0.73.1/fzf-0.73.1-linux_arm64.tar.gz": {
+    "name": "fzf-0.73.1-linux_arm64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.73.1/fzf-0.73.1-linux_arm64.tar.gz",
+    "sha256": "a408b0b6c08d486307b8f1554f967b8b50ee1b3ea8b4035e3161bab31fdfc28d"
+  },
+  "fzf/0.74.0/fzf-0.74.0-darwin_arm64.tar.gz": {
+    "name": "fzf-0.74.0-darwin_arm64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.74.0/fzf-0.74.0-darwin_arm64.tar.gz",
+    "sha256": "da60e8980e4239a0fc5f1fcfe873f243dfda93a6a13b696b00e1dc8584a77a87"
+  },
+  "fzf/0.74.0/fzf-0.74.0-linux_amd64.tar.gz": {
+    "name": "fzf-0.74.0-linux_amd64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.74.0/fzf-0.74.0-linux_amd64.tar.gz",
+    "sha256": "cf919f05b7581b4c744d764eaa704665d61dd6d3ca785f0df2351281dff60cda"
+  },
+  "fzf/0.74.0/fzf-0.74.0-linux_arm64.tar.gz": {
+    "name": "fzf-0.74.0-linux_arm64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.74.0/fzf-0.74.0-linux_arm64.tar.gz",
+    "sha256": "bd9e6165ebdb702215d42368cbb95b8dd70a4e77ee97925adac8c31660e30ef7"
+  },
+  "fzf/0.74.1/fzf-0.74.1-darwin_arm64.tar.gz": {
+    "name": "fzf-0.74.1-darwin_arm64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.74.1/fzf-0.74.1-darwin_arm64.tar.gz",
+    "sha256": "849d1d33b050f04dd6b765665e417da151b0e4654dbed8f55c60fd8e23f3ba20"
+  },
+  "fzf/0.74.1/fzf-0.74.1-linux_amd64.tar.gz": {
+    "name": "fzf-0.74.1-linux_amd64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.74.1/fzf-0.74.1-linux_amd64.tar.gz",
+    "sha256": "df53438be5f51e151bb4044d78fda72bdfe209e3ecd2baecae48e8dea370c81b"
+  },
+  "fzf/0.74.1/fzf-0.74.1-linux_arm64.tar.gz": {
+    "name": "fzf-0.74.1-linux_arm64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.74.1/fzf-0.74.1-linux_arm64.tar.gz",
+    "sha256": "f22204dd1a091d43e102268d062fd53b47133c8d8581671ee5eb225b75e31183"
+  },
+  "fzf/0.74.2/fzf-0.74.2-darwin_arm64.tar.gz": {
+    "name": "fzf-0.74.2-darwin_arm64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.74.2/fzf-0.74.2-darwin_arm64.tar.gz",
+    "sha256": "d60ddb36356566ac69bae7c3504e888916cf747c9ad2132141c09229b1e28dee"
+  },
+  "fzf/0.74.2/fzf-0.74.2-linux_amd64.tar.gz": {
+    "name": "fzf-0.74.2-linux_amd64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.74.2/fzf-0.74.2-linux_amd64.tar.gz",
+    "sha256": "b3648f48675612b69ee35371cf6dc99ca96d767e89b912d079080916ac8ba8bd"
+  },
+  "fzf/0.74.2/fzf-0.74.2-linux_arm64.tar.gz": {
+    "name": "fzf-0.74.2-linux_arm64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.74.2/fzf-0.74.2-linux_arm64.tar.gz",
+    "sha256": "1373e3f5ed3c468179d4529942ddd96c234bcad1bcacaf238916e26a5234b5b2"
+  },
+  "fzf/0.74.3/fzf-0.74.3-darwin_arm64.tar.gz": {
+    "name": "fzf-0.74.3-darwin_arm64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.74.3/fzf-0.74.3-darwin_arm64.tar.gz",
+    "sha256": "1f8501cea4f9c0c2d6110d0ff75d0ec9451cd9d7524d9a26244a154ea89f3bd5"
+  },
+  "fzf/0.74.3/fzf-0.74.3-linux_amd64.tar.gz": {
+    "name": "fzf-0.74.3-linux_amd64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.74.3/fzf-0.74.3-linux_amd64.tar.gz",
+    "sha256": "3501a595e4b5c40a6b047340a0e8f805c46fd4e61ef95ef8a136ba8c61cf6f22"
+  },
+  "fzf/0.74.3/fzf-0.74.3-linux_arm64.tar.gz": {
+    "name": "fzf-0.74.3-linux_arm64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.74.3/fzf-0.74.3-linux_arm64.tar.gz",
+    "sha256": "4a17a17b46bd0c4873e995533de508995c11572c0be0664a5dbcf13f60463046"
+  },
+  "fzf/0.74.4/fzf-0.74.4-darwin_arm64.tar.gz": {
+    "name": "fzf-0.74.4-darwin_arm64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.74.4/fzf-0.74.4-darwin_arm64.tar.gz",
+    "sha256": "4f6a113bfc0c7959e0005c78d566a51afc4fcefc956f43735c62a9deb19e92ae"
+  },
+  "fzf/0.74.4/fzf-0.74.4-linux_amd64.tar.gz": {
+    "name": "fzf-0.74.4-linux_amd64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.74.4/fzf-0.74.4-linux_amd64.tar.gz",
+    "sha256": "05e6813a337cc722c3ed07e54a764b75cc5d671e2e60459db0ba696ee5fa7504"
+  },
+  "fzf/0.74.4/fzf-0.74.4-linux_arm64.tar.gz": {
+    "name": "fzf-0.74.4-linux_arm64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.74.4/fzf-0.74.4-linux_arm64.tar.gz",
+    "sha256": "5d673b849f494f0d64ec471d8640b153ca8849e3846a31da17abdcfce8df6b46"
+  },
+  "fzf/0.74.5/fzf-0.74.5-darwin_arm64.tar.gz": {
+    "name": "fzf-0.74.5-darwin_arm64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.74.5/fzf-0.74.5-darwin_arm64.tar.gz",
+    "sha256": "ada808c7401b9949ce8842274ac16a6b6193fd32dcada396884a6a9a89e5985a"
+  },
+  "fzf/0.74.5/fzf-0.74.5-linux_amd64.tar.gz": {
+    "name": "fzf-0.74.5-linux_amd64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.74.5/fzf-0.74.5-linux_amd64.tar.gz",
+    "sha256": "d47d7f882972c7d674dbbba998ffa4116e68379616ffac7695d0671e9a722c5f"
+  },
+  "fzf/0.74.5/fzf-0.74.5-linux_arm64.tar.gz": {
+    "name": "fzf-0.74.5-linux_arm64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.74.5/fzf-0.74.5-linux_arm64.tar.gz",
+    "sha256": "cf058001da21724a469b714a29cf4aab9cbe860d218a0d6c1b5b661efad7784c"
+  },
+  "fzf/0.75.0/fzf-0.75.0-darwin_arm64.tar.gz": {
+    "name": "fzf-0.75.0-darwin_arm64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.75.0/fzf-0.75.0-darwin_arm64.tar.gz",
+    "sha256": "1e76698eb481436e42119bea6aa6e2bd9552ff090789d769c286e3c3a4e0ded6"
+  },
+  "fzf/0.75.0/fzf-0.75.0-linux_amd64.tar.gz": {
+    "name": "fzf-0.75.0-linux_amd64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.75.0/fzf-0.75.0-linux_amd64.tar.gz",
+    "sha256": "0d6640f83582d991cf429754baad64b07e3a4e439a6019670f4b91da1314141c"
+  },
+  "fzf/0.75.0/fzf-0.75.0-linux_arm64.tar.gz": {
+    "name": "fzf-0.75.0-linux_arm64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.75.0/fzf-0.75.0-linux_arm64.tar.gz",
+    "sha256": "bd0717badb6a5620387e014bb94209aac4d9eab6ab77b5348eabb0833aeb4d59"
+  },
+  "fzf/0.76.0/fzf-0.76.0-darwin_arm64.tar.gz": {
+    "name": "fzf-0.76.0-darwin_arm64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-darwin_arm64.tar.gz",
+    "sha256": "f081dc20c9f255b9ad1d4258f4b0cbb62a394783047202c0782f9c1497de1b0a"
+  },
+  "fzf/0.76.0/fzf-0.76.0-linux_amd64.tar.gz": {
+    "name": "fzf-0.76.0-linux_amd64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-linux_amd64.tar.gz",
+    "sha256": "7eb7b8db41cd3d996979cc816e79221613aa841ab895943b4156fca44177d4a5"
+  },
+  "fzf/0.76.0/fzf-0.76.0-linux_arm64.tar.gz": {
+    "name": "fzf-0.76.0-linux_arm64.tar.gz",
+    "url": "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-linux_arm64.tar.gz",
+    "sha256": "1c392676742a34bbadbfd8d8b5223836016a6da9afdc35e6785e32d57d5e85b4"
   },
   "gh/0.12.0/gh_0.12.0_linux_amd64.tar.gz": {
     "name": "gh_0.12.0_linux_amd64.tar.gz",
@@ -2044,6 +3189,291 @@
     "name": "gh_2.99.0_macOS_arm64.zip",
     "url": "https://github.com/cli/cli/releases/download/v2.99.0/gh_2.99.0_macOS_arm64.zip",
     "sha256": "94d4bd7e88563a9cb414e651e88acc4f1728a87476752460906d824230748d37"
+  },
+  "git-lfs/2.12.1/git-lfs-linux-amd64-v2.12.1.tar.gz": {
+    "name": "git-lfs-linux-amd64-v2.12.1.tar.gz",
+    "url": "https://github.com/git-lfs/git-lfs/releases/download/v2.12.1/git-lfs-linux-amd64-v2.12.1.tar.gz",
+    "sha256": "f1ad07284dfdefaca96fbd047b804dd95731332c90ae79acc30a5ab575a42c5c"
+  },
+  "git-lfs/2.12.1/git-lfs-linux-arm64-v2.12.1.tar.gz": {
+    "name": "git-lfs-linux-arm64-v2.12.1.tar.gz",
+    "url": "https://github.com/git-lfs/git-lfs/releases/download/v2.12.1/git-lfs-linux-arm64-v2.12.1.tar.gz",
+    "sha256": "53d6851160f71fdd0c243fc3435e8eec92b116d7a9ea30fa923eb533cbbd6052"
+  },
+  "git-lfs/2.13.1/git-lfs-linux-amd64-v2.13.1.tar.gz": {
+    "name": "git-lfs-linux-amd64-v2.13.1.tar.gz",
+    "url": "https://github.com/git-lfs/git-lfs/releases/download/v2.13.1/git-lfs-linux-amd64-v2.13.1.tar.gz",
+    "sha256": "9eb3fac34783f600a7bf48d7e444a3e2e65bf452f8f76527806da51bedc295a4"
+  },
+  "git-lfs/2.13.1/git-lfs-linux-arm64-v2.13.1.tar.gz": {
+    "name": "git-lfs-linux-arm64-v2.13.1.tar.gz",
+    "url": "https://github.com/git-lfs/git-lfs/releases/download/v2.13.1/git-lfs-linux-arm64-v2.13.1.tar.gz",
+    "sha256": "0da5405aaf03aceab0e02bf1190adf0533e507325658d7a64a92836177c5050d"
+  },
+  "git-lfs/2.13.2/git-lfs-linux-amd64-v2.13.2.tar.gz": {
+    "name": "git-lfs-linux-amd64-v2.13.2.tar.gz",
+    "url": "https://github.com/git-lfs/git-lfs/releases/download/v2.13.2/git-lfs-linux-amd64-v2.13.2.tar.gz",
+    "sha256": "7913f267c84518860551384313ece6f2e72cb5a18cf9987189a087108346267d"
+  },
+  "git-lfs/2.13.2/git-lfs-linux-arm64-v2.13.2.tar.gz": {
+    "name": "git-lfs-linux-arm64-v2.13.2.tar.gz",
+    "url": "https://github.com/git-lfs/git-lfs/releases/download/v2.13.2/git-lfs-linux-arm64-v2.13.2.tar.gz",
+    "sha256": "e5b509fc18ed75974cd0ee3634e3f392d3ceed60023210c482cab4292e0560e7"
+  },
+  "git-lfs/2.13.3/git-lfs-darwin-arm64-v2.13.3.zip": {
+    "name": "git-lfs-darwin-arm64-v2.13.3.zip",
+    "url": "https://github.com/git-lfs/git-lfs/releases/download/v2.13.3/git-lfs-darwin-arm64-v2.13.3.zip",
+    "sha256": "0e845245d08036fd03eb2c1de18e6a1b0355485d73ad1d925fa9d19acc71f883"
+  },
+  "git-lfs/2.13.3/git-lfs-linux-amd64-v2.13.3.tar.gz": {
+    "name": "git-lfs-linux-amd64-v2.13.3.tar.gz",
+    "url": "https://github.com/git-lfs/git-lfs/releases/download/v2.13.3/git-lfs-linux-amd64-v2.13.3.tar.gz",
+    "sha256": "03197488f7be54cfc7b693f0ed6c75ac155f5aaa835508c64d68ec8f308b04c1"
+  },
+  "git-lfs/2.13.3/git-lfs-linux-arm64-v2.13.3.tar.gz": {
+    "name": "git-lfs-linux-arm64-v2.13.3.tar.gz",
+    "url": "https://github.com/git-lfs/git-lfs/releases/download/v2.13.3/git-lfs-linux-arm64-v2.13.3.tar.gz",
+    "sha256": "42baf1ec23e9fba197b1a62d09aab1d5dab744da6923009d6f9e4dc6d79df978"
+  },
+  "git-lfs/3.0.1/git-lfs-darwin-arm64-v3.0.1.zip": {
+    "name": "git-lfs-darwin-arm64-v3.0.1.zip",
+    "url": "https://github.com/git-lfs/git-lfs/releases/download/v3.0.1/git-lfs-darwin-arm64-v3.0.1.zip",
+    "sha256": "34e2b395bc67dbe280b9fbed99cb6406b12ff0b95e2a7fbe89dc3ccc58c30d9c"
+  },
+  "git-lfs/3.0.1/git-lfs-linux-amd64-v3.0.1.tar.gz": {
+    "name": "git-lfs-linux-amd64-v3.0.1.tar.gz",
+    "url": "https://github.com/git-lfs/git-lfs/releases/download/v3.0.1/git-lfs-linux-amd64-v3.0.1.tar.gz",
+    "sha256": "29706bf26d26a4e3ddd0cad02a1d05ff4f332a2fab4ecab3bbffbb000d6a5797"
+  },
+  "git-lfs/3.0.1/git-lfs-linux-arm64-v3.0.1.tar.gz": {
+    "name": "git-lfs-linux-arm64-v3.0.1.tar.gz",
+    "url": "https://github.com/git-lfs/git-lfs/releases/download/v3.0.1/git-lfs-linux-arm64-v3.0.1.tar.gz",
+    "sha256": "6db3094b3542bc05678ed34bc7a9741eaa40a244bca1927ae66338c1c14f1ad3"
+  },
+  "git-lfs/3.0.2/git-lfs-darwin-arm64-v3.0.2.zip": {
+    "name": "git-lfs-darwin-arm64-v3.0.2.zip",
+    "url": "https://github.com/git-lfs/git-lfs/releases/download/v3.0.2/git-lfs-darwin-arm64-v3.0.2.zip",
+    "sha256": "1cec3035624ec61e91913b4160c9a0bd9c8111811a8d5a7c6795fb6a3845bf47"
+  },
+  "git-lfs/3.0.2/git-lfs-linux-amd64-v3.0.2.tar.gz": {
+    "name": "git-lfs-linux-amd64-v3.0.2.tar.gz",
+    "url": "https://github.com/git-lfs/git-lfs/releases/download/v3.0.2/git-lfs-linux-amd64-v3.0.2.tar.gz",
+    "sha256": "796f5ea0259eabe57f94a8ad1bb0d46806168df30b135a65d88f8a7ee1409e0b"
+  },
+  "git-lfs/3.0.2/git-lfs-linux-arm64-v3.0.2.tar.gz": {
+    "name": "git-lfs-linux-arm64-v3.0.2.tar.gz",
+    "url": "https://github.com/git-lfs/git-lfs/releases/download/v3.0.2/git-lfs-linux-arm64-v3.0.2.tar.gz",
+    "sha256": "a3e54ade67f6c588c67231d7eae96764750dd97dc479f756b06365dfdb33e364"
+  },
+  "git-lfs/3.1.1/git-lfs-darwin-arm64-v3.1.1.zip": {
+    "name": "git-lfs-darwin-arm64-v3.1.1.zip",
+    "url": "https://github.com/git-lfs/git-lfs/releases/download/v3.1.1/git-lfs-darwin-arm64-v3.1.1.zip",
+    "sha256": "3f8106e434d4a3233dbb3fe8ce7f81eb119a05c5be374e298bb59d11c79bb062"
+  },
+  "git-lfs/3.1.1/git-lfs-linux-amd64-v3.1.1.tar.gz": {
+    "name": "git-lfs-linux-amd64-v3.1.1.tar.gz",
+    "url": "https://github.com/git-lfs/git-lfs/releases/download/v3.1.1/git-lfs-linux-amd64-v3.1.1.tar.gz",
+    "sha256": "fcc676de982336fd7542c62e58a93bc21291ef2e33659a23148e1b466b198bd4"
+  },
+  "git-lfs/3.1.1/git-lfs-linux-arm64-v3.1.1.tar.gz": {
+    "name": "git-lfs-linux-arm64-v3.1.1.tar.gz",
+    "url": "https://github.com/git-lfs/git-lfs/releases/download/v3.1.1/git-lfs-linux-arm64-v3.1.1.tar.gz",
+    "sha256": "210ba88ff605c2520967b3e2683fa1edf2cd07016ca0134f5571e5d53c0341c0"
+  },
+  "git-lfs/3.1.2/git-lfs-darwin-arm64-v3.1.2.zip": {
+    "name": "git-lfs-darwin-arm64-v3.1.2.zip",
+    "url": "https://github.com/git-lfs/git-lfs/releases/download/v3.1.2/git-lfs-darwin-arm64-v3.1.2.zip",
+    "sha256": "07bf88d52fd12457ab535768ff145022de419fab2ec8af08fe3d33136508eeae"
+  },
+  "git-lfs/3.1.2/git-lfs-linux-amd64-v3.1.2.tar.gz": {
+    "name": "git-lfs-linux-amd64-v3.1.2.tar.gz",
+    "url": "https://github.com/git-lfs/git-lfs/releases/download/v3.1.2/git-lfs-linux-amd64-v3.1.2.tar.gz",
+    "sha256": "a10bb562658a65ad0e22f331bc43f2cb292a57d21c5b26f52794257e48fcbe10"
+  },
+  "git-lfs/3.1.2/git-lfs-linux-arm64-v3.1.2.tar.gz": {
+    "name": "git-lfs-linux-arm64-v3.1.2.tar.gz",
+    "url": "https://github.com/git-lfs/git-lfs/releases/download/v3.1.2/git-lfs-linux-arm64-v3.1.2.tar.gz",
+    "sha256": "c6152c4e24e0575396ee80be8049bf258659fec552f81b410705beed25712ba0"
+  },
+  "git-lfs/3.1.4/git-lfs-darwin-arm64-v3.1.4.zip": {
+    "name": "git-lfs-darwin-arm64-v3.1.4.zip",
+    "url": "https://github.com/git-lfs/git-lfs/releases/download/v3.1.4/git-lfs-darwin-arm64-v3.1.4.zip",
+    "sha256": "1b6e1c20ac02b0a11d6a050785a08e9976a9669057fdabefb542730c7c9d2fdd"
+  },
+  "git-lfs/3.1.4/git-lfs-linux-amd64-v3.1.4.tar.gz": {
+    "name": "git-lfs-linux-amd64-v3.1.4.tar.gz",
+    "url": "https://github.com/git-lfs/git-lfs/releases/download/v3.1.4/git-lfs-linux-amd64-v3.1.4.tar.gz",
+    "sha256": "f97f3e40261d872a246f6fb2c96adf132f96c1428f70b4d0e5a644f98481fb76"
+  },
+  "git-lfs/3.1.4/git-lfs-linux-arm64-v3.1.4.tar.gz": {
+    "name": "git-lfs-linux-arm64-v3.1.4.tar.gz",
+    "url": "https://github.com/git-lfs/git-lfs/releases/download/v3.1.4/git-lfs-linux-arm64-v3.1.4.tar.gz",
+    "sha256": "c44b4070693f2e8eface24b6b2d5915e6cb1a6dd243e8c1cfcaa72ffe702ee56"
+  },
+  "git-lfs/3.2.0/git-lfs-darwin-arm64-v3.2.0.zip": {
+    "name": "git-lfs-darwin-arm64-v3.2.0.zip",
+    "url": "https://github.com/git-lfs/git-lfs/releases/download/v3.2.0/git-lfs-darwin-arm64-v3.2.0.zip",
+    "sha256": "bf0fbe944e2543cacca74749476ff3671dff178b5853489c1ca92a2d1b04118e"
+  },
+  "git-lfs/3.2.0/git-lfs-linux-amd64-v3.2.0.tar.gz": {
+    "name": "git-lfs-linux-amd64-v3.2.0.tar.gz",
+    "url": "https://github.com/git-lfs/git-lfs/releases/download/v3.2.0/git-lfs-linux-amd64-v3.2.0.tar.gz",
+    "sha256": "d6730b8036d9d99f872752489a331995930fec17b61c87c7af1945c65a482a50"
+  },
+  "git-lfs/3.2.0/git-lfs-linux-arm64-v3.2.0.tar.gz": {
+    "name": "git-lfs-linux-arm64-v3.2.0.tar.gz",
+    "url": "https://github.com/git-lfs/git-lfs/releases/download/v3.2.0/git-lfs-linux-arm64-v3.2.0.tar.gz",
+    "sha256": "8186f0c0f69c30b55863d698e0a20cf79447a81df006b88221c2033d1e893638"
+  },
+  "git-lfs/3.3.0/git-lfs-darwin-arm64-v3.3.0.zip": {
+    "name": "git-lfs-darwin-arm64-v3.3.0.zip",
+    "url": "https://github.com/git-lfs/git-lfs/releases/download/v3.3.0/git-lfs-darwin-arm64-v3.3.0.zip",
+    "sha256": "d9cc8219e04eea6e660c11f1119074575250ac661bde0a299e37e35d89cba365"
+  },
+  "git-lfs/3.3.0/git-lfs-linux-amd64-v3.3.0.tar.gz": {
+    "name": "git-lfs-linux-amd64-v3.3.0.tar.gz",
+    "url": "https://github.com/git-lfs/git-lfs/releases/download/v3.3.0/git-lfs-linux-amd64-v3.3.0.tar.gz",
+    "sha256": "6a4e6bd7d06d5c024bc70c8ee8c9da143ffc37d2646e252a17a6126d30cdebc1"
+  },
+  "git-lfs/3.3.0/git-lfs-linux-arm64-v3.3.0.tar.gz": {
+    "name": "git-lfs-linux-arm64-v3.3.0.tar.gz",
+    "url": "https://github.com/git-lfs/git-lfs/releases/download/v3.3.0/git-lfs-linux-arm64-v3.3.0.tar.gz",
+    "sha256": "e97c477981a9b6a40026cadc1bf005541d973fc32df2de2f398643b15df6b5c6"
+  },
+  "git-lfs/3.4.0/git-lfs-darwin-arm64-v3.4.0.zip": {
+    "name": "git-lfs-darwin-arm64-v3.4.0.zip",
+    "url": "https://github.com/git-lfs/git-lfs/releases/download/v3.4.0/git-lfs-darwin-arm64-v3.4.0.zip",
+    "sha256": "114fadc3dee4ee6e29b57823b337549c823b8b0680f33190f29a5700e4b29196"
+  },
+  "git-lfs/3.4.0/git-lfs-linux-amd64-v3.4.0.tar.gz": {
+    "name": "git-lfs-linux-amd64-v3.4.0.tar.gz",
+    "url": "https://github.com/git-lfs/git-lfs/releases/download/v3.4.0/git-lfs-linux-amd64-v3.4.0.tar.gz",
+    "sha256": "60b7e9b9b4bca04405af58a2cd5dff3e68a5607c5bc39ee88a5256dd7a07f58c"
+  },
+  "git-lfs/3.4.0/git-lfs-linux-arm64-v3.4.0.tar.gz": {
+    "name": "git-lfs-linux-arm64-v3.4.0.tar.gz",
+    "url": "https://github.com/git-lfs/git-lfs/releases/download/v3.4.0/git-lfs-linux-arm64-v3.4.0.tar.gz",
+    "sha256": "aee90114f8f2eb5a11c1a6e9f1703a2bfcb4dc1fc4ba12a3a574c3a86952a5d0"
+  },
+  "git-lfs/3.4.1/git-lfs-darwin-arm64-v3.4.1.zip": {
+    "name": "git-lfs-darwin-arm64-v3.4.1.zip",
+    "url": "https://github.com/git-lfs/git-lfs/releases/download/v3.4.1/git-lfs-darwin-arm64-v3.4.1.zip",
+    "sha256": "49916d640237d90dc31c709ea4a0f8faa0ca5948e78f444c2b6e082481ac43c4"
+  },
+  "git-lfs/3.4.1/git-lfs-linux-amd64-v3.4.1.tar.gz": {
+    "name": "git-lfs-linux-amd64-v3.4.1.tar.gz",
+    "url": "https://github.com/git-lfs/git-lfs/releases/download/v3.4.1/git-lfs-linux-amd64-v3.4.1.tar.gz",
+    "sha256": "1772dc260961db27958088740b7e9ecebf945abad8c2d504d412448f53faf147"
+  },
+  "git-lfs/3.4.1/git-lfs-linux-arm64-v3.4.1.tar.gz": {
+    "name": "git-lfs-linux-arm64-v3.4.1.tar.gz",
+    "url": "https://github.com/git-lfs/git-lfs/releases/download/v3.4.1/git-lfs-linux-arm64-v3.4.1.tar.gz",
+    "sha256": "f93c5070223d95eb44fea0ee2f2db26656793d5f3417366f77dd20b9518c46ce"
+  },
+  "git-lfs/3.5.1/git-lfs-darwin-arm64-v3.5.1.zip": {
+    "name": "git-lfs-darwin-arm64-v3.5.1.zip",
+    "url": "https://github.com/git-lfs/git-lfs/releases/download/v3.5.1/git-lfs-darwin-arm64-v3.5.1.zip",
+    "sha256": "1570833e5011290dff12a18416580bfed576bc797b7b521122916e09adf4622d"
+  },
+  "git-lfs/3.5.1/git-lfs-linux-amd64-v3.5.1.tar.gz": {
+    "name": "git-lfs-linux-amd64-v3.5.1.tar.gz",
+    "url": "https://github.com/git-lfs/git-lfs/releases/download/v3.5.1/git-lfs-linux-amd64-v3.5.1.tar.gz",
+    "sha256": "6f28eb19faa7a968882dca190d92adc82493378b933958d67ceaeb9ebe4d731e"
+  },
+  "git-lfs/3.5.1/git-lfs-linux-arm64-v3.5.1.tar.gz": {
+    "name": "git-lfs-linux-arm64-v3.5.1.tar.gz",
+    "url": "https://github.com/git-lfs/git-lfs/releases/download/v3.5.1/git-lfs-linux-arm64-v3.5.1.tar.gz",
+    "sha256": "4f8700aacaa0fd26ae5300fb0996aed14d1fd0ce1a63eb690629c132ff5163a9"
+  },
+  "git-lfs/3.6.0/git-lfs-darwin-arm64-v3.6.0.zip": {
+    "name": "git-lfs-darwin-arm64-v3.6.0.zip",
+    "url": "https://github.com/git-lfs/git-lfs/releases/download/v3.6.0/git-lfs-darwin-arm64-v3.6.0.zip",
+    "sha256": "6d602e04f307f4129d7a4dd8c199c06d53d77555e08164297d943a9acc4afe02"
+  },
+  "git-lfs/3.6.0/git-lfs-linux-amd64-v3.6.0.tar.gz": {
+    "name": "git-lfs-linux-amd64-v3.6.0.tar.gz",
+    "url": "https://github.com/git-lfs/git-lfs/releases/download/v3.6.0/git-lfs-linux-amd64-v3.6.0.tar.gz",
+    "sha256": "fff4746159aa7a7b42ef1aa30fed03b534df48a7dbe116d65296c0f0c43c594d"
+  },
+  "git-lfs/3.6.0/git-lfs-linux-arm64-v3.6.0.tar.gz": {
+    "name": "git-lfs-linux-arm64-v3.6.0.tar.gz",
+    "url": "https://github.com/git-lfs/git-lfs/releases/download/v3.6.0/git-lfs-linux-arm64-v3.6.0.tar.gz",
+    "sha256": "9509504b3b825054c3d07af5edc1cc9c00732c6f0fd4a060f04bfbf0f1279fca"
+  },
+  "git-lfs/3.6.1/git-lfs-darwin-arm64-v3.6.1.zip": {
+    "name": "git-lfs-darwin-arm64-v3.6.1.zip",
+    "url": "https://github.com/git-lfs/git-lfs/releases/download/v3.6.1/git-lfs-darwin-arm64-v3.6.1.zip",
+    "sha256": "83b4ea3b0c72ba19e3bc46e47e92476f4505cc96693333b9fa0a314dddacc4ba"
+  },
+  "git-lfs/3.6.1/git-lfs-linux-amd64-v3.6.1.tar.gz": {
+    "name": "git-lfs-linux-amd64-v3.6.1.tar.gz",
+    "url": "https://github.com/git-lfs/git-lfs/releases/download/v3.6.1/git-lfs-linux-amd64-v3.6.1.tar.gz",
+    "sha256": "2138d2e405a12f1a088272e06790b76699b79cb90d0317b77aafaf35de908d76"
+  },
+  "git-lfs/3.6.1/git-lfs-linux-arm64-v3.6.1.tar.gz": {
+    "name": "git-lfs-linux-arm64-v3.6.1.tar.gz",
+    "url": "https://github.com/git-lfs/git-lfs/releases/download/v3.6.1/git-lfs-linux-arm64-v3.6.1.tar.gz",
+    "sha256": "1c2720ff53528fbe769633d448d830aa7b682141e3c4f6a9f26b9cf3b2548d0a"
+  },
+  "git-lfs/3.7.0/git-lfs-darwin-arm64-v3.7.0.zip": {
+    "name": "git-lfs-darwin-arm64-v3.7.0.zip",
+    "url": "https://github.com/git-lfs/git-lfs/releases/download/v3.7.0/git-lfs-darwin-arm64-v3.7.0.zip",
+    "sha256": "34ca9df7031061b8471d53076cb76a974768937a209c3fcaa3de6270ec6465ea"
+  },
+  "git-lfs/3.7.0/git-lfs-linux-amd64-v3.7.0.tar.gz": {
+    "name": "git-lfs-linux-amd64-v3.7.0.tar.gz",
+    "url": "https://github.com/git-lfs/git-lfs/releases/download/v3.7.0/git-lfs-linux-amd64-v3.7.0.tar.gz",
+    "sha256": "e7ebba491af8a54e560be3a00666fa97e4cf2bbbb223178a0934b8ef74cf9bed"
+  },
+  "git-lfs/3.7.0/git-lfs-linux-arm64-v3.7.0.tar.gz": {
+    "name": "git-lfs-linux-arm64-v3.7.0.tar.gz",
+    "url": "https://github.com/git-lfs/git-lfs/releases/download/v3.7.0/git-lfs-linux-arm64-v3.7.0.tar.gz",
+    "sha256": "88c24cb0c772cb6570e70f336ef4bb7b6539c5fb9ebeda563e9a5458ca82a98e"
+  },
+  "git-lfs/3.7.1/git-lfs-darwin-arm64-v3.7.1.zip": {
+    "name": "git-lfs-darwin-arm64-v3.7.1.zip",
+    "url": "https://github.com/git-lfs/git-lfs/releases/download/v3.7.1/git-lfs-darwin-arm64-v3.7.1.zip",
+    "sha256": "76260fb34f4ee622ff0a66b857e5954aa49c7e343a92e57a1ec4a760618c94b2"
+  },
+  "git-lfs/3.7.1/git-lfs-linux-amd64-v3.7.1.tar.gz": {
+    "name": "git-lfs-linux-amd64-v3.7.1.tar.gz",
+    "url": "https://github.com/git-lfs/git-lfs/releases/download/v3.7.1/git-lfs-linux-amd64-v3.7.1.tar.gz",
+    "sha256": "1c0b6ee5200ca708c5cebebb18fdeb0e1c98f1af5c1a9cba205a4c0ab5a5ec08"
+  },
+  "git-lfs/3.7.1/git-lfs-linux-arm64-v3.7.1.tar.gz": {
+    "name": "git-lfs-linux-arm64-v3.7.1.tar.gz",
+    "url": "https://github.com/git-lfs/git-lfs/releases/download/v3.7.1/git-lfs-linux-arm64-v3.7.1.tar.gz",
+    "sha256": "73a9c90eeb4312133a63c3eaee0c38c019ea7bfa0953d174809d25b18588dd8d"
+  },
+  "git-lfs/3.8.0/git-lfs-darwin-arm64-v3.8.0.zip": {
+    "name": "git-lfs-darwin-arm64-v3.8.0.zip",
+    "url": "https://github.com/git-lfs/git-lfs/releases/download/v3.8.0/git-lfs-darwin-arm64-v3.8.0.zip",
+    "sha256": "caff76a7d070d8160c89bc39b6e85d98f24135b6fed038a3b4de2590d25102d8"
+  },
+  "git-lfs/3.8.0/git-lfs-linux-amd64-v3.8.0.tar.gz": {
+    "name": "git-lfs-linux-amd64-v3.8.0.tar.gz",
+    "url": "https://github.com/git-lfs/git-lfs/releases/download/v3.8.0/git-lfs-linux-amd64-v3.8.0.tar.gz",
+    "sha256": "e455e00f15d9b95661b8d53498ffb0c3367962cf1ec73c31ab7369516cd6ab8d"
+  },
+  "git-lfs/3.8.0/git-lfs-linux-arm64-v3.8.0.tar.gz": {
+    "name": "git-lfs-linux-arm64-v3.8.0.tar.gz",
+    "url": "https://github.com/git-lfs/git-lfs/releases/download/v3.8.0/git-lfs-linux-arm64-v3.8.0.tar.gz",
+    "sha256": "ac9c8efac980bb0505ead384d087e2acb6486fd8498691a2165fa174ec6118c2"
+  },
+  "git-lfs/3.8.1/git-lfs-darwin-arm64-v3.8.1.zip": {
+    "name": "git-lfs-darwin-arm64-v3.8.1.zip",
+    "url": "https://github.com/git-lfs/git-lfs/releases/download/v3.8.1/git-lfs-darwin-arm64-v3.8.1.zip",
+    "sha256": "0ba10e897e0496412cd86eacaed4ed554c97ddc29bc5c709d28faa5eaaa2222c"
+  },
+  "git-lfs/3.8.1/git-lfs-linux-amd64-v3.8.1.tar.gz": {
+    "name": "git-lfs-linux-amd64-v3.8.1.tar.gz",
+    "url": "https://github.com/git-lfs/git-lfs/releases/download/v3.8.1/git-lfs-linux-amd64-v3.8.1.tar.gz",
+    "sha256": "e72cf723a4a660438862282e8aecf3885fc8123e88bfcad534cf6b941a354b75"
+  },
+  "git-lfs/3.8.1/git-lfs-linux-arm64-v3.8.1.tar.gz": {
+    "name": "git-lfs-linux-arm64-v3.8.1.tar.gz",
+    "url": "https://github.com/git-lfs/git-lfs/releases/download/v3.8.1/git-lfs-linux-arm64-v3.8.1.tar.gz",
+    "sha256": "67895dd77b63329796bc5efdd47b57f218e1f7b98717ebaf936a8238dbcaec0f"
   },
   "go/1.25.14/go1.25.14.darwin-arm64.tar.gz": {
     "name": "go1.25.14.darwin-arm64.tar.gz",
@@ -2759,6 +4189,306 @@
     "name": "OpenJDK27U-jdk_x64_linux_hotspot_27_35.tar.gz",
     "url": "https://github.com/adoptium/temurin27-binaries/releases/download/jdk-27%2B35/OpenJDK27U-jdk_x64_linux_hotspot_27_35.tar.gz",
     "sha256": "1cf69a4848ffb728b3b260dfd45206a51566ab571a02a30092271d4c580bccbc"
+  },
+  "jj/0.31.0/jj-v0.31.0-aarch64-apple-darwin.tar.gz": {
+    "name": "jj-v0.31.0-aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.31.0/jj-v0.31.0-aarch64-apple-darwin.tar.gz",
+    "sha256": "23cc2541f4fd67a4e89bfdf3622d046da67d8bec9b3483409add9c83be270d5c"
+  },
+  "jj/0.31.0/jj-v0.31.0-aarch64-unknown-linux-musl.tar.gz": {
+    "name": "jj-v0.31.0-aarch64-unknown-linux-musl.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.31.0/jj-v0.31.0-aarch64-unknown-linux-musl.tar.gz",
+    "sha256": "eb9276beca1f4916a6efc8ec8052cca8ea66e4b7cda85886376003a04a756bf7"
+  },
+  "jj/0.31.0/jj-v0.31.0-x86_64-unknown-linux-musl.tar.gz": {
+    "name": "jj-v0.31.0-x86_64-unknown-linux-musl.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.31.0/jj-v0.31.0-x86_64-unknown-linux-musl.tar.gz",
+    "sha256": "b217d8c1e8617096e8d420bb18b208267fa3d5702a85bec87731d1390a980711"
+  },
+  "jj/0.32.0/jj-v0.32.0-aarch64-apple-darwin.tar.gz": {
+    "name": "jj-v0.32.0-aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.32.0/jj-v0.32.0-aarch64-apple-darwin.tar.gz",
+    "sha256": "954e094d767491313eb14825104fc941b113b44a2f81451a1e2d2f44af4c2a63"
+  },
+  "jj/0.32.0/jj-v0.32.0-aarch64-unknown-linux-musl.tar.gz": {
+    "name": "jj-v0.32.0-aarch64-unknown-linux-musl.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.32.0/jj-v0.32.0-aarch64-unknown-linux-musl.tar.gz",
+    "sha256": "1a68cfdbb71e97ed3b417e153701c135d680f07a6f2b6cb6e086008356c650a1"
+  },
+  "jj/0.32.0/jj-v0.32.0-x86_64-unknown-linux-musl.tar.gz": {
+    "name": "jj-v0.32.0-x86_64-unknown-linux-musl.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.32.0/jj-v0.32.0-x86_64-unknown-linux-musl.tar.gz",
+    "sha256": "64470d36bed3f5d04dc7c5d05e47b2052f61cc253977ae3c0b9729937c55a0a3"
+  },
+  "jj/0.33.0/jj-v0.33.0-aarch64-apple-darwin.tar.gz": {
+    "name": "jj-v0.33.0-aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.33.0/jj-v0.33.0-aarch64-apple-darwin.tar.gz",
+    "sha256": "1ba71332ab6ddf578cfb0d74f781c3e06a48125312b31cdd44789941ff6f8b5c"
+  },
+  "jj/0.33.0/jj-v0.33.0-aarch64-unknown-linux-musl.tar.gz": {
+    "name": "jj-v0.33.0-aarch64-unknown-linux-musl.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.33.0/jj-v0.33.0-aarch64-unknown-linux-musl.tar.gz",
+    "sha256": "2ce8822f2161d4eaee96ce2bc7d6f791ace38913db02487116103d41c8b58ca4"
+  },
+  "jj/0.33.0/jj-v0.33.0-x86_64-unknown-linux-musl.tar.gz": {
+    "name": "jj-v0.33.0-x86_64-unknown-linux-musl.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.33.0/jj-v0.33.0-x86_64-unknown-linux-musl.tar.gz",
+    "sha256": "2703e13b3d5623aa67e19358b257fe5a761faa883bd0bd716d0b1c801a214093"
+  },
+  "jj/0.34.0/jj-v0.34.0-aarch64-apple-darwin.tar.gz": {
+    "name": "jj-v0.34.0-aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.34.0/jj-v0.34.0-aarch64-apple-darwin.tar.gz",
+    "sha256": "8893d34ff0c76e16fdf46ba8771ea2498294957aec5efb0618de15cc493aee27"
+  },
+  "jj/0.34.0/jj-v0.34.0-aarch64-unknown-linux-musl.tar.gz": {
+    "name": "jj-v0.34.0-aarch64-unknown-linux-musl.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.34.0/jj-v0.34.0-aarch64-unknown-linux-musl.tar.gz",
+    "sha256": "39b5d689bcdc37256fe5f9ed9caccf5e73b310d1f86848fdf610a7bea9d75c14"
+  },
+  "jj/0.34.0/jj-v0.34.0-x86_64-unknown-linux-musl.tar.gz": {
+    "name": "jj-v0.34.0-x86_64-unknown-linux-musl.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.34.0/jj-v0.34.0-x86_64-unknown-linux-musl.tar.gz",
+    "sha256": "1e8e1ede656fecba91ceb8248a76402a110017ad677d0ecfd1f2040f5543cfa3"
+  },
+  "jj/0.35.0/jj-v0.35.0-aarch64-apple-darwin.tar.gz": {
+    "name": "jj-v0.35.0-aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.35.0/jj-v0.35.0-aarch64-apple-darwin.tar.gz",
+    "sha256": "60100f9cba3fab2852eb33b580f9f3df8d85286967cdb7d00648f31673550c7d"
+  },
+  "jj/0.35.0/jj-v0.35.0-aarch64-unknown-linux-musl.tar.gz": {
+    "name": "jj-v0.35.0-aarch64-unknown-linux-musl.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.35.0/jj-v0.35.0-aarch64-unknown-linux-musl.tar.gz",
+    "sha256": "b42a8a102f60bf5e39d827a9a9faa92c763ca7c1a9cd7fd8782395bdedbecb76"
+  },
+  "jj/0.35.0/jj-v0.35.0-x86_64-unknown-linux-musl.tar.gz": {
+    "name": "jj-v0.35.0-x86_64-unknown-linux-musl.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.35.0/jj-v0.35.0-x86_64-unknown-linux-musl.tar.gz",
+    "sha256": "9967a240e3294a0bce4444c55d40a35b70af44c69b558689aced95e4e497cef2"
+  },
+  "jj/0.36.0/jj-v0.36.0-aarch64-apple-darwin.tar.gz": {
+    "name": "jj-v0.36.0-aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.36.0/jj-v0.36.0-aarch64-apple-darwin.tar.gz",
+    "sha256": "359e26cd75aaa074f5bfa9bd4e3d565597f68e199e1c92e9551465e3c7530580"
+  },
+  "jj/0.36.0/jj-v0.36.0-aarch64-unknown-linux-musl.tar.gz": {
+    "name": "jj-v0.36.0-aarch64-unknown-linux-musl.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.36.0/jj-v0.36.0-aarch64-unknown-linux-musl.tar.gz",
+    "sha256": "005506768d7779c77fbad1d9a291473ad60e806f800f86be1de90ded542c426b"
+  },
+  "jj/0.36.0/jj-v0.36.0-x86_64-unknown-linux-musl.tar.gz": {
+    "name": "jj-v0.36.0-x86_64-unknown-linux-musl.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.36.0/jj-v0.36.0-x86_64-unknown-linux-musl.tar.gz",
+    "sha256": "b9526754d35ee643dd7f91a927d0e5650563e1092ffa599765624a3f212277ab"
+  },
+  "jj/0.37.0/jj-v0.37.0-aarch64-apple-darwin.tar.gz": {
+    "name": "jj-v0.37.0-aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.37.0/jj-v0.37.0-aarch64-apple-darwin.tar.gz",
+    "sha256": "e42bc72d8b67843555ae0a362a4432c1cc98cc3850a25bcd90599c3c4a6911bd"
+  },
+  "jj/0.37.0/jj-v0.37.0-aarch64-unknown-linux-musl.tar.gz": {
+    "name": "jj-v0.37.0-aarch64-unknown-linux-musl.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.37.0/jj-v0.37.0-aarch64-unknown-linux-musl.tar.gz",
+    "sha256": "f42164567abbcc0b13354eeb1ecd11f4245d7dce4de849bf794a4d5e1b615c62"
+  },
+  "jj/0.37.0/jj-v0.37.0-x86_64-unknown-linux-musl.tar.gz": {
+    "name": "jj-v0.37.0-x86_64-unknown-linux-musl.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.37.0/jj-v0.37.0-x86_64-unknown-linux-musl.tar.gz",
+    "sha256": "7fd8e28d65106768054becbc1e0b929bed7c4c963d598f9f9a629bfa92eb7171"
+  },
+  "jj/0.38.0/jj-v0.38.0-aarch64-apple-darwin.tar.gz": {
+    "name": "jj-v0.38.0-aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.38.0/jj-v0.38.0-aarch64-apple-darwin.tar.gz",
+    "sha256": "a1e6d3d3818ab26652631964db4344288a6fe0dc4c077bdb366ff184aa1d8f27"
+  },
+  "jj/0.38.0/jj-v0.38.0-aarch64-unknown-linux-musl.tar.gz": {
+    "name": "jj-v0.38.0-aarch64-unknown-linux-musl.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.38.0/jj-v0.38.0-aarch64-unknown-linux-musl.tar.gz",
+    "sha256": "bae97959e06d92b79d96b09a90545e157ef0f300a0482d9b9a81128610e896aa"
+  },
+  "jj/0.38.0/jj-v0.38.0-x86_64-unknown-linux-musl.tar.gz": {
+    "name": "jj-v0.38.0-x86_64-unknown-linux-musl.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.38.0/jj-v0.38.0-x86_64-unknown-linux-musl.tar.gz",
+    "sha256": "ed830d9a34a304f8ba258806b52521250a9fffded32ae89c4eb5285b33556a17"
+  },
+  "jj/0.39.0/jj-v0.39.0-aarch64-apple-darwin.tar.gz": {
+    "name": "jj-v0.39.0-aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.39.0/jj-v0.39.0-aarch64-apple-darwin.tar.gz",
+    "sha256": "525ee96fd1eda1be925b3827a964c58a9f14bc2bae411bd7d8422fe1af40ea19"
+  },
+  "jj/0.39.0/jj-v0.39.0-aarch64-unknown-linux-musl.tar.gz": {
+    "name": "jj-v0.39.0-aarch64-unknown-linux-musl.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.39.0/jj-v0.39.0-aarch64-unknown-linux-musl.tar.gz",
+    "sha256": "15bbb0199adf57929d1e3cd90ae0b47356858cbe374814769815a1fb87d5ad1d"
+  },
+  "jj/0.39.0/jj-v0.39.0-x86_64-unknown-linux-musl.tar.gz": {
+    "name": "jj-v0.39.0-x86_64-unknown-linux-musl.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.39.0/jj-v0.39.0-x86_64-unknown-linux-musl.tar.gz",
+    "sha256": "8da8d96e9c8696c21ad47847a63d533e249acb0449d9af0f0562b5ea7b024f04"
+  },
+  "jj/0.40.0/jj-v0.40.0-aarch64-apple-darwin.tar.gz": {
+    "name": "jj-v0.40.0-aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.40.0/jj-v0.40.0-aarch64-apple-darwin.tar.gz",
+    "sha256": "8a1d713103bb968c771617c9b2c48b0b5982193090ee74dec935bff710af2082"
+  },
+  "jj/0.40.0/jj-v0.40.0-aarch64-unknown-linux-musl.tar.gz": {
+    "name": "jj-v0.40.0-aarch64-unknown-linux-musl.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.40.0/jj-v0.40.0-aarch64-unknown-linux-musl.tar.gz",
+    "sha256": "b26f24ff7a34838fbafe8788e6a94a9cdcf51601ef8c9af8fab4fa22c06ddbee"
+  },
+  "jj/0.40.0/jj-v0.40.0-x86_64-unknown-linux-musl.tar.gz": {
+    "name": "jj-v0.40.0-x86_64-unknown-linux-musl.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.40.0/jj-v0.40.0-x86_64-unknown-linux-musl.tar.gz",
+    "sha256": "5c8979f46873e052f59bdd9535636dca6e6f9f70571b73f6d63c3b92acfaa037"
+  },
+  "jj/0.41.0/jj-v0.41.0-aarch64-apple-darwin.tar.gz": {
+    "name": "jj-v0.41.0-aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.41.0/jj-v0.41.0-aarch64-apple-darwin.tar.gz",
+    "sha256": "e84883b4fb42d1e0cb665efae95b44f387603c1280c893f8cbc7bbac7149ea30"
+  },
+  "jj/0.41.0/jj-v0.41.0-aarch64-unknown-linux-musl.tar.gz": {
+    "name": "jj-v0.41.0-aarch64-unknown-linux-musl.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.41.0/jj-v0.41.0-aarch64-unknown-linux-musl.tar.gz",
+    "sha256": "cd75d0f920b2674147a48eac84ee4594f476fc8f98cd7e358b25750a51622d91"
+  },
+  "jj/0.41.0/jj-v0.41.0-x86_64-unknown-linux-musl.tar.gz": {
+    "name": "jj-v0.41.0-x86_64-unknown-linux-musl.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.41.0/jj-v0.41.0-x86_64-unknown-linux-musl.tar.gz",
+    "sha256": "42181a80d316ac157874c817c9945e104275114fb461d99e06e2312502f08f99"
+  },
+  "jj/0.42.0/jj-v0.42.0-aarch64-apple-darwin.tar.gz": {
+    "name": "jj-v0.42.0-aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.42.0/jj-v0.42.0-aarch64-apple-darwin.tar.gz",
+    "sha256": "98764966f22b599dc0b19bb9bd00d21df86156aeca5827f8274900356768db08"
+  },
+  "jj/0.42.0/jj-v0.42.0-aarch64-unknown-linux-musl.tar.gz": {
+    "name": "jj-v0.42.0-aarch64-unknown-linux-musl.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.42.0/jj-v0.42.0-aarch64-unknown-linux-musl.tar.gz",
+    "sha256": "bc962ac57ec264541a62ed8492f080898380a277222b115e1ed96163196e6fc8"
+  },
+  "jj/0.42.0/jj-v0.42.0-x86_64-unknown-linux-musl.tar.gz": {
+    "name": "jj-v0.42.0-x86_64-unknown-linux-musl.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.42.0/jj-v0.42.0-x86_64-unknown-linux-musl.tar.gz",
+    "sha256": "2d91e81d649e617a81608e7401ad1106029c15ece01ac928c4a351abef42be6a"
+  },
+  "jj/0.43.0/jj-v0.43.0-aarch64-apple-darwin.tar.gz": {
+    "name": "jj-v0.43.0-aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.43.0/jj-v0.43.0-aarch64-apple-darwin.tar.gz",
+    "sha256": "84336bbe5673a36ccc6395c494021ba632794da078eb8c8c513a60f8e1cc3083"
+  },
+  "jj/0.43.0/jj-v0.43.0-aarch64-unknown-linux-musl.tar.gz": {
+    "name": "jj-v0.43.0-aarch64-unknown-linux-musl.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.43.0/jj-v0.43.0-aarch64-unknown-linux-musl.tar.gz",
+    "sha256": "289197b6bec60b4e57d47260624b617716f737eb02cdfd9155791b2576aa5862"
+  },
+  "jj/0.43.0/jj-v0.43.0-x86_64-unknown-linux-musl.tar.gz": {
+    "name": "jj-v0.43.0-x86_64-unknown-linux-musl.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.43.0/jj-v0.43.0-x86_64-unknown-linux-musl.tar.gz",
+    "sha256": "59e5588583ac82b623239929368c65b90735931c0f26b5a16c1f04d5bb97643d"
+  },
+  "jj/0.44.0/jj-v0.44.0-aarch64-apple-darwin.tar.gz": {
+    "name": "jj-v0.44.0-aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.44.0/jj-v0.44.0-aarch64-apple-darwin.tar.gz",
+    "sha256": "22b92ed109378a9638f0ae55ca7a7bdc9ef26aa60124215a1f04f6808623ba94"
+  },
+  "jj/0.44.0/jj-v0.44.0-aarch64-unknown-linux-musl.tar.gz": {
+    "name": "jj-v0.44.0-aarch64-unknown-linux-musl.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.44.0/jj-v0.44.0-aarch64-unknown-linux-musl.tar.gz",
+    "sha256": "60d42fa2a9abaa445eff10cd2087458562aaad5a54b90309e5a3787ecc985ff2"
+  },
+  "jj/0.44.0/jj-v0.44.0-x86_64-unknown-linux-musl.tar.gz": {
+    "name": "jj-v0.44.0-x86_64-unknown-linux-musl.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.44.0/jj-v0.44.0-x86_64-unknown-linux-musl.tar.gz",
+    "sha256": "0a07bab4641a55fd2bc2fd1563ba3a3f9a577584086ad74086a1c5b69b3ffce9"
+  },
+  "jj/0.45.0/jj-v0.45.0-aarch64-apple-darwin.tar.gz": {
+    "name": "jj-v0.45.0-aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.45.0/jj-v0.45.0-aarch64-apple-darwin.tar.gz",
+    "sha256": "4eb739e998fed3dd9784db86349ad60133494d71e7f4e100907711dcad19c058"
+  },
+  "jj/0.45.0/jj-v0.45.0-aarch64-unknown-linux-musl.tar.gz": {
+    "name": "jj-v0.45.0-aarch64-unknown-linux-musl.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.45.0/jj-v0.45.0-aarch64-unknown-linux-musl.tar.gz",
+    "sha256": "8a11f621d18f9bfa34c807cc5fb89fb88f02e79b69ee7395f26557a50ec771b7"
+  },
+  "jj/0.45.0/jj-v0.45.0-x86_64-unknown-linux-musl.tar.gz": {
+    "name": "jj-v0.45.0-x86_64-unknown-linux-musl.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.45.0/jj-v0.45.0-x86_64-unknown-linux-musl.tar.gz",
+    "sha256": "ce25abe9192fbdc2fe0b112f883cf976e8646f556ba60f3f0947aacd8714ded3"
+  },
+  "jj/0.45.1/jj-v0.45.1-aarch64-apple-darwin.tar.gz": {
+    "name": "jj-v0.45.1-aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.45.1/jj-v0.45.1-aarch64-apple-darwin.tar.gz",
+    "sha256": "51ba42e3d0682616f6eb015045bfe45289b396f03511f9897f645ce8e9272743"
+  },
+  "jj/0.45.1/jj-v0.45.1-aarch64-unknown-linux-musl.tar.gz": {
+    "name": "jj-v0.45.1-aarch64-unknown-linux-musl.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.45.1/jj-v0.45.1-aarch64-unknown-linux-musl.tar.gz",
+    "sha256": "7349a43dd5a20dbc998b10114daa0ee63d2ab863fb822c7eb6b0ebca5903cc69"
+  },
+  "jj/0.45.1/jj-v0.45.1-x86_64-unknown-linux-musl.tar.gz": {
+    "name": "jj-v0.45.1-x86_64-unknown-linux-musl.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.45.1/jj-v0.45.1-x86_64-unknown-linux-musl.tar.gz",
+    "sha256": "f35438350b5d61963aac5dd74ede510b31d6b9690769d1a6268cf058cc825f72"
+  },
+  "jj/0.46.0/jj-v0.46.0-aarch64-apple-darwin.tar.gz": {
+    "name": "jj-v0.46.0-aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.46.0/jj-v0.46.0-aarch64-apple-darwin.tar.gz",
+    "sha256": "43daa37ce0f9716cdf6fb65a29cbcae74a3160aef048cf3cb3d166d41cb4ab58"
+  },
+  "jj/0.46.0/jj-v0.46.0-aarch64-unknown-linux-musl.tar.gz": {
+    "name": "jj-v0.46.0-aarch64-unknown-linux-musl.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.46.0/jj-v0.46.0-aarch64-unknown-linux-musl.tar.gz",
+    "sha256": "80e28f7501c11e50e0ca06cd6a1fa1d982cff9cc59bfe4411a9d36aa501d867e"
+  },
+  "jj/0.46.0/jj-v0.46.0-x86_64-unknown-linux-musl.tar.gz": {
+    "name": "jj-v0.46.0-x86_64-unknown-linux-musl.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.46.0/jj-v0.46.0-x86_64-unknown-linux-musl.tar.gz",
+    "sha256": "fce0271158e665ceb82dc66c5eb95b1728649094e9133074f3b5baece345fc08"
+  },
+  "jj/0.47.0/jj-v0.47.0-aarch64-apple-darwin.tar.gz": {
+    "name": "jj-v0.47.0-aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.47.0/jj-v0.47.0-aarch64-apple-darwin.tar.gz",
+    "sha256": "7fa4e94e1c92c08ca62b1156ae29df84da2aad99a56d42c56e2f05045022c981"
+  },
+  "jj/0.47.0/jj-v0.47.0-aarch64-unknown-linux-musl.tar.gz": {
+    "name": "jj-v0.47.0-aarch64-unknown-linux-musl.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.47.0/jj-v0.47.0-aarch64-unknown-linux-musl.tar.gz",
+    "sha256": "0e4111172f082b540dabd567b870fa76c8132d5dc867a4f8a962acabc702fca7"
+  },
+  "jj/0.47.0/jj-v0.47.0-x86_64-unknown-linux-musl.tar.gz": {
+    "name": "jj-v0.47.0-x86_64-unknown-linux-musl.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.47.0/jj-v0.47.0-x86_64-unknown-linux-musl.tar.gz",
+    "sha256": "195b4e83e5c45b11e3f7a51a95168051f9a90970e581ca514c32c9cdbece5e9a"
+  },
+  "jj/0.47.1/jj-v0.47.1-aarch64-apple-darwin.tar.gz": {
+    "name": "jj-v0.47.1-aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.47.1/jj-v0.47.1-aarch64-apple-darwin.tar.gz",
+    "sha256": "50129b527f7cd6aef82aebd4bb2b670bb56766adc509ef3279c4327aa3592255"
+  },
+  "jj/0.47.1/jj-v0.47.1-aarch64-unknown-linux-musl.tar.gz": {
+    "name": "jj-v0.47.1-aarch64-unknown-linux-musl.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.47.1/jj-v0.47.1-aarch64-unknown-linux-musl.tar.gz",
+    "sha256": "0f300e1576de8dabe0a9dedf0b87ae44f8accea5cf54d9a342a51061c1fb1bcd"
+  },
+  "jj/0.47.1/jj-v0.47.1-x86_64-unknown-linux-musl.tar.gz": {
+    "name": "jj-v0.47.1-x86_64-unknown-linux-musl.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.47.1/jj-v0.47.1-x86_64-unknown-linux-musl.tar.gz",
+    "sha256": "d4b657f622ee50929c8916466dfa3d6a6c17a0a32b50e7b2c793707ec9ebcad7"
+  },
+  "jj/0.48.0/jj-v0.48.0-aarch64-apple-darwin.tar.gz": {
+    "name": "jj-v0.48.0-aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.48.0/jj-v0.48.0-aarch64-apple-darwin.tar.gz",
+    "sha256": "b07c08bb399066b4997322f368a2b55c0cac904e20027a2cd8ba0dbbcca65ede"
+  },
+  "jj/0.48.0/jj-v0.48.0-aarch64-unknown-linux-musl.tar.gz": {
+    "name": "jj-v0.48.0-aarch64-unknown-linux-musl.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.48.0/jj-v0.48.0-aarch64-unknown-linux-musl.tar.gz",
+    "sha256": "70e76772b37f5ef6bab8f896958b9bff9c9ace880b7219f7ca22a31887603dd9"
+  },
+  "jj/0.48.0/jj-v0.48.0-x86_64-unknown-linux-musl.tar.gz": {
+    "name": "jj-v0.48.0-x86_64-unknown-linux-musl.tar.gz",
+    "url": "https://github.com/jj-vcs/jj/releases/download/v0.48.0/jj-v0.48.0-x86_64-unknown-linux-musl.tar.gz",
+    "sha256": "8b9f6a597d9c06a6e12cc4462438ce0b19c8bf493344423f8d66a099601ffd2e"
   },
   "jq/1.7.1/jq-linux-amd64": {
     "name": "jq-linux-amd64",
@@ -4955,6 +6685,36 @@
     "url": "https://static.rust-lang.org/dist/2026-10-15/rust-1.99.1-x86_64-unknown-linux-gnu.tar.xz",
     "sha256": "231fcae47ee950621374725b5fc3b5441d2fbda2955ac45dd7dc816d8876cfe7"
   },
+  "sd/1.0.0/sd-v1.0.0-aarch64-apple-darwin.tar.gz": {
+    "name": "sd-v1.0.0-aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/chmln/sd/releases/download/v1.0.0/sd-v1.0.0-aarch64-apple-darwin.tar.gz",
+    "sha256": "a764ac9b966c6f0cfeaa66f2ad2d4945b08f8d93d973ed1a62bcbfbe1c27e981"
+  },
+  "sd/1.0.0/sd-v1.0.0-aarch64-unknown-linux-musl.tar.gz": {
+    "name": "sd-v1.0.0-aarch64-unknown-linux-musl.tar.gz",
+    "url": "https://github.com/chmln/sd/releases/download/v1.0.0/sd-v1.0.0-aarch64-unknown-linux-musl.tar.gz",
+    "sha256": "9e99f8e9dd70c7015b8c20e49270bdd99e9caf966a41a11982f4d785f6a58c9e"
+  },
+  "sd/1.0.0/sd-v1.0.0-x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "sd-v1.0.0-x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/chmln/sd/releases/download/v1.0.0/sd-v1.0.0-x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "297202d8cc09cb65c9d7afdfc3f23146371d0c7d7d3448cecab11685d47c709a"
+  },
+  "sd/1.1.0/sd-v1.1.0-aarch64-apple-darwin.tar.gz": {
+    "name": "sd-v1.1.0-aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/chmln/sd/releases/download/v1.1.0/sd-v1.1.0-aarch64-apple-darwin.tar.gz",
+    "sha256": "4bd3c09226376ca0a1d69589c91e86276fae36c5fbaaee669afce583f6682030"
+  },
+  "sd/1.1.0/sd-v1.1.0-aarch64-unknown-linux-musl.tar.gz": {
+    "name": "sd-v1.1.0-aarch64-unknown-linux-musl.tar.gz",
+    "url": "https://github.com/chmln/sd/releases/download/v1.1.0/sd-v1.1.0-aarch64-unknown-linux-musl.tar.gz",
+    "sha256": "ec8c93c0533ff21f4851d11566808d4082544baf063d9b96ea77c27e98b7cd99"
+  },
+  "sd/1.1.0/sd-v1.1.0-x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "sd-v1.1.0-x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/chmln/sd/releases/download/v1.1.0/sd-v1.1.0-x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "3613eca74cd686739bb5a6d68319aa56c747e7315274d02323a2ca2b1c5d82d2"
+  },
   "starship/0.58.0/starship-aarch64-apple-darwin.tar.gz": {
     "name": "starship-aarch64-apple-darwin.tar.gz",
     "url": "https://github.com/starship/starship/releases/download/v0.58.0/starship-aarch64-apple-darwin.tar.gz",
@@ -5265,6 +7025,126 @@
     "url": "https://github.com/starship/starship/releases/download/v1.28.1/starship-x86_64-unknown-linux-gnu.tar.gz",
     "sha256": "8bff47a7f67f38cd540eb2de91e7a9664b23653de6721484e248e86aa948a0b0"
   },
+  "tealdeer/1.5.0/tealdeer-linux-x86_64-musl": {
+    "name": "tealdeer-linux-x86_64-musl",
+    "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.5.0/tealdeer-linux-x86_64-musl",
+    "sha256": "3f74078ac78c0125ac60c7c0abb686512089789bb580ced5810539198d73a589"
+  },
+  "tealdeer/1.6.0/tealdeer-linux-x86_64-musl": {
+    "name": "tealdeer-linux-x86_64-musl",
+    "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.6.0/tealdeer-linux-x86_64-musl",
+    "sha256": "074df664348278ee81831c6a05c3a159e49b28ec93fc938dbe69ec704726b0ac"
+  },
+  "tealdeer/1.6.1/tealdeer-linux-x86_64-musl": {
+    "name": "tealdeer-linux-x86_64-musl",
+    "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.6.1/tealdeer-linux-x86_64-musl",
+    "sha256": "fc3b3e6c4cfb459718aea83c0f2ee57bb6e404d24c9d50879d7fdad709715e61"
+  },
+  "tealdeer/1.7.0/tealdeer-linux-aarch64-musl": {
+    "name": "tealdeer-linux-aarch64-musl",
+    "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.7.0/tealdeer-linux-aarch64-musl",
+    "sha256": "0c2ea67c763c526f3987658de269d26443bae0fbd0857ed638396337dca891bc"
+  },
+  "tealdeer/1.7.0/tealdeer-linux-x86_64-musl": {
+    "name": "tealdeer-linux-x86_64-musl",
+    "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.7.0/tealdeer-linux-x86_64-musl",
+    "sha256": "05b76f98ae1d7ae4043d85811717e069ef2d30f343a1585b642f62a491031174"
+  },
+  "tealdeer/1.7.0/tealdeer-macos-aarch64": {
+    "name": "tealdeer-macos-aarch64",
+    "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.7.0/tealdeer-macos-aarch64",
+    "sha256": "6470840c6f4e2767161547db6a3bd115c52e3b4cbbe9ebca510f4646b44b8210"
+  },
+  "tealdeer/1.7.1/tealdeer-linux-aarch64-musl": {
+    "name": "tealdeer-linux-aarch64-musl",
+    "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.7.1/tealdeer-linux-aarch64-musl",
+    "sha256": "936aac2b5a87f2ea8dc9dd7f5aca5c09daa4df60e41f53e1a129ca634267b9e6"
+  },
+  "tealdeer/1.7.1/tealdeer-linux-x86_64-musl": {
+    "name": "tealdeer-linux-x86_64-musl",
+    "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.7.1/tealdeer-linux-x86_64-musl",
+    "sha256": "9d9afe7f5b776dc94ff31447e275f5e0ea3723abba8d10239ddcbdf162447dfc"
+  },
+  "tealdeer/1.7.1/tealdeer-macos-aarch64": {
+    "name": "tealdeer-macos-aarch64",
+    "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.7.1/tealdeer-macos-aarch64",
+    "sha256": "7baea3a8bc9f4602d5783b94ebb5097356156943eb1dab12975ec0e17e418fc5"
+  },
+  "tealdeer/1.7.2/tealdeer-linux-aarch64-musl": {
+    "name": "tealdeer-linux-aarch64-musl",
+    "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.7.2/tealdeer-linux-aarch64-musl",
+    "sha256": "df8e1e6bb1eb37e36c9f332dae2a07fa6b964b53c9818e4a991fbfb456c73493"
+  },
+  "tealdeer/1.7.2/tealdeer-linux-x86_64-musl": {
+    "name": "tealdeer-linux-x86_64-musl",
+    "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.7.2/tealdeer-linux-x86_64-musl",
+    "sha256": "d30bbd35b962bfab5cd3aaef2ece5316ee6f732d25e3f665ddb2797f9d64ee0f"
+  },
+  "tealdeer/1.7.2/tealdeer-macos-aarch64": {
+    "name": "tealdeer-macos-aarch64",
+    "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.7.2/tealdeer-macos-aarch64",
+    "sha256": "63c3fdf13b3d345fa4d7e7aa9b9bb6fc1768bc47a0b28af3831774db764de09d"
+  },
+  "tealdeer/1.8.0/tealdeer-linux-aarch64-musl": {
+    "name": "tealdeer-linux-aarch64-musl",
+    "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.8.0/tealdeer-linux-aarch64-musl",
+    "sha256": "97ea0c58c47f271fecb42b0012c2812c4025b7a2df9136bd2fb5b176acc2b1a2"
+  },
+  "tealdeer/1.8.0/tealdeer-linux-x86_64-musl": {
+    "name": "tealdeer-linux-x86_64-musl",
+    "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.8.0/tealdeer-linux-x86_64-musl",
+    "sha256": "9b8b049467a9c7b7f0e9277a27db1f4887649b2f81b5c703c5cfb11bae7be0da"
+  },
+  "tealdeer/1.8.0/tealdeer-macos-aarch64": {
+    "name": "tealdeer-macos-aarch64",
+    "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.8.0/tealdeer-macos-aarch64",
+    "sha256": "b766735ed48e31cb917cb09f54a107a4422469e88e452016f11f4ba6421d058b"
+  },
+  "tealdeer/1.8.1/tealdeer-linux-aarch64-musl": {
+    "name": "tealdeer-linux-aarch64-musl",
+    "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.8.1/tealdeer-linux-aarch64-musl",
+    "sha256": "09d4506b3ba2efe7376e3a5ce1238aa5e6c33ae6f2532c190156540f6c4e7d69"
+  },
+  "tealdeer/1.8.1/tealdeer-linux-x86_64-musl": {
+    "name": "tealdeer-linux-x86_64-musl",
+    "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.8.1/tealdeer-linux-x86_64-musl",
+    "sha256": "6f2fad4435e0110484d3f25cdc4bf20129dae03238f32d06ebdd00bdc50ae2ed"
+  },
+  "tealdeer/1.8.1/tealdeer-macos-aarch64": {
+    "name": "tealdeer-macos-aarch64",
+    "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.8.1/tealdeer-macos-aarch64",
+    "sha256": "4b3ecca53bdc41bc897c35f6457a6d2bb25aedc00816fdb3c28e947ef2900a34"
+  },
+  "tealdeer/1.9.0/tealdeer-linux-aarch64-musl": {
+    "name": "tealdeer-linux-aarch64-musl",
+    "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.9.0/tealdeer-linux-aarch64-musl",
+    "sha256": "a748f181c00933980cb850f4a24199c45900fc523787f6c524232a6bfc66b895"
+  },
+  "tealdeer/1.9.0/tealdeer-linux-x86_64-musl": {
+    "name": "tealdeer-linux-x86_64-musl",
+    "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.9.0/tealdeer-linux-x86_64-musl",
+    "sha256": "dc7263b550e90c0689ea2cb434e3144469805d5dddecbb1f7fc534e1185b7408"
+  },
+  "tealdeer/1.9.0/tealdeer-macos-aarch64": {
+    "name": "tealdeer-macos-aarch64",
+    "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.9.0/tealdeer-macos-aarch64",
+    "sha256": "e6c6d9bf6d0267a38d5709c2b8334467fedd456927429ab426ff823201c13a40"
+  },
+  "tealdeer/1.9.1/tealdeer-linux-aarch64-musl": {
+    "name": "tealdeer-linux-aarch64-musl",
+    "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.9.1/tealdeer-linux-aarch64-musl",
+    "sha256": "247746dd2d18f0135da79b849bb6b49e45262e2fe4318adfc3082dc6ce3ee968"
+  },
+  "tealdeer/1.9.1/tealdeer-linux-x86_64-musl": {
+    "name": "tealdeer-linux-x86_64-musl",
+    "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.9.1/tealdeer-linux-x86_64-musl",
+    "sha256": "5a9c3f0691b9cf375ee5c99de802885f3d50498cf686a539e2ddda028eb6b4f6"
+  },
+  "tealdeer/1.9.1/tealdeer-macos-aarch64": {
+    "name": "tealdeer-macos-aarch64",
+    "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.9.1/tealdeer-macos-aarch64",
+    "sha256": "5c0a088880d83faf098e2716abbc373a5607addf76a7e1b7ebbe206bde4ebd35"
+  },
   "uv/0.12.24/uv-aarch64-apple-darwin.tar.gz": {
     "name": "uv-aarch64-apple-darwin.tar.gz",
     "url": "https://github.com/astral-sh/uv/releases/download/0.12.24/uv-aarch64-apple-darwin.tar.gz",
@@ -5564,6 +7444,306 @@
     "name": "uv-x86_64-unknown-linux-gnu.tar.gz",
     "url": "https://github.com/astral-sh/uv/releases/download/0.14.0/uv-x86_64-unknown-linux-gnu.tar.gz",
     "sha256": "5ef099434875a9c9178db4c6d058b829f9b0619aaf9258ee38dec848acc216b9"
+  },
+  "yazi/0.3.0/yazi-aarch64-apple-darwin.zip": {
+    "name": "yazi-aarch64-apple-darwin.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v0.3.0/yazi-aarch64-apple-darwin.zip",
+    "sha256": "0549ab8ffa5669e4af40dd84abd8deb1584e7d2b1dbee9be515c54fdba848b63"
+  },
+  "yazi/0.3.0/yazi-aarch64-unknown-linux-musl.zip": {
+    "name": "yazi-aarch64-unknown-linux-musl.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v0.3.0/yazi-aarch64-unknown-linux-musl.zip",
+    "sha256": "618b795ceab0af6b9d3b9fb6a51e6a7c4eb7b28762b0ba14ed20793c2f77b887"
+  },
+  "yazi/0.3.0/yazi-x86_64-unknown-linux-musl.zip": {
+    "name": "yazi-x86_64-unknown-linux-musl.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v0.3.0/yazi-x86_64-unknown-linux-musl.zip",
+    "sha256": "94e4c13c0e98aa8afd7552b379ac1a956254aa2c17bc11d8701f8c59193074d1"
+  },
+  "yazi/0.3.1/yazi-aarch64-apple-darwin.zip": {
+    "name": "yazi-aarch64-apple-darwin.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v0.3.1/yazi-aarch64-apple-darwin.zip",
+    "sha256": "edc38d7b815a44d592e9d9077b194a7fe4976276593b67af62e00738b88605c6"
+  },
+  "yazi/0.3.1/yazi-aarch64-unknown-linux-musl.zip": {
+    "name": "yazi-aarch64-unknown-linux-musl.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v0.3.1/yazi-aarch64-unknown-linux-musl.zip",
+    "sha256": "c9cee403b6fd1881f3df69831b7769318190ec82645852c5aeb24354181ac60b"
+  },
+  "yazi/0.3.1/yazi-x86_64-unknown-linux-musl.zip": {
+    "name": "yazi-x86_64-unknown-linux-musl.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v0.3.1/yazi-x86_64-unknown-linux-musl.zip",
+    "sha256": "dc6bef3b02edf2e2d5ce5d1293d400b515daaa5ef06a9abf744dabb0452e6248"
+  },
+  "yazi/0.3.2/yazi-aarch64-apple-darwin.zip": {
+    "name": "yazi-aarch64-apple-darwin.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v0.3.2/yazi-aarch64-apple-darwin.zip",
+    "sha256": "db6a0849682b98ea3513a3ca540e44d979870ae33d9e1a3e738d314ec948330e"
+  },
+  "yazi/0.3.2/yazi-aarch64-unknown-linux-musl.zip": {
+    "name": "yazi-aarch64-unknown-linux-musl.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v0.3.2/yazi-aarch64-unknown-linux-musl.zip",
+    "sha256": "b16e0f247489c94bb650afe2d5de011672c9c4960dca06266016635c92a51467"
+  },
+  "yazi/0.3.2/yazi-x86_64-unknown-linux-musl.zip": {
+    "name": "yazi-x86_64-unknown-linux-musl.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v0.3.2/yazi-x86_64-unknown-linux-musl.zip",
+    "sha256": "c03a6b502fbd1aa9dcfabfc4b1b3770e801a1bf6579d6d50554e1376ec6dbf7b"
+  },
+  "yazi/0.3.3/yazi-aarch64-apple-darwin.zip": {
+    "name": "yazi-aarch64-apple-darwin.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v0.3.3/yazi-aarch64-apple-darwin.zip",
+    "sha256": "b804f7719bca720308189cc40a0907cacfcd5713cf7746b7000e3ac2c86bf7f3"
+  },
+  "yazi/0.3.3/yazi-aarch64-unknown-linux-musl.zip": {
+    "name": "yazi-aarch64-unknown-linux-musl.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v0.3.3/yazi-aarch64-unknown-linux-musl.zip",
+    "sha256": "23c211c13fb6129c6b9b018594ae8e4a8ef3cb9401a9bcbe24e2cdfa58593bfa"
+  },
+  "yazi/0.3.3/yazi-x86_64-unknown-linux-musl.zip": {
+    "name": "yazi-x86_64-unknown-linux-musl.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v0.3.3/yazi-x86_64-unknown-linux-musl.zip",
+    "sha256": "fca5dad0c292864c4725fc15a4c29292797fc65d9d89015db771c961dbe30a9b"
+  },
+  "yazi/0.4.0/yazi-aarch64-apple-darwin.zip": {
+    "name": "yazi-aarch64-apple-darwin.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v0.4.0/yazi-aarch64-apple-darwin.zip",
+    "sha256": "198dacfbe3e2c33be9140c5f434f98f41bbd3a7e40f1ee131654480a6e161b1d"
+  },
+  "yazi/0.4.0/yazi-aarch64-unknown-linux-musl.zip": {
+    "name": "yazi-aarch64-unknown-linux-musl.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v0.4.0/yazi-aarch64-unknown-linux-musl.zip",
+    "sha256": "f5d9110081543163d0a6364df8226dca8598798e3169d506daad4e0db5477b24"
+  },
+  "yazi/0.4.0/yazi-x86_64-unknown-linux-musl.zip": {
+    "name": "yazi-x86_64-unknown-linux-musl.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v0.4.0/yazi-x86_64-unknown-linux-musl.zip",
+    "sha256": "cc840390d0c2e772e089c071faf6d9f520e076fce621dda2f50bd5365d3ab408"
+  },
+  "yazi/0.4.1/yazi-aarch64-apple-darwin.zip": {
+    "name": "yazi-aarch64-apple-darwin.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v0.4.1/yazi-aarch64-apple-darwin.zip",
+    "sha256": "4044532e771bfab8c499f4f0a4ef6d3cc4f5c2f113e094f56ad77f309bd88668"
+  },
+  "yazi/0.4.1/yazi-aarch64-unknown-linux-musl.zip": {
+    "name": "yazi-aarch64-unknown-linux-musl.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v0.4.1/yazi-aarch64-unknown-linux-musl.zip",
+    "sha256": "d35bc6246c09fc6e90f0e20f90bc5e8f32bd55e4fb13030fba3b057719f1172f"
+  },
+  "yazi/0.4.1/yazi-x86_64-unknown-linux-musl.zip": {
+    "name": "yazi-x86_64-unknown-linux-musl.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v0.4.1/yazi-x86_64-unknown-linux-musl.zip",
+    "sha256": "7d0a379020d3c4625fea756639e0995503664a9a966e2c16a0a8e7f6e073986e"
+  },
+  "yazi/0.4.2/yazi-aarch64-apple-darwin.zip": {
+    "name": "yazi-aarch64-apple-darwin.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v0.4.2/yazi-aarch64-apple-darwin.zip",
+    "sha256": "654d6ede9310690d772947b82874f63e4db14de57db5f355813e92fff257420d"
+  },
+  "yazi/0.4.2/yazi-aarch64-unknown-linux-musl.zip": {
+    "name": "yazi-aarch64-unknown-linux-musl.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v0.4.2/yazi-aarch64-unknown-linux-musl.zip",
+    "sha256": "51f40aa2901820705ed6eed8f0e218c5ad1b3314660f092e3e5e599f5bf6849d"
+  },
+  "yazi/0.4.2/yazi-x86_64-unknown-linux-musl.zip": {
+    "name": "yazi-x86_64-unknown-linux-musl.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v0.4.2/yazi-x86_64-unknown-linux-musl.zip",
+    "sha256": "378bd0af3528479cbe79cb700b50aaeedeb6dcad1f0ad04083df0212f22d1e20"
+  },
+  "yazi/25.12.29/yazi-aarch64-apple-darwin.zip": {
+    "name": "yazi-aarch64-apple-darwin.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v25.12.29/yazi-aarch64-apple-darwin.zip",
+    "sha256": "20ac3d7aa2371645e1e1a95fcd25172ab16a338d3ebaaa661e61a35f2f524ba8"
+  },
+  "yazi/25.12.29/yazi-aarch64-unknown-linux-musl.zip": {
+    "name": "yazi-aarch64-unknown-linux-musl.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v25.12.29/yazi-aarch64-unknown-linux-musl.zip",
+    "sha256": "112e0df24c2d24668b322b1a9bac97a239085dd25893ffae32aae86722bc7524"
+  },
+  "yazi/25.12.29/yazi-x86_64-unknown-linux-musl.zip": {
+    "name": "yazi-x86_64-unknown-linux-musl.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v25.12.29/yazi-x86_64-unknown-linux-musl.zip",
+    "sha256": "f2c5164811c56a0e6ff0d7de6dbe8b33cf8a603c2185686ac8523d37fc81e718"
+  },
+  "yazi/25.2.11/yazi-aarch64-apple-darwin.zip": {
+    "name": "yazi-aarch64-apple-darwin.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v25.2.11/yazi-aarch64-apple-darwin.zip",
+    "sha256": "2c13a4f489f9f65d9c552bbe95a801819c30c4ed8b549f752eae2702d098fad3"
+  },
+  "yazi/25.2.11/yazi-aarch64-unknown-linux-musl.zip": {
+    "name": "yazi-aarch64-unknown-linux-musl.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v25.2.11/yazi-aarch64-unknown-linux-musl.zip",
+    "sha256": "24f80091e79c10b1f0e6e26c3acbb22f54108a2a6794514698694be972c200a8"
+  },
+  "yazi/25.2.11/yazi-x86_64-unknown-linux-musl.zip": {
+    "name": "yazi-x86_64-unknown-linux-musl.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v25.2.11/yazi-x86_64-unknown-linux-musl.zip",
+    "sha256": "b8d42352e82bbbf3af5e5521439a29361c16af6ff22f514768bfe13a0f4d3151"
+  },
+  "yazi/25.2.26/yazi-aarch64-apple-darwin.zip": {
+    "name": "yazi-aarch64-apple-darwin.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v25.2.26/yazi-aarch64-apple-darwin.zip",
+    "sha256": "9b6cc139d162c78d4a9a06bc3d62e30ad98a9fdcd6c96674a7f052be7b698113"
+  },
+  "yazi/25.2.26/yazi-aarch64-unknown-linux-musl.zip": {
+    "name": "yazi-aarch64-unknown-linux-musl.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v25.2.26/yazi-aarch64-unknown-linux-musl.zip",
+    "sha256": "86981919aaef7bcf89336211cea7a9fbf532e2c89ca8b6a676e3e2e0b1de518b"
+  },
+  "yazi/25.2.26/yazi-x86_64-unknown-linux-musl.zip": {
+    "name": "yazi-x86_64-unknown-linux-musl.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v25.2.26/yazi-x86_64-unknown-linux-musl.zip",
+    "sha256": "a794c7fd37c58802b6b0c747c8d535b08ae7d4e181c8eb2701d1c5848a1da90d"
+  },
+  "yazi/25.2.7/yazi-aarch64-apple-darwin.zip": {
+    "name": "yazi-aarch64-apple-darwin.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v25.2.7/yazi-aarch64-apple-darwin.zip",
+    "sha256": "8a360a89c5221728029fb0ed7b19139fd2b437c69fd85725c8bb854727c9d82f"
+  },
+  "yazi/25.2.7/yazi-aarch64-unknown-linux-musl.zip": {
+    "name": "yazi-aarch64-unknown-linux-musl.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v25.2.7/yazi-aarch64-unknown-linux-musl.zip",
+    "sha256": "6ee82eb205fa6072eafb5517eb72cbfe120447fb681e89dcf962f601013b2b10"
+  },
+  "yazi/25.2.7/yazi-x86_64-unknown-linux-musl.zip": {
+    "name": "yazi-x86_64-unknown-linux-musl.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v25.2.7/yazi-x86_64-unknown-linux-musl.zip",
+    "sha256": "c169fa3864e3726f5aab8a385d3ec8c1d26476f3a5787a49ee83c09fce7a3e40"
+  },
+  "yazi/25.3.2/yazi-aarch64-apple-darwin.zip": {
+    "name": "yazi-aarch64-apple-darwin.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v25.3.2/yazi-aarch64-apple-darwin.zip",
+    "sha256": "ff72b6f7042683278f6038bf07ace75d118859da98c5c34d439cc4e14cef08f6"
+  },
+  "yazi/25.3.2/yazi-aarch64-unknown-linux-musl.zip": {
+    "name": "yazi-aarch64-unknown-linux-musl.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v25.3.2/yazi-aarch64-unknown-linux-musl.zip",
+    "sha256": "151de6dfbd95471f07d6420c87929a573b3a19ee77ee373aae1af8adc7482be7"
+  },
+  "yazi/25.3.2/yazi-x86_64-unknown-linux-musl.zip": {
+    "name": "yazi-x86_64-unknown-linux-musl.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v25.3.2/yazi-x86_64-unknown-linux-musl.zip",
+    "sha256": "949cf981dc978150d3840f8ea3578043efe482979eaaeec24a71a7bae3029184"
+  },
+  "yazi/25.4.8/yazi-aarch64-apple-darwin.zip": {
+    "name": "yazi-aarch64-apple-darwin.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v25.4.8/yazi-aarch64-apple-darwin.zip",
+    "sha256": "192c6729020c000600bc3505dcb9a8402ea7c2d1eb8ff4cfd13027bd07a8d550"
+  },
+  "yazi/25.4.8/yazi-aarch64-unknown-linux-musl.zip": {
+    "name": "yazi-aarch64-unknown-linux-musl.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v25.4.8/yazi-aarch64-unknown-linux-musl.zip",
+    "sha256": "296f64017f71f14c561d0ef5f1add0412547a88ec3d6e3fbdbc698c0a183549f"
+  },
+  "yazi/25.4.8/yazi-x86_64-unknown-linux-musl.zip": {
+    "name": "yazi-x86_64-unknown-linux-musl.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v25.4.8/yazi-x86_64-unknown-linux-musl.zip",
+    "sha256": "01128a2d9d79018721cc557976ade57c28c61daa47e9f7207f2cbd3d5553a734"
+  },
+  "yazi/25.5.28/yazi-aarch64-apple-darwin.zip": {
+    "name": "yazi-aarch64-apple-darwin.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v25.5.28/yazi-aarch64-apple-darwin.zip",
+    "sha256": "f1343980c22b55bb8445f16893263e4791fa3dcfb76976f3e6cd6b07367fc3dc"
+  },
+  "yazi/25.5.28/yazi-aarch64-unknown-linux-musl.zip": {
+    "name": "yazi-aarch64-unknown-linux-musl.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v25.5.28/yazi-aarch64-unknown-linux-musl.zip",
+    "sha256": "e892b9572bb2295c8f644e91c329367b436655bed4998d95101e20629c4bdc6f"
+  },
+  "yazi/25.5.28/yazi-x86_64-unknown-linux-musl.zip": {
+    "name": "yazi-x86_64-unknown-linux-musl.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v25.5.28/yazi-x86_64-unknown-linux-musl.zip",
+    "sha256": "c6a105f263056b16d782fc0de88e559c1081d43ee14b2bfeb7590ec2f2364a06"
+  },
+  "yazi/25.5.31/yazi-aarch64-apple-darwin.zip": {
+    "name": "yazi-aarch64-apple-darwin.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v25.5.31/yazi-aarch64-apple-darwin.zip",
+    "sha256": "8bdf137e8f84cd11f9dd866ff2b68e4886d1055ab21fe2e0c6f6a0515d2bfd70"
+  },
+  "yazi/25.5.31/yazi-aarch64-unknown-linux-musl.zip": {
+    "name": "yazi-aarch64-unknown-linux-musl.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v25.5.31/yazi-aarch64-unknown-linux-musl.zip",
+    "sha256": "9a838ff2d028c70d4eb4c502a75fc963ad92d2e1353133f20d9f6d5cafb9c4d6"
+  },
+  "yazi/25.5.31/yazi-x86_64-unknown-linux-musl.zip": {
+    "name": "yazi-x86_64-unknown-linux-musl.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v25.5.31/yazi-x86_64-unknown-linux-musl.zip",
+    "sha256": "a2fdc9c35719fa72d94820893eb2fedd93fd1c418c2cf568702643526c358f7a"
+  },
+  "yazi/26.1.22/yazi-aarch64-apple-darwin.zip": {
+    "name": "yazi-aarch64-apple-darwin.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v26.1.22/yazi-aarch64-apple-darwin.zip",
+    "sha256": "8355ad582dd9f4ef1f88a228080f2b6116bbb483dd48d1bde555d475f4d2afe4"
+  },
+  "yazi/26.1.22/yazi-aarch64-unknown-linux-musl.zip": {
+    "name": "yazi-aarch64-unknown-linux-musl.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v26.1.22/yazi-aarch64-unknown-linux-musl.zip",
+    "sha256": "91a37cdb3aa49f903aab6af57bca708935acb6def1d9f218716ab414f0a3a8b1"
+  },
+  "yazi/26.1.22/yazi-x86_64-unknown-linux-musl.zip": {
+    "name": "yazi-x86_64-unknown-linux-musl.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v26.1.22/yazi-x86_64-unknown-linux-musl.zip",
+    "sha256": "b977351968206c0b78d2ef5bf21351685cc191b58a4c7e1c98c37db5d0a381f8"
+  },
+  "yazi/26.1.4/yazi-aarch64-apple-darwin.zip": {
+    "name": "yazi-aarch64-apple-darwin.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v26.1.4/yazi-aarch64-apple-darwin.zip",
+    "sha256": "04ef51ee7865b5b34f242cbc03f6ab8978b4f9c41e42899e3e886cfccd8b5fb0"
+  },
+  "yazi/26.1.4/yazi-aarch64-unknown-linux-musl.zip": {
+    "name": "yazi-aarch64-unknown-linux-musl.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v26.1.4/yazi-aarch64-unknown-linux-musl.zip",
+    "sha256": "d1b6753e56ca4ed963b9de26a2033d97566c66f37e915f3cc6b2379925c9f8df"
+  },
+  "yazi/26.1.4/yazi-x86_64-unknown-linux-musl.zip": {
+    "name": "yazi-x86_64-unknown-linux-musl.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v26.1.4/yazi-x86_64-unknown-linux-musl.zip",
+    "sha256": "76e5010e1dcd11259d34bda4cca75d33fad4b4deb59dadf179832a39d6b99994"
+  },
+  "yazi/26.5.6/yazi-aarch64-apple-darwin.zip": {
+    "name": "yazi-aarch64-apple-darwin.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v26.5.6/yazi-aarch64-apple-darwin.zip",
+    "sha256": "7abd71725e2fe27bed036becbf6ce79fa17964eb68491d34190011c94b8c7ca8"
+  },
+  "yazi/26.5.6/yazi-aarch64-unknown-linux-musl.zip": {
+    "name": "yazi-aarch64-unknown-linux-musl.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v26.5.6/yazi-aarch64-unknown-linux-musl.zip",
+    "sha256": "dff4a6774069bdde616c3cd145275b462a5887229cd9bf6341e78063da37e84f"
+  },
+  "yazi/26.5.6/yazi-x86_64-unknown-linux-musl.zip": {
+    "name": "yazi-x86_64-unknown-linux-musl.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v26.5.6/yazi-x86_64-unknown-linux-musl.zip",
+    "sha256": "1031a02560d053301537195a6661d227c15cb4ce5c30481050b31e2b88681bff"
+  },
+  "yazi/26.8.15/yazi-aarch64-apple-darwin.zip": {
+    "name": "yazi-aarch64-apple-darwin.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v26.8.15/yazi-aarch64-apple-darwin.zip",
+    "sha256": "3f54907ea08abe96506f4b22239340ed8923a6aeaeae78f33d59bce57daca4cd"
+  },
+  "yazi/26.8.15/yazi-aarch64-unknown-linux-musl.zip": {
+    "name": "yazi-aarch64-unknown-linux-musl.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v26.8.15/yazi-aarch64-unknown-linux-musl.zip",
+    "sha256": "dfaafadd3a80a18ccbd24c32be4888178202ea96f784a9b1021d526c908cab4b"
+  },
+  "yazi/26.8.15/yazi-x86_64-unknown-linux-musl.zip": {
+    "name": "yazi-x86_64-unknown-linux-musl.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v26.8.15/yazi-x86_64-unknown-linux-musl.zip",
+    "sha256": "a6702034790afcdbb546b73b288c9b184a751fa3f2f17f0ad4d26fc302fb8d45"
+  },
+  "yazi/26.9.1/yazi-aarch64-apple-darwin.zip": {
+    "name": "yazi-aarch64-apple-darwin.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v26.9.1/yazi-aarch64-apple-darwin.zip",
+    "sha256": "3921182a21cceb0a505e5dac578e1487d48104caa5f114e9f8adf40b5a7289a9"
+  },
+  "yazi/26.9.1/yazi-aarch64-unknown-linux-musl.zip": {
+    "name": "yazi-aarch64-unknown-linux-musl.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v26.9.1/yazi-aarch64-unknown-linux-musl.zip",
+    "sha256": "dd569daecaae914185f295634109295ccd25c1b42b02eb89a74f651970024f2e"
+  },
+  "yazi/26.9.1/yazi-x86_64-unknown-linux-musl.zip": {
+    "name": "yazi-x86_64-unknown-linux-musl.zip",
+    "url": "https://github.com/sxyazi/yazi/releases/download/v26.9.1/yazi-x86_64-unknown-linux-musl.zip",
+    "sha256": "9b9c39decccf8cb0ff53a7d637d38f8a79d93bbd0099f4ea9c619ef6bb392f5d"
   },
   "zig/0.14.1/zig-aarch64-linux-0.14.1.tar.xz": {
     "name": "zig-aarch64-linux-0.14.1.tar.xz",
