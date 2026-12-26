@@ -106,9 +106,9 @@ type PersonalSource struct {
 	Warn func(message string)
 	// Offline, if set, is called if the git repository cannot be fetched.
 	Offline func()
-	// LeaveTerminal keeps git and what it runs, such as ssh, from asking the user
+	// WithoutTerminal keeps git and what it runs, such as ssh, from asking the user
 	// anything on the terminal.
-	LeaveTerminal bool
+	WithoutTerminal bool
 }
 
 // personalCopy is the content of the file at CopyPath.
@@ -164,7 +164,7 @@ func (s PersonalSource) loadCopy(ctx context.Context, refresh Refresh) (recipeFi
 	}
 	refreshCtx, cancel := context.WithTimeout(ctx, refreshTimeout)
 	defer cancel()
-	fresh, err := fetchRecipes(refreshCtx, s.Location, kept, s.LeaveTerminal)
+	fresh, err := fetchRecipes(refreshCtx, s.Location, kept, s.WithoutTerminal)
 	if err != nil && ctx.Err() == nil && s.Offline != nil {
 		s.Offline()
 	}

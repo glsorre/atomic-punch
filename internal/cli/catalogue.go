@@ -101,7 +101,7 @@ func (a App) addPersonal(ctx context.Context, available *recipes) error {
 			Warn:     a.warn,
 			Offline:  func() { available.isOffline = true },
 
-			LeaveTerminal: a.onWarning != nil,
+			WithoutTerminal: a.isView,
 		}.Load(ctx, a.refresh)
 	}
 	if ctx.Err() != nil {
@@ -186,17 +186,18 @@ func (a App) search(ctx context.Context, text string) error {
 
 func noMatch(text string) error { return fmt.Errorf("no Package matches %q", text) }
 
-// search returns the names of the Packages whose name contains text, in order.
+// search returns the names of the Packages whose name contains text.
 func (available recipes) search(text string) ([]string, error) {
 	names := slices.AppendSeq(available.personal.Names(), maps.Keys(available.shared.Packages))
+	slices.Sort(names)
+	names = slices.Compact(names)
 	if available.dir != "" {
 		var err error
 		if names, err = recipe.Names(available.dir); err != nil {
 			return nil, err
 		}
 	}
-	slices.Sort(names)
-	return slices.DeleteFunc(slices.Compact(names), func(name string) bool {
+	return slices.DeleteFunc(names, func(name string) bool {
 		return !strings.Contains(name, strings.ToLower(text))
 	}), nil
 }

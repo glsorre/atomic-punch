@@ -442,3 +442,11 @@ func TestSearchShowsTheVersionThatInstallWouldPick(t *testing.T) {
 	}
 	m.expectFailure([]string{"install", "demo"}, "demo 2.0.0 has no build for macos-arm64")
 }
+
+func TestSearchInACatalogueDirectoryKeepsTheOrderOfItsFiles(t *testing.T) {
+	m := newMachine(t)
+	writeFile(t, filepath.Join(m.app.Catalogue, "demo-extra.toml"), demoRecipe)
+	if got := strings.Fields(m.mustPunch("search", "demo").stdout); strings.Join(got, " ") != "demo-extra demo" {
+		t.Errorf("printed %v", got)
+	}
+}

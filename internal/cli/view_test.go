@@ -5,6 +5,7 @@ import (
 	"context"
 	"fmt"
 	"net/http"
+	"net/http/httptest"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -194,18 +195,18 @@ func TestViewScrollsThroughALongList(t *testing.T) {
 	t.Parallel()
 	m := newPersonalMachine(t, demoRelease("1.0.0"))
 	for i := range 40 {
-		m.addPersonal(fmt.Sprintf("tool%02d", i), otherRecipe)
+		m.addPersonal(fmt.Sprintf("other%02d", i), otherRecipe)
 	}
 	v := m.open(t.Context(), 60, 12)
-	v.Press("/tool")
-	v.WaitForText("tool00")
-	if strings.Contains(v.Text(), "tool39") {
+	v.Press("/other")
+	v.WaitForText("other00")
+	if strings.Contains(v.Text(), "other39") {
 		t.Errorf("the whole list fits, so this tests nothing:\n%s", v.Text())
 	}
 	v.Press(strings.Repeat(keyDown, 39))
-	v.WaitForText("> tool39")
-	v.WaitForNoText("tool00")
-	v.WaitForText("Search: tool") // the rest of the view stays
+	v.WaitForText("> other39")
+	v.WaitForNoText("other00")
+	v.WaitForText("Search: other") // the rest of the view stays
 	v.Press("x")
 	v.WaitForText("no Package matches")
 }
@@ -321,4 +322,31 @@ func TestViewRestoresTheScreenWhenItCrashes(t *testing.T) {
 	if got := v.stderr.String(); !strings.Contains(got, "the clock is broken") {
 		t.Errorf("said %q, want the reason", got)
 	}
+}
+
+func TestViewDoesNotOfferAVersionWithoutABuildForThisPlatform(t *testing.T) {
+	t.Parallel()
+	m := newSharedMachine(t, demoRelease("1.0.0"))
+	m.mustPunch("install", "demo")
+	elsewhere := demoRelease("2.0.0")
+	elsewhere.Files[0].Name = "demo-linux"
+	m.release(elsewhere, demoRelease("1.0.0"))
+	m.now = m.now.Add(2 * time.Hour)
+	v := m.view()
+	v.WaitForText("1 installed, all up to date")
+	v.waitForLine("demo 1.0.0 latest")
+	v.WaitForText("demo stays at 1.0.0: 2.0.0 has no build for macos-arm64")
+}
+
+func TestViewShowsWhenOnlyTheUpstreamIsOutOfReach(t *testing.T) {
+	t.Parallel()
+	m := newPersonalMachine(t, withOther(demoRelease("1.0.0"), "other 1.0.0"))
+	m.addPersonal("other", otherRecipe)
+	m.mustPunch("install", "other")
+	server := httptest.NewServer(http.NotFoundHandler())
+	server.Close()
+	m.app.GitHubURL = server.URL
+	v := m.view()
+	v.waitForLine("other 1.0.0 latest cannot check")
+	v.WaitForText("Offline")
 }

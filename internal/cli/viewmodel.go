@@ -142,7 +142,7 @@ var (
 func (m viewModel) View() tea.View {
 	const searchLabel = "Search: "
 	lines := []string{strong.Styled(m.title()), ""}
-	if status := m.catalogueStatus(); status != "" {
+	if status := m.networkStatus(); status != "" {
 		lines[0] += "   " + noticed.Styled(status)
 	}
 	if m.isSearching() {
@@ -201,13 +201,18 @@ func (m viewModel) title() string {
 	return title
 }
 
-// catalogueStatus tells if the Catalogues may be out of date.
-func (m viewModel) catalogueStatus() string {
+// networkStatus tells if what is shown may be out of date.
+func (m viewModel) networkStatus() string {
 	switch {
 	case m.catalogues == nil || m.catalogues.isRefreshing:
-		return "Refreshing the Catalogue…"
+		return "Refreshing the Catalogues…"
 	case m.catalogues.available.isOffline:
 		return "Offline"
+	}
+	for _, c := range m.checked {
+		if c.isOffline() {
+			return "Offline"
+		}
 	}
 	return ""
 }

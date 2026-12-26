@@ -32,7 +32,12 @@ type session struct {
 // openView runs the program with no arguments, on a terminal of its own.
 func (m *cleanMachine) openView(program string, env ...string) *session {
 	m.t.Helper()
-	s := &session{ttytest.Open(m.t, 100, 24), m, exec.Command("sh", "-c", runInTerminal, program), make(chan struct{})}
+	s := &session{
+		Terminal: ttytest.Open(m.t, 100, 24),
+		m:        m,
+		shell:    exec.Command("sh", "-c", runInTerminal, program),
+		exited:   make(chan struct{}),
+	}
 	s.shell.Env = append([]string{"HOME=" + m.home, "PATH=" + os.Getenv("PATH"), "TERM=xterm-256color"}, env...)
 	s.shell.Stdin, s.shell.Stdout, s.shell.Stderr = s.Program, s.Program, s.Program
 	s.shell.SysProcAttr = &syscall.SysProcAttr{Setsid: true, Setctty: true}

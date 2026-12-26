@@ -4,8 +4,10 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"net/url"
 	"runtime/debug"
 	"sync"
+	"time"
 
 	tea "charm.land/bubbletea/v2"
 	"github.com/charmbracelet/x/term"
@@ -104,6 +106,7 @@ type (
 // are outdated.
 func (a App) loadView(ctx context.Context, installed []installedPackage, send func(tea.Msg)) {
 	kept := cataloguesLoaded{isRefreshing: true}
+	a.isView = true
 	a.onWarning = func(string) {} // any that matters comes again
 	a.refresh = catalogue.RefreshNever
 	if kept.available, kept.err = a.openRecipes(ctx); kept.err == nil {
@@ -120,12 +123,34 @@ func (a App) loadView(ctx context.Context, installed []installedPackage, send fu
 			defer reportCrash(send)
 			checked := packageChecked{name: p.Name, err: loaded.err}
 			if loaded.err == nil {
-				checked.decision, checked.err = a.decide(ctx, loaded.available, p.PackageVersion)
+				checked = a.check(ctx, loaded.available, p.PackageVersion)
 			}
 			send(checked)
 		})
 	}
 	checks.Wait()
+}
+
+// checkTimeout limits the time to ask an Upstream for its releases, so that a
+// network that swallows requests does not keep the user waiting forever.
+const checkTimeout = 30 * time.Second
+
+// check finds out what upgrade would do with an installed Package.
+func (a App) check(ctx context.Context, available recipes, p store.PackageVersion) packageChecked {
+	ctx, cancel := context.WithTimeout(ctx, checkTimeout)
+	defer cancel()
+	d, err := a.decide(ctx, available, p)
+	c := packageChecked{p.Name, d, err}
+	if c.isOutdated() && !a.hasBuild(d.release) { // upgrade would fail
+		c.stays = fmt.Sprintf("%s stays at %s: %s has no build for %s", p.Name, p.Version, d.release.Version, a.Platform)
+	}
+	return c
+}
+
+// isOffline reports whether the check failed since the Upstream is out of reach.
+func (c packageChecked) isOffline() bool {
+	var unreachable *url.Error
+	return errors.As(c.err, &unreachable)
 }
 
 func (c packageChecked) isOutdated() bool { return c.err == nil && c.stays == "" }

@@ -82,8 +82,8 @@ func (terminal *Terminal) IsFullScreen() bool {
 	return terminal.screen.IsAltScreen()
 }
 
-// IsCursorHidden reports whether the program has hidden the cursor.
-func (terminal *Terminal) IsCursorHidden() bool {
+// isCursorHidden reports whether the program has hidden the cursor.
+func (terminal *Terminal) isCursorHidden() bool {
 	terminal.mu.Lock()
 	defer terminal.mu.Unlock()
 	return terminal.screen.CursorHidden()
@@ -115,5 +115,5 @@ func (terminal *Terminal) WaitForNoText(text string) {
 // the cursor again.
 func (terminal *Terminal) WaitForNormalScreen() {
 	terminal.t.Helper()
-	terminal.WaitFor("the normal screen", func() bool { return !terminal.IsFullScreen() && !terminal.IsCursorHidden() })
+	terminal.WaitFor("the normal screen", func() bool { return !terminal.IsFullScreen() && !terminal.isCursorHidden() })
 }

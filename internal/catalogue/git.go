@@ -17,7 +17,7 @@ import (
 // fetchRecipes returns the Recipes on the default branch of the git repository at
 // url. It downloads them only if the branch has moved since kept, if that has a
 // commit.
-func fetchRecipes(ctx context.Context, url string, kept personalCopy, leaveTerminal bool) (_ personalCopy, err error) {
+func fetchRecipes(ctx context.Context, url string, kept personalCopy, withoutTerminal bool) (_ personalCopy, err error) {
 	// Running git in a directory of its own keeps it from picking up the
 	// settings of a repository that the user happens to be in.
 	dir, err := os.MkdirTemp("", "punch-catalogue-")
@@ -26,7 +26,7 @@ func fetchRecipes(ctx context.Context, url string, kept personalCopy, leaveTermi
 	}
 	defer func() { err = errors.Join(err, os.RemoveAll(dir)) }()
 
-	head, err := git(ctx, dir, leaveTerminal, "ls-remote", "--", url, "HEAD")
+	head, err := git(ctx, dir, withoutTerminal, "ls-remote", "--", url, "HEAD")
 	if err != nil {
 		return personalCopy{}, err
 	}
@@ -39,7 +39,7 @@ func fetchRecipes(ctx context.Context, url string, kept personalCopy, leaveTermi
 	}
 	// No template or hooks: a user's own could run programs or change files.
 	const checkout = "checkout"
-	_, err = git(ctx, dir, leaveTerminal, "-c", "core.hooksPath="+os.DevNull, "clone", "--quiet", "--depth=1", "--template=", "--", url, checkout)
+	_, err = git(ctx, dir, withoutTerminal, "-c", "core.hooksPath="+os.DevNull, "clone", "--quiet", "--depth=1", "--template=", "--", url, checkout)
 	if err != nil {
 		return personalCopy{}, err
 	}
@@ -56,15 +56,15 @@ var repositoryVariables = []string{
 
 // git runs git in dir and returns its output. It cannot ask for a password on the
 // terminal, but may get one from the user's credential helper or SSH agent. The
-// ssh that it runs can ask, unless leaveTerminal is set.
-func git(ctx context.Context, dir string, leaveTerminal bool, args ...string) (string, error) {
+// ssh that it runs can ask, unless withoutTerminal is set.
+func git(ctx context.Context, dir string, withoutTerminal bool, args ...string) (string, error) {
 	cmd := exec.CommandContext(ctx, "git", args...)
 	cmd.Dir = dir
 	cmd.Env = append(slices.DeleteFunc(os.Environ(), func(variable string) bool {
 		name, _, _ := strings.Cut(variable, "=")
 		return slices.Contains(repositoryVariables, name)
 	}), "GIT_TERMINAL_PROMPT=0")
-	if leaveTerminal { // ssh finds the terminal unless it is in another session
+	if withoutTerminal { // ssh finds the terminal unless it is in another session
 		cmd.SysProcAttr = &syscall.SysProcAttr{Setsid: true}
 	}
 	var stdout, stderr bytes.Buffer

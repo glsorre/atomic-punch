@@ -93,8 +93,9 @@ type App struct {
 	Now                func() time.Time
 
 	refresh catalogue.Refresh // when to refresh the Catalogues
-	// onWarning, if set, gets the warnings instead of Stderr. The full-screen view
-	// sets it, since it has the terminal to itself.
+	// isView is whether this works for the full-screen view, which has the terminal
+	// to itself. onWarning then gets the warnings instead of Stderr.
+	isView    bool
 	onWarning func(message string)
 }
 
@@ -153,7 +154,7 @@ func (a App) store() store.Store {
 }
 
 func (a App) warn(message string) {
-	if a.onWarning != nil {
+	if a.isView {
 		a.onWarning(message)
 		return
 	}
@@ -638,9 +639,15 @@ func (a App) client() upstream.Client {
 	return upstream.Client{GitHubURL: a.GitHubURL, GitHubToken: a.GitHubToken, NodeURL: a.NodeURL, GoURL: a.GoURL}
 }
 
+// hasBuild reports whether a release has a file for this platform.
+func (a App) hasBuild(release upstream.Release) bool {
+	_, ok := release.Files[a.Platform]
+	return ok
+}
+
 // fileFor returns the file of a release of r for this platform.
 func (a App) fileFor(ctx context.Context, r candidate, release upstream.Release) (upstream.File, error) {
-	if _, ok := release.Files[a.Platform]; !ok {
+	if !a.hasBuild(release) {
 		return upstream.File{}, fmt.Errorf("%s %s has no build for %s", r.Name, release.Version, a.Platform)
 	}
 	release, err := a.client().WithChecksums(ctx, r.Recipe, release)
