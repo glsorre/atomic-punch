@@ -35,8 +35,7 @@ func unpack(ctx context.Context, source, fileName, dir, packageName string) (tre
 	case strings.HasSuffix(fileName, ".tar.gz"), strings.HasSuffix(fileName, ".tgz"):
 		err = unpackTar(ctx, source, root, func(r io.Reader) (io.Reader, error) { return gzip.NewReader(r) })
 	case strings.HasSuffix(fileName, ".tar.xz"):
-		// It reads single bytes, and limits the memory that a file can ask for.
-		err = unpackTar(ctx, source, root, func(r io.Reader) (io.Reader, error) { return xz.NewReader(bufio.NewReader(r)) })
+		err = unpackTar(ctx, source, root, newXZReader)
 	case strings.HasSuffix(fileName, ".zip"):
 		err = unpackZip(ctx, source, root)
 	default:
@@ -105,6 +104,21 @@ func unpackTar(ctx context.Context, source string, root *os.Root, decompress fun
 		}
 	}
 }
+
+// newXZReader decompresses the .xz file of a tar archive. The xz package refuses
+// files that need over 128 MiB of memory, and those with filters besides LZMA2,
+// which are rare. It takes a file that was cut off between two blocks for a
+// complete one. So reading past the end of the file is an error here, which a
+// complete archive never causes: its own end marker comes before that.
+func newXZReader(file io.Reader) (io.Reader, error) {
+	// It reads single bytes, hence the buffer.
+	return xz.NewReader(bufio.NewReader(io.MultiReader(file, cutOff{})))
+}
+
+// cutOff is what to read after a file that should not have ended yet.
+type cutOff struct{}
+
+func (cutOff) Read([]byte) (int, error) { return 0, io.ErrUnexpectedEOF }
 
 func unpackZip(ctx context.Context, source string, root *os.Root) error {
 	archive, err := zip.OpenReader(source)

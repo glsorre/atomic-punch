@@ -132,7 +132,8 @@ func TestDotnetMustBuildAProgramThatRuns(t *testing.T) {
 	}
 }
 
-// zig is a program that has a zig run a program, and compile one in C.
+// zig is a program that passes for a zig, which can run a program and compile one
+// in C.
 const zig = `#!/bin/sh
 case "$*" in
 version) ;;

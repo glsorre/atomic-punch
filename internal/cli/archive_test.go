@@ -38,7 +38,8 @@ func tarball(t *testing.T, entries ...entry) string {
 func xzTarball(t *testing.T, entries ...entry) string {
 	t.Helper()
 	var buf bytes.Buffer
-	compressed, err := xz.NewWriter(&buf)
+	// Like large archives, it has several blocks.
+	compressed, err := xz.WriterConfig{BlockSize: 1024}.NewWriter(&buf)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -46,7 +47,7 @@ func xzTarball(t *testing.T, entries ...entry) string {
 	return buf.String()
 }
 
-// writeTar writes a tar archive to compressed and closes it.
+// writeTar writes a tar archive to compressed, which it then closes.
 func writeTar(t *testing.T, compressed io.WriteCloser, entries []entry) {
 	t.Helper()
 	w := tar.NewWriter(compressed)
@@ -258,7 +259,7 @@ func TestEntriesOutsideThePackageAreRejected(t *testing.T) {
 				m := newMachine(t)
 				m.addRecipe("demo", archiveRecipe(extension, `demo = "demo"`))
 				m.publish(archiveRelease("1.0.0", extension, archive(t, good, entry{name: "top/link", hardLink: target})))
-				m.expectFailure([]string{"install", "demo"}, "top/link")
+				m.expectFailure([]string{"install", "demo"}, "demo-1.0.0"+extension, "top/link")
 				m.expectNothingActive()
 			}
 		}
@@ -380,6 +381,27 @@ func TestInterruptedUnpackKeepsTheActiveVersionAndRecovers(t *testing.T) {
 			m.expectPrints("demo", "2.0.0")
 			m.expectListed("demo", "2.0.0")
 		})
+	}
+}
+
+// The .xz format is made of parts whose length is a multiple of 4, so this also
+// cuts the archive between them, where nothing looks amiss.
+func TestArchiveCutShortIsNeverInstalledIncomplete(t *testing.T) {
+	whole := xzTarball(t,
+		entry{name: "top/demo", mode: 0o755, content: script("demo")},
+		entry{name: "top/last", mode: 0o644, content: "x"},
+	)
+	m := newMachine(t)
+	m.addRecipe("demo", archiveRecipe(".tar.xz", `demo = "demo"`))
+	for length := 0; length < len(whole); length += 4 {
+		m.publish(archiveRelease("1.0.0", ".tar.xz", whole[:length]))
+		if m.punch("install", "demo").code != 0 {
+			continue
+		}
+		if _, err := os.Stat(filepath.Join(m.app.Home, "packages", "demo", "1.0.0", "last")); err != nil {
+			t.Fatalf("installed the first %d of %d bytes: %v", length, len(whole), err)
+		}
+		m.mustPunch("remove", "demo")
 	}
 }
 
