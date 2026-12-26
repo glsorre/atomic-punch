@@ -324,6 +324,9 @@ which is handy if you use more than one machine. For tools whose command has ano
 name, or that come with man pages and completions, see the recipes in
 [`catalogue/`](catalogue).
 
+Think everyone should have it? See [what goes in the shared
+catalogue](docs/catalogue-policy.md).
+
 ## Licence
 
 [MIT](LICENSE). Each tool you install has a licence of its own.
