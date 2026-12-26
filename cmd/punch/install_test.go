@@ -177,9 +177,11 @@ func TestPunchIsInstalledByTheScriptAndReplacesItself(t *testing.T) {
 	m.mustRun(m.punch(), "rollback", "punch")
 	m.expectVersion("1.0.0")
 
-	// Running the script again is harmless.
+	// Running the script again gets the newest version, even if the local copy of
+	// the Shared Catalogue is recent but does not have it.
+	m.release(punchRelease("1.2.0", m.build("1.2.0")), first)
 	m.mustRun("sh", installScript)
-	m.expectVersion("1.1.0")
+	m.expectVersion("1.2.0")
 }
 
 func TestInstallScriptRejectsAFileThatDoesNotMatchItsChecksum(t *testing.T) {

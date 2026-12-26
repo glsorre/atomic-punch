@@ -11,8 +11,9 @@ set -eu
 # A developer setting, for trying out this script.
 release_url=${PUNCH_RELEASE_URL:-https://github.com/glsorre/atomic-punch/releases/latest/download}
 
+# fail is for before the install: punch reports its own failures.
 fail() {
-	echo "install.sh: $1" >&2
+	echo "install.sh: $1 Nothing was installed." >&2
 	exit 1
 }
 
@@ -28,13 +29,13 @@ platform() {
 	"Darwin arm64") echo macos-arm64 ;;
 	"Linux x86_64") require_glibc && echo linux-x86_64 ;;
 	"Linux aarch64" | "Linux arm64") require_glibc && echo linux-arm64 ;;
-	*) fail "$system $machine is not supported. punch runs on macOS on Apple Silicon, and on Linux with glibc on x86-64 and arm64. Nothing was installed." ;;
+	*) fail "$system $machine is not supported. punch runs on macOS on Apple Silicon, and on Linux with glibc on x86-64 and arm64." ;;
 	esac
 }
 
 require_glibc() {
 	case "$(ldd --version 2>&1 || true)" in
-	*musl*) fail "Linux with musl is not supported, since most Packages need glibc. Nothing was installed." ;;
+	*musl*) fail "Linux with musl is not supported, since most Packages need glibc." ;;
 	esac
 }
 
@@ -45,8 +46,8 @@ download() {
 	elif command -v wget >/dev/null; then
 		wget -q -O "$2" "$release_url/$1"
 	else
-		fail "curl or wget is needed. Nothing was installed."
-	fi || fail "cannot download $release_url/$1. Nothing was installed."
+		fail "curl or wget is needed."
+	fi || fail "cannot download $release_url/$1."
 }
 
 # sha256 prints the checksum of the file $1.
@@ -56,7 +57,7 @@ sha256() {
 	elif command -v shasum >/dev/null; then
 		shasum -a 256 <"$1"
 	else
-		fail "sha256sum or shasum is needed to verify the download. Nothing was installed."
+		fail "sha256sum or shasum is needed to verify the download."
 	fi | cut -d ' ' -f 1
 }
 
@@ -71,13 +72,14 @@ main() {
 	download "$file" "$temporary/punch"
 	download SHA256SUMS "$temporary/SHA256SUMS"
 	expected=$(awk -v file="$file" '$2 == file { print $1 }' "$temporary/SHA256SUMS")
-	[ -n "$expected" ] || fail "the release has no checksum for $file. Nothing was installed."
+	[ -n "$expected" ] || fail "the release has no checksum for $file."
 	actual=$(sha256 "$temporary/punch")
 	[ "$actual" = "$expected" ] ||
-		fail "checksum mismatch: expected SHA-256 $expected, downloaded file has ${actual:-none}. Nothing was installed."
+		fail "checksum mismatch: expected SHA-256 $expected, downloaded file has ${actual:-none}."
 
 	chmod +x "$temporary/punch"
-	"$temporary/punch" install punch
+	# A recent local copy of the Shared Catalogue may lack the newest punch.
+	"$temporary/punch" install punch --refresh
 }
 
 # Being last, this runs nothing if the download of this script was cut short.

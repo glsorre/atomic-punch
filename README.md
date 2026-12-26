@@ -34,7 +34,7 @@ To uninstall `punch` and everything you installed with it, delete `~/.punch`.
 |---|---|
 | `punch install <name>[@version]` | Install a Package and add it to the Wanted List |
 | `punch remove <name>` | Remove a Package, also from the Wanted List |
-| `punch upgrade [name]` | Upgrade one or all Packages |
+| `punch upgrade [name]` | Upgrade one or all Packages within their Tracks |
 | `punch rollback <name>` | Return to the previously installed version |
 | `punch list` | List installed Packages |
 | `punch search <text>` | Find Packages that you can install |
@@ -43,7 +43,7 @@ To uninstall `punch` and everything you installed with it, delete `~/.punch`.
 
 `punch help` has the details, including how to set up man pages and shell completions.
 
-The version you ask for is also what upgrades keep to:
+The version sets the Package's Track, which upgrades never leave:
 
 ```sh
 punch install node          # the newest release, which for Node is the newest LTS one
