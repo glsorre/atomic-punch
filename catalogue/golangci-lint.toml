@@ -1,0 +1,14 @@
+[github]
+repo = "golangci/golangci-lint"
+tag = "v{version}"
+
+[files]
+macos-arm64 = "golangci-lint-{version}-darwin-arm64.tar.gz"
+linux-x86_64 = "golangci-lint-{version}-linux-amd64.tar.gz"
+linux-arm64 = "golangci-lint-{version}-linux-arm64.tar.gz"
+
+[commands]
+golangci-lint = "golangci-lint"
+
+[generate-completions]
+golangci-lint = ["completion", "{shell}"]

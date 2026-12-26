@@ -74,10 +74,13 @@ Rolled back ripgrep from 16.0.0 to 14.1.1
 
 | Name | What it is |
 |---|---|
+| [`actionlint`](https://github.com/rhysd/actionlint) | Find mistakes in GitHub Actions workflows |
 | [`atuin`](https://github.com/atuinsh/atuin) | Searchable shell history |
 | [`bat`](https://github.com/sharkdp/bat) | `cat` with syntax highlighting |
+| [`biome`](https://github.com/biomejs/biome) | Format and lint JavaScript, TypeScript, CSS and more |
 | [`bottom`](https://github.com/ClementTsang/bottom) | Processes and system usage in a terminal interface, `btm` |
 | [`bun`](https://github.com/oven-sh/bun) | JavaScript runtime, bundler and package manager |
+| [`cmake`](https://github.com/Kitware/CMake) | Build system for C, C++ and more, with `ctest` and `cpack` |
 | [`delta`](https://github.com/dandavison/delta) | Readable diffs for Git |
 | [`deno`](https://github.com/denoland/deno) | JavaScript and TypeScript runtime |
 | [`difftastic`](https://github.com/Wilfred/difftastic) | Diffs that understand the syntax of code, `difft` |
@@ -91,24 +94,33 @@ Rolled back ripgrep from 16.0.0 to 14.1.1
 | [`git-lfs`](https://github.com/git-lfs/git-lfs) | Large files in Git |
 | [`glow`](https://github.com/charmbracelet/glow) | Read Markdown in the terminal |
 | [`go`](https://go.dev) | The Go programming language |
+| [`golangci-lint`](https://github.com/golangci/golangci-lint) | Many linters for Go in one, which needs `go` |
 | [`helix`](https://github.com/helix-editor/helix) | The Helix editor, `hx` |
+| [`hyperfine`](https://github.com/sharkdp/hyperfine) | Measure how long commands take |
 | [`java`](https://adoptium.net) | Java development kit, Eclipse Temurin |
 | [`jj`](https://github.com/jj-vcs/jj) | Jujutsu, a version control system that works with Git |
 | [`jq`](https://github.com/jqlang/jq) | Query and transform JSON |
+| [`just`](https://github.com/casey/just) | Save and run a project's commands |
 | [`lazygit`](https://github.com/jesseduffield/lazygit) | Git in a terminal interface |
 | [`lsd`](https://github.com/lsd-rs/lsd) | `ls` with colours and icons |
 | [`neovim`](https://github.com/neovim/neovim) | The Neovim editor, `nvim` |
+| [`ninja`](https://github.com/ninja-build/ninja) | A small, fast build system |
 | [`node`](https://nodejs.org) | Node.js, with `npm` |
 | [`nushell`](https://github.com/nushell/nushell) | A shell that works with structured data, `nu` |
 | [`pandoc`](https://github.com/jgm/pandoc) | Convert documents between formats |
+| [`pnpm`](https://github.com/pnpm/pnpm) | Fast package manager for JavaScript projects, with `pnpx` |
 | [`python`](https://github.com/astral-sh/python-build-standalone) | Python, in the portable builds made by Astral |
 | [`ripgrep`](https://github.com/BurntSushi/ripgrep) | Fast search in files, `rg` |
+| [`ruff`](https://github.com/astral-sh/ruff) | Lint and format Python |
 | [`rust`](https://www.rust-lang.org) | The Rust programming language, with `cargo`, `rustfmt` and `clippy` |
 | [`sd`](https://github.com/chmln/sd) | A simpler `sed` for find and replace |
+| [`shellcheck`](https://github.com/koalaman/shellcheck) | Find mistakes in shell scripts |
+| [`shfmt`](https://github.com/mvdan/sh) | Format shell scripts |
 | [`starship`](https://github.com/starship/starship) | A prompt for any shell |
 | [`tealdeer`](https://github.com/tealdeer-rs/tealdeer) | Short examples of how to use commands, `tldr` |
 | [`typst`](https://github.com/typst/typst) | Typeset documents from markup |
 | [`uv`](https://github.com/astral-sh/uv) | Python packages and projects |
+| [`watchexec`](https://github.com/watchexec/watchexec) | Run a command when files change |
 | [`xh`](https://github.com/ducaale/xh) | Send HTTP requests, with `xhs` for HTTPS |
 | [`yazi`](https://github.com/sxyazi/yazi) | File manager in a terminal interface |
 | [`yq`](https://github.com/mikefarah/yq) | Query and change YAML, and also JSON, XML and TOML |
@@ -116,8 +128,8 @@ Rolled back ripgrep from 16.0.0 to 14.1.1
 | [`zig`](https://ziglang.org) | The Zig programming language, and a C compiler |
 | [`zoxide`](https://github.com/ajeetdsouza/zoxide) | A `cd` that remembers where you go |
 
-`helix` and `typst` need `punch` 0.2.0 or later, and so do the languages
-[below](#java-net-rust-python-and-zig). Run `punch upgrade punch` first if yours is older.
+`cmake`, `helix`, `typst` and `watchexec` need `punch` 0.2.0 or later, and so do the
+languages [below](#java-net-rust-python-and-zig). Run `punch upgrade punch` first if yours is older.
 
 **Don't see yours?** [Add it yourself](#add-your-own-tools) with a file of a few lines.
 

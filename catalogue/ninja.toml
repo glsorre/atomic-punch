@@ -1,0 +1,11 @@
+[github]
+repo = "ninja-build/ninja"
+tag = "v{version}"
+
+[files]
+macos-arm64 = "ninja-mac.zip"
+linux-x86_64 = "ninja-linux.zip"
+linux-arm64 = "ninja-linux-aarch64.zip"
+
+[commands]
+ninja = "ninja"

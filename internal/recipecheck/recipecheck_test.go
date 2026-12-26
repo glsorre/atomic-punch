@@ -264,6 +264,52 @@ func TestNushellMustRunAPlugin(t *testing.T) {
 	}
 }
 
+// cmake is a program that passes for a cmake that can configure and build a project.
+const cmake = `#!/bin/sh
+case "$*" in
+--version) ;;
+"-S . -B build") [ -f CMakeLists.txt ] && mkdir build && touch build/CMakeCache.txt ;;
+"--build build") [ -f build/CMakeCache.txt ] && printf '#!/bin/sh\necho Hello\n' > build/hello && chmod +x build/hello ;;
+*) exit 1 ;;
+esac
+`
+
+func TestCMakeMustConfigureAndBuildAProject(t *testing.T) {
+	if output, err := check(t, "", map[string]string{"cmake": cmake}); err != nil {
+		t.Errorf("%v\n%s", err, output)
+	}
+	for name, change := range map[string][2]string{
+		"cannot configure": {"-S . -B build", "nosuch"},
+		"cannot build":     {"--build build", "nosuch"},
+		"builds wrongly":   {"echo Hello", "echo Goodbye"},
+	} {
+		program := strings.Replace(cmake, change[0], change[1], 1)
+		if _, err := check(t, "", map[string]string{"cmake": program}); err == nil || !strings.Contains(err.Error(), "cmake: trying it out: ") {
+			t.Errorf("%s: got error %v, want one about cmake", name, err)
+		}
+	}
+}
+
+// pnpm is a program that passes for a pnpm that finds the node-gyp it brings.
+const pnpm = `#!/bin/sh
+case "$*" in
+--version) ;;
+"--silent run where") [ -f package.json ] && echo /packages/pnpm/dist/node-gyp-bin/node-gyp ;;
+*) exit 1 ;;
+esac
+`
+
+func TestPnpmMustFindItsNodeGyp(t *testing.T) {
+	if output, err := check(t, "", map[string]string{"pnpm": pnpm}); err != nil {
+		t.Errorf("%v\n%s", err, output)
+	}
+	// The user may have another one.
+	program := strings.Replace(pnpm, "/packages/pnpm/dist/node-gyp-bin/", "/usr/bin/", 1)
+	if _, err := check(t, "", map[string]string{"pnpm": program}); err == nil || !strings.Contains(err.Error(), "pnpm: trying it out: ") {
+		t.Errorf("got error %v, want one about pnpm", err)
+	}
+}
+
 func TestFailedInstallIsReported(t *testing.T) {
 	_, err := check(t, "", map[string]string{"demo": unpublished, "working": onlyVersion})
 	if err == nil || !strings.Contains(err.Error(), "demo: cannot be installed") {

@@ -1,0 +1,20 @@
+# pnpm 10 and older are left out, since their files are named otherwise.
+[github]
+repo = "pnpm/pnpm"
+tag = "v{version}"
+
+[files]
+macos-arm64 = "pnpm-darwin-arm64.tar.gz"
+linux-x86_64 = "pnpm-linux-x64.tar.gz"
+linux-arm64 = "pnpm-linux-arm64.tar.gz"
+
+# pnpx and pnx are "pnpm dlx". The program goes by the name it is started with.
+[commands]
+pnpm = "pnpm"
+pn = "pnpm"
+pnpx = "pnpm"
+pnx = "pnpm"
+
+[generate-completions]
+pnpm = ["completion", "{shell}"]
+pn = ["completion", "{shell}"]

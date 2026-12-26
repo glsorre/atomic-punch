@@ -64,6 +64,23 @@ hx --health rust | grep 'Highlight queries:.*✓'
 nu --plugin-config "$PWD/plugins" -c 'plugin add nu_plugin_inc'
 test "$(nu --plugin-config "$PWD/plugins" -c '"1.2.3" | inc --patch')" = 1.2.4
 `,
+	// cmake does nothing without its data files, and needs more of them to find out
+	// about the system's C compiler.
+	"cmake": `
+echo 'cmake_minimum_required(VERSION 3.10)' > CMakeLists.txt
+echo 'project(Hello C)' >> CMakeLists.txt
+echo 'add_executable(hello hello.c)' >> CMakeLists.txt
+echo '#include <stdio.h>' > hello.c
+echo 'int main(void) { return puts("Hello") < 0; }' >> hello.c
+cmake -S . -B build
+cmake --build build
+test "$(build/hello)" = Hello
+`,
+	// pnpm puts the node-gyp of its own Package on the PATH of the scripts it runs.
+	"pnpm": `
+echo '{"scripts": {"where": "command -v node-gyp"}}' > package.json
+pnpm --silent run where | grep '/dist/node-gyp-bin/node-gyp$'
+`,
 	"java": `
 echo 'public class Hello { public static void main(String[] args) { System.out.println("Hello"); } }' > Hello.java
 javac Hello.java

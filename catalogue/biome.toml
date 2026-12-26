@@ -1,0 +1,8 @@
+[github]
+repo = "biomejs/biome"
+tag = "@biomejs/biome@{version}"
+
+[files]
+macos-arm64 = "biome-darwin-arm64"
+linux-x86_64 = "biome-linux-x64"
+linux-arm64 = "biome-linux-arm64"
