@@ -219,6 +219,51 @@ func TestPythonMustMakeVirtualEnvironments(t *testing.T) {
 	}
 }
 
+// hx is a program that passes for a Helix that finds its runtime directory.
+const hx = `#!/bin/sh
+case "$*" in
+--version) ;;
+"--health rust") printf 'Tree-sitter parser: ✓\nHighlight queries: \033[38;5;10m✓\033[39m\n' ;;
+*) exit 1 ;;
+esac
+`
+
+func TestHelixMustFindItsRuntime(t *testing.T) {
+	if output, err := check(t, "", map[string]string{"helix": onlyVersion, "hx": hx}); err != nil {
+		t.Errorf("%v\n%s", err, output)
+	}
+	// Without it, Helix still finds the parser and succeeds.
+	program := strings.Replace(hx, "10m✓", "9m✘", 1)
+	if _, err := check(t, "", map[string]string{"helix": onlyVersion, "hx": program}); err == nil || !strings.Contains(err.Error(), "helix: trying it out: ") {
+		t.Errorf("got error %v, want one about helix", err)
+	}
+}
+
+// nu is a program that passes for a nu that can add a plugin and then use it.
+const nu = `#!/bin/sh
+case "$*" in
+--version) ;;
+"--plugin-config "*" -c plugin add nu_plugin_inc") touch "$2" ;;
+"--plugin-config "*" -c "*"| inc --patch") [ -f "$2" ] && echo 1.2.4 ;;
+*) exit 1 ;;
+esac
+`
+
+func TestNushellMustRunAPlugin(t *testing.T) {
+	if output, err := check(t, "", map[string]string{"nushell": onlyVersion, "nu": nu}); err != nil {
+		t.Errorf("%v\n%s", err, output)
+	}
+	for name, change := range map[string][2]string{
+		"finds no plugin":     {`touch "$2"`, "exit 1"},
+		"plugin does nothing": {"echo 1.2.4", "echo 1.2.3"},
+	} {
+		program := strings.Replace(nu, change[0], change[1], 1)
+		if _, err := check(t, "", map[string]string{"nushell": onlyVersion, "nu": program}); err == nil || !strings.Contains(err.Error(), "nushell: trying it out: ") {
+			t.Errorf("%s: got error %v, want one about nushell", name, err)
+		}
+	}
+}
+
 func TestFailedInstallIsReported(t *testing.T) {
 	_, err := check(t, "", map[string]string{"demo": unpublished, "working": onlyVersion})
 	if err == nil || !strings.Contains(err.Error(), "demo: cannot be installed") {

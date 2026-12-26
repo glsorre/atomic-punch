@@ -1,0 +1,13 @@
+# The archives have a man page too, but in each the command's name includes the
+# platform, which a Recipe cannot express. So these are the bare executables.
+[github]
+repo = "mikefarah/yq"
+tag = "v{version}"
+
+[files]
+macos-arm64 = "yq_darwin_arm64"
+linux-x86_64 = "yq_linux_amd64"
+linux-arm64 = "yq_linux_arm64"
+
+[generate-completions]
+yq = ["completion", "{shell}"]

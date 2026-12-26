@@ -26,6 +26,14 @@ var harmlessArgs = map[string][]string{
 	"go":    {"version"},
 	"gofmt": {},
 	"zig":   {"version"},
+
+	"pandoc-lua": {"-v"},
+
+	"nu_plugin_formats": {"--help"},
+	"nu_plugin_gstat":   {"--help"},
+	"nu_plugin_inc":     {"--help"},
+	"nu_plugin_polars":  {"--help"},
+	"nu_plugin_query":   {"--help"},
 }
 
 // trials has a shell script for each Package that takes more than running its
@@ -45,6 +53,15 @@ git lfs track '*.bin'
 echo Hello > hello.bin
 git add hello.bin
 git show :hello.bin | grep '^oid sha256:'
+`,
+	// hx starts without its runtime directory too, but then has no queries.
+	"helix": `
+hx --health rust | grep 'Highlight queries:.*✓'
+`,
+	// nu looks for plugins next to itself. It needs to have added one when it starts.
+	"nushell": `
+nu --plugin-config "$PWD/plugins" -c 'plugin add nu_plugin_inc'
+test "$(nu --plugin-config "$PWD/plugins" -c '"1.2.3" | inc --patch')" = 1.2.4
 `,
 	"java": `
 echo 'public class Hello { public static void main(String[] args) { System.out.println("Hello"); } }' > Hello.java

@@ -1,0 +1,18 @@
+man = ["manpages/glow.1.gz"]
+
+[github]
+repo = "charmbracelet/glow"
+tag = "v{version}"
+
+[files]
+macos-arm64 = "glow_{version}_Darwin_arm64.tar.gz"
+linux-x86_64 = "glow_{version}_Linux_x86_64.tar.gz"
+linux-arm64 = "glow_{version}_Linux_arm64.tar.gz"
+
+[commands]
+glow = "glow"
+
+[completions.glow]
+bash = "completions/glow.bash"
+zsh = "completions/glow.zsh"
+fish = "completions/glow.fish"

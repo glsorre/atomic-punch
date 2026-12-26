@@ -1,0 +1,17 @@
+[github]
+repo = "helix-editor/helix"
+tag = "{version}"
+
+[files]
+macos-arm64 = "helix-{version}-aarch64-macos.tar.xz"
+linux-x86_64 = "helix-{version}-x86_64-linux.tar.xz"
+linux-arm64 = "helix-{version}-aarch64-linux.tar.xz"
+
+# hx finds the runtime directory next to the file that this link leads to.
+[commands]
+hx = "hx"
+
+[completions.hx]
+bash = "contrib/completion/hx.bash"
+zsh = "contrib/completion/hx.zsh"
+fish = "contrib/completion/hx.fish"

@@ -1,0 +1,18 @@
+# The man pages are left out: they are compressed on Linux only, and a Recipe cannot
+# name them differently for each platform.
+[github]
+repo = "jgm/pandoc"
+tag = "{version}"
+
+[files]
+macos-arm64 = "pandoc-{version}-arm64-macOS.zip"
+linux-x86_64 = "pandoc-{version}-linux-amd64.tar.gz"
+linux-arm64 = "pandoc-{version}-linux-arm64.tar.gz"
+
+[commands]
+pandoc = "bin/pandoc"
+pandoc-lua = "bin/pandoc-lua"
+pandoc-server = "bin/pandoc-server"
+
+[generate-completions]
+pandoc = ["--completion={shell}"]

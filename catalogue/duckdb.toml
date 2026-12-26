@@ -1,0 +1,11 @@
+[github]
+repo = "duckdb/duckdb"
+tag = "v{version}"
+
+[files]
+macos-arm64 = "duckdb-cli-osx-arm64.tar.gz"
+linux-x86_64 = "duckdb-cli-linux-amd64.tar.gz"
+linux-arm64 = "duckdb-cli-linux-arm64.tar.gz"
+
+[commands]
+duckdb = "duckdb"

@@ -1,0 +1,14 @@
+[github]
+repo = "typst/typst"
+tag = "v{version}"
+
+[files]
+macos-arm64 = "typst-aarch64-apple-darwin.tar.xz"
+linux-x86_64 = "typst-x86_64-unknown-linux-musl.tar.xz"
+linux-arm64 = "typst-aarch64-unknown-linux-musl.tar.xz"
+
+[commands]
+typst = "typst"
+
+[generate-completions]
+typst = ["completions", "{shell}"]

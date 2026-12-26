@@ -83,12 +83,15 @@ Rolled back ripgrep from 16.0.0 to 14.1.1
 | [`difftastic`](https://github.com/Wilfred/difftastic) | Diffs that understand the syntax of code, `difft` |
 | [`direnv`](https://github.com/direnv/direnv) | Environment variables for each directory |
 | [`dotnet`](https://dotnet.microsoft.com) | .NET SDK, for C#, F# and Visual Basic |
+| [`duckdb`](https://github.com/duckdb/duckdb) | SQL database for analysis, which also reads CSV, JSON and Parquet files |
 | [`dust`](https://github.com/bootandy/dust) | See what takes up disk space |
 | [`fd`](https://github.com/sharkdp/fd) | A simpler `find` |
 | [`fzf`](https://github.com/junegunn/fzf) | Fuzzy finder for any list |
 | [`gh`](https://github.com/cli/cli) | GitHub on the command line |
 | [`git-lfs`](https://github.com/git-lfs/git-lfs) | Large files in Git |
+| [`glow`](https://github.com/charmbracelet/glow) | Read Markdown in the terminal |
 | [`go`](https://go.dev) | The Go programming language |
+| [`helix`](https://github.com/helix-editor/helix) | The Helix editor, `hx` |
 | [`java`](https://adoptium.net) | Java development kit, Eclipse Temurin |
 | [`jj`](https://github.com/jj-vcs/jj) | Jujutsu, a version control system that works with Git |
 | [`jq`](https://github.com/jqlang/jq) | Query and transform JSON |
@@ -96,14 +99,20 @@ Rolled back ripgrep from 16.0.0 to 14.1.1
 | [`lsd`](https://github.com/lsd-rs/lsd) | `ls` with colours and icons |
 | [`neovim`](https://github.com/neovim/neovim) | The Neovim editor, `nvim` |
 | [`node`](https://nodejs.org) | Node.js, with `npm` |
+| [`nushell`](https://github.com/nushell/nushell) | A shell that works with structured data, `nu` |
+| [`pandoc`](https://github.com/jgm/pandoc) | Convert documents between formats |
 | [`python`](https://github.com/astral-sh/python-build-standalone) | Python, in the portable builds made by Astral |
 | [`ripgrep`](https://github.com/BurntSushi/ripgrep) | Fast search in files, `rg` |
 | [`rust`](https://www.rust-lang.org) | The Rust programming language, with `cargo`, `rustfmt` and `clippy` |
 | [`sd`](https://github.com/chmln/sd) | A simpler `sed` for find and replace |
 | [`starship`](https://github.com/starship/starship) | A prompt for any shell |
 | [`tealdeer`](https://github.com/tealdeer-rs/tealdeer) | Short examples of how to use commands, `tldr` |
+| [`typst`](https://github.com/typst/typst) | Typeset documents from markup |
 | [`uv`](https://github.com/astral-sh/uv) | Python packages and projects |
+| [`xh`](https://github.com/ducaale/xh) | Send HTTP requests, with `xhs` for HTTPS |
 | [`yazi`](https://github.com/sxyazi/yazi) | File manager in a terminal interface |
+| [`yq`](https://github.com/mikefarah/yq) | Query and change YAML, and also JSON, XML and TOML |
+| [`zellij`](https://github.com/zellij-org/zellij) | Terminal workspaces with panes and tabs |
 | [`zig`](https://ziglang.org) | The Zig programming language, and a C compiler |
 | [`zoxide`](https://github.com/ajeetdsouza/zoxide) | A `cd` that remembers where you go |
 
