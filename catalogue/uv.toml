@@ -1,0 +1,16 @@
+[github]
+repo = "astral-sh/uv"
+tag = "{version}"
+
+[files]
+macos-arm64 = "uv-aarch64-apple-darwin.tar.gz"
+linux-x86_64 = "uv-x86_64-unknown-linux-gnu.tar.gz"
+linux-arm64 = "uv-aarch64-unknown-linux-gnu.tar.gz"
+
+[commands]
+uv = "uv"
+uvx = "uvx"
+
+[generate-completions]
+uv = ["generate-shell-completion", "{shell}"]
+uvx = ["--generate-shell-completion", "{shell}"]

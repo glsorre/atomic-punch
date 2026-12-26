@@ -1,0 +1,18 @@
+man = ["lsd.1"]
+
+[github]
+repo = "lsd-rs/lsd"
+tag = "v{version}"
+
+[files]
+macos-arm64 = "lsd-v{version}-aarch64-apple-darwin.tar.gz"
+linux-x86_64 = "lsd-v{version}-x86_64-unknown-linux-gnu.tar.gz"
+linux-arm64 = "lsd-v{version}-aarch64-unknown-linux-gnu.tar.gz"
+
+[commands]
+lsd = "lsd"
+
+[completions.lsd]
+bash = "autocomplete/lsd.bash-completion"
+zsh = "autocomplete/_lsd"
+fish = "autocomplete/lsd.fish"

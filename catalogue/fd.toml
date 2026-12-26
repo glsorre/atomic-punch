@@ -1,0 +1,18 @@
+man = ["fd.1"]
+
+[github]
+repo = "sharkdp/fd"
+tag = "v{version}"
+
+[files]
+macos-arm64 = "fd-v{version}-aarch64-apple-darwin.tar.gz"
+linux-x86_64 = "fd-v{version}-x86_64-unknown-linux-gnu.tar.gz"
+linux-arm64 = "fd-v{version}-aarch64-unknown-linux-gnu.tar.gz"
+
+[commands]
+fd = "fd"
+
+[completions.fd]
+bash = "autocomplete/fd.bash"
+zsh = "autocomplete/_fd"
+fish = "autocomplete/fd.fish"

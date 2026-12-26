@@ -1,0 +1,46 @@
+# Installs what every Recipe gives a user today, the newest release that has its
+# files, on every supported platform and runs its commands. The Linux runners use
+# glibc, so this also shows that the musl builds in some Recipes run there.
+name: Recipes
+
+on:
+  push:
+    branches: [master]
+    paths: &paths
+      - "catalogue/**"
+      - "cmd/check-recipes/**"
+      - "internal/recipecheck/**"
+      - ".github/workflows/recipes.yml"
+  pull_request:
+    paths: *paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: macos-arm64
+            runner: macos-latest
+          - platform: linux-x86_64
+            runner: ubuntu-24.04
+          - platform: linux-arm64
+            runner: ubuntu-24.04-arm
+    name: ${{ matrix.platform }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false # the Packages' programs could read them
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - name: Install every Package and run its commands
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: go run ./cmd/check-recipes catalogue

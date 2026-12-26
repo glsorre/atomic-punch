@@ -1,0 +1,14 @@
+[github]
+repo = "jesseduffield/lazygit"
+tag = "v{version}"
+
+[files]
+macos-arm64 = "lazygit_{version}_darwin_arm64.tar.gz"
+linux-x86_64 = "lazygit_{version}_linux_x86_64.tar.gz"
+linux-arm64 = "lazygit_{version}_linux_arm64.tar.gz"
+
+[commands]
+lazygit = "lazygit"
+
+[generate-completions]
+lazygit = ["completion", "{shell}"]

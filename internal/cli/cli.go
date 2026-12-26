@@ -83,6 +83,7 @@ type App struct {
 	Stdout     io.Writer
 	Stderr     io.Writer
 
+	GitHubToken        string // raises GitHub's rate limit; empty for users
 	SharedCatalogueURL string // where the Shared Catalogue is published
 	Now                func() time.Time
 
@@ -580,7 +581,7 @@ func (a App) newestAnywhere(ctx context.Context, r candidate, track wanted.Track
 }
 
 func (a App) client() upstream.Client {
-	return upstream.Client{GitHubURL: a.GitHubURL, NodeURL: a.NodeURL, GoURL: a.GoURL}
+	return upstream.Client{GitHubURL: a.GitHubURL, GitHubToken: a.GitHubToken, NodeURL: a.NodeURL, GoURL: a.GoURL}
 }
 
 // fileFor returns the file of a release of r for this platform.
