@@ -1,37 +1,60 @@
 # Atomic Punch
 
-Install command-line tools exactly as their authors publish them: one command, no
-`sudo`, and an undo.
+**Your favourite command-line tools, straight from the people who make them.**
 
-`punch` downloads a tool's official build, checks it, and puts it in your home
-directory. If an upgrade causes trouble, one command brings the previous version
-back. And since `punch` keeps a list of what you asked for, you can set up a new
-machine by copying one file.
+One command to install. One command to undo. No `sudo`, ever.
 
-## Install
+[![CI](https://github.com/glsorre/atomic-punch/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/glsorre/atomic-punch/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/glsorre/atomic-punch)](https://github.com/glsorre/atomic-punch/releases/latest)
+[![Licence](https://img.shields.io/github/license/glsorre/atomic-punch)](LICENSE)
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/glsorre/atomic-punch/master/install.sh | sh
 ```
 
-You need a Mac with Apple Silicon, or Linux with glibc (such as Debian, Ubuntu or
-Fedora) on x86-64 or arm64.
+**[Get started](#install)** · [See the tools](#available-tools) · [Compare with Homebrew](#why-not-just-use-homebrew)
 
-Then add this line to your shell's startup file, such as `~/.zshrc` or `~/.bashrc`,
-and open a new terminal:
+## Why you'll like it
+
+- **The real thing.** You get the exact build each author publishes, not a repackaged
+  one.
+- **Upgrade without fear.** Bad release? `punch rollback` brings the previous version
+  back, even offline, and upgrades skip the bad one from then on.
+- **A new machine in one step.** Copy one small file, run `punch sync`, and your tools
+  are back.
+- **Your versions, your rules.** Follow the newest release, stay on Node 22, or stick to
+  one exact version. Upgrades respect your choice.
+- **Verified downloads.** Every tool in the catalogue is checked against its SHA-256
+  checksum before it is installed.
+- **A tidy system.** Everything lives in one folder in your home directory. Delete it,
+  and it's all gone.
+
+## Install
+
+Run this in your terminal:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/glsorre/atomic-punch/master/install.sh | sh
+```
+
+Add this line to your shell's startup file, such as `~/.zshrc` or `~/.bashrc`, and open
+a new terminal:
 
 ```sh
 export PATH="$HOME/.punch/bin:$PATH"
 ```
 
+That's it. `punch` runs on Macs with Apple Silicon, and on Linux with glibc (such as
+Debian, Ubuntu or Fedora) on x86-64 and arm64.
+
 > [!NOTE]
-> This is a young personal project with a small selection of tools. Expect some
-> rough edges.
+> Atomic Punch is young: a personal project with a small selection of tools.
+> [Tell me](https://github.com/glsorre/atomic-punch/issues) what's missing or broken.
 
-## Try it
+## See it in action
 
-Install [ripgrep](https://github.com/BurntSushi/ripgrep), a fast search tool whose
-command is `rg`:
+Get [ripgrep](https://github.com/BurntSushi/ripgrep), a fast search tool whose command is
+`rg`:
 
 ```console
 $ punch install ripgrep
@@ -40,12 +63,11 @@ $ rg --version
 ripgrep 16.0.0 (rev 669cb4c755)
 ```
 
-Later, upgrade everything you have:
+Changed your mind about an upgrade? Take it back:
 
 ```console
-$ punch upgrade
-punch 0.1.0 is up to date
-ripgrep 16.0.0 is up to date
+$ punch rollback ripgrep
+Rolled back ripgrep from 16.0.0 to 14.1.1
 ```
 
 ## Available tools
@@ -68,7 +90,7 @@ ripgrep 16.0.0 is up to date
 | [`uv`](https://github.com/astral-sh/uv) | Python packages and projects |
 | [`zoxide`](https://github.com/ajeetdsouza/zoxide) | A `cd` that remembers where you go |
 
-Something missing? You can [add it yourself](#add-your-own-tools).
+**Don't see yours?** [Add it yourself](#add-your-own-tools) with a file of a few lines.
 
 ## Everyday tasks
 
@@ -128,7 +150,7 @@ You get the newest versions that fit what you asked for, which may be newer than
 those on the old machine. If you keep [recipes of your own](#add-your-own-tools) in
 a folder, copy that first.
 
-## Is it safe?
+## Safe by design
 
 Everything stays in `~/.punch`, and `punch` never asks for administrator rights. If
 you would rather not pipe a script into your shell unseen, [read it
@@ -142,14 +164,17 @@ remembers the one it saw.)
 It does not help if the author's own release was already compromised: you are trusting
 each tool's author, as you would when downloading it by hand.
 
-## How is this different from Homebrew?
+## Why not just use Homebrew?
 
-Homebrew has thousands of packages and handles what they depend on. `punch` has a
-handful, and only takes tools that work on their own, in the build their author
-publishes. In return you choose which versions to follow, and can undo an upgrade.
+Homebrew is great when you want the widest choice: it has thousands of packages, and
+handles everything they depend on.
 
-If you want the widest choice, use Homebrew. You can also use both: when both have a
-tool, the one that comes first in your `PATH` runs.
+Choose `punch` for the tools you use every day and want straight from their authors, on
+the versions you pick, with an undo when an upgrade goes wrong. It takes only tools that
+work on their own, so installing one never pulls in others.
+
+You don't have to choose, either. They work side by side: when both have a tool, the one
+that comes first in your `PATH` runs.
 
 ## Troubleshooting
 
