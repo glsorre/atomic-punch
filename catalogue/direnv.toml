@@ -1,0 +1,8 @@
+[github]
+repo = "direnv/direnv"
+tag = "v{version}"
+
+[files]
+macos-arm64 = "direnv.darwin-arm64"
+linux-x86_64 = "direnv.linux-amd64"
+linux-arm64 = "direnv.linux-arm64"

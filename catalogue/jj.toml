@@ -1,0 +1,14 @@
+[github]
+repo = "jj-vcs/jj"
+tag = "v{version}"
+
+[files]
+macos-arm64 = "jj-v{version}-aarch64-apple-darwin.tar.gz"
+linux-x86_64 = "jj-v{version}-x86_64-unknown-linux-musl.tar.gz"
+linux-arm64 = "jj-v{version}-aarch64-unknown-linux-musl.tar.gz"
+
+[commands]
+jj = "jj"
+
+[generate-completions]
+jj = ["util", "completion", "{shell}"]

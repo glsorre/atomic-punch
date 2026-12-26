@@ -31,6 +31,21 @@ var harmlessArgs = map[string][]string{
 // trials has a shell script for each Package that takes more than running its
 // commands to try out. It starts in an empty directory and must succeed.
 var trials = map[string]string{
+	// direnv runs .envrc files with the system's bash.
+	"direnv": `
+echo 'export GREETING=Hello' > .envrc
+direnv allow .
+test "$(direnv exec . sh -c 'echo "$GREETING"')" = Hello
+`,
+	// git runs git-lfs, which must replace the file's content with a pointer to it.
+	"git-lfs": `
+git init --quiet
+git lfs install --local
+git lfs track '*.bin'
+echo Hello > hello.bin
+git add hello.bin
+git show :hello.bin | grep '^oid sha256:'
+`,
 	"java": `
 echo 'public class Hello { public static void main(String[] args) { System.out.println("Hello"); } }' > Hello.java
 javac Hello.java

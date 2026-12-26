@@ -1,0 +1,11 @@
+[github]
+repo = "Wilfred/difftastic"
+tag = "{version}"
+
+[files]
+macos-arm64 = "difft-{version}-aarch64-apple-darwin.tar.gz"
+linux-x86_64 = "difft-{version}-x86_64-unknown-linux-gnu.tar.gz"
+linux-arm64 = "difft-{version}-aarch64-unknown-linux-gnu.tar.gz"
+
+[commands]
+difft = "difft"

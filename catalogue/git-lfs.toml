@@ -1,0 +1,16 @@
+man = ["man/man1/*.1", "man/man5/*.5", "man/man7/*.7"]
+
+[github]
+repo = "git-lfs/git-lfs"
+tag = "v{version}"
+
+[files]
+macos-arm64 = "git-lfs-darwin-arm64-v{version}.zip"
+linux-x86_64 = "git-lfs-linux-amd64-v{version}.tar.gz"
+linux-arm64 = "git-lfs-linux-arm64-v{version}.tar.gz"
+
+[commands]
+git-lfs = "git-lfs"
+
+[generate-completions]
+git-lfs = ["completion", "{shell}"]

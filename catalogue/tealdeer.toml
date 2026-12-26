@@ -1,0 +1,11 @@
+[github]
+repo = "tealdeer-rs/tealdeer"
+tag = "v{version}"
+
+[files]
+macos-arm64 = "tealdeer-macos-aarch64"
+linux-x86_64 = "tealdeer-linux-x86_64-musl"
+linux-arm64 = "tealdeer-linux-aarch64-musl"
+
+[commands]
+tldr = "tealdeer"

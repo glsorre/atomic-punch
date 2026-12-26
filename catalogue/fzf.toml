@@ -1,0 +1,13 @@
+# fzf --bash, --zsh and --fish print key bindings too, for a startup file to load, so
+# they are not linked as completions.
+[github]
+repo = "junegunn/fzf"
+tag = "v{version}"
+
+[files]
+macos-arm64 = "fzf-{version}-darwin_arm64.tar.gz"
+linux-x86_64 = "fzf-{version}-linux_amd64.tar.gz"
+linux-arm64 = "fzf-{version}-linux_arm64.tar.gz"
+
+[commands]
+fzf = "fzf"

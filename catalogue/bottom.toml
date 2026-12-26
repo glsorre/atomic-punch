@@ -1,0 +1,16 @@
+[github]
+repo = "ClementTsang/bottom"
+tag = "{version}"
+
+[files]
+macos-arm64 = "bottom_aarch64-apple-darwin.tar.gz"
+linux-x86_64 = "bottom_x86_64-unknown-linux-gnu.tar.gz"
+linux-arm64 = "bottom_aarch64-unknown-linux-gnu.tar.gz"
+
+[commands]
+btm = "btm"
+
+[completions.btm]
+bash = "completion/btm.bash"
+zsh = "completion/_btm"
+fish = "completion/btm.fish"

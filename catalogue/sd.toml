@@ -1,0 +1,18 @@
+man = ["sd.1"]
+
+[github]
+repo = "chmln/sd"
+tag = "v{version}"
+
+[files]
+macos-arm64 = "sd-v{version}-aarch64-apple-darwin.tar.gz"
+linux-x86_64 = "sd-v{version}-x86_64-unknown-linux-gnu.tar.gz"
+linux-arm64 = "sd-v{version}-aarch64-unknown-linux-musl.tar.gz"
+
+[commands]
+sd = "sd"
+
+[completions.sd]
+bash = "completions/sd.bash"
+zsh = "completions/_sd"
+fish = "completions/sd.fish"

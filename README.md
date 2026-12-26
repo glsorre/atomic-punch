@@ -76,14 +76,21 @@ Rolled back ripgrep from 16.0.0 to 14.1.1
 |---|---|
 | [`atuin`](https://github.com/atuinsh/atuin) | Searchable shell history |
 | [`bat`](https://github.com/sharkdp/bat) | `cat` with syntax highlighting |
+| [`bottom`](https://github.com/ClementTsang/bottom) | Processes and system usage in a terminal interface, `btm` |
 | [`bun`](https://github.com/oven-sh/bun) | JavaScript runtime, bundler and package manager |
 | [`delta`](https://github.com/dandavison/delta) | Readable diffs for Git |
 | [`deno`](https://github.com/denoland/deno) | JavaScript and TypeScript runtime |
+| [`difftastic`](https://github.com/Wilfred/difftastic) | Diffs that understand the syntax of code, `difft` |
+| [`direnv`](https://github.com/direnv/direnv) | Environment variables for each directory |
 | [`dotnet`](https://dotnet.microsoft.com) | .NET SDK, for C#, F# and Visual Basic |
+| [`dust`](https://github.com/bootandy/dust) | See what takes up disk space |
 | [`fd`](https://github.com/sharkdp/fd) | A simpler `find` |
+| [`fzf`](https://github.com/junegunn/fzf) | Fuzzy finder for any list |
 | [`gh`](https://github.com/cli/cli) | GitHub on the command line |
+| [`git-lfs`](https://github.com/git-lfs/git-lfs) | Large files in Git |
 | [`go`](https://go.dev) | The Go programming language |
 | [`java`](https://adoptium.net) | Java development kit, Eclipse Temurin |
+| [`jj`](https://github.com/jj-vcs/jj) | Jujutsu, a version control system that works with Git |
 | [`jq`](https://github.com/jqlang/jq) | Query and transform JSON |
 | [`lazygit`](https://github.com/jesseduffield/lazygit) | Git in a terminal interface |
 | [`lsd`](https://github.com/lsd-rs/lsd) | `ls` with colours and icons |
@@ -92,8 +99,11 @@ Rolled back ripgrep from 16.0.0 to 14.1.1
 | [`python`](https://github.com/astral-sh/python-build-standalone) | Python, in the portable builds made by Astral |
 | [`ripgrep`](https://github.com/BurntSushi/ripgrep) | Fast search in files, `rg` |
 | [`rust`](https://www.rust-lang.org) | The Rust programming language, with `cargo`, `rustfmt` and `clippy` |
+| [`sd`](https://github.com/chmln/sd) | A simpler `sed` for find and replace |
 | [`starship`](https://github.com/starship/starship) | A prompt for any shell |
+| [`tealdeer`](https://github.com/tealdeer-rs/tealdeer) | Short examples of how to use commands, `tldr` |
 | [`uv`](https://github.com/astral-sh/uv) | Python packages and projects |
+| [`yazi`](https://github.com/sxyazi/yazi) | File manager in a terminal interface |
 | [`zig`](https://ziglang.org) | The Zig programming language, and a C compiler |
 | [`zoxide`](https://github.com/ajeetdsouza/zoxide) | A `cd` that remembers where you go |
 
@@ -285,18 +295,18 @@ installed with it. That includes programs you installed with the `npm install -g
 ## Add your own tools
 
 If a tool's author publishes ready-to-run builds on GitHub, a short file called a recipe
-is all `punch` needs. This one is for [fzf](https://github.com/junegunn/fzf). Save it as
-`~/recipes/fzf.toml`:
+is all `punch` needs. This one is for [hexyl](https://github.com/sharkdp/hexyl), a hex
+viewer. Save it as `~/recipes/hexyl.toml`:
 
 ```toml
 [github]
-repo = "junegunn/fzf"
+repo = "sharkdp/hexyl"
 tag = "v{version}"
 
 [files]
-macos-arm64 = "fzf-{version}-darwin_arm64.tar.gz"
-linux-x86_64 = "fzf-{version}-linux_amd64.tar.gz"
-linux-arm64 = "fzf-{version}-linux_arm64.tar.gz"
+macos-arm64 = "hexyl-v{version}-aarch64-apple-darwin.tar.gz"
+linux-x86_64 = "hexyl-v{version}-x86_64-unknown-linux-gnu.tar.gz"
+linux-arm64 = "hexyl-v{version}-aarch64-unknown-linux-gnu.tar.gz"
 ```
 
 `tag` and `files` are what the author calls the release and its downloads, with
@@ -309,9 +319,10 @@ Tell `punch` where your recipes are by adding this to `~/.punch/punch.toml`:
 personal = "~/recipes"
 ```
 
-Then `punch install fzf` works. `personal` can also be the URL of a git repository, which
-is handy if you use more than one machine. For tools whose command has another name, or
-that come with man pages and completions, see the recipes in [`catalogue/`](catalogue).
+Then `punch install hexyl` works. `personal` can also be the URL of a git repository,
+which is handy if you use more than one machine. For tools whose command has another
+name, or that come with man pages and completions, see the recipes in
+[`catalogue/`](catalogue).
 
 ## Licence
 

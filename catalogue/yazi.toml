@@ -1,0 +1,23 @@
+[github]
+repo = "sxyazi/yazi"
+tag = "v{version}"
+
+# The gnu builds need a newer glibc than Debian 12 and Ubuntu 22.04 have.
+[files]
+macos-arm64 = "yazi-aarch64-apple-darwin.zip"
+linux-x86_64 = "yazi-x86_64-unknown-linux-musl.zip"
+linux-arm64 = "yazi-aarch64-unknown-linux-musl.zip"
+
+[commands]
+yazi = "yazi"
+ya = "ya"
+
+[completions.yazi]
+bash = "completions/yazi.bash"
+zsh = "completions/_yazi"
+fish = "completions/yazi.fish"
+
+[completions.ya]
+bash = "completions/ya.bash"
+zsh = "completions/_ya"
+fish = "completions/ya.fish"
