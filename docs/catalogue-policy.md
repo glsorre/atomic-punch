@@ -55,6 +55,7 @@ holds is grounds to look again.
 | `eza`, `btop`, `tmux`, `fish` | No usable macOS build in their releases |
 | `mkcert`, `dive` | GitHub has no checksum for their releases; `mkcert`'s last one was in 2022 |
 | `gleam` | Its usual target needs Erlang |
+| `golangci-lint` | It needs Go |
 | `mise`, `cargo-binstall` | Tool installers |
 | `claude-code`, `codex` | AI coding agents |
 | `terraform` | `opentofu` does the same job |

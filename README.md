@@ -94,7 +94,6 @@ Rolled back ripgrep from 16.0.0 to 14.1.1
 | [`git-lfs`](https://github.com/git-lfs/git-lfs) | Large files in Git |
 | [`glow`](https://github.com/charmbracelet/glow) | Read Markdown in the terminal |
 | [`go`](https://go.dev) | The Go programming language |
-| [`golangci-lint`](https://github.com/golangci/golangci-lint) | Many linters for Go in one, which needs `go` |
 | [`helix`](https://github.com/helix-editor/helix) | The Helix editor, `hx` |
 | [`hyperfine`](https://github.com/sharkdp/hyperfine) | Measure how long commands take |
 | [`java`](https://adoptium.net) | Java development kit, Eclipse Temurin |
