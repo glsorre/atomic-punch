@@ -1727,7 +1727,7 @@
       ]
     },
     "bottom": {
-      "recipe": "[github]\nrepo = \"ClementTsang/bottom\"\ntag = \"{version}\"\n\n[files]\nmacos-arm64 = \"bottom_aarch64-apple-darwin.tar.gz\"\nlinux-x86_64 = \"bottom_x86_64-unknown-linux-gnu.tar.gz\"\nlinux-arm64 = \"bottom_aarch64-unknown-linux-gnu.tar.gz\"\n\n[commands]\nbtm = \"btm\"\n\n[completions.btm]\nbash = \"completion/btm.bash\"\nzsh = \"completion/_btm\"\nfish = \"completion/btm.fish\"\n",
+      "recipe": "man = [\"man/btm.1.gz\"]\n\n[github]\nrepo = \"ClementTsang/bottom\"\ntag = \"{version}\"\n\n[files]\nmacos-arm64 = \"bottom_aarch64-apple-darwin.tar.gz\"\nlinux-x86_64 = \"bottom_x86_64-unknown-linux-gnu.tar.gz\"\nlinux-arm64 = \"bottom_aarch64-unknown-linux-gnu.tar.gz\"\n\n[extra-files]\nman = \"manpage.tar.gz\"\n\n[commands]\nbtm = \"btm\"\n\n[completions.btm]\nbash = \"completion/btm.bash\"\nzsh = \"completion/_btm\"\nfish = \"completion/btm.fish\"\n",
       "releases": [
         {
           "version": "0.16.1",
@@ -1746,6 +1746,13 @@
               "name": "bottom_aarch64-apple-darwin.tar.gz",
               "url": "https://github.com/ClementTsang/bottom/releases/download/0.16.1/bottom_aarch64-apple-darwin.tar.gz",
               "sha256": "9bd941113c315444957d1b672214841ec5b28f7ce1929f7d515e33f051ae3580"
+            }
+          },
+          "extra": {
+            "man": {
+              "name": "manpage.tar.gz",
+              "url": "https://github.com/ClementTsang/bottom/releases/download/0.16.1/manpage.tar.gz",
+              "sha256": "c4a4ebff98bfbf985ea73ebd8f8044d6b441e6856bb77fa0c1417e79349f7bce"
             }
           }
         },
@@ -1767,6 +1774,13 @@
               "url": "https://github.com/ClementTsang/bottom/releases/download/0.16.0/bottom_aarch64-apple-darwin.tar.gz",
               "sha256": "fcfe9c14dcc9d0e84958e1dd3c0521f03dbbb1057475458bc800a2d00805de0e"
             }
+          },
+          "extra": {
+            "man": {
+              "name": "manpage.tar.gz",
+              "url": "https://github.com/ClementTsang/bottom/releases/download/0.16.0/manpage.tar.gz",
+              "sha256": "6cfe3d83cb74382de50b07ee506cd90d2e26f6ea691b78ac4bd9f2ade840665d"
+            }
           }
         },
         {
@@ -1786,6 +1800,13 @@
               "name": "bottom_aarch64-apple-darwin.tar.gz",
               "url": "https://github.com/ClementTsang/bottom/releases/download/0.15.0/bottom_aarch64-apple-darwin.tar.gz",
               "sha256": "6d83c9eba811dd139392fa5b04baa75225c6aa120dad36a070e636660db023fd"
+            }
+          },
+          "extra": {
+            "man": {
+              "name": "manpage.tar.gz",
+              "url": "https://github.com/ClementTsang/bottom/releases/download/0.15.0/manpage.tar.gz",
+              "sha256": "25b5df33a5c91ef885c8ea4f1e4890d0e6dcb3240cf36e5de3cc77aedc679159"
             }
           }
         },
@@ -1807,6 +1828,13 @@
               "url": "https://github.com/ClementTsang/bottom/releases/download/0.14.9/bottom_aarch64-apple-darwin.tar.gz",
               "sha256": "28358e19a3d62b3778fc0d1778b0028a682059145c9ac38ac5076bf124d77714"
             }
+          },
+          "extra": {
+            "man": {
+              "name": "manpage.tar.gz",
+              "url": "https://github.com/ClementTsang/bottom/releases/download/0.14.9/manpage.tar.gz",
+              "sha256": "b244f0a6b2e5a6a53249c080540703c2aa44f3690cbfa7e4ccce9fe4bb926e5c"
+            }
           }
         },
         {
@@ -1826,6 +1854,13 @@
               "name": "bottom_aarch64-apple-darwin.tar.gz",
               "url": "https://github.com/ClementTsang/bottom/releases/download/0.14.8/bottom_aarch64-apple-darwin.tar.gz",
               "sha256": "60138a19944eeb8cb177fea4f4d6d042d3971828de0418b034618d6837d62c1a"
+            }
+          },
+          "extra": {
+            "man": {
+              "name": "manpage.tar.gz",
+              "url": "https://github.com/ClementTsang/bottom/releases/download/0.14.8/manpage.tar.gz",
+              "sha256": "ad8c9eb29922c1a61a13816c2a5d5c99294d7d6b159d01ba3183853cd0e27144"
             }
           }
         },
@@ -1847,6 +1882,13 @@
               "url": "https://github.com/ClementTsang/bottom/releases/download/0.14.7/bottom_aarch64-apple-darwin.tar.gz",
               "sha256": "aaf5c61c0c29b35a205fe1cff590d900716ea61e7d7c5efc8a3ebfbf624a81a2"
             }
+          },
+          "extra": {
+            "man": {
+              "name": "manpage.tar.gz",
+              "url": "https://github.com/ClementTsang/bottom/releases/download/0.14.7/manpage.tar.gz",
+              "sha256": "021d493422a6f0d265c824ae659c5937d9f5ec70030ef41ad73aff2742ce0b04"
+            }
           }
         },
         {
@@ -1866,6 +1908,13 @@
               "name": "bottom_aarch64-apple-darwin.tar.gz",
               "url": "https://github.com/ClementTsang/bottom/releases/download/0.14.6/bottom_aarch64-apple-darwin.tar.gz",
               "sha256": "f599b679e447e76f96fe6923d82870a87af082a5211e7389067c6572c337240e"
+            }
+          },
+          "extra": {
+            "man": {
+              "name": "manpage.tar.gz",
+              "url": "https://github.com/ClementTsang/bottom/releases/download/0.14.6/manpage.tar.gz",
+              "sha256": "593c30115b4f781761981f29ff6718083e9732acf726dd6930fa0eaf77a9cd98"
             }
           }
         },
@@ -1887,6 +1936,13 @@
               "url": "https://github.com/ClementTsang/bottom/releases/download/0.14.5/bottom_aarch64-apple-darwin.tar.gz",
               "sha256": "a39bde80615954489f08960bf48292b733e57e2dd141e2f4d61a12f11a7461c0"
             }
+          },
+          "extra": {
+            "man": {
+              "name": "manpage.tar.gz",
+              "url": "https://github.com/ClementTsang/bottom/releases/download/0.14.5/manpage.tar.gz",
+              "sha256": "bce0715f19436d39d7babf9fdea8cf587e0dca099bd13ab2d5310f1cf32d85a2"
+            }
           }
         },
         {
@@ -1906,6 +1962,13 @@
               "name": "bottom_aarch64-apple-darwin.tar.gz",
               "url": "https://github.com/ClementTsang/bottom/releases/download/0.14.4/bottom_aarch64-apple-darwin.tar.gz",
               "sha256": "26133f4dffdda2ba019e50766e4ecbba877043c75625d9eddb2b701416b3a4c6"
+            }
+          },
+          "extra": {
+            "man": {
+              "name": "manpage.tar.gz",
+              "url": "https://github.com/ClementTsang/bottom/releases/download/0.14.4/manpage.tar.gz",
+              "sha256": "cea096d6f9936312be0ecc337eac1efe16bd603f383ea86b80834829d9f8a048"
             }
           }
         },
@@ -1927,6 +1990,13 @@
               "url": "https://github.com/ClementTsang/bottom/releases/download/0.14.3/bottom_aarch64-apple-darwin.tar.gz",
               "sha256": "ef37c83382359e3b098e1311e3ea933c4f5d0e3042709887a68c102d607c973d"
             }
+          },
+          "extra": {
+            "man": {
+              "name": "manpage.tar.gz",
+              "url": "https://github.com/ClementTsang/bottom/releases/download/0.14.3/manpage.tar.gz",
+              "sha256": "b72dc05d2f7901d40515c706e1fd7b3d8ae6b9d68d359f4c8443471c0041a33e"
+            }
           }
         },
         {
@@ -1946,6 +2016,13 @@
               "name": "bottom_aarch64-apple-darwin.tar.gz",
               "url": "https://github.com/ClementTsang/bottom/releases/download/0.14.2/bottom_aarch64-apple-darwin.tar.gz",
               "sha256": "69cdfe0fbf3f3a3efba9f54b9a89f740b24344b4cfa3efb6857a4e76ace8cf6a"
+            }
+          },
+          "extra": {
+            "man": {
+              "name": "manpage.tar.gz",
+              "url": "https://github.com/ClementTsang/bottom/releases/download/0.14.2/manpage.tar.gz",
+              "sha256": "f952cfbfa03d2a58af4c8cf2627b720c7fb1c6f77e976d9c6591feb3148a30a1"
             }
           }
         },
@@ -1967,6 +2044,13 @@
               "url": "https://github.com/ClementTsang/bottom/releases/download/0.14.1/bottom_aarch64-apple-darwin.tar.gz",
               "sha256": "1e7f03acb9189a4ad79c20fdef0bd7163265fa56ab75fc54b19f1dde5aaea5ae"
             }
+          },
+          "extra": {
+            "man": {
+              "name": "manpage.tar.gz",
+              "url": "https://github.com/ClementTsang/bottom/releases/download/0.14.1/manpage.tar.gz",
+              "sha256": "36b0f0332cf0af29f10b97cc8a9d6848f2378ccd550536837364a915c4f8c309"
+            }
           }
         },
         {
@@ -1986,6 +2070,13 @@
               "name": "bottom_aarch64-apple-darwin.tar.gz",
               "url": "https://github.com/ClementTsang/bottom/releases/download/0.14.0/bottom_aarch64-apple-darwin.tar.gz",
               "sha256": "fd9c24fa4ebba04ab97f01313a839232a2be7072a7237f71c5b9b0b0f12f4ff6"
+            }
+          },
+          "extra": {
+            "man": {
+              "name": "manpage.tar.gz",
+              "url": "https://github.com/ClementTsang/bottom/releases/download/0.14.0/manpage.tar.gz",
+              "sha256": "5bd406f68160d2f1961b0e23c7e34004c6bf8b83ee6accc93e839c517a3934ef"
             }
           }
         },
@@ -2007,6 +2098,13 @@
               "url": "https://github.com/ClementTsang/bottom/releases/download/0.13.0/bottom_aarch64-apple-darwin.tar.gz",
               "sha256": "1769fd7746e0bb16c912ccb2fadeb912d88bb29e82f47561d2d2f34c0982f6f4"
             }
+          },
+          "extra": {
+            "man": {
+              "name": "manpage.tar.gz",
+              "url": "https://github.com/ClementTsang/bottom/releases/download/0.13.0/manpage.tar.gz",
+              "sha256": "e98287483d242b1ba24fb6335b7bd7bd91a0dc8dbd8b47db9f7af4aafc3dda1c"
+            }
           }
         },
         {
@@ -2026,6 +2124,13 @@
               "name": "bottom_aarch64-apple-darwin.tar.gz",
               "url": "https://github.com/ClementTsang/bottom/releases/download/0.12.3/bottom_aarch64-apple-darwin.tar.gz",
               "sha256": "106e9493d20192d18dbe46d4c99f680d817c796724103ee258567070fcd16429"
+            }
+          },
+          "extra": {
+            "man": {
+              "name": "manpage.tar.gz",
+              "url": "https://github.com/ClementTsang/bottom/releases/download/0.12.3/manpage.tar.gz",
+              "sha256": "e1f1219f9ad0742384a60a526237c290d309b8c8205698241f060c58c04af89d"
             }
           }
         },
@@ -2047,6 +2152,13 @@
               "url": "https://github.com/ClementTsang/bottom/releases/download/0.12.2/bottom_aarch64-apple-darwin.tar.gz",
               "sha256": "a030d69249fcc6249035424c869fcca3eafff829db1778c266bb9c21da5af0f7"
             }
+          },
+          "extra": {
+            "man": {
+              "name": "manpage.tar.gz",
+              "url": "https://github.com/ClementTsang/bottom/releases/download/0.12.2/manpage.tar.gz",
+              "sha256": "939398986cb515bd725ed7aa3aea78768b3deaf3031c1645c54ba38d4c6e6f42"
+            }
           }
         },
         {
@@ -2066,6 +2178,13 @@
               "name": "bottom_aarch64-apple-darwin.tar.gz",
               "url": "https://github.com/ClementTsang/bottom/releases/download/0.12.1/bottom_aarch64-apple-darwin.tar.gz",
               "sha256": "1780eaa182b6669e6c3961d8dfcde6e577ef604da6691e7678240626bc1181bd"
+            }
+          },
+          "extra": {
+            "man": {
+              "name": "manpage.tar.gz",
+              "url": "https://github.com/ClementTsang/bottom/releases/download/0.12.1/manpage.tar.gz",
+              "sha256": "f0afed08bf839a2732d22c61b0a931573ca766b89d2524e0f3d782c9ffc5222e"
             }
           }
         },
@@ -2087,6 +2206,13 @@
               "url": "https://github.com/ClementTsang/bottom/releases/download/0.12.0/bottom_aarch64-apple-darwin.tar.gz",
               "sha256": "4a1b092f247ed3a10a8e6c640513c175d0d28ffa654f27398a6680bfb1ee1237"
             }
+          },
+          "extra": {
+            "man": {
+              "name": "manpage.tar.gz",
+              "url": "https://github.com/ClementTsang/bottom/releases/download/0.12.0/manpage.tar.gz",
+              "sha256": "4467dfbb249f6e8ba502eedd570d49975b541264255fdea084d72597766e5968"
+            }
           }
         },
         {
@@ -2107,6 +2233,13 @@
               "url": "https://github.com/ClementTsang/bottom/releases/download/0.11.4/bottom_aarch64-apple-darwin.tar.gz",
               "sha256": "fe5b2beb0eae230d87c9c5c33ad1c68bf59a3d1d7ba95a8473b0486d2222b9e0"
             }
+          },
+          "extra": {
+            "man": {
+              "name": "manpage.tar.gz",
+              "url": "https://github.com/ClementTsang/bottom/releases/download/0.11.4/manpage.tar.gz",
+              "sha256": "5feba69af6eabd5a29fd8e3a4dfbca8e0ff0f4888f6beeb1d2532ebf03d7474e"
+            }
           }
         },
         {
@@ -2126,6 +2259,13 @@
               "name": "bottom_aarch64-apple-darwin.tar.gz",
               "url": "https://github.com/ClementTsang/bottom/releases/download/0.11.3/bottom_aarch64-apple-darwin.tar.gz",
               "sha256": "631affa075b7e1a6944bc0882a43f0ca811c2c593a871247d2794d2881f65f93"
+            }
+          },
+          "extra": {
+            "man": {
+              "name": "manpage.tar.gz",
+              "url": "https://github.com/ClementTsang/bottom/releases/download/0.11.3/manpage.tar.gz",
+              "sha256": "968da47965adaddc73d5ad0f315645d14b7b34810f745f1363620fed19969c43"
             }
           }
         }
@@ -2557,7 +2697,7 @@
       ]
     },
     "cmake": {
-      "recipe": "# The man pages are left out: the archive for linux-arm64 has none, and a Recipe cannot\n# name them for the other platforms only.\n[github]\nrepo = \"Kitware/CMake\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"cmake-{version}-macos-universal.tar.gz\"\nlinux-x86_64 = \"cmake-{version}-linux-x86_64.tar.gz\"\nlinux-arm64 = \"cmake-{version}-linux-aarch64.tar.gz\"\n\n[roots]\nmacos-arm64 = \"CMake.app/Contents\"\n\n# cmake-gui is left out: macOS kills it outside of the CMake.app directory, which this\n# Recipe must leave out for the commands to have the same paths on every platform.\n[commands]\ncmake = \"bin/cmake\"\nctest = \"bin/ctest\"\ncpack = \"bin/cpack\"\nccmake = \"bin/ccmake\"\n\n# There are none for zsh and fish.\n[completions.cmake]\nbash = \"share/bash-completion/completions/cmake\"\n\n[completions.ctest]\nbash = \"share/bash-completion/completions/ctest\"\n\n[completions.cpack]\nbash = \"share/bash-completion/completions/cpack\"\n",
+      "recipe": "[github]\nrepo = \"Kitware/CMake\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"cmake-{version}-macos-universal.tar.gz\"\nlinux-x86_64 = \"cmake-{version}-linux-x86_64.tar.gz\"\nlinux-arm64 = \"cmake-{version}-linux-aarch64.tar.gz\"\n\n[roots]\nmacos-arm64 = \"CMake.app/Contents\"\n\n# The archive for linux-arm64 has none.\n[platform-man]\nmacos-arm64 = [\"man/man1/*.1\", \"man/man7/*.7\"]\nlinux-x86_64 = [\"man/man1/*.1\", \"man/man7/*.7\"]\n\n# cmake-gui is left out: macOS kills it outside of the CMake.app directory, which this\n# Recipe must leave out for the commands to have the same paths on every platform.\n[commands]\ncmake = \"bin/cmake\"\nctest = \"bin/ctest\"\ncpack = \"bin/cpack\"\nccmake = \"bin/ccmake\"\n\n# There are none for zsh and fish.\n[completions.cmake]\nbash = \"share/bash-completion/completions/cmake\"\n\n[completions.ctest]\nbash = \"share/bash-completion/completions/ctest\"\n\n[completions.cpack]\nbash = \"share/bash-completion/completions/cpack\"\n",
       "releases": [
         {
           "version": "4.5.2",
@@ -5044,7 +5184,7 @@
       ]
     },
     "fzf": {
-      "recipe": "# fzf --bash, --zsh and --fish print key bindings too, for a startup file to load, so\n# they are not linked as completions.\n[github]\nrepo = \"junegunn/fzf\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"fzf-{version}-darwin_arm64.tar.gz\"\nlinux-x86_64 = \"fzf-{version}-linux_amd64.tar.gz\"\nlinux-arm64 = \"fzf-{version}-linux_arm64.tar.gz\"\n\n[commands]\nfzf = \"fzf\"\n",
+      "recipe": "# fzf --bash, --zsh and --fish print key bindings too, for a startup file to load, so\n# they are not linked as completions.\n[github]\nrepo = \"junegunn/fzf\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"fzf-{version}-darwin_arm64.tar.gz\"\nlinux-x86_64 = \"fzf-{version}-linux_amd64.tar.gz\"\nlinux-arm64 = \"fzf-{version}-linux_arm64.tar.gz\"\n\n[commands]\nfzf = \"fzf\"\n\n[generate-man]\nfzf = [\"--man\"]\n",
       "releases": [
         {
           "version": "0.77.0",
@@ -8370,7 +8510,7 @@
       ]
     },
     "jj": {
-      "recipe": "[github]\nrepo = \"jj-vcs/jj\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"jj-v{version}-aarch64-apple-darwin.tar.gz\"\nlinux-x86_64 = \"jj-v{version}-x86_64-unknown-linux-musl.tar.gz\"\nlinux-arm64 = \"jj-v{version}-aarch64-unknown-linux-musl.tar.gz\"\n\n[commands]\njj = \"jj\"\n\n[generate-completions]\njj = [\"util\", \"completion\", \"{shell}\"]\n",
+      "recipe": "[github]\nrepo = \"jj-vcs/jj\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"jj-v{version}-aarch64-apple-darwin.tar.gz\"\nlinux-x86_64 = \"jj-v{version}-x86_64-unknown-linux-musl.tar.gz\"\nlinux-arm64 = \"jj-v{version}-aarch64-unknown-linux-musl.tar.gz\"\n\n[commands]\njj = \"jj\"\n\n[generate-completions]\njj = [\"util\", \"completion\", \"{shell}\"]\n\n[generate-man]\njj = [\"util\", \"install-man-pages\", \"{directory}\"]\n",
       "releases": [
         {
           "version": "0.48.0",
@@ -12961,7 +13101,7 @@
       ]
     },
     "pandoc": {
-      "recipe": "# The man pages are left out: they are compressed on Linux only, and a Recipe cannot\n# name them differently for each platform.\n[github]\nrepo = \"jgm/pandoc\"\ntag = \"{version}\"\n\n[files]\nmacos-arm64 = \"pandoc-{version}-arm64-macOS.zip\"\nlinux-x86_64 = \"pandoc-{version}-linux-amd64.tar.gz\"\nlinux-arm64 = \"pandoc-{version}-linux-arm64.tar.gz\"\n\n[commands]\npandoc = \"bin/pandoc\"\npandoc-lua = \"bin/pandoc-lua\"\npandoc-server = \"bin/pandoc-server\"\n\n[generate-completions]\npandoc = [\"--completion={shell}\"]\n",
+      "recipe": "[github]\nrepo = \"jgm/pandoc\"\ntag = \"{version}\"\n\n[files]\nmacos-arm64 = \"pandoc-{version}-arm64-macOS.zip\"\nlinux-x86_64 = \"pandoc-{version}-linux-amd64.tar.gz\"\nlinux-arm64 = \"pandoc-{version}-linux-arm64.tar.gz\"\n\n# They are compressed on Linux only.\n[platform-man]\nmacos-arm64 = [\"share/man/man1/*.1\"]\nlinux-x86_64 = [\"share/man/man1/*.1.gz\"]\nlinux-arm64 = [\"share/man/man1/*.1.gz\"]\n\n[commands]\npandoc = \"bin/pandoc\"\npandoc-lua = \"bin/pandoc-lua\"\npandoc-server = \"bin/pandoc-server\"\n\n[generate-completions]\npandoc = [\"--completion={shell}\"]\n",
       "releases": [
         {
           "version": "3.15",
@@ -15961,7 +16101,7 @@
       ]
     },
     "sops": {
-      "recipe": "# \"sops completion\" is left out: it knows bash and zsh but not fish, and a Recipe can\n# only generate completions for all of them.\n[github]\nrepo = \"getsops/sops\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"sops-v{version}.darwin.arm64\"\nlinux-x86_64 = \"sops-v{version}.linux.amd64\"\nlinux-arm64 = \"sops-v{version}.linux.arm64\"\n",
+      "recipe": "[github]\nrepo = \"getsops/sops\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"sops-v{version}.darwin.arm64\"\nlinux-x86_64 = \"sops-v{version}.linux.amd64\"\nlinux-arm64 = \"sops-v{version}.linux.arm64\"\n\n[generate-completions]\nsops = [\"completion\", \"{shell}\"]\n\n# There are none for fish.\n[completion-shells]\nsops = [\"bash\", \"zsh\"]\n",
       "releases": [
         {
           "version": "3.13.3",
@@ -16766,7 +16906,7 @@
       ]
     },
     "tealdeer": {
-      "recipe": "[github]\nrepo = \"tealdeer-rs/tealdeer\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"tealdeer-macos-aarch64\"\nlinux-x86_64 = \"tealdeer-linux-x86_64-musl\"\nlinux-arm64 = \"tealdeer-linux-aarch64-musl\"\n\n[commands]\ntldr = \"tealdeer\"\n",
+      "recipe": "[github]\nrepo = \"tealdeer-rs/tealdeer\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"tealdeer-macos-aarch64\"\nlinux-x86_64 = \"tealdeer-linux-x86_64-musl\"\nlinux-arm64 = \"tealdeer-linux-aarch64-musl\"\n\n[extra-files]\n\"completions/bash\" = \"completions_bash\"\n\"completions/zsh\" = \"completions_zsh\"\n\"completions/fish\" = \"completions_fish\"\n\n[commands]\ntldr = \"tealdeer\"\n\n[completions.tldr]\nbash = \"completions/bash\"\nzsh = \"completions/zsh\"\nfish = \"completions/fish\"\n",
       "releases": [
         {
           "version": "1.9.1",
@@ -16785,6 +16925,23 @@
               "name": "tealdeer-macos-aarch64",
               "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.9.1/tealdeer-macos-aarch64",
               "sha256": "5c0a088880d83faf098e2716abbc373a5607addf76a7e1b7ebbe206bde4ebd35"
+            }
+          },
+          "extra": {
+            "completions/bash": {
+              "name": "completions_bash",
+              "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.9.1/completions_bash",
+              "sha256": "3a14c45f758ce95ba088c79cd2c0a5b6890a8255d51af22028d4f3ebe977a656"
+            },
+            "completions/fish": {
+              "name": "completions_fish",
+              "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.9.1/completions_fish",
+              "sha256": "0a60756306afe412ee5fb604482e9edb14be7d38244ca067715404e2133fdc4c"
+            },
+            "completions/zsh": {
+              "name": "completions_zsh",
+              "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.9.1/completions_zsh",
+              "sha256": "3ece1ec1b2ac801f38e403c2587c65935131549546ec229292b49de8cd35cb7c"
             }
           }
         },
@@ -16806,6 +16963,23 @@
               "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.9.0/tealdeer-macos-aarch64",
               "sha256": "e6c6d9bf6d0267a38d5709c2b8334467fedd456927429ab426ff823201c13a40"
             }
+          },
+          "extra": {
+            "completions/bash": {
+              "name": "completions_bash",
+              "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.9.0/completions_bash",
+              "sha256": "3a14c45f758ce95ba088c79cd2c0a5b6890a8255d51af22028d4f3ebe977a656"
+            },
+            "completions/fish": {
+              "name": "completions_fish",
+              "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.9.0/completions_fish",
+              "sha256": "0a60756306afe412ee5fb604482e9edb14be7d38244ca067715404e2133fdc4c"
+            },
+            "completions/zsh": {
+              "name": "completions_zsh",
+              "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.9.0/completions_zsh",
+              "sha256": "3ece1ec1b2ac801f38e403c2587c65935131549546ec229292b49de8cd35cb7c"
+            }
           }
         },
         {
@@ -16825,6 +16999,23 @@
               "name": "tealdeer-macos-aarch64",
               "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.8.1/tealdeer-macos-aarch64",
               "sha256": "4b3ecca53bdc41bc897c35f6457a6d2bb25aedc00816fdb3c28e947ef2900a34"
+            }
+          },
+          "extra": {
+            "completions/bash": {
+              "name": "completions_bash",
+              "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.8.1/completions_bash",
+              "sha256": "3a14c45f758ce95ba088c79cd2c0a5b6890a8255d51af22028d4f3ebe977a656"
+            },
+            "completions/fish": {
+              "name": "completions_fish",
+              "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.8.1/completions_fish",
+              "sha256": "fe7cd5f0ca44cb53a40606fedf920a85fdc2ca005ef26e77263399ab524ed4f6"
+            },
+            "completions/zsh": {
+              "name": "completions_zsh",
+              "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.8.1/completions_zsh",
+              "sha256": "8b2d55757af91c3fa594c0f2fe57eebf0db48e13451430319ea6d093b65e6889"
             }
           }
         },
@@ -16846,6 +17037,23 @@
               "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.8.0/tealdeer-macos-aarch64",
               "sha256": "b766735ed48e31cb917cb09f54a107a4422469e88e452016f11f4ba6421d058b"
             }
+          },
+          "extra": {
+            "completions/bash": {
+              "name": "completions_bash",
+              "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.8.0/completions_bash",
+              "sha256": "3a14c45f758ce95ba088c79cd2c0a5b6890a8255d51af22028d4f3ebe977a656"
+            },
+            "completions/fish": {
+              "name": "completions_fish",
+              "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.8.0/completions_fish",
+              "sha256": "fe7cd5f0ca44cb53a40606fedf920a85fdc2ca005ef26e77263399ab524ed4f6"
+            },
+            "completions/zsh": {
+              "name": "completions_zsh",
+              "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.8.0/completions_zsh",
+              "sha256": "8b2d55757af91c3fa594c0f2fe57eebf0db48e13451430319ea6d093b65e6889"
+            }
           }
         },
         {
@@ -16865,6 +17073,23 @@
               "name": "tealdeer-macos-aarch64",
               "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.7.2/tealdeer-macos-aarch64",
               "sha256": "63c3fdf13b3d345fa4d7e7aa9b9bb6fc1768bc47a0b28af3831774db764de09d"
+            }
+          },
+          "extra": {
+            "completions/bash": {
+              "name": "completions_bash",
+              "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.7.2/completions_bash",
+              "sha256": "3a14c45f758ce95ba088c79cd2c0a5b6890a8255d51af22028d4f3ebe977a656"
+            },
+            "completions/fish": {
+              "name": "completions_fish",
+              "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.7.2/completions_fish",
+              "sha256": "fe7cd5f0ca44cb53a40606fedf920a85fdc2ca005ef26e77263399ab524ed4f6"
+            },
+            "completions/zsh": {
+              "name": "completions_zsh",
+              "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.7.2/completions_zsh",
+              "sha256": "8b2d55757af91c3fa594c0f2fe57eebf0db48e13451430319ea6d093b65e6889"
             }
           }
         },
@@ -16886,6 +17111,23 @@
               "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.7.1/tealdeer-macos-aarch64",
               "sha256": "7baea3a8bc9f4602d5783b94ebb5097356156943eb1dab12975ec0e17e418fc5"
             }
+          },
+          "extra": {
+            "completions/bash": {
+              "name": "completions_bash",
+              "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.7.1/completions_bash",
+              "sha256": "3a14c45f758ce95ba088c79cd2c0a5b6890a8255d51af22028d4f3ebe977a656"
+            },
+            "completions/fish": {
+              "name": "completions_fish",
+              "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.7.1/completions_fish",
+              "sha256": "fe7cd5f0ca44cb53a40606fedf920a85fdc2ca005ef26e77263399ab524ed4f6"
+            },
+            "completions/zsh": {
+              "name": "completions_zsh",
+              "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.7.1/completions_zsh",
+              "sha256": "8b2d55757af91c3fa594c0f2fe57eebf0db48e13451430319ea6d093b65e6889"
+            }
           }
         },
         {
@@ -16906,6 +17148,23 @@
               "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.7.0/tealdeer-macos-aarch64",
               "sha256": "6470840c6f4e2767161547db6a3bd115c52e3b4cbbe9ebca510f4646b44b8210"
             }
+          },
+          "extra": {
+            "completions/bash": {
+              "name": "completions_bash",
+              "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.7.0/completions_bash",
+              "sha256": "3a14c45f758ce95ba088c79cd2c0a5b6890a8255d51af22028d4f3ebe977a656"
+            },
+            "completions/fish": {
+              "name": "completions_fish",
+              "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.7.0/completions_fish",
+              "sha256": "fe7cd5f0ca44cb53a40606fedf920a85fdc2ca005ef26e77263399ab524ed4f6"
+            },
+            "completions/zsh": {
+              "name": "completions_zsh",
+              "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.7.0/completions_zsh",
+              "sha256": "8b2d55757af91c3fa594c0f2fe57eebf0db48e13451430319ea6d093b65e6889"
+            }
           }
         },
         {
@@ -16915,6 +17174,23 @@
               "name": "tealdeer-linux-x86_64-musl",
               "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.6.1/tealdeer-linux-x86_64-musl",
               "sha256": "fc3b3e6c4cfb459718aea83c0f2ee57bb6e404d24c9d50879d7fdad709715e61"
+            }
+          },
+          "extra": {
+            "completions/bash": {
+              "name": "completions_bash",
+              "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.6.1/completions_bash",
+              "sha256": "05d90dd57c9e4be1cb5ef16d2000a96f49be9b845ec0b054dabab61a160983be"
+            },
+            "completions/fish": {
+              "name": "completions_fish",
+              "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.6.1/completions_fish",
+              "sha256": "7a1275dfa8b7e9d64eda9b019fcdf0ec01a10bdefb5aa873e05e3ac5ae8691fb"
+            },
+            "completions/zsh": {
+              "name": "completions_zsh",
+              "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.6.1/completions_zsh",
+              "sha256": "dd52c4225ea6ece0858f8d7cd9146d997932a583a1fa526c3f9f8365bbe6d96b"
             }
           }
         },
@@ -16926,6 +17202,23 @@
               "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.6.0/tealdeer-linux-x86_64-musl",
               "sha256": "074df664348278ee81831c6a05c3a159e49b28ec93fc938dbe69ec704726b0ac"
             }
+          },
+          "extra": {
+            "completions/bash": {
+              "name": "completions_bash",
+              "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.6.0/completions_bash",
+              "sha256": "05d90dd57c9e4be1cb5ef16d2000a96f49be9b845ec0b054dabab61a160983be"
+            },
+            "completions/fish": {
+              "name": "completions_fish",
+              "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.6.0/completions_fish",
+              "sha256": "7a1275dfa8b7e9d64eda9b019fcdf0ec01a10bdefb5aa873e05e3ac5ae8691fb"
+            },
+            "completions/zsh": {
+              "name": "completions_zsh",
+              "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.6.0/completions_zsh",
+              "sha256": "dd52c4225ea6ece0858f8d7cd9146d997932a583a1fa526c3f9f8365bbe6d96b"
+            }
           }
         },
         {
@@ -16935,6 +17228,23 @@
               "name": "tealdeer-linux-x86_64-musl",
               "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.5.0/tealdeer-linux-x86_64-musl",
               "sha256": "3f74078ac78c0125ac60c7c0abb686512089789bb580ced5810539198d73a589"
+            }
+          },
+          "extra": {
+            "completions/bash": {
+              "name": "completions_bash",
+              "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.5.0/completions_bash",
+              "sha256": "03e3f513b6bfaa23990a5d68d5e325871673a38d31a4510994a22dc42e8b8f05"
+            },
+            "completions/fish": {
+              "name": "completions_fish",
+              "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.5.0/completions_fish",
+              "sha256": "191b940dbe5914c146b6f74a33fa72a137a1317f374c71d18c1db239f0bdb41d"
+            },
+            "completions/zsh": {
+              "name": "completions_zsh",
+              "url": "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.5.0/completions_zsh",
+              "sha256": "b572c6e5929487562ea5cca882abd1eb30eafdc6eee97c2ed1c5c6ec4c6f6666"
             }
           }
         }
@@ -19306,7 +19616,7 @@
       ]
     },
     "yq": {
-      "recipe": "# The archives have a man page too, but in each the command's name includes the\n# platform, which a Recipe cannot express. So these are the bare executables.\n[github]\nrepo = \"mikefarah/yq\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"yq_darwin_arm64\"\nlinux-x86_64 = \"yq_linux_amd64\"\nlinux-arm64 = \"yq_linux_arm64\"\n\n[generate-completions]\nyq = [\"completion\", \"{shell}\"]\n",
+      "recipe": "# These are the bare executables: in the archives, the command's name includes the\n# platform, which a Recipe cannot express.\nman = [\"man/yq.1\"]\n\n[github]\nrepo = \"mikefarah/yq\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"yq_darwin_arm64\"\nlinux-x86_64 = \"yq_linux_amd64\"\nlinux-arm64 = \"yq_linux_arm64\"\n\n[extra-files]\nman = \"yq_man_page_only.tar.gz\"\n\n[generate-completions]\nyq = [\"completion\", \"{shell}\"]\n",
       "releases": [
         {
           "version": "4.55.1",
@@ -19325,6 +19635,13 @@
               "name": "yq_darwin_arm64",
               "url": "https://github.com/mikefarah/yq/releases/download/v4.55.1/yq_darwin_arm64",
               "sha256": "62907c8dd0e5b1679716271c7f9b1e21f09678f0a2d3b02cbad27d86b3189c13"
+            }
+          },
+          "extra": {
+            "man": {
+              "name": "yq_man_page_only.tar.gz",
+              "url": "https://github.com/mikefarah/yq/releases/download/v4.55.1/yq_man_page_only.tar.gz",
+              "sha256": "30b67744bd11f7cdbedb77466700433145b6fc37ed7f6079dd847036d7a61a74"
             }
           }
         },
@@ -19346,6 +19663,13 @@
               "url": "https://github.com/mikefarah/yq/releases/download/v4.54.3/yq_darwin_arm64",
               "sha256": "a2aebb93b5bdcb61bb76f630e42a0ef6a3ee10842a6516cd7b9e4080786ec593"
             }
+          },
+          "extra": {
+            "man": {
+              "name": "yq_man_page_only.tar.gz",
+              "url": "https://github.com/mikefarah/yq/releases/download/v4.54.3/yq_man_page_only.tar.gz",
+              "sha256": "23f2af15723d51db671a647f17dc386678d9ca85bc314025db466b102d47c1f3"
+            }
           }
         },
         {
@@ -19365,6 +19689,13 @@
               "name": "yq_darwin_arm64",
               "url": "https://github.com/mikefarah/yq/releases/download/v4.54.2/yq_darwin_arm64",
               "sha256": "34923a7ca09a32a4257702ced5f7f2e5e83b16968cce3866f5ff830e4ce1cdd4"
+            }
+          },
+          "extra": {
+            "man": {
+              "name": "yq_man_page_only.tar.gz",
+              "url": "https://github.com/mikefarah/yq/releases/download/v4.54.2/yq_man_page_only.tar.gz",
+              "sha256": "f9dca70fe08f2d747bad275062e14daff6cb5d8c8f89c0e678ba1a1ba4660140"
             }
           }
         },
@@ -19386,6 +19717,13 @@
               "url": "https://github.com/mikefarah/yq/releases/download/v4.54.1/yq_darwin_arm64",
               "sha256": "fee511a181bd8b3e6b7da98842b41973bfac8cd3bcd341ed29a584620b5b2844"
             }
+          },
+          "extra": {
+            "man": {
+              "name": "yq_man_page_only.tar.gz",
+              "url": "https://github.com/mikefarah/yq/releases/download/v4.54.1/yq_man_page_only.tar.gz",
+              "sha256": "2f9db96faeb11a82fa80fe5af35d955f306b04e4d530e25f85b3574b41107414"
+            }
           }
         },
         {
@@ -19405,6 +19743,13 @@
               "name": "yq_darwin_arm64",
               "url": "https://github.com/mikefarah/yq/releases/download/v4.53.6/yq_darwin_arm64",
               "sha256": "cceb0b8d71ea5294334121f8429f33f92b920e7217d904a2f9f35443968ac424"
+            }
+          },
+          "extra": {
+            "man": {
+              "name": "yq_man_page_only.tar.gz",
+              "url": "https://github.com/mikefarah/yq/releases/download/v4.53.6/yq_man_page_only.tar.gz",
+              "sha256": "7673c30043f540d1e2cfa825d29e477688147207708e46762b0dd828e842edf4"
             }
           }
         },
@@ -19426,6 +19771,13 @@
               "url": "https://github.com/mikefarah/yq/releases/download/v4.53.4/yq_darwin_arm64",
               "sha256": "e2cf7aa3e7402a25798c4a131a8c38514efdabdc185ca081efd134448aef0428"
             }
+          },
+          "extra": {
+            "man": {
+              "name": "yq_man_page_only.tar.gz",
+              "url": "https://github.com/mikefarah/yq/releases/download/v4.53.4/yq_man_page_only.tar.gz",
+              "sha256": "f767d483efff8afba206f60b609cb2305fac5baaabb360e1961ead10e309ecf8"
+            }
           }
         },
         {
@@ -19445,6 +19797,13 @@
               "name": "yq_darwin_arm64",
               "url": "https://github.com/mikefarah/yq/releases/download/v4.53.3/yq_darwin_arm64",
               "sha256": "877de31753a4dd2401aa048937aa9a7fc4d5f6ce858cf31508c5802954297213"
+            }
+          },
+          "extra": {
+            "man": {
+              "name": "yq_man_page_only.tar.gz",
+              "url": "https://github.com/mikefarah/yq/releases/download/v4.53.3/yq_man_page_only.tar.gz",
+              "sha256": "0cffbc48060c085a554966f8b098e3ff6664a2ac289dd92bc8e66f2f77be49d6"
             }
           }
         },
@@ -19466,6 +19825,13 @@
               "url": "https://github.com/mikefarah/yq/releases/download/v4.53.2/yq_darwin_arm64",
               "sha256": "541ba2287560df70f561955e2d7f7e1cd00cf2a15a884f6b5c87a4bfa887bc07"
             }
+          },
+          "extra": {
+            "man": {
+              "name": "yq_man_page_only.tar.gz",
+              "url": "https://github.com/mikefarah/yq/releases/download/v4.53.2/yq_man_page_only.tar.gz",
+              "sha256": "4c43e5b95084e0da8b11294b903f6c1164a65f7580794b4d48a2e6653379034e"
+            }
           }
         },
         {
@@ -19485,6 +19851,13 @@
               "name": "yq_darwin_arm64",
               "url": "https://github.com/mikefarah/yq/releases/download/v4.52.5/yq_darwin_arm64",
               "sha256": "45a12e64d4bd8a31c72ee1b889e81f1b1110e801baad3d6f030c111db0068de0"
+            }
+          },
+          "extra": {
+            "man": {
+              "name": "yq_man_page_only.tar.gz",
+              "url": "https://github.com/mikefarah/yq/releases/download/v4.52.5/yq_man_page_only.tar.gz",
+              "sha256": "1bbed50547e0af1ad157c5bd07504e35ae8be8b6accd245b0341cf3522e135e1"
             }
           }
         },
@@ -19506,6 +19879,13 @@
               "url": "https://github.com/mikefarah/yq/releases/download/v4.52.4/yq_darwin_arm64",
               "sha256": "6bfa43a439936644d63c70308832390c8838290d064970eaada216219c218a13"
             }
+          },
+          "extra": {
+            "man": {
+              "name": "yq_man_page_only.tar.gz",
+              "url": "https://github.com/mikefarah/yq/releases/download/v4.52.4/yq_man_page_only.tar.gz",
+              "sha256": "11c0fac5fd0025a5101dcaf66fc98382e0736359bd74cdc3cc86282a3dc7e1a2"
+            }
           }
         },
         {
@@ -19525,6 +19905,13 @@
               "name": "yq_darwin_arm64",
               "url": "https://github.com/mikefarah/yq/releases/download/v4.52.2/yq_darwin_arm64",
               "sha256": "34613ea97c4c77e1894a8978dbf72588d187a69a6292c10dab396c767a1ecde7"
+            }
+          },
+          "extra": {
+            "man": {
+              "name": "yq_man_page_only.tar.gz",
+              "url": "https://github.com/mikefarah/yq/releases/download/v4.52.2/yq_man_page_only.tar.gz",
+              "sha256": "a1275a7f53af5b8d96acc9d258b1d0d46713dee085fe48319f4cf5211a4bb95a"
             }
           }
         },
@@ -19546,6 +19933,13 @@
               "url": "https://github.com/mikefarah/yq/releases/download/v4.52.1/yq_darwin_arm64",
               "sha256": "faf051a49a3b73b72790430206679609d86aeca89bc6ea24475b5cece4666b8e"
             }
+          },
+          "extra": {
+            "man": {
+              "name": "yq_man_page_only.tar.gz",
+              "url": "https://github.com/mikefarah/yq/releases/download/v4.52.1/yq_man_page_only.tar.gz",
+              "sha256": "ed9b2d1dbaf179d6add10351f1701d9e2195b212ff254a4fe4cc54feaeda3dd5"
+            }
           }
         },
         {
@@ -19565,6 +19959,13 @@
               "name": "yq_darwin_arm64",
               "url": "https://github.com/mikefarah/yq/releases/download/v4.50.1/yq_darwin_arm64",
               "sha256": "589cd3e27b2a0ae62fc4513c7d18db56203aaf88bf7c480f0cb3d4f4d0ac5514"
+            }
+          },
+          "extra": {
+            "man": {
+              "name": "yq_man_page_only.tar.gz",
+              "url": "https://github.com/mikefarah/yq/releases/download/v4.50.1/yq_man_page_only.tar.gz",
+              "sha256": "de17f76a2488e5b0351a4adb6eccd4abdc561b8bfa25f993c8ac74c69c8124d1"
             }
           }
         },
@@ -19586,6 +19987,13 @@
               "url": "https://github.com/mikefarah/yq/releases/download/v4.49.2/yq_darwin_arm64",
               "sha256": "b0b70ede2b392ba02091b8137b42db819a7968cf232d595dd7394ac5668b4a0b"
             }
+          },
+          "extra": {
+            "man": {
+              "name": "yq_man_page_only.tar.gz",
+              "url": "https://github.com/mikefarah/yq/releases/download/v4.49.2/yq_man_page_only.tar.gz",
+              "sha256": "74f01170c0d866cf787660d3ba2be16d47c447889ddc558958789a02c99d2623"
+            }
           }
         },
         {
@@ -19605,6 +20013,13 @@
               "name": "yq_darwin_arm64",
               "url": "https://github.com/mikefarah/yq/releases/download/v4.49.1/yq_darwin_arm64",
               "sha256": "2798f0b76b78d8c2b6e3796d27145468c2ae094c76c9dfc0d6bb3c7031100714"
+            }
+          },
+          "extra": {
+            "man": {
+              "name": "yq_man_page_only.tar.gz",
+              "url": "https://github.com/mikefarah/yq/releases/download/v4.49.1/yq_man_page_only.tar.gz",
+              "sha256": "7c145d0e4de4db0cf0b871809d0a1b1b7b130f2f8e28ac11d87ceefb47a0127f"
             }
           }
         },
@@ -19626,6 +20041,13 @@
               "url": "https://github.com/mikefarah/yq/releases/download/v4.48.2/yq_darwin_arm64",
               "sha256": "b3a77a428fda2daced121c937be7f5dfb8107fc62ec506064f1d23bc09415dcb"
             }
+          },
+          "extra": {
+            "man": {
+              "name": "yq_man_page_only.tar.gz",
+              "url": "https://github.com/mikefarah/yq/releases/download/v4.48.2/yq_man_page_only.tar.gz",
+              "sha256": "d87bfd695849cd169e4a0379b1e4ec7c2c2c5e6b8ce9e45ca502170296d5f8cb"
+            }
           }
         },
         {
@@ -19645,6 +20067,13 @@
               "name": "yq_darwin_arm64",
               "url": "https://github.com/mikefarah/yq/releases/download/v4.48.1/yq_darwin_arm64",
               "sha256": "05e19db817704d945f28f73763cc2b3c5142ef114a991f57b83bd034c2b86646"
+            }
+          },
+          "extra": {
+            "man": {
+              "name": "yq_man_page_only.tar.gz",
+              "url": "https://github.com/mikefarah/yq/releases/download/v4.48.1/yq_man_page_only.tar.gz",
+              "sha256": "329dccc99639fd3a39eb195a62f12c430b7a7947c5cefef74bd2b903e9a8131a"
             }
           }
         },
@@ -19666,6 +20095,13 @@
               "url": "https://github.com/mikefarah/yq/releases/download/v4.47.2/yq_darwin_arm64",
               "sha256": "4ccc7f2f5f6f37804d70ad211a287b1b589f67024ecb77586c77106030424b9f"
             }
+          },
+          "extra": {
+            "man": {
+              "name": "yq_man_page_only.tar.gz",
+              "url": "https://github.com/mikefarah/yq/releases/download/v4.47.2/yq_man_page_only.tar.gz",
+              "sha256": "a230050ec8fa857de4c16ce2488b2842afbdf5848151032605f39da502cf6acc"
+            }
           }
         },
         {
@@ -19685,6 +20121,13 @@
               "name": "yq_darwin_arm64",
               "url": "https://github.com/mikefarah/yq/releases/download/v4.47.1/yq_darwin_arm64",
               "sha256": "99aae3a7c9ddfe76bb339f0e7acd8224324b6527436fb6a5d890079bf5fcc590"
+            }
+          },
+          "extra": {
+            "man": {
+              "name": "yq_man_page_only.tar.gz",
+              "url": "https://github.com/mikefarah/yq/releases/download/v4.47.1/yq_man_page_only.tar.gz",
+              "sha256": "7d86d84fb834ecc8d77afbd7e50ff372bee29a721efef776b3786e2c92e56936"
             }
           }
         },
@@ -19706,12 +20149,19 @@
               "url": "https://github.com/mikefarah/yq/releases/download/v4.46.1/yq_darwin_arm64",
               "sha256": "e639937c2718de6771ff62fe38d19486324c19b22a9b9441a4829070d07dfb70"
             }
+          },
+          "extra": {
+            "man": {
+              "name": "yq_man_page_only.tar.gz",
+              "url": "https://github.com/mikefarah/yq/releases/download/v4.46.1/yq_man_page_only.tar.gz",
+              "sha256": "cda1f38384d4e959b3257ef9c84e0e9a2a08315efd2d03ddca073464754421e4"
+            }
           }
         }
       ]
     },
     "zellij": {
-      "recipe": "# zellij can write its man pages to a directory, but a Recipe can only have a command\n# print completions.\n[github]\nrepo = \"zellij-org/zellij\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"zellij-aarch64-apple-darwin.tar.gz\"\nlinux-x86_64 = \"zellij-x86_64-unknown-linux-musl.tar.gz\"\nlinux-arm64 = \"zellij-aarch64-unknown-linux-musl.tar.gz\"\n\n[commands]\nzellij = \"zellij\"\n\n[generate-completions]\nzellij = [\"setup\", \"--generate-completion\", \"{shell}\"]\n",
+      "recipe": "[github]\nrepo = \"zellij-org/zellij\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"zellij-aarch64-apple-darwin.tar.gz\"\nlinux-x86_64 = \"zellij-x86_64-unknown-linux-musl.tar.gz\"\nlinux-arm64 = \"zellij-aarch64-unknown-linux-musl.tar.gz\"\n\n[commands]\nzellij = \"zellij\"\n\n[generate-completions]\nzellij = [\"setup\", \"--generate-completion\", \"{shell}\"]\n\n[generate-man]\nzellij = [\"setup\", \"--generate-man-pages\", \"{directory}\"]\n",
       "releases": [
         {
           "version": "0.46.2",
