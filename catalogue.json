@@ -5046,6 +5046,26 @@
       "recipe": "[github]\nrepo = \"glsorre/atomic-punch\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"punch-macos-arm64\"\nlinux-x86_64 = \"punch-linux-x86_64\"\nlinux-arm64 = \"punch-linux-arm64\"\n",
       "releases": [
         {
+          "version": "0.2.0",
+          "files": {
+            "linux-arm64": {
+              "name": "punch-linux-arm64",
+              "url": "https://github.com/glsorre/atomic-punch/releases/download/v0.2.0/punch-linux-arm64",
+              "sha256": "caa4657d37a9943a53ebb7770285060dc4b17baf2ec7c1cdca7142c27e62ecd7"
+            },
+            "linux-x86_64": {
+              "name": "punch-linux-x86_64",
+              "url": "https://github.com/glsorre/atomic-punch/releases/download/v0.2.0/punch-linux-x86_64",
+              "sha256": "779695e6f1df15e49295fbee3d124295cd4bdb6bb0fa32f3dc1cd75921e36036"
+            },
+            "macos-arm64": {
+              "name": "punch-macos-arm64",
+              "url": "https://github.com/glsorre/atomic-punch/releases/download/v0.2.0/punch-macos-arm64",
+              "sha256": "32a4ac4fb9ad056bf931d811c32b1bbadac1fa3ba8d652f45cc5ec05e705c695"
+            }
+          }
+        },
+        {
           "version": "0.1.0",
           "files": {
             "linux-arm64": {
