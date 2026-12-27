@@ -55,8 +55,33 @@ a new terminal:
 export PATH="$HOME/.punch/bin:$PATH"
 ```
 
-That's it. `punch` runs on Macs with Apple Silicon, and on Linux with glibc (such as
-Debian, Ubuntu or Fedora) on x86-64 and arm64.
+That's all `punch` needs. For tab completion of your tools' commands, also add the lines
+for your shell.
+
+zsh, in `~/.zshrc`, before any other use of `compinit`:
+
+```sh
+fpath=("$HOME/.punch/share/zsh/site-functions" $fpath)
+autoload -Uz compinit && compinit
+```
+
+bash, in `~/.bashrc`, with bash-completion 2 installed:
+
+```sh
+export XDG_DATA_DIRS="$HOME/.punch/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+```
+
+fish, in `~/.config/fish/config.fish`:
+
+```fish
+set -a fish_complete_path "$HOME/.punch/share/fish/vendor_completions.d"
+```
+
+Man pages need nothing more: `man` finds them through your `PATH`. If you set `MANPATH`
+yourself, add `~/.punch/share/man` to it.
+
+`punch` runs on Macs with Apple Silicon, and on Linux with glibc (such as Debian, Ubuntu
+or Fedora) on x86-64 and arm64.
 
 > [!NOTE]
 > Atomic Punch is young, and a personal project.
