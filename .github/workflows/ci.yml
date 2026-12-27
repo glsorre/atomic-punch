@@ -40,6 +40,9 @@ jobs:
           else
             sudo apt-get update
             sudo apt-get install --yes bash-completion fish zsh
+            # Else compinit asks whether to trust directories that all users can write to,
+            # as the runner's image has them.
+            zsh -fc 'autoload -Uz compaudit; compaudit' | tee /dev/stderr | xargs -r sudo chmod go-w
           fi
       - name: Check formatting
         run: test -z "$(gofmt -l . | tee /dev/stderr)"
