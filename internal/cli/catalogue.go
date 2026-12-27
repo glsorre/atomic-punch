@@ -165,6 +165,16 @@ func (available recipes) find(name string) (candidate, error) {
 	return found, nil
 }
 
+// mayInstall reports whether there is a version of the Package called name to install,
+// as far as is known without asking its Upstream.
+func (available recipes) mayInstall(name string) bool {
+	r, err := available.find(name)
+	return err == nil && (!r.isShared || slices.ContainsFunc(r.history, func(release upstream.Release) bool {
+		_, ok := release.Files[available.platform]
+		return ok
+	}))
+}
+
 // lookUp returns the Package called name, whether or not it has a build for this
 // platform. If its Recipe cannot be used, the error says why, and the candidate has
 // everything but the Recipe.
