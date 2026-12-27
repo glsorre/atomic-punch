@@ -14391,7 +14391,7 @@
       ]
     },
     "punch": {
-      "recipe": "[github]\nrepo = \"glsorre/atomic-punch\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"punch-macos-arm64\"\nlinux-x86_64 = \"punch-linux-x86_64\"\nlinux-arm64 = \"punch-linux-arm64\"\n",
+      "recipe": "[github]\nrepo = \"glsorre/atomic-punch\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"punch-macos-arm64\"\nlinux-x86_64 = \"punch-linux-x86_64\"\nlinux-arm64 = \"punch-linux-arm64\"\n\n[generate-completions]\npunch = [\"completions\", \"{shell}\"]\n",
       "description": "This package manager, which can upgrade itself",
       "releases": [
         {
