@@ -9,11 +9,17 @@
    ```
 
 The [release workflow](../.github/workflows/release.yml) then runs the tests, builds
-`punch` for every platform, publishes the release with its `SHA256SUMS`, and starts
-the Shared Catalogue's workflow.
+`punch` for every platform, attests the builds, verifies the attestations, publishes the
+release with its `SHA256SUMS`, and starts the Shared Catalogue's workflow.
 
 - GitHub caches the published Shared Catalogue for up to 5 minutes. Until that is
   over, `install.sh` may still install the previous version.
+- The attestations tie each `punch-*` file to the workflow and commit that built it. The
+  README's Trust section says how to verify them: keep its command in step with the
+  workflow's.
+- If attesting or verifying fails, nothing is published. If the cause was temporary,
+  re-run the failed jobs: attesting a file twice does no harm. If the workflow needs a
+  fix, you may move the tag to it, since nothing was released.
 - Never move a tag that was released. The Shared Catalogue rejects a file whose
   checksum changed, so release a new version instead.
 - A Recipe needs a release that has its files. If you rename the files in
