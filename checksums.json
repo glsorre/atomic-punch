@@ -10495,6 +10495,21 @@
     "url": "https://github.com/glsorre/atomic-punch/releases/download/v0.3.1/punch-macos-arm64",
     "sha256": "c09f8c44642a3779d7e63290d5b5470a28a660e15b6cc6a98aba2abdf822d413"
   },
+  "punch/0.3.2/punch-linux-arm64": {
+    "name": "punch-linux-arm64",
+    "url": "https://github.com/glsorre/atomic-punch/releases/download/v0.3.2/punch-linux-arm64",
+    "sha256": "dd5a223c094006baa72d0497c0df32577217d782c349039b24768695e3fdb2c1"
+  },
+  "punch/0.3.2/punch-linux-x86_64": {
+    "name": "punch-linux-x86_64",
+    "url": "https://github.com/glsorre/atomic-punch/releases/download/v0.3.2/punch-linux-x86_64",
+    "sha256": "662fb08d5db9e728f963a15bdec758f49e7c3ab7db09099e1c58f8a834b3b380"
+  },
+  "punch/0.3.2/punch-macos-arm64": {
+    "name": "punch-macos-arm64",
+    "url": "https://github.com/glsorre/atomic-punch/releases/download/v0.3.2/punch-macos-arm64",
+    "sha256": "5592274e8b095ee3f173dc9484e08816ad3ac9c27cf38b361c3d3802e5a00781"
+  },
   "python/3.10.22/cpython-3.10.22+20261009-aarch64-apple-darwin-install_only_stripped.tar.gz": {
     "name": "cpython-3.10.22+20261009-aarch64-apple-darwin-install_only_stripped.tar.gz",
     "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261009/cpython-3.10.22%2B20261009-aarch64-apple-darwin-install_only_stripped.tar.gz",
