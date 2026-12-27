@@ -15,7 +15,7 @@ One command to install. One command to undo. No `sudo`, ever.
 [![Release](https://img.shields.io/github/v/release/glsorre/atomic-punch)](https://github.com/glsorre/atomic-punch/releases/latest)
 [![Licence](https://img.shields.io/github/license/glsorre/atomic-punch)](LICENSE)
 
-[Install](#install) · [The curated list](#the-curated-list) · [How it compares](#how-it-compares) · [Documentation](#documentation)
+[Install](#install) · [The curated list](#the-curated-list) · [Your own tools](#your-personal-catalogue) · [How it compares](#how-it-compares) · [Documentation](#documentation)
 
 </div>
 
@@ -218,9 +218,20 @@ Some tools need a recent `punch`. Run `punch upgrade punch` first if yours is ol
 - 0.2.0, for `helix`, `typst`, `watchexec` and the
   [languages with notes of their own](docs/languages.md)
 
-**Don't see yours?** A niche tool belongs in a catalogue of your own: a file of a few
-lines is [all it takes](docs/your-own-tools.md). If you think everyone should have it,
-see [what goes in the shared catalogue](docs/catalogue-policy.md).
+## Your personal catalogue
+
+Don't see a tool you use? Add it to a catalogue of your own: a folder, or a git
+repository, with a short file for each tool. Name it in `~/.punch/punch.toml`:
+
+```toml
+[catalogues]
+personal = "~/recipes"  # or the URL of a git repository
+```
+
+Your tools then install, upgrade and roll back like any other. If you and the curated
+list both describe a tool, yours is used. [Add your own tools](docs/your-own-tools.md)
+shows how to write the file. If you think everyone should have the tool, see
+[what goes in the shared catalogue](docs/catalogue-policy.md).
 
 ## How it compares
 
