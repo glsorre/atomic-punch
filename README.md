@@ -315,6 +315,19 @@ portable build, so `python` comes from
 [`python-build-standalone`](https://github.com/astral-sh/python-build-standalone), and
 you are trusting [Astral](https://astral.sh), who build it, too. Thanks go to them.
 
+From 0.4.0 on, each build of `punch` itself is attested: GitHub records which workflow and
+commit built it. `install.sh` compares only checksums, since a new machine may not have
+[`gh`](https://cli.github.com). With `gh`, you can verify the `punch` you installed:
+
+```sh
+gh attestation verify ~/.punch/bin/punch --repo glsorre/atomic-punch \
+  --signer-workflow glsorre/atomic-punch/.github/workflows/release.yml
+```
+
+To verify it before you run it, download the file for your platform from the
+[releases](https://github.com/glsorre/atomic-punch/releases) and give its path instead. To
+check that it is a certain version too, add `--source-ref refs/tags/v0.4.0`, say.
+
 Everything stays in `~/.punch`, and `punch` never asks for administrator rights.
 
 ## Documentation
