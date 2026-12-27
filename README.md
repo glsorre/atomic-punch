@@ -289,6 +289,9 @@ quits, safely at any time: an unfinished upgrade leaves you the version you had.
 place, and run `punch sync`. You get the newest versions that fit what you asked for. If
 you keep [recipes of your own](docs/your-own-tools.md) in a folder, copy that first.
 
+**Building a container image?** The same file works there, for CI jobs and dev
+containers. See [how to use `punch` in a container image](docs/containers.md).
+
 `punch help` has every command, and explains how to set up shell completions and man
 pages.
 
