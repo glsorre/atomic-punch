@@ -114,26 +114,26 @@ func (m *viewModel) remove(name string) {
 	m.startChange("removing "+name, name, func(_ context.Context, a App) error { return a.remove(name) })
 }
 
-// changeHelp explains the keys that pressChange now handles, and the one for the
+// changeHints explains the keys that pressChange now handles, and the one for the
 // report on the last change.
-func (m viewModel) changeHelp() string {
-	help := ""
+func (m viewModel) changeHints() []hint {
+	var hints []hint
 	if m.canInstall() {
-		help += "   i install"
+		hints = append(hints, hint{"i", "install", 0})
 	}
 	if m.canChangeSelected() {
-		help += "   u upgrade"
+		hints = append(hints, hint{"u", "upgrade", 0})
 	}
 	if m.canUpgradeAll() {
-		help += "   U upgrade all"
+		hints = append(hints, hint{"U", "upgrade all", 3})
 	}
 	if m.canChangeSelected() {
-		help += "   x remove"
+		hints = append(hints, hint{"x", "remove", 0})
 	}
 	if m.change != nil {
-		help += "   o output"
+		hints = append(hints, hint{"o", "output", 2})
 	}
-	return help
+	return hints
 }
 
 // pressReading handles a key while the user reads the report on a change, and
@@ -144,10 +144,14 @@ func (m *viewModel) pressReading(key tea.KeyPressMsg) (quits bool) {
 		return true
 	case "esc", "o":
 		m.isReading = false
-	case "up":
+	case "up", "k":
 		m.readFrom--
-	case "down":
+	case "down", "j":
 		m.readFrom++
+	case "home":
+		m.readFrom = 0
+	case "end":
+		m.readFrom = len(m.reportLines())
 	case "pgup":
 		m.readFrom -= m.pageSize()
 	case "pgdown":
@@ -163,15 +167,16 @@ func (m viewModel) reportLines() []string {
 	var lines []string
 	if !c.isDone {
 		status := strings.ToUpper(c.doing[:1]) + c.doing[1:] + "…"
+		status = underWay.Styled(status)
 		if c.download.done > 0 {
-			status += "   " + c.download.String()
+			amount := "   " + c.download.String()
+			room := m.width - ansi.StringWidth(status+amount) - 3
+			status += c.download.bar(min(room, 24)) + amount
 		}
-		lines = append(lines, noticed.Styled(status))
+		lines = append(lines, status)
 	}
 	if c.err != nil {
-		for _, line := range m.wrapPrinted(c.err.Error()) {
-			lines = append(lines, noticed.Styled(line))
-		}
+		lines = append(lines, styled(failed, m.wrapPrinted(c.err.Error()))...)
 	}
 	return append(lines, m.wrapPrinted(c.printed)...)
 }
@@ -202,6 +207,16 @@ func (p downloadProgress) String() string {
 	return fmt.Sprintf("%.1f of %.1f MB (%d%%)", float64(p.done)/megabyte, float64(p.total)/megabyte, 100*p.done/p.total)
 }
 
+// bar draws how much has arrived, in the given number of columns. It is "" if that
+// is too few or the total is unknown.
+func (p downloadProgress) bar(columns int) string {
+	if columns < 8 || p.total <= 0 {
+		return ""
+	}
+	full := int(min(p.done, p.total) * int64(columns) / p.total)
+	return "   " + underWay.Styled(strings.Repeat("━", full)) + weak.Styled(strings.Repeat("─", columns-full))
+}
+
 // wrapPrinted fits text that a command would print into the view's width, and
 // keeps its lines and their indentation.
 func (m viewModel) wrapPrinted(text string) []string {
@@ -214,7 +229,14 @@ func (m viewModel) wrapPrinted(text string) []string {
 			}
 			return r
 		}, line), " ")
-		lines = append(lines, strings.Split(ansi.Wrap(line, m.width, ""), "\n")...)
+		wrapped := strings.Split(ansi.Wrap(line, m.width, ""), "\n")
+		switch {
+		case strings.HasPrefix(line, "Downloading "): // what comes of it matters more
+			styled(weak, wrapped)
+		case strings.HasPrefix(line, "Warning: "):
+			styled(noticed, wrapped)
+		}
+		lines = append(lines, wrapped...)
 	}
 	return lines
 }

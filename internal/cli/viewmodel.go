@@ -111,6 +111,12 @@ func (m *viewModel) press(key tea.KeyPressMsg) (quits bool) {
 	case "pgdown":
 		m.selected += m.pageSize()
 		return false
+	case "home":
+		m.selected = 0
+		return false
+	case "end":
+		m.selected = len(m.rows()) - 1
+		return false
 	case "esc":
 		if !m.isChanging() {
 			m.change = nil
@@ -123,6 +129,10 @@ func (m *viewModel) press(key tea.KeyPressMsg) (quits bool) {
 		switch key.String() {
 		case "q":
 			return true
+		case "k":
+			m.selected--
+		case "j":
+			m.selected++
 		case "/":
 			m.isSearching, m.isTyping = true, true
 			m.searchFor(m.searchText)
@@ -204,36 +214,30 @@ func (m *viewModel) scroll() {
 	m.top = max(m.selected-m.pageSize()+1, min(m.top, m.selected))
 }
 
+// The styles use the terminal's own colors, so that they suit its theme. Color only
+// repeats what the text says.
 var (
-	strong  = ansi.Style{}.Bold()
-	weak    = ansi.Style{}.Faint()
-	noticed = ansi.Style{}.ForegroundColor(ansi.Yellow)
+	strong   = ansi.Style{}.Bold()
+	weak     = ansi.Style{}.Faint()
+	noticed  = ansi.Style{}.ForegroundColor(ansi.Yellow) // what the user may want to act on
+	failed   = ansi.Style{}.ForegroundColor(ansi.Red)
+	underWay = ansi.Style{}.ForegroundColor(ansi.Cyan)
+	chosen   = ansi.Style{}.Bold().Reverse(true)
 )
 
 func (m viewModel) View() tea.View {
-	const searchLabel = "Search: "
-	lines := []string{strong.Styled(m.title()), ""}
-	if status := m.networkStatus(); status != "" {
-		lines[0] += "   " + noticed.Styled(status)
-	}
-	if m.isSearching {
-		lines[1] = searchLabel + m.searchText
-	}
+	lines := append([]string{m.titleLine()}, m.header()...)
 	if m.isReading {
 		report := m.reportLines()
-		lines[1] = ""
 		lines = append(lines, report[m.readFrom:min(m.readFrom+m.pageSize(), len(report))]...)
 	} else {
-		rows := alignColumns(m.rows())
-		for i := m.top; i < min(m.top+m.pageSize(), len(rows)); i++ {
-			if i == m.selected {
-				lines = append(lines, strong.Styled("> "+rows[i]))
-			} else {
-				lines = append(lines, "  "+rows[i])
-			}
-		}
+		lines = append(lines, m.list()...)
 	}
-	lines = append(lines, m.footer()...)
+	footer := m.footer()
+	for len(lines)+len(footer) < m.height { // the footer stays at the bottom
+		lines = append(lines, "")
+	}
+	lines = append(lines, footer...)
 	if last := len(lines) - 1; m.height > 0 && last >= m.height {
 		lines = append(lines[:m.height-1], lines[last]) // it may be a question
 	}
@@ -248,10 +252,82 @@ func (m viewModel) View() tea.View {
 	return v
 }
 
+const searchLabel = "Search: "
+
+// titleLine has the title, and on its right where in a long list the user is.
+func (m viewModel) titleLine() string {
+	line := m.title()
+	if status := m.networkStatus(); status != "" {
+		line += "   " + status
+	}
+	if count := len(m.rows()); !m.isReading && count > m.pageSize() {
+		position := fmt.Sprintf("%d of %d", m.selected+1, count)
+		if gap := m.width - ansi.StringWidth(line) - len(position); gap >= 3 {
+			line += strings.Repeat(" ", gap) + weak.Styled(position)
+		}
+	}
+	return line
+}
+
+// header has the lines between the title and the list. A small screen has fewer.
+func (m viewModel) header() []string {
+	var lines []string
+	switch {
+	case m.isReading:
+		return []string{""}
+	case m.isSearching:
+		lines = append(lines, weak.Styled(searchLabel)+m.searchText)
+	case m.height >= 10:
+		lines = append(lines, "")
+	}
+	if headings, rows := m.table(); len(rows) > 0 && (m.height >= 10 || m.height >= 6 && !m.isSearching) {
+		lines = append(lines, weak.Styled("  "+headings))
+	}
+	return lines
+}
+
+// list has the rows that are on the screen, or says what to do if nothing is
+// installed.
+func (m viewModel) list() []string {
+	_, rows := m.table()
+	if len(rows) == 0 && !m.isSearching {
+		return []string{"Press / to search the Catalogues for a Package to install."}
+	}
+	var lines []string
+	for i := m.top; i < min(m.top+m.pageSize(), len(rows)); i++ {
+		if i == m.selected {
+			row := "> " + ansi.Strip(rows[i])
+			row += strings.Repeat(" ", max(0, m.width-ansi.StringWidth(row)))
+			lines = append(lines, chosen.Styled(row))
+		} else {
+			lines = append(lines, "  "+rows[i])
+		}
+	}
+	return lines
+}
+
+// table has the headings and the rows of the list, in aligned columns. It leaves
+// out the Tracks if there is no room for them.
+func (m viewModel) table() (headings string, rows []string) {
+	cells := [][]string{{"Package", "Version", "Track", ""}}
+	if m.isSearching {
+		cells[0] = []string{"Package", "Version", ""}
+	}
+	cells = append(cells, m.rows()...)
+	lines := alignColumns(cells)
+	isTooWide := func(line string) bool { return ansi.StringWidth(line)+2 > m.width }
+	if !m.isSearching && slices.ContainsFunc(lines, isTooWide) {
+		for i, row := range cells {
+			cells[i] = slices.Delete(row, 2, 3)
+		}
+		lines = alignColumns(cells)
+	}
+	return lines[0], lines[1:]
+}
+
 // pageSize is how many rows fit on the screen. It is at least 1.
 func (m viewModel) pageSize() int {
-	const header = 2
-	return max(1, m.height-header-len(m.footer()))
+	return max(1, m.height-1-len(m.header())-len(m.footer()))
 }
 
 // title sums up what is installed.
@@ -267,15 +343,21 @@ func (m viewModel) title() string {
 	title := fmt.Sprintf("%d installed, ", len(m.installed))
 	switch {
 	case len(m.installed) == 0:
-		return "Nothing is installed"
+		return strong.Styled("Nothing is installed")
 	case len(m.checked) < len(m.installed):
-		return title + "checking for newer versions…"
+		return strong.Styled(title) + underWay.Styled("checking for newer versions…")
 	case outdated+unknown == 0:
-		return title + "all up to date"
+		return strong.Styled(title + "all up to date")
 	}
-	title += fmt.Sprintf("%d outdated", outdated)
+	count := fmt.Sprintf("%d outdated", outdated)
+	if outdated > 0 {
+		count = noticed.Bold().Styled(count)
+	} else {
+		count = strong.Styled(count)
+	}
+	title = strong.Styled(title) + count
 	if unknown > 0 {
-		title += fmt.Sprintf(", %d unknown", unknown)
+		title += strong.Styled(", ") + noticed.Bold().Styled(fmt.Sprintf("%d unknown", unknown))
 	}
 	return title
 }
@@ -284,13 +366,13 @@ func (m viewModel) title() string {
 func (m viewModel) networkStatus() string {
 	switch {
 	case m.catalogues == nil || m.catalogues.isRefreshing:
-		return "Refreshing the Catalogues…"
+		return underWay.Styled("Refreshing the Catalogues…")
 	case m.catalogues.available.isOffline:
-		return "Offline"
+		return noticed.Styled("Offline")
 	}
 	for _, c := range m.checked {
 		if c.isOffline() {
-			return "Offline"
+			return noticed.Styled("Offline")
 		}
 	}
 	return ""
@@ -304,6 +386,9 @@ func (m viewModel) rows() [][]string {
 			row := []string{name, m.catalogues.available.describe(name), ""}
 			if i := m.indexOfInstalled(name); i >= 0 {
 				row[2] = "installed " + m.installed[i].Version
+				if m.checked[name].installed == m.installed[i] && m.checked[name].isOutdated() {
+					row[2] = noticed.Styled(row[2])
+				}
 			}
 			rows = append(rows, row)
 		}
@@ -312,7 +397,7 @@ func (m viewModel) rows() [][]string {
 	for _, p := range m.installed {
 		row := []string{p.Name, p.Version, "", ""}
 		if p.track != "" {
-			row[2] = p.track.String()
+			row[2] = weak.Styled(p.track.String())
 		}
 		if c, ok := m.checked[p.Name]; ok && c.err != nil {
 			row[3] = noticed.Styled("cannot check")
@@ -349,7 +434,7 @@ func alignColumns(rows [][]string) []string {
 // has any warnings.
 func (m viewModel) footer() []string {
 	if m.isReading {
-		return []string{"", weak.Styled(m.help())}
+		return []string{"", m.help()}
 	}
 	// The list must keep most of a small screen.
 	room := m.height / 3
@@ -357,39 +442,79 @@ func (m viewModel) footer() []string {
 	if m.catalogues != nil {
 		for _, warning := range m.catalogues.warnings {
 			if m.change == nil || !strings.Contains(m.change.printed, warning) {
-				notes = append(notes, m.wrap("Warning: "+warning)...)
+				notes = append(notes, styled(noticed, m.wrap("Warning: "+warning))...)
 			}
 		}
 		if err := m.catalogues.err; err != nil {
-			notes = append(notes, m.wrap(err.Error())...)
+			notes = append(notes, styled(failed, m.wrap(err.Error()))...)
 		}
 	}
 	if rows := m.rows(); m.selected < len(rows) {
 		if c, ok := m.checked[rows[m.selected][0]]; ok && c.explanation() != "" && m.catalogues.err == nil {
-			notes = append(notes, m.wrap(c.explanation())...)
+			style := weak
+			if c.err != nil {
+				style = noticed // as its row is
+			}
+			notes = append(notes, styled(style, m.wrap(c.explanation()))...)
 		}
 	}
 	if m.searchErr != nil {
 		notes = append(notes, m.wrap(m.searchErr.Error())...)
 	}
 	notes = notes[:min(len(notes), room)]
-	help := weak.Styled(m.help())
+	help := m.help()
 	if m.toRemove != "" {
-		help = noticed.Styled(fmt.Sprintf("Remove %s?   y remove   any other key keep", m.toRemove))
+		question := noticed.Bold().Styled(fmt.Sprintf("Remove %s?", m.toRemove))
+		help = question + "   " + m.fit([]hint{{"y", "remove", 0}, {"any other key", "keep", 0}})
 	}
 	return append(append([]string{""}, notes...), help)
 }
 
+// hint explains a key.
+type hint struct {
+	key, does string
+	// spare orders the hints that a narrow screen can do without: the highest
+	// goes first, and those with 0 stay.
+	spare int
+}
+
 func (m viewModel) help() string {
+	search, move, quit := hint{"/", "search", 1}, hint{"↑↓", "move", 4}, hint{"q", "quit", 0}
 	switch {
 	case m.isReading:
-		return "↑↓ scroll   esc close   q quit"
+		return m.fit([]hint{{"↑↓", "scroll", 1}, {"esc", "close", 0}, quit})
 	case m.isTyping:
-		return "type to search   ↑↓ move   enter done   esc installed Packages"
+		return m.fit([]hint{{"type", "to search", 2}, {"↑↓", "move", 1}, {"enter", "done", 0}, {"esc", "installed Packages", 0}})
 	case m.isSearching:
-		return "/ search   ↑↓ move" + m.changeHelp() + "   esc back   q quit"
+		return m.fit(slices.Concat([]hint{search, move}, m.changeHints(), []hint{{"esc", "back", 0}, quit}))
 	}
-	return "/ search   ↑↓ move" + m.changeHelp() + "   q quit"
+	return m.fit(slices.Concat([]hint{search, move}, m.changeHints(), []hint{quit}))
+}
+
+// fit puts the hints on one line, without those that there is no room for.
+func (m viewModel) fit(hints []hint) string {
+	for {
+		var parts []string
+		for _, h := range hints {
+			parts = append(parts, h.key+" "+weak.Styled(h.does))
+		}
+		line := strings.Join(parts, "   ")
+		if ansi.StringWidth(line) <= m.width || len(hints) == 0 {
+			return line
+		}
+		most := slices.MaxFunc(hints, func(a, b hint) int { return a.spare - b.spare })
+		if most.spare == 0 {
+			return line
+		}
+		hints = slices.DeleteFunc(hints, func(h hint) bool { return h == most })
+	}
+}
+
+func styled(style ansi.Style, lines []string) []string {
+	for i := range lines {
+		lines[i] = style.Styled(lines[i])
+	}
+	return lines
 }
 
 // wrap breaks a message, which may be from another program, into lines.

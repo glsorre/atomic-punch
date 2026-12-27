@@ -19,6 +19,8 @@ import (
 
 const (
 	keyDown   = "\x1b[B"
+	keyHome   = "\x1b[H"
+	keyEnd    = "\x1b[F"
 	keyEscape = "\x1b"
 	keyEnter  = "\r"
 	keyCtrlC  = "\x03"
@@ -349,4 +351,55 @@ func TestViewShowsWhenOnlyTheUpstreamIsOutOfReach(t *testing.T) {
 	v := m.view()
 	v.waitForLine("other 1.0.0 latest cannot check")
 	v.WaitForText("Offline")
+}
+
+func TestViewKeepsWhatMattersOnANarrowScreen(t *testing.T) {
+	t.Parallel()
+	m := newSharedMachine(t, demoRelease("1.0.0"))
+	m.mustPunch("install", "demo")
+	m.release(demoRelease("2.0.0"), demoRelease("1.0.0"))
+	m.now = m.now.Add(2 * time.Hour)
+	v := m.open(t.Context(), 48, 12)
+	v.waitForLine("demo 1.0.0 latest 2.0.0 available")
+	v.WaitForText("u upgrade   x remove   q quit")
+	v.Press("q")
+	v.waitForExit(0)
+
+	v = m.open(t.Context(), 40, 12)
+	v.waitForLine("demo 1.0.0 2.0.0 available") // without the Track
+	v.WaitForText("q quit")
+}
+
+func TestViewKeepsItsHelpAtTheBottom(t *testing.T) {
+	t.Parallel()
+	m := newSharedMachine(t, demoRelease("1.0.0"))
+	v := m.view()
+	isLast := func(help string) func() bool {
+		return func() bool {
+			lines := strings.Split(v.Text(), "\n")
+			return len(lines) == 24 && strings.Contains(lines[23], help)
+		}
+	}
+	v.WaitForText("Press / to search the Catalogues")
+	v.WaitFor("the help on the last line", isLast("q quit"))
+	v.Press("/")
+	v.waitForLine("demo 1.0.0")
+	v.WaitFor("the help on the last line", isLast("enter done"))
+}
+
+func TestViewShowsWhereInALongListTheUserIs(t *testing.T) {
+	t.Parallel()
+	m := newPersonalMachine(t, demoRelease("1.0.0"))
+	for i := range 40 {
+		m.addPersonal(fmt.Sprintf("other%02d", i), otherRecipe)
+	}
+	v := m.open(t.Context(), 60, 12)
+	v.Press("/other")
+	v.WaitForText("1 of 40")
+	v.Press(keyEnd)
+	v.WaitForText("40 of 40")
+	v.WaitForText("> other39")
+	v.Press(keyHome + keyEnter + "jjk")
+	v.WaitForText("> other01")
+	v.WaitForText("2 of 40")
 }
