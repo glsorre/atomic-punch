@@ -332,7 +332,10 @@ func (s Store) lock() (unlock func() error, err error) {
 	if err != nil {
 		return nil, errors.Join(err, dir.Close())
 	}
-	return dir.Close, nil
+	return func() error {
+		// Closing it is not enough: a program that is just being started has a copy.
+		return errors.Join(syscall.Flock(int(dir.Fd()), syscall.LOCK_UN), dir.Close())
+	}, nil
 }
 
 // fetch downloads r and unpacks it in the staging directory. The tree it returns
