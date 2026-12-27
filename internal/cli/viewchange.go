@@ -111,15 +111,21 @@ func (m *viewModel) pressChange(key tea.KeyPressMsg) {
 	case "x":
 		if m.canChangeSelected() {
 			text := fmt.Sprintf("Remove %s?", name)
-			m.question = &question{text, text, "remove", "removing " + name, name,
-				func(_ context.Context, a App) error { return a.remove(name) }}
+			m.question = &question{
+				text: text, shortText: text, confirms: "remove",
+				doing: "removing " + name, name: name,
+				command: func(_ context.Context, a App) error { return a.remove(name) },
+			}
 		}
 	case "r":
 		if m.canRollBack() {
 			p := m.installed[m.indexOfInstalled(name)]
-			m.question = &question{fmt.Sprintf("Roll back %s from %s to %s?", name, p.Version, p.previous),
-				fmt.Sprintf("Roll back %s?", name), "roll back", "rolling back " + name, name,
-				func(_ context.Context, a App) error { return a.rollback(name) }}
+			m.question = &question{
+				text:      fmt.Sprintf("Roll back %s from %s to %s?", name, p.Version, p.previous),
+				shortText: fmt.Sprintf("Roll back %s?", name), confirms: "roll back",
+				doing: "rolling back " + name, name: name,
+				command: func(_ context.Context, a App) error { return a.rollback(name) },
+			}
 		}
 	}
 }
@@ -159,7 +165,8 @@ func (m viewModel) changeHints() []hint {
 	return hints
 }
 
-// pressReading handles a key while the user reads a page, and reports whether it is one to quit with.
+// pressReading handles a key while the user reads a page, and reports whether it is
+// one to quit with.
 func (m *viewModel) pressReading(key tea.KeyPressMsg) (quits bool) {
 	switch key.String() {
 	case "q":
@@ -167,7 +174,7 @@ func (m *viewModel) pressReading(key tea.KeyPressMsg) (quits bool) {
 	case "esc":
 		m.isReading, m.details = false, nil
 	case "o":
-		m.isReading = m.details != nil // it opens only the report
+		m.isReading = m.details != nil // it closes only the report, which it opened
 	case "up", "k":
 		m.readFrom--
 	case "down", "j":

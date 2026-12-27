@@ -124,17 +124,17 @@ func (s Store) previous(name string, counts func(version string) bool) (string, 
 // fails if one of the version's commands cannot run.
 func (s Store) releaseOnDisk(p PackageVersion) (Release, error) {
 	r := Release{PackageVersion: p, Commands: map[string]string{}}
-	links, err := os.ReadDir(filepath.Join(s.versionDir(p), commandsDir))
+	commands, err := s.Commands(p)
 	if err != nil {
 		return Release{}, err
 	}
-	for _, link := range links {
-		path := filepath.Join(commandsDir, link.Name())
+	for _, command := range commands {
+		path := filepath.Join(commandsDir, command)
 		info, err := os.Stat(filepath.Join(s.versionDir(p), path))
 		if err != nil || !isExecutable(info) {
-			return Release{}, fmt.Errorf("its files are damaged: the %s command cannot run", link.Name())
+			return Release{}, fmt.Errorf("its files are damaged: the %s command cannot run", command)
 		}
-		r.Commands[link.Name()] = path
+		r.Commands[command] = path
 	}
 	return r, nil
 }

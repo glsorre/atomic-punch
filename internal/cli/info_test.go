@@ -273,3 +273,27 @@ func TestInfoSaysIfThePreviousVersionIsUnclear(t *testing.T) {
 		t.Errorf("printed %q", r.stdout)
 	}
 }
+
+func TestInfoOnADamagedPackageShowsTheRest(t *testing.T) {
+	m := newSharedMachine(t, demoRelease("1.0.0"))
+	m.mustPunch("install", "demo")
+	if err := os.RemoveAll(filepath.Join(m.app.Home, "packages", "demo", "1.0.0", ".punch")); err != nil {
+		t.Fatal(err)
+	}
+	m.expectInfo("demo", `
+demo
+Upstream:   github.com/acme/demo
+Recipe:     Shared Catalogue
+Newest:     1.0.0
+Installed:  1.0.0
+Track:      latest
+`, "cannot tell the commands of demo 1.0.0")
+}
+
+func TestInfoSaysIfTheNewestVersionOutsideTheTrackHasNoBuild(t *testing.T) {
+	m := newSharedMachine(t, demoRelease("1.0.0"))
+	m.mustPunch("install", "demo@1")
+	m.release(githubtest.Release{Tag: "v2.0.0", Files: []githubtest.File{{Name: "demo-linux", Content: "linux"}}}, demoRelease("1.0.0"))
+	m.now = m.now.Add(2 * time.Hour)
+	expectSaid(t, m.mustPunch("info", "demo"), "2.0.0 has no build for macos-arm64")
+}
