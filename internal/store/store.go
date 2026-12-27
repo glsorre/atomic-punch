@@ -8,7 +8,8 @@
 //	<root>/packages/<name>/unfinished  link to the earlier version while a switch
 //	                                   to another is under way
 //	<root>/packages/<name>/incoming    link to the new version during such a switch,
-//	                                   if it was not on disk before
+//	                                   if it was not on disk before, or is being
+//	                                   replaced in steps
 //	<root>/packages/<name>/skipped     names the version that the user rolled back
 //	                                   from, if any (see rollback.go)
 //	<root>/bin/<command>               link to the active version's command
@@ -25,10 +26,14 @@
 // among them, and lead to lib instead.
 //
 // A version directory only ever appears complete, and verified if there is a
-// checksum for it. The current link
+// checksum for it. It also goes at once, but for the exception below. The current link
 // is the only record of which version is active, and switching it switches all
 // of a Package's commands, man pages and completions at once. What remains to be
 // done after that can be finished later if punch is killed.
+//
+// overlayfs, which containers use, cannot move a directory that comes from a lower
+// layer, such as that of the image. There, a version is deleted or replaced in steps,
+// but never while the current link leads to it.
 package store
 
 import (
@@ -59,6 +64,16 @@ type Store struct {
 	// WithoutTerminal keeps the Packages' commands that an install runs off the
 	// user's terminal.
 	WithoutTerminal bool
+	// Rename replaces os.Rename for what is installed, if not nil. Tests use it to
+	// act like other file systems.
+	Rename func(from, to string) error
+}
+
+func (s Store) rename(from, to string) error {
+	if s.Rename != nil {
+		return s.Rename(from, to)
+	}
+	return os.Rename(from, to)
 }
 
 // PackageVersion is one version of a Package.
@@ -254,14 +269,19 @@ func (s Store) remove(name string, onlyUnlisted bool) error {
 	}
 	defer change.Discard()
 
-	// Moving the files away disables all the links at once.
-	dir := s.packageDir(name)
-	removed := filepath.Join(s.stagingDir(), "removed")
-	if err := os.Rename(dir, removed); err != nil {
+	// Moving the files away disables all the links at once. So does moving just the
+	// current link, for a file system that cannot move the directory.
+	moved, removed := s.packageDir(name), filepath.Join(s.stagingDir(), "removed")
+	err = s.rename(moved, removed)
+	if errors.Is(err, syscall.EXDEV) {
+		moved = s.currentLink(name)
+		err = s.rename(moved, removed)
+	}
+	if err != nil {
 		return err
 	}
 	if err := change.Commit(); err != nil {
-		return errors.Join(err, os.Rename(removed, dir))
+		return errors.Join(err, s.rename(removed, moved))
 	}
 	// The Package is gone, so this is too late to fail.
 	for _, linksDir := range []string{s.BinDir(), s.ShareDir()} {
@@ -269,7 +289,7 @@ func (s Store) remove(name string, onlyUnlisted bool) error {
 			s.Warn(fmt.Sprintf("not all links of %s are removed: %v", name, err))
 		}
 	}
-	if err := os.RemoveAll(removed); err != nil {
+	if err := errors.Join(os.RemoveAll(removed), os.RemoveAll(s.packageDir(name))); err != nil {
 		s.Warn(fmt.Sprintf("not all files of %s are deleted: %v", name, err))
 	}
 	return nil
@@ -430,25 +450,107 @@ func (s Store) addExtra(ctx context.Context, tree string, r Release, extra Extra
 
 // place moves a fetched tree to where p belongs. A copy that is there already
 // is moved away, so that it is never half deleted while active, and undo brings
-// it back.
+// it back. If that takes steps, p is not active until the caller makes it so, and may
+// have an incoming link, which the caller must delete.
 func (s Store) place(tree string, p PackageVersion) (undo func() error, err error) {
 	dir := s.versionDir(p)
 	replaced := filepath.Join(s.stagingDir(), "replaced")
-	restore := func() error { return os.Rename(replaced, dir) }
-	if err := os.Rename(dir, replaced); errors.Is(err, fs.ErrNotExist) {
+	restore := func() error { return s.rename(replaced, dir) }
+	err = s.rename(dir, replaced)
+	switch {
+	case errors.Is(err, fs.ErrNotExist):
 		restore = func() error { return nil }
-	} else if err != nil {
+	case errors.Is(err, syscall.EXDEV):
+		if restore, err = s.moveAwayInSteps(p, replaced); err != nil {
+			return nil, err
+		}
+	case err != nil:
 		return nil, err
 	}
-	if err := os.Rename(tree, dir); err != nil {
+	if err := s.rename(tree, dir); err != nil {
 		return nil, errors.Join(err, restore())
 	}
 	return func() error {
-		if err := os.Rename(dir, filepath.Join(s.stagingDir(), "undone")); err != nil {
+		if err := s.rename(dir, filepath.Join(s.stagingDir(), "undone")); err != nil {
 			return err
 		}
 		return restore()
 	}, nil
+}
+
+// moveAwayInSteps moves p's directory to the path to, for a file system that cannot
+// do so at once. If punch is killed meanwhile, p is not active, and is replaced or
+// deleted later.
+func (s Store) moveAwayInSteps(p PackageVersion, to string) (restore func() error, err error) {
+	current := s.currentLink(p.Name)
+	active, err := os.Readlink(current)
+	if err != nil && !errors.Is(err, fs.ErrNotExist) {
+		return nil, err
+	}
+	reactivate := func() error { return nil }
+	if active == p.Version {
+		deactivated := filepath.Join(s.stagingDir(), "deactivated")
+		if err := s.rename(current, deactivated); err != nil {
+			return nil, err
+		}
+		reactivate = func() error { return s.rename(deactivated, current) }
+	} else if err := s.link(p.Version, s.incomingLink(p.Name)); err != nil {
+		return nil, err // without the link, p would pass for the previous version
+	}
+	dir := s.versionDir(p)
+	if err := s.move(dir, to); err != nil {
+		return nil, errors.Join(err, reactivate())
+	}
+	return func() error {
+		if err := s.rename(to, dir); err != nil {
+			return err
+		}
+		return reactivate()
+	}, nil
+}
+
+// move is like rename, but moves the content of a directory one by one if the file
+// system refuses to rename it, as overlayfs does for one from a lower layer. On failure
+// it moves everything back.
+func (s Store) move(from, to string) error {
+	renameErr := s.rename(from, to)
+	if !errors.Is(renameErr, syscall.EXDEV) {
+		return renameErr
+	}
+	info, err := os.Lstat(from)
+	if err != nil {
+		return err
+	}
+	if !info.IsDir() {
+		return renameErr
+	}
+	entries, err := os.ReadDir(from)
+	if err != nil {
+		return err
+	}
+	if err := os.Mkdir(to, 0o700); err != nil {
+		return err
+	}
+	moved := 0
+	for _, entry := range entries {
+		if err = s.move(filepath.Join(from, entry.Name()), filepath.Join(to, entry.Name())); err != nil {
+			break
+		}
+		moved++
+	}
+	if err == nil {
+		err = os.Chmod(to, info.Mode())
+	}
+	if err == nil {
+		err = os.Remove(from)
+	}
+	if err == nil {
+		return nil
+	}
+	for _, entry := range entries[:moved] {
+		err = errors.Join(err, s.rename(filepath.Join(to, entry.Name()), filepath.Join(from, entry.Name())))
+	}
+	return errors.Join(err, os.Remove(to))
 }
 
 // save writes content to path and returns its SHA-256.
@@ -513,11 +615,16 @@ func (s Store) activate(r Release, tree string, prepare func() (*wanted.Change, 
 	if err := os.MkdirAll(s.packageDir(r.Name), 0o755); err != nil {
 		return err
 	}
+	unfinished := s.unfinishedLink(r.Name)
 	earlier := previous
 	if earlier == "" {
 		earlier = noVersion
+		// If punch was killed while it replaced the active version in steps, this
+		// continues that, and the previous version stays the previous one.
+		if replaced, err := os.Readlink(unfinished); err == nil && replaced == r.Version {
+			earlier = replaced
+		}
 	}
-	unfinished := s.unfinishedLink(r.Name)
 	if err := s.link(earlier, unfinished); err != nil {
 		return err
 	}
@@ -525,12 +632,12 @@ func (s Store) activate(r Release, tree string, prepare func() (*wanted.Change, 
 
 	undo := func() error { return nil }
 	if tree != "" {
+		incoming := s.incomingLink(r.Name) // place may make it too
+		defer os.Remove(incoming)          // as above
 		if _, err := os.Lstat(s.versionDir(r.PackageVersion)); errors.Is(err, fs.ErrNotExist) {
-			incoming := s.incomingLink(r.Name)
 			if err := s.link(r.Version, incoming); err != nil {
 				return err
 			}
-			defer os.Remove(incoming) // as above
 		}
 		if undo, err = s.place(tree, r.PackageVersion); err != nil {
 			return err
@@ -596,6 +703,9 @@ func (s Store) finishSwitch(name string) {
 	if err != nil {
 		return
 	}
+	if earlier == noVersion {
+		os.Remove(s.skippedLink(name)) // left by a remove that was killed
+	}
 	if err := s.removeDeadLinks(s.BinDir(), name); err != nil {
 		s.Warn(fmt.Sprintf("not all commands that %s no longer has are removed: %v", name, err))
 	}
@@ -642,11 +752,16 @@ func (s Store) discardVersionsExcept(name string, keep ...string) error {
 	return nil
 }
 
-// discard deletes a version directory. Moving it away first means that it is
-// never half deleted where it was.
-func (s Store) discard(versionDir string) error {
+// discard deletes the directory of a version that is not active. If possible, it moves
+// it away first, so that it is never half deleted where it was. overlayfs refuses that
+// for one from a lower layer; if punch is killed then, finishSwitch does the rest later.
+func (s Store) discard(dir string) error {
 	discarded := filepath.Join(s.stagingDir(), "discarded")
-	if err := os.Rename(versionDir, discarded); err != nil {
+	err := s.rename(dir, discarded)
+	if errors.Is(err, syscall.EXDEV) {
+		return os.RemoveAll(dir)
+	}
+	if err != nil {
 		return err
 	}
 	return os.RemoveAll(discarded)
@@ -658,7 +773,7 @@ func (s Store) link(target, path string) error {
 	if err := os.Symlink(target, staged); err != nil {
 		return err
 	}
-	if err := os.Rename(staged, path); err != nil {
+	if err := s.rename(staged, path); err != nil {
 		return errors.Join(err, os.Remove(staged)) // it would block the next link
 	}
 	return nil

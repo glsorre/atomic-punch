@@ -97,6 +97,7 @@ type App struct {
 	GitHubToken        string // raises GitHub's rate limit; empty for users
 	SharedCatalogueURL string // where the Shared Catalogue is published
 	Now                func() time.Time
+	Rename             func(from, to string) error // replaces os.Rename for Packages, if not nil
 
 	refresh catalogue.Refresh // when to refresh the Catalogues
 	// isView is whether this works for the full-screen view, which has the terminal
@@ -160,7 +161,7 @@ func (a App) Run(ctx context.Context, args []string) int {
 
 // store is where Packages are installed.
 func (a App) store() store.Store {
-	return store.Store{Root: a.Home, Warn: a.warn, WithoutTerminal: a.isView}
+	return store.Store{Root: a.Home, Warn: a.warn, WithoutTerminal: a.isView, Rename: a.Rename}
 }
 
 func (a App) warn(message string) {

@@ -59,9 +59,8 @@ func TestVersionThatDoesNotExistFailsClearly(t *testing.T) {
 	m.expectWantedList("")
 }
 
-// expectVersionsOnDisk checks which versions of demo are kept, whether active
-// or not.
-func (m *machine) expectVersionsOnDisk(want ...string) {
+// versionsOnDisk lists the versions of demo that are kept, whether active or not.
+func (m *machine) versionsOnDisk() []string {
 	m.t.Helper()
 	entries, err := os.ReadDir(filepath.Join(m.app.Home, "packages", "demo"))
 	if err != nil && !os.IsNotExist(err) {
@@ -73,7 +72,13 @@ func (m *machine) expectVersionsOnDisk(want ...string) {
 			got = append(got, entry.Name())
 		}
 	}
-	if !slices.Equal(got, want) {
+	return got
+}
+
+// expectVersionsOnDisk checks which versions versionsOnDisk lists.
+func (m *machine) expectVersionsOnDisk(want ...string) {
+	m.t.Helper()
+	if got := m.versionsOnDisk(); !slices.Equal(got, want) {
 		m.t.Errorf("versions %v are on disk, want %v", got, want)
 	}
 }
