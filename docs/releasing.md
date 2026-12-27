@@ -43,7 +43,7 @@ release with its `SHA256SUMS`, and starts the Shared Catalogue's workflow.
   - Never give it to `catalogue/punch.toml`: an older `punch` could not upgrade itself.
 - `punch upgrade` does not reinstall a version because its Recipe changed. If a Recipe
   starts to use something new in a release of `punch` itself, as `generate-completions` in
-  `catalogue/punch.toml` will, push it right after that release. Whoever upgraded in
+  `catalogue/punch.toml` did for 0.4.0, push it right after that release. Whoever upgraded in
   between gets the change only with the release after it, or with `punch install punch`:
   say so in the release notes.
 - Versions of `punch` without the `completions` command can still be installed with a
