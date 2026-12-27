@@ -1,6 +1,7 @@
 package cli_test
 
 import (
+	"os"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -128,11 +129,18 @@ func TestExtraFileCannotMakeALinkLeadOutsideThePackage(t *testing.T) {
 
 func TestCompressedExtraFileIsKeptAsItIs(t *testing.T) {
 	m := newMachine(t)
-	m.addRecipe("demo", "man = [\"man/demo.1.gz\"]\n"+demoArchive+"[extra-files]\n\"man/demo.1.gz\" = \"demo.1.gz\"\n")
-	page := gzipped(t, "man 1.0.0")
+	m.addRecipe("demo", demoArchive+"[extra-files]\n\"doc/a.gz\" = \"a.gz\"\n\"doc/b.bz2\" = \"b.bz2\"\n")
+	want := map[string]string{"a.gz": gzipped(t, "a"), "b.bz2": bzipped(t, "b")}
 	release := archiveRelease("1.0.0", ".tar.gz", tarball(t, entry{name: "demo", mode: 0o755, content: script("1.0.0")}))
-	release.Files = append(release.Files, githubtest.File{Name: "demo.1.gz", Content: page})
+	for name, content := range want {
+		release.Files = append(release.Files, githubtest.File{Name: name, Content: content})
+	}
 	m.publish(release)
 	m.mustPunch("install", "demo")
-	m.expectShared(manPage+".gz", page)
+	for name, content := range want {
+		got, err := os.ReadFile(filepath.Join(m.app.Home, "packages", "demo", "1.0.0", "doc", name))
+		if err != nil || string(got) != content {
+			t.Errorf("%s holds %q (err %v), want it as published", name, got, err)
+		}
+	}
 }
