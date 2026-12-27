@@ -1,0 +1,7 @@
+# The tools in the image. "latest" is the newest release when the image is built, "24"
+# the newest 24.x, and a full version such as "24.3.0" exactly that one.
+[packages]
+punch = "latest"
+jq = "latest"
+node = "24"
+ripgrep = "latest"

@@ -1,0 +1,76 @@
+# Builds the image in examples/container, and checks in it that the Recipes work on
+# Debian's slim image, with no more than the packages that docs/containers.md lists.
+name: Container
+
+on:
+  push:
+    branches: [master]
+    paths: &paths
+      - "examples/container/**"
+      - "catalogue/**"
+      - "cmd/check-recipes/**"
+      - "internal/recipecheck/**"
+      - "install.sh" # the image uses the one on master
+      - ".github/workflows/container.yml"
+  pull_request:
+    paths: *paths
+  schedule:
+    - cron: "41 5 * * 1" # the base image and the Packages change too
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [linux-x86_64, linux-arm64]
+        recipes: [plain, extra]
+        include:
+          - platform: linux-x86_64
+            runner: ubuntu-24.04
+          - platform: linux-arm64
+            runner: ubuntu-24.04-arm
+    name: ${{ matrix.platform }} ${{ matrix.recipes }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    env:
+      # Keep these in step with the table in docs/containers.md. lazygit is in the table
+      # but not here: its check only asks for its version, which works without git.
+      EXTRA_RECIPES: cmake dotnet git-lfs node rust
+      EXTRA_PACKAGES: gcc git libatomic1 libc6-dev libicu76 make
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false # the Packages' programs could read them
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - name: Build the image
+        run: docker build -t example examples/container
+      - name: Run the tools in it
+        run: docker run --rm example sh -ec 'punch list; jq --version; node --version; npm --version; rg --version'
+      - name: Build the checker
+        env:
+          CGO_ENABLED: "0" # else it would need the runner's glibc or a newer one
+        run: go build -o "$RUNNER_TEMP/check-recipes" ./cmd/check-recipes
+      - name: Install the Packages in it and run their commands
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RECIPES: ${{ matrix.recipes }}
+        run: |
+          mkdir "$RUNNER_TEMP/plain" "$RUNNER_TEMP/extra"
+          cp catalogue/*.toml "$RUNNER_TEMP/plain"
+          for name in $EXTRA_RECIPES; do
+            mv "$RUNNER_TEMP/plain/$name.toml" "$RUNNER_TEMP/extra"
+          done
+          prepare=true
+          if [ "$RECIPES" = extra ]; then
+            prepare="apt-get update; apt-get install -y --no-install-recommends $EXTRA_PACKAGES"
+          fi
+          docker run --rm -e GITHUB_TOKEN \
+            -v "$RUNNER_TEMP/check-recipes:/check-recipes:ro" \
+            -v "$RUNNER_TEMP/$RECIPES:/recipes:ro" \
+            example sh -ec "$prepare; exec /check-recipes /recipes"
