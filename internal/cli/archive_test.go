@@ -31,9 +31,7 @@ type entry struct {
 
 func tarball(t *testing.T, entries ...entry) string {
 	t.Helper()
-	var buf bytes.Buffer
-	writeTar(t, gzip.NewWriter(&buf), entries)
-	return buf.String()
+	return gzipped(t, plainTarball(t, entries))
 }
 
 func gzipped(t *testing.T, content string) string {
@@ -447,29 +445,60 @@ func TestArchiveCutShortIsNeverInstalledIncomplete(t *testing.T) {
 	}
 }
 
-// Parallel compressors write a .bz2 as several streams.
-func TestBzip2ArchiveCutBetweenStreamsIsRejected(t *testing.T) {
+// Some compressors write several streams, and nothing looks amiss between two of them.
+func TestArchiveCutBetweenStreamsIsRejected(t *testing.T) {
 	tar := plainTarball(t, []entry{
 		{name: "top/demo", mode: 0o755, content: script("demo")},
 		{name: "top/last", mode: 0o644, content: "x"},
 	})
 	const firstEntry = 1024 // its header and its padded content
-	first, rest := bzipped(t, tar[:firstEntry]), bzipped(t, tar[firstEntry:])
-	m := newMachine(t)
-	m.addRecipe("demo", archiveRecipe(".tar.bz2", `demo = "demo"`))
-	m.publish(archiveRelease("1.0.0", ".tar.bz2", first))
-	m.expectFailure([]string{"install", "demo"}, "unpacking", "unexpected EOF")
-	m.expectNothingActive()
+	for extension, compress := range map[string]func(*testing.T, string) string{".tar.gz": gzipped, ".tar.bz2": bzipped} {
+		t.Run(extension, func(t *testing.T) {
+			first, rest := compress(t, tar[:firstEntry]), compress(t, tar[firstEntry:])
+			m := newMachine(t)
+			m.addRecipe("demo", archiveRecipe(extension, `demo = "demo"`))
+			m.publish(archiveRelease("1.0.0", extension, first))
+			m.expectFailure([]string{"install", "demo"}, "unpacking", "unexpected EOF")
+			m.expectNothingActive()
 
-	m.publish(archiveRelease("1.0.0", ".tar.bz2", first+rest))
-	m.mustPunch("install", "demo")
-	m.expectPrints("demo", "demo")
+			m.publish(archiveRelease("1.0.0", extension, first+rest))
+			m.mustPunch("install", "demo")
+			m.expectPrints("demo", "demo")
+		})
+	}
+}
+
+// The checksum of the content can come after the end of the tar archive in it.
+func TestDamagedArchiveIsNeverInstalledAltered(t *testing.T) {
+	want := script("the quick brown fox jumps over the lazy dog")
+	for extension, archive := range archivers {
+		t.Run(extension, func(t *testing.T) {
+			t.Parallel()
+			whole := archive(t, entry{name: "top/demo", mode: 0o755, content: want})
+			m := newMachine(t)
+			m.addRecipe("demo", archiveRecipe(extension, `demo = "demo"`))
+			for i := range len(whole) {
+				damaged := []byte(whole)
+				damaged[i] ^= 1
+				m.publish(archiveRelease("1.0.0", extension, string(damaged)))
+				if m.punch("install", "demo").code != 0 {
+					continue
+				}
+				got, err := os.ReadFile(filepath.Join(m.app.Home, "packages", "demo", "1.0.0", "demo"))
+				if err != nil || string(got) != want {
+					t.Fatalf("with byte %d of %d damaged, installed %q (err %v)", i, len(whole), got, err)
+				}
+				m.mustPunch("remove", "demo")
+			}
+		})
+	}
 }
 
 func TestCompressedBareExecutable(t *testing.T) {
 	tests := map[string]struct {
 		compress func(*testing.T, string) string
-		checksum func(length int) int // where the format keeps one of the content
+		// checksumOffset is where the format keeps a checksum of the content.
+		checksumOffset func(length int) int
 	}{
 		".gz":  {gzipped, func(length int) int { return length - 8 }},
 		".bz2": {bzipped, func(int) int { return 10 }},
@@ -487,7 +516,7 @@ func TestCompressedBareExecutable(t *testing.T) {
 
 			whole := compress(t, script("2.0.0"))
 			damaged := []byte(whole)
-			damaged[tt.checksum(len(damaged))] ^= 1
+			damaged[tt.checksumOffset(len(damaged))] ^= 1
 			bad := map[string]string{"empty": "", "not compressed": script("2.0.0"), "damaged": string(damaged)}
 			for length := 1; length < len(whole); length++ {
 				bad[fmt.Sprintf("first %d of %d bytes", length, len(whole))] = whole[:length]

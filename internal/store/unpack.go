@@ -34,7 +34,7 @@ func unpack(ctx context.Context, source, fileName, dir, packageName string) (tre
 	}
 	defer root.Close()
 	if !isArchive(fileName) {
-		if err := unpackBare(source, root, packageName, bareReader(fileName)); err != nil {
+		if err := unpackBare(source, root, packageName, bareDecompressor(fileName)); err != nil {
 			return "", fmt.Errorf("unpacking %s: %w", fileName, err)
 		}
 		return dir, nil
@@ -43,7 +43,7 @@ func unpack(ctx context.Context, source, fileName, dir, packageName string) (tre
 	case strings.HasSuffix(fileName, ".tar.gz"), strings.HasSuffix(fileName, ".tgz"):
 		err = unpackTar(ctx, source, root, newGzipReader)
 	case strings.HasSuffix(fileName, ".tar.bz2"), strings.HasSuffix(fileName, ".tbz2"):
-		err = unpackTar(ctx, source, root, newTarBzip2Reader)
+		err = unpackTar(ctx, source, root, newBzip2Reader)
 	case strings.HasSuffix(fileName, ".tar.xz"):
 		err = unpackTar(ctx, source, root, newXZReader)
 	case strings.HasSuffix(fileName, ".zip"):
@@ -90,16 +90,18 @@ func addToTree(tree, source, name string) error {
 	return os.Rename(source, filepath.Join(tree, name))
 }
 
-// decompressor returns a reader of what the compressed file has.
+// decompressor returns a reader of the content of file, which may be compressed.
 type decompressor func(file io.Reader) (io.Reader, error)
 
-// bareReader returns the decompressor for a bare executable of that name.
-func bareReader(fileName string) decompressor {
+// bareDecompressor returns the decompressor for a bare executable of that name. A .gz
+// or .bz2 can consist of several streams, and one that was cut off between two of them
+// looks complete. Only the checksum of the file can tell.
+func bareDecompressor(fileName string) decompressor {
 	switch {
 	case strings.HasSuffix(fileName, ".gz"):
 		return newGzipReader
 	case strings.HasSuffix(fileName, ".bz2"):
-		return func(file io.Reader) (io.Reader, error) { return bzip2.NewReader(file), nil }
+		return newBzip2Reader
 	default:
 		return func(file io.Reader) (io.Reader, error) { return file, nil }
 	}
@@ -128,14 +130,16 @@ func unpackTar(ctx context.Context, source string, root *os.Root, decompress dec
 	if err != nil {
 		return err
 	}
-	archive := tar.NewReader(content)
+	archive := tar.NewReader(unfinished{content})
 	for {
 		if err := ctx.Err(); err != nil {
 			return err
 		}
 		h, err := archive.Next()
 		if err == io.EOF {
-			return nil
+			// The checksum of the content may come only after the archive's end.
+			_, err := io.Copy(io.Discard, content)
+			return err
 		}
 		if err != nil {
 			return err
@@ -163,27 +167,27 @@ func unpackTar(ctx context.Context, source string, root *os.Root, decompress dec
 
 func newGzipReader(file io.Reader) (io.Reader, error) { return gzip.NewReader(file) }
 
-// newTarBzip2Reader decompresses the .bz2 file of a tar archive. Parallel compressors
-// write several streams, and one that was cut off between two of them would pass for a
-// complete one, hence the cutOff, as in newXZReader.
-func newTarBzip2Reader(file io.Reader) (io.Reader, error) {
-	return bzip2.NewReader(io.MultiReader(file, cutOff{})), nil
-}
+func newBzip2Reader(file io.Reader) (io.Reader, error) { return bzip2.NewReader(file), nil }
 
-// newXZReader decompresses the .xz file of a tar archive. The xz package refuses
-// files that need over 128 MiB of memory, and those with filters besides LZMA2,
-// which are rare. It takes a file that was cut off between two blocks for a
-// complete one. So reading past the end of the file is an error here, which a
-// complete archive never causes: its own end marker comes before that.
+// newXZReader decompresses a .xz file. The xz package refuses files that need over
+// 128 MiB of memory, and those with filters besides LZMA2, which are rare. It takes a
+// file that was cut off between two blocks for a complete one.
 func newXZReader(file io.Reader) (io.Reader, error) {
-	// It reads single bytes, hence the buffer.
-	return xz.NewReader(bufio.NewReader(io.MultiReader(file, cutOff{})))
+	return xz.NewReader(bufio.NewReader(file)) // it reads single bytes
 }
 
-// cutOff is what to read after a file that should not have ended yet.
-type cutOff struct{}
+// unfinished reads the content of a tar archive, where the end is an error. A complete
+// archive never causes it, since its own end marker comes before that. One that was
+// cut off where the compressed format allows an end does.
+type unfinished struct{ content io.Reader }
 
-func (cutOff) Read([]byte) (int, error) { return 0, io.ErrUnexpectedEOF }
+func (u unfinished) Read(buffer []byte) (int, error) {
+	n, err := u.content.Read(buffer)
+	if err == io.EOF {
+		err = io.ErrUnexpectedEOF
+	}
+	return n, err
+}
 
 func unpackZip(ctx context.Context, source string, root *os.Root) error {
 	archive, err := zip.OpenReader(source)
