@@ -69,6 +69,9 @@ func (a App) info(ctx context.Context, name string) error {
 	for _, note := range notes {
 		fmt.Fprintf(a.Stderr, "Note: %s\n", note)
 	}
+	if a.asJSON {
+		return a.infoJSON(available, i, newest, checked, notes)
+	}
 	_, err = fmt.Fprintln(a.Stdout, strings.Join(facts, "\n"))
 	return err
 }

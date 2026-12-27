@@ -89,6 +89,14 @@ try_packages() {
 	run punch info fd
 	expect "^Installed:  *10\.3\.0$"
 	expect "^Upgrade:  *to [0-9]"
+	run sh -c 'punch outdated --json | jq -r ".[] | .name + \" \" + .version"'
+	expect "^fd 10\.3\.0$"
+	run sh -c 'punch info fd --json | jq .isOutdated'
+	expect "^true$"
+	run sh -c 'punch list --json | jq -r ".[] | .name + \" \" + .track"'
+	expect "^fd latest$"
+	run sh -c 'punch search zox --json | jq -r ".[].name"'
+	expect "^zoxide$"
 	run punch upgrade
 	expect "^Upgraded fd from 10\.3\.0 to "
 	run fd --version

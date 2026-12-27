@@ -18,6 +18,9 @@ func (a App) outdated(ctx context.Context) error {
 	}
 	if len(installed) == 0 {
 		fmt.Fprintln(a.Stderr, "Nothing is installed")
+		if a.asJSON {
+			return a.outdatedJSON(recipes{}, nil)
+		}
 		return nil
 	}
 	available, err := a.openRecipes(ctx)
@@ -28,28 +31,24 @@ func (a App) outdated(ctx context.Context) error {
 	if ctx.Err() != nil {
 		return errors.New("interrupted")
 	}
-	outdated, failed := 0, 0
-	table := tabwriter.NewWriter(a.Stdout, 0, 0, 2, ' ', 0)
-	for _, c := range checked {
-		if !c.isOutdated() {
-			continue
-		}
-		outdated++
-		fmt.Fprintf(table, "%s\t%s\t%s", c.installed.Name, c.installed.Version, c.release.Version)
-		if c.hasMoved { // so that version may not be newer
-			fmt.Fprintf(table, "\tfrom %s", c.recipe.catalogueName())
-		}
-		fmt.Fprintln(table)
+	if a.asJSON {
+		err = a.outdatedJSON(available, checked)
+	} else {
+		err = a.outdatedTable(checked)
 	}
-	if err := table.Flush(); err != nil {
+	if err != nil {
 		return err
 	}
+	outdated, failed := 0, 0
 	for _, c := range checked {
-		if c.err != nil {
+		switch {
+		case c.err != nil:
 			fmt.Fprintf(a.Stderr, "punch: %v\n", c.err)
 			failed++
-		} else if c.lacksBuild {
+		case c.lacksBuild:
 			fmt.Fprintln(a.Stderr, c.stays)
+		case c.isOutdated():
+			outdated++
 		}
 	}
 	if failed > 0 {
@@ -59,6 +58,21 @@ func (a App) outdated(ctx context.Context) error {
 		fmt.Fprintln(a.Stderr, "Nothing to upgrade")
 	}
 	return nil
+}
+
+func (a App) outdatedTable(checked []packageChecked) error {
+	table := tabwriter.NewWriter(a.Stdout, 0, 0, 2, ' ', 0)
+	for _, c := range checked {
+		if !c.isOutdated() {
+			continue
+		}
+		fmt.Fprintf(table, "%s\t%s\t%s", c.installed.Name, c.installed.Version, c.release.Version)
+		if c.hasMoved { // so that version may not be newer
+			fmt.Fprintf(table, "\tfrom %s", c.recipe.catalogueName())
+		}
+		fmt.Fprintln(table)
+	}
+	return table.Flush()
 }
 
 // checkAll checks the packages at the same time, and returns the results in the

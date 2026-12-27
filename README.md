@@ -295,6 +295,9 @@ you keep [recipes of your own](docs/your-own-tools.md) in a folder, copy that fi
 **Building a container image?** The same file works there, for CI jobs and dev
 containers. See [how to use `punch` in a container image](docs/containers.md).
 
+**Writing a script?** `list`, `search`, `info` and `outdated` take `--json`. See
+[what they print](docs/json.md).
+
 `punch help` has every command, and explains how to set up shell completions and man
 pages.
 
@@ -318,6 +321,7 @@ Everything stays in `~/.punch`, and `punch` never asks for administrator rights.
 - [Java, .NET, Rust, Python and Zig](docs/languages.md)
 - [Add your own tools](docs/your-own-tools.md)
 - [Use `punch` in a container image](docs/containers.md)
+- [Use `punch` in scripts](docs/json.md)
 - [Troubleshooting and uninstalling](docs/troubleshooting.md)
 - [What goes in the shared catalogue](docs/catalogue-policy.md)
 - To work on `punch` itself: the [glossary](GLOSSARY.md), the [design decisions](docs/adr)
