@@ -866,6 +866,9 @@ func linkedBelow(path, dir string) (below string, ok bool) {
 // Track returns the Track that the Wanted List has for the Package called name.
 func (s Store) Track(name string) (wanted.Track, error) { return s.wantedList().Track(name) }
 
+// IsWanted reports whether the Package called name is on the Wanted List.
+func (s Store) IsWanted(name string) (bool, error) { return s.wantedList().Has(name) }
+
 // Wanted lists the names on the Wanted List, in order. They may be invalid.
 func (s Store) Wanted() ([]string, error) { return s.wantedList().Names() }
 

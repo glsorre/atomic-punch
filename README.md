@@ -268,6 +268,7 @@ that comes first in your `PATH` runs.
 ```sh
 punch                       # see and change your tools, full screen
 punch search json           # find a tool by its name or what it does
+punch info ripgrep          # all about one tool, installed or not
 punch list                  # what you have installed
 
 punch install node          # the newest release; for Node, Java and .NET, the newest long-term support one

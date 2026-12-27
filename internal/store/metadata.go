@@ -75,6 +75,19 @@ func (s Store) Origin(p PackageVersion) (string, error) {
 	return string(origin), err
 }
 
+// Commands lists the commands of p, which must be on disk, in order.
+func (s Store) Commands(p PackageVersion) ([]string, error) {
+	links, err := os.ReadDir(filepath.Join(s.versionDir(p), commandsDir))
+	if err != nil {
+		return nil, err
+	}
+	var commands []string
+	for _, link := range links {
+		commands = append(commands, link.Name())
+	}
+	return commands, nil
+}
+
 // isIntact reports whether r is on disk just as it was installed, from the same
 // Origin and download and with the same instructions from the Recipe.
 func (s Store) isIntact(r Release) bool {

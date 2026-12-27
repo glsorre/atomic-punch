@@ -86,6 +86,9 @@ try_packages() {
 	follow fd latest
 	run punch outdated
 	expect "^fd  *10\.3\.0  *[0-9]"
+	run punch info fd
+	expect "^Installed:  *10\.3\.0$"
+	expect "^Upgrade:  *to [0-9]"
 	run punch upgrade
 	expect "^Upgraded fd from 10\.3\.0 to "
 	run fd --version
