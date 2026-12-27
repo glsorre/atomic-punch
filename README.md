@@ -125,6 +125,7 @@ declined and why.
 | [`nushell`](https://github.com/nushell/nushell) | A shell that works with structured data, `nu` |
 | [`starship`](https://github.com/starship/starship) | A prompt for any shell |
 | [`tealdeer`](https://github.com/tealdeer-rs/tealdeer) | Short examples of how to use commands, `tldr` |
+| [`vivid`](https://github.com/sharkdp/vivid) | Colour themes for file listings, through `LS_COLORS` |
 | [`zellij`](https://github.com/zellij-org/zellij) | Terminal workspaces with panes and tabs |
 
 ### Editors

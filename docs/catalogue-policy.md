@@ -73,4 +73,4 @@ holds is grounds to look again.
 Left out as too niche for a general set: `act`, `ast-grep`, `bazelisk`, `cosign`,
 `doggo`, `fx`, `git-cliff`, `grpcurl`, `gum`, `hadolint`, `hexyl`, `kotlin`, `kubectx`,
 `kustomize`, `lefthook`, `miller`, `scc`, `sccache`, `stern`, `stylua`, `tflint`,
-`tokei`, `ty`, `vhs`, `viu`, `vivid` and `yt-dlp`.
+`tokei`, `ty`, `vhs`, `viu` and `yt-dlp`.
