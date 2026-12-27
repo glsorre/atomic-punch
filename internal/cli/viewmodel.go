@@ -23,12 +23,13 @@ type viewModel struct {
 	searchText    string
 	found         []string // names of the Packages that match searchText
 	searchErr     error
-	selected      int     // index of a row
-	top           int     // index of the first row on the screen
-	change        *change // the current or last one; nil if none, or dismissed
-	isReading     bool    // whether a page takes the place of the list: details, or else the change's report
-	readFrom      int     // index of the first line of the page on the screen
-	details       *details
+	selected      int                     // index of a row
+	top           int                     // index of the first row on the screen
+	change        *change                 // the current or last one; nil if none, or dismissed
+	isReading     bool                    // whether a page takes the place of the list: details, or else the change's report
+	readFrom      int                     // index of the first line of the page on the screen
+	details       *details                // of the Package that the user reads about, or nil
+	infoRequests  int                     // how many times info was asked for; only the last answer counts
 	newest        map[string]*newestFound // by Package name; nil for those being looked for
 	question      *question               // what the user is to confirm, or nil
 	crash         string                  // why the view had to quit, or ""

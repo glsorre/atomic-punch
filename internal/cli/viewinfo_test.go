@@ -7,6 +7,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync/atomic"
 	"testing"
 	"time"
 )
@@ -190,4 +191,47 @@ func TestViewAsksBeforeARollbackOnANarrowScreen(t *testing.T) {
 	v.WaitForText("Roll back demo?   y roll back")
 	v.Press("n")
 	v.WaitForNoText("Roll back demo?")
+}
+
+func TestViewNoticesInItsDetailsWhatAnotherPunchChanged(t *testing.T) {
+	t.Parallel()
+	m := newSharedMachine(t, demoRelease("2.0.0"), demoRelease("1.0.0"))
+	m.mustPunch("install", "demo@1")
+	v := m.view()
+	v.WaitForText("all up to date")
+	m.mustPunch("install", "demo@2.0")
+	v.Press(keyEnter)
+	v.WaitForText("Installed:  2.0.0")
+	v.WaitForNoText("checking…")
+	v.Press(keyEscape)
+	v.waitForLine("demo 2.0.0 2.0.x")
+}
+
+func TestViewAsksAgainForANewestVersionItCouldNotGet(t *testing.T) {
+	t.Parallel()
+	m := newPersonalMachine(t, withOther(demoRelease("1.0.0"), "other 1.0.0"))
+	m.addPersonal("other", otherRecipe)
+	m.mustPunch("install", "other")
+	m.github.SetReleases(withOther(demoRelease("2.0.0"), "other 2.0.0"))
+	var isDown atomic.Bool
+	github := m.app.GitHubURL
+	m.app.GitHubURL = startServer(t, func(w http.ResponseWriter, req *http.Request) {
+		if isDown.Load() {
+			w.WriteHeader(http.StatusBadGateway)
+			return
+		}
+		http.Redirect(w, req, github+req.URL.RequestURI(), http.StatusFound)
+	})
+	v := m.view()
+	v.waitForLine("other 1.0.0 latest 2.0.0 available")
+	isDown.Store(true)
+	v.Press(keyEnter)
+	v.WaitForText("Newest:     not known")
+	v.WaitForText("Upgrade:    to 2.0.0") // as the list says
+
+	isDown.Store(false)
+	v.Press(keyEscape)
+	v.WaitForText("2.0.0 available")
+	v.Press(keyEnter)
+	v.WaitForText("Newest:     2.0.0")
 }

@@ -66,12 +66,15 @@ func reportCrash(send func(tea.Msg)) {
 	}
 }
 
-// installedPackage is an installed Package before it is checked.
+// installedPackage is an installed Package before it is checked. Without a Version, it
+// is one that is not installed.
 type installedPackage struct {
 	store.PackageVersion
 	track    wanted.Track // "" if the Wanted List has none that is valid
 	previous string       // the version that rollback would return to, or "" if there is none
 }
+
+func (p installedPackage) isInstalled() bool { return p.Version != "" }
 
 func (a App) installedPackages() ([]installedPackage, error) {
 	active, err := a.store().Active()

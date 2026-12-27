@@ -41,7 +41,8 @@ const (
 	personalReady
 )
 
-// candidate is a Package that can be installed.
+// candidate is a Package that a Catalogue has a Recipe for. One that find returns can
+// be installed.
 type candidate struct {
 	recipe.Recipe
 	isShared   bool // whether it is from the Shared Catalogue

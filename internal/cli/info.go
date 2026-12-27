@@ -56,7 +56,7 @@ func (a App) info(ctx context.Context, name string) error {
 		newest = a.findNewest(ctx, i.recipe)
 	}
 	checked := packageChecked{installed: i.installed, err: newest.err}
-	if i.canCheck && (newest.version != "" || i.recipe.isShared) {
+	if i.canCheck && newest.version != "" { // else check would fail for the same reason
 		if newest.releases != nil { // so that check need not ask again
 			available.fetched = map[string][]upstream.Release{name: newest.releases}
 		}
@@ -85,14 +85,14 @@ func (a App) gatherInfo(available recipes, openErr error, name string) (packageI
 	if at := slices.IndexFunc(installed, func(p installedPackage) bool { return p.Name == name }); at >= 0 {
 		i.installed = installed[at]
 	}
-	isInstalled := i.installed.Version != ""
+	isInstalled := i.installed.isInstalled()
 	if openErr != nil {
 		if !isInstalled {
 			return packageInfo{}, openErr
 		}
 		i.notes = append(i.notes, openErr.Error())
-		err := a.addInstalled(&i)
-		return i, err
+		a.addInstalled(&i)
+		return i, nil
 	}
 	r, lookUpErr := available.lookUp(name)
 	if !isInstalled && !available.has(name) {
@@ -121,8 +121,8 @@ func (a App) gatherInfo(available recipes, openErr error, name string) (packageI
 	}
 	if isInstalled {
 		i.canCheck = lookUpErr == nil
-		err := a.addInstalled(&i)
-		return i, err
+		a.addInstalled(&i)
+		return i, nil
 	}
 	if i.isWanted, err = a.store().IsWanted(name); err == nil && i.isWanted {
 		i.installed.track, err = a.store().Track(name)
@@ -133,14 +133,17 @@ func (a App) gatherInfo(available recipes, openErr error, name string) (packageI
 	return i, nil
 }
 
-// addInstalled adds what is on disk of the Package, which is installed.
-func (a App) addInstalled(i *packageInfo) error {
+// addInstalled adds what is on disk of the Package, which is installed. What cannot be
+// read becomes a note.
+func (a App) addInstalled(i *packageInfo) {
 	s, p := a.store(), i.installed.PackageVersion
-	origin, err := s.Origin(p)
-	if err != nil {
-		return err
+	note := func(what string, err error) {
+		i.notes = append(i.notes, fmt.Sprintf("cannot tell %s %s %s: %v", what, p.Name, p.Version, err))
 	}
+	origin, err := s.Origin(p)
 	switch {
+	case err != nil:
+		note("where punch got", err)
 	case i.upstream == "":
 		i.upstream = origin
 	case i.recipe.origin() == origin:
@@ -150,10 +153,10 @@ func (a App) addInstalled(i *packageInfo) error {
 		i.from = origin + " in your Personal Catalogue"
 	}
 	if i.commands, err = s.Commands(p); err != nil {
-		return err
+		note("the commands of", err)
 	}
 	if i.skipped, err = s.Skipped(p.Name); err != nil {
-		return err
+		note("which version upgrades skip after", err)
 	}
 	if i.skipped == p.Version {
 		i.skipped = "" // punch was killed before a Rollback's switch
@@ -167,7 +170,6 @@ func (a App) addInstalled(i *packageInfo) error {
 			i.canCheck = false // it would fail for the same reason
 		}
 	}
-	return nil
 }
 
 // findNewest finds the version of r that install would pick with no Track given. It
@@ -210,11 +212,10 @@ func (i packageInfo) report(newest *newestFound, checked *packageChecked) (facts
 		}
 	}
 	notes = slices.Clone(i.notes)
-	isInstalled := i.installed.Version != ""
+	isInstalled := i.installed.isInstalled()
 	add("Description", i.description)
 	add("Upstream", i.upstream)
 	add("Recipe", i.catalogue)
-	isUnreachable := false
 	switch {
 	case !i.canAsk:
 	case newest == nil:
@@ -222,10 +223,11 @@ func (i packageInfo) report(newest *newestFound, checked *packageChecked) (facts
 	case newest.version == "":
 		add("Newest", "not known")
 		notes = append(notes, newest.err.Error())
-		isUnreachable = true
 	default:
 		add("Newest", newest.version)
-		if newest.err != nil && !isInstalled { // else check tells if it matters
+		// What upgrade would do may tell of the same.
+		isToldBelow := i.canCheck && (checked == nil || !checked.isOutdated() && checked.release.Version == newest.version)
+		if newest.err != nil && !isToldBelow {
 			notes = append(notes, newest.err.Error())
 		}
 	}
@@ -243,7 +245,7 @@ func (i packageInfo) report(newest *newestFound, checked *packageChecked) (facts
 		add("Track", i.installed.track.String())
 	}
 	switch {
-	case !i.canCheck || isUnreachable:
+	case !i.canCheck:
 	case checked == nil:
 		add("Upgrade", beingChecked)
 	case checked.isOutdated():
@@ -252,6 +254,7 @@ func (i packageInfo) report(newest *newestFound, checked *packageChecked) (facts
 			upgrade += " from " + checked.recipe.catalogueName()
 		}
 		add("Upgrade", upgrade)
+	case checked.err != nil && newest != nil && newest.version == "": // for the same reason
 	case !checked.isNewest:
 		notes = append(notes, checked.explanation())
 	}
