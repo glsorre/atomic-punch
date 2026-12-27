@@ -4,6 +4,7 @@ import (
 	"archive/tar"
 	"archive/zip"
 	"bufio"
+	"compress/bzip2"
 	"compress/gzip"
 	"context"
 	"errors"
@@ -21,8 +22,8 @@ import (
 
 // unpack turns the downloaded file at source, which the Upstream calls
 // fileName, into a directory tree inside the empty directory dir and returns
-// the tree's path. A bare executable becomes a tree holding just that, called
-// packageName.
+// the tree's path. A bare executable, which may be compressed as .gz or .bz2, becomes
+// a tree holding just that, called packageName.
 //
 // Everything is written through an os.Root, which refuses paths that lead
 // outside dir, whether directly or through a symlink.
@@ -33,11 +34,16 @@ func unpack(ctx context.Context, source, fileName, dir, packageName string) (tre
 	}
 	defer root.Close()
 	if !isArchive(fileName) {
-		return dir, unpackBare(source, root, packageName)
+		if err := unpackBare(source, root, packageName, bareReader(fileName)); err != nil {
+			return "", fmt.Errorf("unpacking %s: %w", fileName, err)
+		}
+		return dir, nil
 	}
 	switch {
 	case strings.HasSuffix(fileName, ".tar.gz"), strings.HasSuffix(fileName, ".tgz"):
-		err = unpackTar(ctx, source, root, func(r io.Reader) (io.Reader, error) { return gzip.NewReader(r) })
+		err = unpackTar(ctx, source, root, newGzipReader)
+	case strings.HasSuffix(fileName, ".tar.bz2"), strings.HasSuffix(fileName, ".tbz2"):
+		err = unpackTar(ctx, source, root, newTarBzip2Reader)
 	case strings.HasSuffix(fileName, ".tar.xz"):
 		err = unpackTar(ctx, source, root, newXZReader)
 	case strings.HasSuffix(fileName, ".zip"):
@@ -57,9 +63,10 @@ func unpack(ctx context.Context, source, fileName, dir, packageName string) (tre
 	return tree, nil
 }
 
-// isArchive reports whether unpack can unpack a file of that name.
+// isArchive reports whether a file of that name is an archive that unpack can unpack.
+// A .gz or .bz2 of a single file is none.
 func isArchive(fileName string) bool {
-	return slices.ContainsFunc([]string{".tar.gz", ".tgz", ".tar.xz", ".zip"}, func(extension string) bool {
+	return slices.ContainsFunc([]string{".tar.gz", ".tgz", ".tar.bz2", ".tbz2", ".tar.xz", ".zip"}, func(extension string) bool {
 		return strings.HasSuffix(fileName, extension)
 	})
 }
@@ -83,16 +90,35 @@ func addToTree(tree, source, name string) error {
 	return os.Rename(source, filepath.Join(tree, name))
 }
 
-func unpackBare(source string, root *os.Root, name string) error {
+// decompressor returns a reader of what the compressed file has.
+type decompressor func(file io.Reader) (io.Reader, error)
+
+// bareReader returns the decompressor for a bare executable of that name.
+func bareReader(fileName string) decompressor {
+	switch {
+	case strings.HasSuffix(fileName, ".gz"):
+		return newGzipReader
+	case strings.HasSuffix(fileName, ".bz2"):
+		return func(file io.Reader) (io.Reader, error) { return bzip2.NewReader(file), nil }
+	default:
+		return func(file io.Reader) (io.Reader, error) { return file, nil }
+	}
+}
+
+func unpackBare(source string, root *os.Root, name string, decompress decompressor) error {
 	file, err := os.Open(source)
 	if err != nil {
 		return err
 	}
 	defer file.Close()
-	return writeFile(root, name, 0o755, file)
+	content, err := decompress(file)
+	if err != nil {
+		return err
+	}
+	return writeFile(root, name, 0o755, content)
 }
 
-func unpackTar(ctx context.Context, source string, root *os.Root, decompress func(io.Reader) (io.Reader, error)) error {
+func unpackTar(ctx context.Context, source string, root *os.Root, decompress decompressor) error {
 	file, err := os.Open(source)
 	if err != nil {
 		return err
@@ -133,6 +159,15 @@ func unpackTar(ctx context.Context, source string, root *os.Root, decompress fun
 			return fmt.Errorf("%q: %w", h.Name, err)
 		}
 	}
+}
+
+func newGzipReader(file io.Reader) (io.Reader, error) { return gzip.NewReader(file) }
+
+// newTarBzip2Reader decompresses the .bz2 file of a tar archive. Parallel compressors
+// write several streams, and one that was cut off between two of them would pass for a
+// complete one, hence the cutOff, as in newXZReader.
+func newTarBzip2Reader(file io.Reader) (io.Reader, error) {
+	return bzip2.NewReader(io.MultiReader(file, cutOff{})), nil
 }
 
 // newXZReader decompresses the .xz file of a tar archive. The xz package refuses

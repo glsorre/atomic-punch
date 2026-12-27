@@ -5,6 +5,7 @@ import (
 	"archive/zip"
 	"bytes"
 	"compress/gzip"
+	"fmt"
 	"io"
 	"io/fs"
 	"os"
@@ -34,6 +35,47 @@ func tarball(t *testing.T, entries ...entry) string {
 	writeTar(t, gzip.NewWriter(&buf), entries)
 	return buf.String()
 }
+
+func gzipped(t *testing.T, content string) string {
+	t.Helper()
+	var buf bytes.Buffer
+	w := gzip.NewWriter(&buf)
+	if _, err := io.WriteString(w, content); err != nil {
+		t.Fatal(err)
+	}
+	if err := w.Close(); err != nil {
+		t.Fatal(err)
+	}
+	return buf.String()
+}
+
+// bzipped uses the system's bzip2, since Go can only decompress the format.
+func bzipped(t *testing.T, content string) string {
+	t.Helper()
+	cmd := exec.Command("bzip2", "--compress", "--stdout")
+	cmd.Stdin = strings.NewReader(content)
+	out, err := cmd.Output()
+	if err != nil {
+		t.Fatalf("running bzip2, which this test needs: %v", err)
+	}
+	return string(out)
+}
+
+func bzip2Tarball(t *testing.T, entries ...entry) string {
+	t.Helper()
+	return bzipped(t, plainTarball(t, entries))
+}
+
+func plainTarball(t *testing.T, entries []entry) string {
+	t.Helper()
+	var buf bytes.Buffer
+	writeTar(t, nopCloser{&buf}, entries)
+	return buf.String()
+}
+
+type nopCloser struct{ io.Writer }
+
+func (nopCloser) Close() error { return nil }
 
 func xzTarball(t *testing.T, entries ...entry) string {
 	t.Helper()
@@ -103,8 +145,8 @@ func zipball(t *testing.T, entries ...entry) string {
 type archiver = func(*testing.T, ...entry) string
 
 var (
-	tarArchivers = map[string]archiver{".tar.gz": tarball, ".tar.xz": xzTarball}
-	archivers    = map[string]archiver{".tar.gz": tarball, ".tar.xz": xzTarball, ".zip": zipball}
+	tarArchivers = map[string]archiver{".tar.gz": tarball, ".tar.bz2": bzip2Tarball, ".tbz2": bzip2Tarball, ".tar.xz": xzTarball}
+	archivers    = map[string]archiver{".tar.gz": tarball, ".tar.bz2": bzip2Tarball, ".tar.xz": xzTarball, ".zip": zipball}
 )
 
 // archiveRecipe describes a Package published as demo-<version><extension>.
@@ -402,6 +444,68 @@ func TestArchiveCutShortIsNeverInstalledIncomplete(t *testing.T) {
 			t.Fatalf("installed the first %d of %d bytes: %v", length, len(whole), err)
 		}
 		m.mustPunch("remove", "demo")
+	}
+}
+
+// Parallel compressors write a .bz2 as several streams.
+func TestBzip2ArchiveCutBetweenStreamsIsRejected(t *testing.T) {
+	tar := plainTarball(t, []entry{
+		{name: "top/demo", mode: 0o755, content: script("demo")},
+		{name: "top/last", mode: 0o644, content: "x"},
+	})
+	const firstEntry = 1024 // its header and its padded content
+	first, rest := bzipped(t, tar[:firstEntry]), bzipped(t, tar[firstEntry:])
+	m := newMachine(t)
+	m.addRecipe("demo", archiveRecipe(".tar.bz2", `demo = "demo"`))
+	m.publish(archiveRelease("1.0.0", ".tar.bz2", first))
+	m.expectFailure([]string{"install", "demo"}, "unpacking", "unexpected EOF")
+	m.expectNothingActive()
+
+	m.publish(archiveRelease("1.0.0", ".tar.bz2", first+rest))
+	m.mustPunch("install", "demo")
+	m.expectPrints("demo", "demo")
+}
+
+func TestCompressedBareExecutable(t *testing.T) {
+	tests := map[string]struct {
+		compress func(*testing.T, string) string
+		checksum func(length int) int // where the format keeps one of the content
+	}{
+		".gz":  {gzipped, func(length int) int { return length - 8 }},
+		".bz2": {bzipped, func(int) int { return 10 }},
+	}
+	for extension, tt := range tests {
+		t.Run(extension, func(t *testing.T) {
+			compress := tt.compress
+			m := newMachine(t)
+			// The path of a bare executable is the Package's name.
+			m.addRecipe("demo", archiveRecipe(extension, `hello = "demo"`))
+			first := archiveRelease("1.0.0", extension, compress(t, script("1.0.0")))
+			m.publish(first)
+			m.mustPunch("install", "demo")
+			m.expectPrints("hello", "1.0.0")
+
+			whole := compress(t, script("2.0.0"))
+			damaged := []byte(whole)
+			damaged[tt.checksum(len(damaged))] ^= 1
+			bad := map[string]string{"empty": "", "not compressed": script("2.0.0"), "damaged": string(damaged)}
+			for length := 1; length < len(whole); length++ {
+				bad[fmt.Sprintf("first %d of %d bytes", length, len(whole))] = whole[:length]
+			}
+			for name, content := range bad {
+				m.publish(first, archiveRelease("2.0.0", extension, content))
+				if r := m.punch("install", "demo"); r.code == 0 || !strings.Contains(r.stderr, "unpacking demo-2.0.0"+extension) {
+					t.Fatalf("%s: got exit code %d and %q, want a failure to unpack", name, r.code, r.stderr)
+				}
+				m.expectPrints("hello", "1.0.0")
+				m.expectListed("demo", "1.0.0")
+			}
+
+			m.publish(first, archiveRelease("2.0.0", extension, whole))
+			m.mustPunch("install", "demo")
+			m.expectPrints("hello", "2.0.0")
+			m.expectListed("demo", "2.0.0")
+		})
 	}
 }
 
