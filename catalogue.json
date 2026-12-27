@@ -11199,6 +11199,411 @@
         }
       ]
     },
+    "microsandbox": {
+      "recipe": "# msb self update does not change this Package. It installs another copy in\n# ~/.microsandbox, with links in ~/.local/bin that may come first on the PATH.\n[github]\nrepo = \"superradcompany/microsandbox\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"microsandbox-darwin-aarch64.tar.gz\"\nlinux-x86_64 = \"microsandbox-linux-x86_64.tar.gz\"\nlinux-arm64 = \"microsandbox-linux-aarch64.tar.gz\"\n\n# msb finds the libkrunfw library next to the file that these links lead to.\n[commands]\nmsb = \"msb\"\nmicrosandbox = \"msb\"\n\n[generate-completions]\nmsb = [\"completion\", \"{shell}\"]\n",
+      "releases": [
+        {
+          "version": "0.8.7",
+          "files": {
+            "linux-arm64": {
+              "name": "microsandbox-linux-aarch64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.8.7/microsandbox-linux-aarch64.tar.gz",
+              "sha256": "32df073f60645ba4be28b10beac30b47b6ea2d1511d42064efc9a49cdf7ead6d"
+            },
+            "linux-x86_64": {
+              "name": "microsandbox-linux-x86_64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.8.7/microsandbox-linux-x86_64.tar.gz",
+              "sha256": "7a7b6914f58bc0806585b128ce99b26088b2572a42be87531ef4424281b42572"
+            },
+            "macos-arm64": {
+              "name": "microsandbox-darwin-aarch64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.8.7/microsandbox-darwin-aarch64.tar.gz",
+              "sha256": "1956b5435c507b37953a03042d4ef9b82a9874a7016432a893552cd927f8a37f"
+            }
+          }
+        },
+        {
+          "version": "0.8.6",
+          "files": {
+            "linux-arm64": {
+              "name": "microsandbox-linux-aarch64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.8.6/microsandbox-linux-aarch64.tar.gz",
+              "sha256": "3fe6a7b7330f87ba09d1010207a5ec9a1280c9629c4062950c1de2b310f92091"
+            },
+            "linux-x86_64": {
+              "name": "microsandbox-linux-x86_64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.8.6/microsandbox-linux-x86_64.tar.gz",
+              "sha256": "10e2fcf3b43a873d002d2aecb30c3ed1fe9a595ff3968df99598f04d7aa6fb76"
+            },
+            "macos-arm64": {
+              "name": "microsandbox-darwin-aarch64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.8.6/microsandbox-darwin-aarch64.tar.gz",
+              "sha256": "a90bae3a2708dc8cd0c400bccbaa0d701dddfd878658489c6e18c11991e223c9"
+            }
+          }
+        },
+        {
+          "version": "0.8.5",
+          "files": {
+            "linux-arm64": {
+              "name": "microsandbox-linux-aarch64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.8.5/microsandbox-linux-aarch64.tar.gz",
+              "sha256": "ecdaee4176898c22770769d346ad8710eb9b0b68afd643df1bd6a29b1cea281d"
+            },
+            "linux-x86_64": {
+              "name": "microsandbox-linux-x86_64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.8.5/microsandbox-linux-x86_64.tar.gz",
+              "sha256": "2c1148cdc22d158a12e825fa597dda43234cce50d86134ed1f6d6ab23f630a2b"
+            },
+            "macos-arm64": {
+              "name": "microsandbox-darwin-aarch64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.8.5/microsandbox-darwin-aarch64.tar.gz",
+              "sha256": "5dc0644162ea8793f9e6e37c5162315d7b727f0adbf4019147f7734d191fdbe9"
+            }
+          }
+        },
+        {
+          "version": "0.8.4",
+          "files": {
+            "linux-arm64": {
+              "name": "microsandbox-linux-aarch64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.8.4/microsandbox-linux-aarch64.tar.gz",
+              "sha256": "f5fde4a34c49e47aa4261787aab103fcb091023eec2c8992afb1bf8f36918472"
+            },
+            "linux-x86_64": {
+              "name": "microsandbox-linux-x86_64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.8.4/microsandbox-linux-x86_64.tar.gz",
+              "sha256": "1061fdaff3012ce365ba9bbaf2efeb065d2f0eb9666e4e91253412f9b18533c0"
+            },
+            "macos-arm64": {
+              "name": "microsandbox-darwin-aarch64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.8.4/microsandbox-darwin-aarch64.tar.gz",
+              "sha256": "2fb3b4ef8f7b5564f9558f2e93a647f3aee23ed20eb63558717bd0509ee8f569"
+            }
+          }
+        },
+        {
+          "version": "0.8.3",
+          "files": {
+            "linux-arm64": {
+              "name": "microsandbox-linux-aarch64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.8.3/microsandbox-linux-aarch64.tar.gz",
+              "sha256": "6331b29e613b381b618d7969e24bd3fcc3d137ebaf2f95b029d38b97ef3027b9"
+            },
+            "linux-x86_64": {
+              "name": "microsandbox-linux-x86_64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.8.3/microsandbox-linux-x86_64.tar.gz",
+              "sha256": "aae2bec648890ee8a278fe060981c2b2dad313302529860b0d924ec487add12d"
+            },
+            "macos-arm64": {
+              "name": "microsandbox-darwin-aarch64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.8.3/microsandbox-darwin-aarch64.tar.gz",
+              "sha256": "79dfef79d9933f029896bb961a2ea8f587f5315e3d40dc743435d8507a04d930"
+            }
+          }
+        },
+        {
+          "version": "0.8.2",
+          "files": {
+            "linux-arm64": {
+              "name": "microsandbox-linux-aarch64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.8.2/microsandbox-linux-aarch64.tar.gz",
+              "sha256": "6fa71bbacc7d2dbc6e975355b5165baee830a0ecfafd6a6dad46d9085650133d"
+            },
+            "linux-x86_64": {
+              "name": "microsandbox-linux-x86_64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.8.2/microsandbox-linux-x86_64.tar.gz",
+              "sha256": "581672ca8981e2a5732df0b215fb540ef7d5d4d708d7c9bcfb650ab413bd6836"
+            },
+            "macos-arm64": {
+              "name": "microsandbox-darwin-aarch64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.8.2/microsandbox-darwin-aarch64.tar.gz",
+              "sha256": "f7f70fe925c1d2d8146dc40565706c3bb07514d76852562135400a95664babaa"
+            }
+          }
+        },
+        {
+          "version": "0.8.1",
+          "files": {
+            "linux-arm64": {
+              "name": "microsandbox-linux-aarch64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.8.1/microsandbox-linux-aarch64.tar.gz",
+              "sha256": "4ebdbecb7bc737d7e2e0c58d60af9b8866f1c9a3164971367b77ca4efaf0cc49"
+            },
+            "linux-x86_64": {
+              "name": "microsandbox-linux-x86_64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.8.1/microsandbox-linux-x86_64.tar.gz",
+              "sha256": "51f1969bb2f6ff648941b11c345fba5a9e83ab7f7259c63170f59cd0b74c3cb4"
+            },
+            "macos-arm64": {
+              "name": "microsandbox-darwin-aarch64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.8.1/microsandbox-darwin-aarch64.tar.gz",
+              "sha256": "2a313e1e6b9866b6ddb4605b33bedf1d72876d8ba5aa749729eba41b76787f19"
+            }
+          }
+        },
+        {
+          "version": "0.7.16",
+          "files": {
+            "linux-arm64": {
+              "name": "microsandbox-linux-aarch64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.16/microsandbox-linux-aarch64.tar.gz",
+              "sha256": "47e2e3238f31d914eba2a7e7ce328848da4673a1457ef2222f71589fe1da6f83"
+            },
+            "linux-x86_64": {
+              "name": "microsandbox-linux-x86_64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.16/microsandbox-linux-x86_64.tar.gz",
+              "sha256": "1f09ec7057bfcccb70e1713eb61061f15fa759b45e147759eb0b30aa7f5cb3bd"
+            },
+            "macos-arm64": {
+              "name": "microsandbox-darwin-aarch64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.16/microsandbox-darwin-aarch64.tar.gz",
+              "sha256": "b9341df7cc9a197fb1788c5b3dd7b32cf7036615f7f1a0f7d31685fd9e385ad1"
+            }
+          }
+        },
+        {
+          "version": "0.7.15",
+          "files": {
+            "linux-arm64": {
+              "name": "microsandbox-linux-aarch64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.15/microsandbox-linux-aarch64.tar.gz",
+              "sha256": "1ace5e63bb5793034f0e8afe7d73c6af3e4a2b05cb5b9287cb2da42520a293d5"
+            },
+            "linux-x86_64": {
+              "name": "microsandbox-linux-x86_64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.15/microsandbox-linux-x86_64.tar.gz",
+              "sha256": "37ffc7bf7b2b977ab004f620f47ae4466f021a9b880c94f46f697c56cf6932b7"
+            },
+            "macos-arm64": {
+              "name": "microsandbox-darwin-aarch64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.15/microsandbox-darwin-aarch64.tar.gz",
+              "sha256": "99b1b0e1d5a30a30e12b4371a339e1683e57f7d12a57be32e63198c8809e1f3d"
+            }
+          }
+        },
+        {
+          "version": "0.7.14",
+          "files": {
+            "linux-arm64": {
+              "name": "microsandbox-linux-aarch64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.14/microsandbox-linux-aarch64.tar.gz",
+              "sha256": "a0c54cd06bea4d2a5bd3fc291063f8f2f5e073232db78f6860c527922ec71906"
+            },
+            "linux-x86_64": {
+              "name": "microsandbox-linux-x86_64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.14/microsandbox-linux-x86_64.tar.gz",
+              "sha256": "34d49a7388685f0ea24bfbeecf6864a44718959b57087f1d7481775672db9585"
+            },
+            "macos-arm64": {
+              "name": "microsandbox-darwin-aarch64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.14/microsandbox-darwin-aarch64.tar.gz",
+              "sha256": "9cc2bd2874cc1aa98cb139429a9482830b1e64b48255aa9f40a25b8979a23a9f"
+            }
+          }
+        },
+        {
+          "version": "0.7.13",
+          "files": {
+            "linux-arm64": {
+              "name": "microsandbox-linux-aarch64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.13/microsandbox-linux-aarch64.tar.gz",
+              "sha256": "bd95fbc51954c2c20077c782262157bf5aed17b3717c5d4494d9d34035f3432c"
+            },
+            "linux-x86_64": {
+              "name": "microsandbox-linux-x86_64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.13/microsandbox-linux-x86_64.tar.gz",
+              "sha256": "c41aeefc050e97f42cd55ce55cc139efc13c6ee2dc371e8d30c325a305a5c3b1"
+            },
+            "macos-arm64": {
+              "name": "microsandbox-darwin-aarch64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.13/microsandbox-darwin-aarch64.tar.gz",
+              "sha256": "5eb53ca1d6beb36caa64d19602284b9ce37872eff340a8db0542ab91b5808c96"
+            }
+          }
+        },
+        {
+          "version": "0.7.12",
+          "files": {
+            "linux-arm64": {
+              "name": "microsandbox-linux-aarch64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.12/microsandbox-linux-aarch64.tar.gz",
+              "sha256": "a45e9b4a375d90cc6ace084576ac35929ad28ffaa4256bf248ce6998b6880c3b"
+            },
+            "linux-x86_64": {
+              "name": "microsandbox-linux-x86_64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.12/microsandbox-linux-x86_64.tar.gz",
+              "sha256": "cf977489fa0e6c317af96ec720358baef564fa791362d8de41534a90fff53ad1"
+            },
+            "macos-arm64": {
+              "name": "microsandbox-darwin-aarch64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.12/microsandbox-darwin-aarch64.tar.gz",
+              "sha256": "6631f9f80f14c89cc82da201e6c082d2587590e27ba65560c97936971110b0e2"
+            }
+          }
+        },
+        {
+          "version": "0.7.11",
+          "files": {
+            "linux-arm64": {
+              "name": "microsandbox-linux-aarch64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.11/microsandbox-linux-aarch64.tar.gz",
+              "sha256": "ab1c371e85ff101581b7cf092dbaad6f5b720736ca042aa0d6d4b950f57d6709"
+            },
+            "linux-x86_64": {
+              "name": "microsandbox-linux-x86_64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.11/microsandbox-linux-x86_64.tar.gz",
+              "sha256": "5fc2206fbe35b471743bd5af15e3931cd2439a0c8b8e6ef08a493ddabcdc1b4c"
+            },
+            "macos-arm64": {
+              "name": "microsandbox-darwin-aarch64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.11/microsandbox-darwin-aarch64.tar.gz",
+              "sha256": "4669f08a31d115cc728ff216a0e5a5f8b8928a599a446b667120ab9ac52be46d"
+            }
+          }
+        },
+        {
+          "version": "0.7.10",
+          "files": {
+            "linux-arm64": {
+              "name": "microsandbox-linux-aarch64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.10/microsandbox-linux-aarch64.tar.gz",
+              "sha256": "b971075c143bbe1eb0c19970a0a305a8f1bd662446f01efd5a8870c9b203e3e1"
+            },
+            "linux-x86_64": {
+              "name": "microsandbox-linux-x86_64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.10/microsandbox-linux-x86_64.tar.gz",
+              "sha256": "b56b173ed9b4074a226763d8237aaf3942603949584011dd33bdcf1d439abb18"
+            },
+            "macos-arm64": {
+              "name": "microsandbox-darwin-aarch64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.10/microsandbox-darwin-aarch64.tar.gz",
+              "sha256": "454551fd968a0dbaab771a0cb629081fbc285017183874754b0c8a42c12528f8"
+            }
+          }
+        },
+        {
+          "version": "0.7.9",
+          "files": {
+            "linux-arm64": {
+              "name": "microsandbox-linux-aarch64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.9/microsandbox-linux-aarch64.tar.gz",
+              "sha256": "3361f289c124a722124e8d8b326e62cb1f8ce7a54e5f23e423626622e6a123fa"
+            },
+            "linux-x86_64": {
+              "name": "microsandbox-linux-x86_64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.9/microsandbox-linux-x86_64.tar.gz",
+              "sha256": "04a6a3bb809cfc3bf900dbe9f0ac23f04890b42ba59f1256ef7f35b6fabf90f9"
+            },
+            "macos-arm64": {
+              "name": "microsandbox-darwin-aarch64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.9/microsandbox-darwin-aarch64.tar.gz",
+              "sha256": "ba71b8726763ce247dd51d1b2585923f6f0f5ee73c012fd931dfb2f8001ada6a"
+            }
+          }
+        },
+        {
+          "version": "0.7.8",
+          "files": {
+            "linux-arm64": {
+              "name": "microsandbox-linux-aarch64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.8/microsandbox-linux-aarch64.tar.gz",
+              "sha256": "6a9905fe80a7e4e3ff554896ef733a3cc6ed653924135631c28dece65a011cfd"
+            },
+            "linux-x86_64": {
+              "name": "microsandbox-linux-x86_64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.8/microsandbox-linux-x86_64.tar.gz",
+              "sha256": "86f9f72dc3e639c7175bc07909b4b63ce412517c1ef8a2e1921171af5682fded"
+            },
+            "macos-arm64": {
+              "name": "microsandbox-darwin-aarch64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.8/microsandbox-darwin-aarch64.tar.gz",
+              "sha256": "5dbe0d921c6b6f807d2c59f87e0a3c3a648424871b6bee513b837a8c600a2493"
+            }
+          }
+        },
+        {
+          "version": "0.7.7",
+          "files": {
+            "linux-arm64": {
+              "name": "microsandbox-linux-aarch64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.7/microsandbox-linux-aarch64.tar.gz",
+              "sha256": "8997b1ea76de58689fb6d0fa7b32af6fbe8cbc24612da40b168a5b433c7d8318"
+            },
+            "linux-x86_64": {
+              "name": "microsandbox-linux-x86_64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.7/microsandbox-linux-x86_64.tar.gz",
+              "sha256": "b3cc4a5e3f52dfdd938a6f67ac4a9a959ddfe304bab56de4964044b8613f01bb"
+            },
+            "macos-arm64": {
+              "name": "microsandbox-darwin-aarch64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.7/microsandbox-darwin-aarch64.tar.gz",
+              "sha256": "eed5faa16217ad375ad9a4eb5e819656baeab8ccde0d3ab7e79c4af49319d403"
+            }
+          }
+        },
+        {
+          "version": "0.7.6",
+          "files": {
+            "linux-arm64": {
+              "name": "microsandbox-linux-aarch64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.6/microsandbox-linux-aarch64.tar.gz",
+              "sha256": "47e4787423b12f56f24119f657c54974b1869c0853b3d7a0873157668d29aa03"
+            },
+            "linux-x86_64": {
+              "name": "microsandbox-linux-x86_64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.6/microsandbox-linux-x86_64.tar.gz",
+              "sha256": "daa69c6a644289bbb7ef889bd862ffba7acddf934d45e724fa160edcd9a540e0"
+            },
+            "macos-arm64": {
+              "name": "microsandbox-darwin-aarch64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.6/microsandbox-darwin-aarch64.tar.gz",
+              "sha256": "a4f1722fee6460d4e2813e62b60dae4c092021d8120b7aaa9c2f4b5679d97d89"
+            }
+          }
+        },
+        {
+          "version": "0.7.5",
+          "files": {
+            "linux-arm64": {
+              "name": "microsandbox-linux-aarch64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.5/microsandbox-linux-aarch64.tar.gz",
+              "sha256": "32af97aef72d18b5efbeaf1ec7bad7c7529639243f10f4909abd13a6dc5a1fa8"
+            },
+            "linux-x86_64": {
+              "name": "microsandbox-linux-x86_64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.5/microsandbox-linux-x86_64.tar.gz",
+              "sha256": "8e062be41817615601476d1d230ced1e58daafc47670fdc34dd1e104178f17ad"
+            },
+            "macos-arm64": {
+              "name": "microsandbox-darwin-aarch64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.5/microsandbox-darwin-aarch64.tar.gz",
+              "sha256": "3ac1f0c67691c0e23dfeed147357498a1bc05347d295480fe0b9d2e5b29864ca"
+            }
+          }
+        },
+        {
+          "version": "0.7.4",
+          "files": {
+            "linux-arm64": {
+              "name": "microsandbox-linux-aarch64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.4/microsandbox-linux-aarch64.tar.gz",
+              "sha256": "514fb65495feda12ef65fccaf4af040ed9046b22fd1e0cee2cdc1f69321260f9"
+            },
+            "linux-x86_64": {
+              "name": "microsandbox-linux-x86_64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.4/microsandbox-linux-x86_64.tar.gz",
+              "sha256": "a3689a2fb4cc9dd88e36f7c11883bb2bdf98b1c1ffd2f41a414224e4cd89bf59"
+            },
+            "macos-arm64": {
+              "name": "microsandbox-darwin-aarch64.tar.gz",
+              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.4/microsandbox-darwin-aarch64.tar.gz",
+              "sha256": "f61cc7ca635a311fdada5a6b8a1d4a8d93342b924edefed90c27a4574f4bfdc0"
+            }
+          }
+        }
+      ]
+    },
     "neovim": {
       "recipe": "man = [\"share/man/man1/nvim.1\"]\n\n[github]\nrepo = \"neovim/neovim\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"nvim-macos-arm64.tar.gz\"\nlinux-x86_64 = \"nvim-linux-x86_64.tar.gz\"\nlinux-arm64 = \"nvim-linux-arm64.tar.gz\"\n\n[commands]\nnvim = \"bin/nvim\"\n",
       "releases": [
