@@ -3,6 +3,7 @@
   "packages": {
     "actionlint": {
       "recipe": "man = [\"man/actionlint.1\"]\n\n[github]\nrepo = \"rhysd/actionlint\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"actionlint_{version}_darwin_arm64.tar.gz\"\nlinux-x86_64 = \"actionlint_{version}_linux_amd64.tar.gz\"\nlinux-arm64 = \"actionlint_{version}_linux_arm64.tar.gz\"\n\n[commands]\nactionlint = \"actionlint\"\n",
+      "description": "Find mistakes in GitHub Actions workflows",
       "releases": [
         {
           "version": "1.7.12",
@@ -408,6 +409,7 @@
     },
     "age": {
       "recipe": "# age 1.3.1 and older are left out, since they lack some of these commands.\n# The man pages are only in the source code, not in the archives.\n[github]\nrepo = \"FiloSottile/age\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"age-v{version}-darwin-arm64.tar.gz\"\nlinux-x86_64 = \"age-v{version}-linux-amd64.tar.gz\"\nlinux-arm64 = \"age-v{version}-linux-arm64.tar.gz\"\n\n# age looks for its plugins on the PATH.\n[commands]\nage = \"age\"\nage-keygen = \"age-keygen\"\nage-inspect = \"age-inspect\"\nage-plugin-batchpass = \"age-plugin-batchpass\"\nage-plugin-pq = \"age-plugin-pq\"\nage-plugin-tag = \"age-plugin-tag\"\nage-plugin-tagpq = \"age-plugin-tagpq\"\n",
+      "description": "Encrypt files with small keys or passphrases",
       "releases": [
         {
           "version": "1.4.0",
@@ -593,6 +595,7 @@
     },
     "atuin": {
       "recipe": "[github]\nrepo = \"atuinsh/atuin\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"atuin-aarch64-apple-darwin.tar.gz\"\nlinux-x86_64 = \"atuin-x86_64-unknown-linux-gnu.tar.gz\"\nlinux-arm64 = \"atuin-aarch64-unknown-linux-gnu.tar.gz\"\n\n[commands]\natuin = \"atuin\"\n\n[generate-completions]\natuin = [\"gen-completions\", \"--shell\", \"{shell}\"]\n",
+      "description": "Searchable shell history",
       "releases": [
         {
           "version": "18.29.0",
@@ -998,6 +1001,7 @@
     },
     "bat": {
       "recipe": "man = [\"bat.1\"]\n\n[github]\nrepo = \"sharkdp/bat\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"bat-v{version}-aarch64-apple-darwin.tar.gz\"\nlinux-x86_64 = \"bat-v{version}-x86_64-unknown-linux-gnu.tar.gz\"\nlinux-arm64 = \"bat-v{version}-aarch64-unknown-linux-gnu.tar.gz\"\n\n[commands]\nbat = \"bat\"\n\n[completions.bat]\nbash = \"autocomplete/bat.bash\"\nzsh = \"autocomplete/bat.zsh\"\nfish = \"autocomplete/bat.fish\"\n",
+      "description": "cat with syntax highlighting",
       "releases": [
         {
           "version": "0.27.0",
@@ -1323,6 +1327,7 @@
     },
     "biome": {
       "recipe": "[github]\nrepo = \"biomejs/biome\"\ntag = \"@biomejs/biome@{version}\"\n\n[files]\nmacos-arm64 = \"biome-darwin-arm64\"\nlinux-x86_64 = \"biome-linux-x64\"\nlinux-arm64 = \"biome-linux-arm64\"\n",
+      "description": "Format and lint JavaScript, TypeScript, CSS and more",
       "releases": [
         {
           "version": "2.6.12",
@@ -1728,6 +1733,7 @@
     },
     "bottom": {
       "recipe": "man = [\"man/btm.1.gz\"]\n\n[github]\nrepo = \"ClementTsang/bottom\"\ntag = \"{version}\"\n\n[files]\nmacos-arm64 = \"bottom_aarch64-apple-darwin.tar.gz\"\nlinux-x86_64 = \"bottom_x86_64-unknown-linux-gnu.tar.gz\"\nlinux-arm64 = \"bottom_aarch64-unknown-linux-gnu.tar.gz\"\n\n[extra-files]\nman = \"manpage.tar.gz\"\n\n[commands]\nbtm = \"btm\"\n\n[completions.btm]\nbash = \"completion/btm.bash\"\nzsh = \"completion/_btm\"\nfish = \"completion/btm.fish\"\n",
+      "description": "Processes and system usage in a terminal interface, btm",
       "releases": [
         {
           "version": "0.16.1",
@@ -2273,6 +2279,7 @@
     },
     "bun": {
       "recipe": "[github]\nrepo = \"oven-sh/bun\"\ntag = \"bun-v{version}\"\n\n[files]\nmacos-arm64 = \"bun-darwin-aarch64.zip\"\nlinux-x86_64 = \"bun-linux-x64.zip\"\nlinux-arm64 = \"bun-linux-aarch64.zip\"\n\n[commands]\nbun = \"bun\"\nbunx = \"bun\" # it tells by its name which of the two it is\n\n# \"bun completions\" takes the shell only from $SHELL, so have Bun run itself with\n# that set. Unless there is a bunx on the PATH, it also adds one next to itself or\n# in the user's home, so the PATH is where this bun was started, next to our bunx.\n[generate-completions]\nbun = [\"-e\", \"\"\"\nconst { exitCode } = Bun.spawnSync([process.execPath, \"completions\"], {\n  env: { ...process.env, SHELL: \"{shell}\", PATH: require(\"path\").dirname(process.argv0) },\n  stdio: [\"ignore\", \"inherit\", \"inherit\"],\n});\nprocess.exit(exitCode);\n\"\"\"]\n",
+      "description": "JavaScript runtime, bundler and package manager",
       "releases": [
         {
           "version": "1.5.0",
@@ -2698,6 +2705,7 @@
     },
     "cmake": {
       "recipe": "[github]\nrepo = \"Kitware/CMake\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"cmake-{version}-macos-universal.tar.gz\"\nlinux-x86_64 = \"cmake-{version}-linux-x86_64.tar.gz\"\nlinux-arm64 = \"cmake-{version}-linux-aarch64.tar.gz\"\n\n[roots]\nmacos-arm64 = \"CMake.app/Contents\"\n\n# The archive for linux-arm64 has none.\n[platform-man]\nmacos-arm64 = [\"man/man1/*.1\", \"man/man7/*.7\"]\nlinux-x86_64 = [\"man/man1/*.1\", \"man/man7/*.7\"]\n\n# cmake-gui is left out: macOS kills it outside of the CMake.app directory, which this\n# Recipe must leave out for the commands to have the same paths on every platform.\n[commands]\ncmake = \"bin/cmake\"\nctest = \"bin/ctest\"\ncpack = \"bin/cpack\"\nccmake = \"bin/ccmake\"\n\n# There are none for zsh and fish.\n[completions.cmake]\nbash = \"share/bash-completion/completions/cmake\"\n\n[completions.ctest]\nbash = \"share/bash-completion/completions/ctest\"\n\n[completions.cpack]\nbash = \"share/bash-completion/completions/cpack\"\n",
+      "description": "Build system for C, C++ and more, with ctest and cpack",
       "releases": [
         {
           "version": "4.5.2",
@@ -3123,6 +3131,7 @@
     },
     "delta": {
       "recipe": "[github]\nrepo = \"dandavison/delta\"\ntag = \"{version}\"\n\n[files]\nmacos-arm64 = \"delta-{version}-aarch64-apple-darwin.tar.gz\"\nlinux-x86_64 = \"delta-{version}-x86_64-unknown-linux-gnu.tar.gz\"\nlinux-arm64 = \"delta-{version}-aarch64-unknown-linux-gnu.tar.gz\"\n\n[commands]\ndelta = \"delta\"\n\n[generate-completions]\ndelta = [\"--generate-completion\", \"{shell}\"]\n",
+      "description": "Readable diffs for Git",
       "releases": [
         {
           "version": "0.25.0",
@@ -3508,6 +3517,7 @@
     },
     "deno": {
       "recipe": "[github]\nrepo = \"denoland/deno\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"deno-aarch64-apple-darwin.zip\"\nlinux-x86_64 = \"deno-x86_64-unknown-linux-gnu.zip\"\nlinux-arm64 = \"deno-aarch64-unknown-linux-gnu.zip\"\n\n[commands]\ndeno = \"deno\"\n\n[generate-completions]\ndeno = [\"completions\", \"{shell}\"]\n",
+      "description": "JavaScript and TypeScript runtime",
       "releases": [
         {
           "version": "2.9.10",
@@ -3943,6 +3953,7 @@
     },
     "difftastic": {
       "recipe": "[github]\nrepo = \"Wilfred/difftastic\"\ntag = \"{version}\"\n\n[files]\nmacos-arm64 = \"difft-{version}-aarch64-apple-darwin.tar.gz\"\nlinux-x86_64 = \"difft-{version}-x86_64-unknown-linux-gnu.tar.gz\"\nlinux-arm64 = \"difft-{version}-aarch64-unknown-linux-gnu.tar.gz\"\n\n[commands]\ndifft = \"difft\"\n",
+      "description": "Diffs that understand the syntax of code, difft",
       "releases": [
         {
           "version": "0.72.0",
@@ -3988,6 +3999,7 @@
     },
     "direnv": {
       "recipe": "[github]\nrepo = \"direnv/direnv\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"direnv.darwin-arm64\"\nlinux-x86_64 = \"direnv.linux-amd64\"\nlinux-arm64 = \"direnv.linux-arm64\"\n",
+      "description": "Environment variables for each directory",
       "releases": [
         {
           "version": "2.38.2",
@@ -4388,6 +4400,7 @@
     },
     "dotnet": {
       "recipe": "# The .NET SDK. Its own dnx command is left out, since .NET 9 and older have none.\nsite = \"dotnet.microsoft.com\"\n\n[files]\nmacos-arm64 = \"dotnet-sdk-osx-arm64.tar.gz\"\nlinux-x86_64 = \"dotnet-sdk-linux-x64.tar.gz\"\nlinux-arm64 = \"dotnet-sdk-linux-arm64.tar.gz\"\n\n[commands]\ndotnet = \"dotnet\"\n",
+      "description": ".NET SDK, for C#, F# and Visual Basic",
       "releases": [
         {
           "version": "11.0.101",
@@ -4440,6 +4453,7 @@
     },
     "duckdb": {
       "recipe": "[github]\nrepo = \"duckdb/duckdb\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"duckdb-cli-osx-arm64.tar.gz\"\nlinux-x86_64 = \"duckdb-cli-linux-amd64.tar.gz\"\nlinux-arm64 = \"duckdb-cli-linux-arm64.tar.gz\"\n\n[commands]\nduckdb = \"duckdb\"\n",
+      "description": "SQL database for analysis, which also reads CSV, JSON and Parquet files",
       "releases": [
         {
           "version": "2.0.1",
@@ -4485,6 +4499,7 @@
     },
     "dust": {
       "recipe": "[github]\nrepo = \"bootandy/dust\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"dust-v{version}-aarch64-apple-darwin.tar.gz\"\nlinux-x86_64 = \"dust-v{version}-x86_64-unknown-linux-gnu.tar.gz\"\nlinux-arm64 = \"dust-v{version}-aarch64-unknown-linux-gnu.tar.gz\"\n\n[commands]\ndust = \"dust\"\n",
+      "description": "See what takes up disk space",
       "releases": [
         {
           "version": "1.2.8",
@@ -4810,6 +4825,7 @@
     },
     "fd": {
       "recipe": "man = [\"fd.1\"]\n\n[github]\nrepo = \"sharkdp/fd\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"fd-v{version}-aarch64-apple-darwin.tar.gz\"\nlinux-x86_64 = \"fd-v{version}-x86_64-unknown-linux-gnu.tar.gz\"\nlinux-arm64 = \"fd-v{version}-aarch64-unknown-linux-gnu.tar.gz\"\n\n[commands]\nfd = \"fd\"\n\n[completions.fd]\nbash = \"autocomplete/fd.bash\"\nzsh = \"autocomplete/_fd\"\nfish = \"autocomplete/fd.fish\"\n",
+      "description": "A simpler find",
       "releases": [
         {
           "version": "10.5.2",
@@ -5185,6 +5201,7 @@
     },
     "fzf": {
       "recipe": "# fzf --bash, --zsh and --fish print key bindings too, for a startup file to load, so\n# they are not linked as completions.\n[github]\nrepo = \"junegunn/fzf\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"fzf-{version}-darwin_arm64.tar.gz\"\nlinux-x86_64 = \"fzf-{version}-linux_amd64.tar.gz\"\nlinux-arm64 = \"fzf-{version}-linux_arm64.tar.gz\"\n\n[commands]\nfzf = \"fzf\"\n\n[generate-man]\nfzf = [\"--man\"]\n",
+      "description": "Fuzzy finder for any list",
       "releases": [
         {
           "version": "0.77.0",
@@ -5590,6 +5607,7 @@
     },
     "gh": {
       "recipe": "man = [\"share/man/man1/*.1\"]\n\n[github]\nrepo = \"cli/cli\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"gh_{version}_macOS_arm64.zip\"\nlinux-x86_64 = \"gh_{version}_linux_amd64.tar.gz\"\nlinux-arm64 = \"gh_{version}_linux_arm64.tar.gz\"\n\n[commands]\ngh = \"bin/gh\"\n\n[generate-completions]\ngh = [\"completion\", \"--shell\", \"{shell}\"]\n",
+      "description": "GitHub on the command line",
       "releases": [
         {
           "version": "2.108.0",
@@ -6025,6 +6043,7 @@
     },
     "git-lfs": {
       "recipe": "man = [\"man/man1/*.1\", \"man/man5/*.5\", \"man/man7/*.7\"]\n\n[github]\nrepo = \"git-lfs/git-lfs\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"git-lfs-darwin-arm64-v{version}.zip\"\nlinux-x86_64 = \"git-lfs-linux-amd64-v{version}.tar.gz\"\nlinux-arm64 = \"git-lfs-linux-arm64-v{version}.tar.gz\"\n\n[commands]\ngit-lfs = \"git-lfs\"\n\n[generate-completions]\ngit-lfs = [\"completion\", \"{shell}\"]\n",
+      "description": "Large files in Git",
       "releases": [
         {
           "version": "3.8.1",
@@ -6415,6 +6434,7 @@
     },
     "gitleaks": {
       "recipe": "[github]\nrepo = \"gitleaks/gitleaks\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"gitleaks_{version}_darwin_arm64.tar.gz\"\nlinux-x86_64 = \"gitleaks_{version}_linux_x64.tar.gz\"\nlinux-arm64 = \"gitleaks_{version}_linux_arm64.tar.gz\"\n\n[commands]\ngitleaks = \"gitleaks\"\n\n[generate-completions]\ngitleaks = [\"completion\", \"{shell}\"]\n",
+      "description": "Find secrets in Git repositories and files",
       "releases": [
         {
           "version": "8.30.1",
@@ -6820,6 +6840,7 @@
     },
     "glow": {
       "recipe": "man = [\"manpages/glow.1.gz\"]\n\n[github]\nrepo = \"charmbracelet/glow\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"glow_{version}_Darwin_arm64.tar.gz\"\nlinux-x86_64 = \"glow_{version}_Linux_x86_64.tar.gz\"\nlinux-arm64 = \"glow_{version}_Linux_arm64.tar.gz\"\n\n[commands]\nglow = \"glow\"\n\n[completions.glow]\nbash = \"completions/glow.bash\"\nzsh = \"completions/glow.zsh\"\nfish = \"completions/glow.fish\"\n",
+      "description": "Read Markdown in the terminal",
       "releases": [
         {
           "version": "3.1.0",
@@ -6985,6 +7006,7 @@
     },
     "go": {
       "recipe": "site = \"go.dev\"\n\n[files]\nmacos-arm64 = \"go{version}.darwin-arm64.tar.gz\"\nlinux-x86_64 = \"go{version}.linux-amd64.tar.gz\"\nlinux-arm64 = \"go{version}.linux-arm64.tar.gz\"\n\n[commands]\ngo = \"bin/go\"\ngofmt = \"bin/gofmt\"\n",
+      "description": "The Go programming language",
       "releases": [
         {
           "version": "1.27.5",
@@ -7390,6 +7412,7 @@
     },
     "helix": {
       "recipe": "[github]\nrepo = \"helix-editor/helix\"\ntag = \"{version}\"\n\n[files]\nmacos-arm64 = \"helix-{version}-aarch64-macos.tar.xz\"\nlinux-x86_64 = \"helix-{version}-x86_64-linux.tar.xz\"\nlinux-arm64 = \"helix-{version}-aarch64-linux.tar.xz\"\n\n# hx finds the runtime directory next to the file that this link leads to.\n[commands]\nhx = \"hx\"\n\n[completions.hx]\nbash = \"contrib/completion/hx.bash\"\nzsh = \"contrib/completion/hx.zsh\"\nfish = \"contrib/completion/hx.fish\"\n",
+      "description": "The Helix editor, hx",
       "releases": [
         {
           "version": "25.07.1",
@@ -7645,6 +7668,7 @@
     },
     "hyperfine": {
       "recipe": "man = [\"hyperfine.1\"]\n\n[github]\nrepo = \"sharkdp/hyperfine\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"hyperfine-v{version}-aarch64-apple-darwin.tar.gz\"\nlinux-x86_64 = \"hyperfine-v{version}-x86_64-unknown-linux-gnu.tar.gz\"\nlinux-arm64 = \"hyperfine-v{version}-aarch64-unknown-linux-gnu.tar.gz\"\n\n[commands]\nhyperfine = \"hyperfine\"\n\n[completions.hyperfine]\nbash = \"autocomplete/hyperfine.bash\"\nzsh = \"autocomplete/_hyperfine\"\nfish = \"autocomplete/hyperfine.fish\"\n",
+      "description": "Measure how long commands take",
       "releases": [
         {
           "version": "2.0.0",
@@ -7940,6 +7964,7 @@
     },
     "java": {
       "recipe": "# Eclipse Temurin. The build number that ends its file names is not part of the\n# version, and only the first release of Java 17 has no \"U\" in them.\nsite = \"adoptium.net\"\n\n[files]\nmacos-arm64 = \"OpenJDK*-jdk_aarch64_mac_hotspot_{version}_*.tar.gz\"\nlinux-x86_64 = \"OpenJDK*-jdk_x64_linux_hotspot_{version}_*.tar.gz\"\nlinux-arm64 = \"OpenJDK*-jdk_aarch64_linux_hotspot_{version}_*.tar.gz\"\n\n[roots]\nmacos-arm64 = \"Contents/Home\"\n\n[commands]\njava = \"bin/java\"\njavac = \"bin/javac\"\njar = \"bin/jar\"\njavadoc = \"bin/javadoc\"\njshell = \"bin/jshell\"\nkeytool = \"bin/keytool\"\n",
+      "description": "Java development kit, Eclipse Temurin",
       "releases": [
         {
           "version": "27.0.1.1",
@@ -8511,6 +8536,7 @@
     },
     "jj": {
       "recipe": "[github]\nrepo = \"jj-vcs/jj\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"jj-v{version}-aarch64-apple-darwin.tar.gz\"\nlinux-x86_64 = \"jj-v{version}-x86_64-unknown-linux-musl.tar.gz\"\nlinux-arm64 = \"jj-v{version}-aarch64-unknown-linux-musl.tar.gz\"\n\n[commands]\njj = \"jj\"\n\n[generate-completions]\njj = [\"util\", \"completion\", \"{shell}\"]\n\n[generate-man]\njj = [\"util\", \"install-man-pages\", \"{directory}\"]\n",
+      "description": "Jujutsu, a version control system that works with Git",
       "releases": [
         {
           "version": "0.48.0",
@@ -8916,6 +8942,7 @@
     },
     "jq": {
       "recipe": "[github]\nrepo = \"jqlang/jq\"\ntag = \"jq-{version}\"\n\n[files]\nmacos-arm64 = \"jq-macos-arm64\"\nlinux-x86_64 = \"jq-linux-amd64\"\nlinux-arm64 = \"jq-linux-arm64\"\n",
+      "description": "Query and transform JSON",
       "releases": [
         {
           "version": "1.8.2",
@@ -9021,6 +9048,7 @@
     },
     "just": {
       "recipe": "man = [\"just.1\"]\n\n[github]\nrepo = \"casey/just\"\ntag = \"{version}\"\n\n[files]\nmacos-arm64 = \"just-{version}-aarch64-apple-darwin.tar.gz\"\nlinux-x86_64 = \"just-{version}-x86_64-unknown-linux-musl.tar.gz\"\nlinux-arm64 = \"just-{version}-aarch64-unknown-linux-musl.tar.gz\"\n\n[commands]\njust = \"just\"\n\n[completions.just]\nbash = \"completions/just.bash\"\nzsh = \"completions/just.zsh\"\nfish = \"completions/just.fish\"\n",
+      "description": "Save and run a project's commands",
       "releases": [
         {
           "version": "1.60.0",
@@ -9441,6 +9469,7 @@
     },
     "k9s": {
       "recipe": "[github]\nrepo = \"derailed/k9s\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"k9s_Darwin_arm64.tar.gz\"\nlinux-x86_64 = \"k9s_Linux_amd64.tar.gz\"\nlinux-arm64 = \"k9s_Linux_arm64.tar.gz\"\n\n[commands]\nk9s = \"k9s\"\n\n[generate-completions]\nk9s = [\"completion\", \"{shell}\"]\n",
+      "description": "Kubernetes clusters in a terminal interface",
       "releases": [
         {
           "version": "0.60.0",
@@ -9846,6 +9875,7 @@
     },
     "kind": {
       "recipe": "[github]\nrepo = \"kubernetes-sigs/kind\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"kind-darwin-arm64\"\nlinux-x86_64 = \"kind-linux-amd64\"\nlinux-arm64 = \"kind-linux-arm64\"\n\n[commands]\nkind = \"kind\"\n\n[generate-completions]\nkind = [\"completion\", \"{shell}\"]\n",
+      "description": "Run local Kubernetes clusters in Docker or Podman",
       "releases": [
         {
           "version": "0.33.0",
@@ -10251,6 +10281,7 @@
     },
     "lazydocker": {
       "recipe": "[github]\nrepo = \"jesseduffield/lazydocker\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"lazydocker_{version}_Darwin_arm64.tar.gz\"\nlinux-x86_64 = \"lazydocker_{version}_Linux_x86_64.tar.gz\"\nlinux-arm64 = \"lazydocker_{version}_Linux_arm64.tar.gz\"\n\n[commands]\nlazydocker = \"lazydocker\"\n",
+      "description": "Docker in a terminal interface",
       "releases": [
         {
           "version": "0.25.2",
@@ -10651,6 +10682,7 @@
     },
     "lazygit": {
       "recipe": "[github]\nrepo = \"jesseduffield/lazygit\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"lazygit_{version}_darwin_arm64.tar.gz\"\nlinux-x86_64 = \"lazygit_{version}_linux_x86_64.tar.gz\"\nlinux-arm64 = \"lazygit_{version}_linux_arm64.tar.gz\"\n\n[commands]\nlazygit = \"lazygit\"\n\n[generate-completions]\nlazygit = [\"completion\", \"{shell}\"]\n",
+      "description": "Git in a terminal interface",
       "releases": [
         {
           "version": "0.69.0",
@@ -11056,6 +11088,7 @@
     },
     "lsd": {
       "recipe": "man = [\"lsd.1\"]\n\n[github]\nrepo = \"lsd-rs/lsd\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"lsd-v{version}-aarch64-apple-darwin.tar.gz\"\nlinux-x86_64 = \"lsd-v{version}-x86_64-unknown-linux-gnu.tar.gz\"\nlinux-arm64 = \"lsd-v{version}-aarch64-unknown-linux-gnu.tar.gz\"\n\n[commands]\nlsd = \"lsd\"\n\n[completions.lsd]\nbash = \"autocomplete/lsd.bash-completion\"\nzsh = \"autocomplete/_lsd\"\nfish = \"autocomplete/lsd.fish\"\n",
+      "description": "ls with colours and icons",
       "releases": [
         {
           "version": "1.2.0",
@@ -11201,6 +11234,7 @@
     },
     "microsandbox": {
       "recipe": "# msb self update does not change this Package. It installs another copy in\n# ~/.microsandbox, with links in ~/.local/bin that may come first on the PATH.\n[github]\nrepo = \"superradcompany/microsandbox\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"microsandbox-darwin-aarch64.tar.gz\"\nlinux-x86_64 = \"microsandbox-linux-x86_64.tar.gz\"\nlinux-arm64 = \"microsandbox-linux-aarch64.tar.gz\"\n\n# msb finds the libkrunfw library next to the file that these links lead to.\n[commands]\nmsb = \"msb\"\nmicrosandbox = \"msb\"\n\n[generate-completions]\nmsb = [\"completion\", \"{shell}\"]\n",
+      "description": "Run untrusted code in small virtual machines, msb; needs KVM on Linux",
       "releases": [
         {
           "version": "0.8.7",
@@ -11606,6 +11640,7 @@
     },
     "neovim": {
       "recipe": "man = [\"share/man/man1/nvim.1\"]\n\n[github]\nrepo = \"neovim/neovim\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"nvim-macos-arm64.tar.gz\"\nlinux-x86_64 = \"nvim-linux-x86_64.tar.gz\"\nlinux-arm64 = \"nvim-linux-arm64.tar.gz\"\n\n[commands]\nnvim = \"bin/nvim\"\n",
+      "description": "The Neovim editor, nvim",
       "releases": [
         {
           "version": "0.13.0",
@@ -11991,6 +12026,7 @@
     },
     "ninja": {
       "recipe": "[github]\nrepo = \"ninja-build/ninja\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"ninja-mac.zip\"\nlinux-x86_64 = \"ninja-linux.zip\"\nlinux-arm64 = \"ninja-linux-aarch64.zip\"\n\n[commands]\nninja = \"ninja\"\n",
+      "description": "A small, fast build system",
       "releases": [
         {
           "version": "1.13.2",
@@ -12291,6 +12327,7 @@
     },
     "node": {
       "recipe": "site = \"nodejs.org\"\nman = [\"share/man/man1/node.1\", \"lib/node_modules/npm/man/man1/*.1\"]\nnpm = \"lib/node_modules/npm\"\n\n[files]\nmacos-arm64 = \"node-v{version}-darwin-arm64.tar.gz\"\nlinux-x86_64 = \"node-v{version}-linux-x64.tar.gz\"\nlinux-arm64 = \"node-v{version}-linux-arm64.tar.gz\"\n\n[commands]\nnode = \"bin/node\"\nnpm = \"bin/npm\"\nnpx = \"bin/npx\"\n",
+      "description": "Node.js, with npm",
       "releases": [
         {
           "version": "26.15.1",
@@ -13102,6 +13139,7 @@
     },
     "nushell": {
       "recipe": "[github]\nrepo = \"nushell/nushell\"\ntag = \"{version}\"\n\n[files]\nmacos-arm64 = \"nu-{version}-aarch64-apple-darwin.tar.gz\"\nlinux-x86_64 = \"nu-{version}-x86_64-unknown-linux-gnu.tar.gz\"\nlinux-arm64 = \"nu-{version}-aarch64-unknown-linux-gnu.tar.gz\"\n\n# On macOS, \"plugin add\" looks for plugins next to the link that nu was started\n# through, so they need links too. The archive's other plugins are for plugin authors.\n[commands]\nnu = \"nu\"\nnu_plugin_formats = \"nu_plugin_formats\"\nnu_plugin_gstat = \"nu_plugin_gstat\"\nnu_plugin_inc = \"nu_plugin_inc\"\nnu_plugin_polars = \"nu_plugin_polars\"\nnu_plugin_query = \"nu_plugin_query\"\n",
+      "description": "A shell that works with structured data, nu",
       "releases": [
         {
           "version": "0.118.0",
@@ -13507,6 +13545,7 @@
     },
     "pandoc": {
       "recipe": "[github]\nrepo = \"jgm/pandoc\"\ntag = \"{version}\"\n\n[files]\nmacos-arm64 = \"pandoc-{version}-arm64-macOS.zip\"\nlinux-x86_64 = \"pandoc-{version}-linux-amd64.tar.gz\"\nlinux-arm64 = \"pandoc-{version}-linux-arm64.tar.gz\"\n\n# They are compressed on Linux only.\n[platform-man]\nmacos-arm64 = [\"share/man/man1/*.1\"]\nlinux-x86_64 = [\"share/man/man1/*.1.gz\"]\nlinux-arm64 = [\"share/man/man1/*.1.gz\"]\n\n[commands]\npandoc = \"bin/pandoc\"\npandoc-lua = \"bin/pandoc-lua\"\npandoc-server = \"bin/pandoc-server\"\n\n[generate-completions]\npandoc = [\"--completion={shell}\"]\n",
+      "description": "Convert documents between formats",
       "releases": [
         {
           "version": "3.15",
@@ -13927,6 +13966,7 @@
     },
     "pnpm": {
       "recipe": "# pnpm 10 and older are left out, since their files are named otherwise.\n[github]\nrepo = \"pnpm/pnpm\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"pnpm-darwin-arm64.tar.gz\"\nlinux-x86_64 = \"pnpm-linux-x64.tar.gz\"\nlinux-arm64 = \"pnpm-linux-arm64.tar.gz\"\n\n# pnpx and pnx are \"pnpm dlx\". The program goes by the name it is started with.\n[commands]\npnpm = \"pnpm\"\npn = \"pnpm\"\npnpx = \"pnpm\"\npnx = \"pnpm\"\n\n[generate-completions]\npnpm = [\"completion\", \"{shell}\"]\npn = [\"completion\", \"{shell}\"]\n",
+      "description": "Fast package manager for JavaScript projects, with pnpx",
       "releases": [
         {
           "version": "12.31.0",
@@ -14352,6 +14392,7 @@
     },
     "punch": {
       "recipe": "[github]\nrepo = \"glsorre/atomic-punch\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"punch-macos-arm64\"\nlinux-x86_64 = \"punch-linux-x86_64\"\nlinux-arm64 = \"punch-linux-arm64\"\n",
+      "description": "This package manager, which can upgrade itself",
       "releases": [
         {
           "version": "0.3.2",
@@ -14457,6 +14498,7 @@
     },
     "python": {
       "recipe": "# Astral's python-build-standalone, since Python publishes no portable build (see ADR\n# 0003). The date of the build, in its file names, is not part of the version. pip is\n# left out: what it installs would be in the Package, and lost on upgrade.\nsite = \"github.com/astral-sh/python-build-standalone\"\nman = [\"share/man/man1/*.1\"]\n\n[files]\nmacos-arm64 = \"cpython-{version}+*-aarch64-apple-darwin-install_only_stripped.tar.gz\"\nlinux-x86_64 = \"cpython-{version}+*-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz\"\nlinux-arm64 = \"cpython-{version}+*-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz\"\n\n[commands]\npython3 = \"bin/python3\"\npython = \"bin/python\"\n",
+      "description": "Python, in the portable builds made by Astral",
       "releases": [
         {
           "version": "3.15.3",
@@ -14962,6 +15004,7 @@
     },
     "ripgrep": {
       "recipe": "man = [\"doc/rg.1\"]\n\n[github]\nrepo = \"BurntSushi/ripgrep\"\ntag = \"{version}\"\n\n[files]\nmacos-arm64 = \"ripgrep-{version}-aarch64-apple-darwin.tar.gz\"\nlinux-x86_64 = \"ripgrep-{version}-x86_64-unknown-linux-gnu.tar.gz\"\nlinux-arm64 = \"ripgrep-{version}-aarch64-unknown-linux-gnu.tar.gz\"\n\n[commands]\nrg = \"rg\"\n\n[completions.rg]\nbash = \"complete/rg.bash\"\nzsh = \"complete/_rg\"\nfish = \"complete/rg.fish\"\n",
+      "description": "Fast search in files, rg",
       "releases": [
         {
           "version": "16.0.0",
@@ -15222,6 +15265,7 @@
     },
     "ruff": {
       "recipe": "[github]\nrepo = \"astral-sh/ruff\"\ntag = \"{version}\"\n\n[files]\nmacos-arm64 = \"ruff-aarch64-apple-darwin.tar.gz\"\nlinux-x86_64 = \"ruff-x86_64-unknown-linux-gnu.tar.gz\"\nlinux-arm64 = \"ruff-aarch64-unknown-linux-gnu.tar.gz\"\n\n[commands]\nruff = \"ruff\"\n\n[generate-completions]\nruff = [\"generate-shell-completion\", \"{shell}\"]\n",
+      "description": "Lint and format Python",
       "releases": [
         {
           "version": "0.17.8",
@@ -15627,6 +15671,7 @@
     },
     "rust": {
       "recipe": "# The stable toolchain. Its archive keeps each component in a directory of its own,\n# and has more than these five. Rust 1.48 and older have no build for macos-arm64.\n# rust-gdb and rust-lldb are left out, since they need a debugger.\nsite = \"static.rust-lang.org\"\nmerge = [\"rustc\", \"cargo\", \"rust-std-*\", \"clippy-preview\", \"rustfmt-preview\"]\nman = [\"share/man/man1/*.1\"]\n\n[files]\nmacos-arm64 = \"rust-{version}-aarch64-apple-darwin.tar.xz\"\nlinux-x86_64 = \"rust-{version}-x86_64-unknown-linux-gnu.tar.xz\"\nlinux-arm64 = \"rust-{version}-aarch64-unknown-linux-gnu.tar.xz\"\n\n[commands]\nrustc = \"bin/rustc\"\nrustdoc = \"bin/rustdoc\"\ncargo = \"bin/cargo\"\nrustfmt = \"bin/rustfmt\"\ncargo-fmt = \"bin/cargo-fmt\"\ncargo-clippy = \"bin/cargo-clippy\"\nclippy-driver = \"bin/clippy-driver\"\n\n[completions.cargo]\nbash = \"etc/bash_completion.d/cargo\"\nzsh = \"share/zsh/site-functions/_cargo\"\n",
+      "description": "The Rust programming language, with cargo, rustfmt and clippy",
       "releases": [
         {
           "version": "1.101.0",
@@ -16032,6 +16077,7 @@
     },
     "sd": {
       "recipe": "man = [\"sd.1\"]\n\n[github]\nrepo = \"chmln/sd\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"sd-v{version}-aarch64-apple-darwin.tar.gz\"\nlinux-x86_64 = \"sd-v{version}-x86_64-unknown-linux-gnu.tar.gz\"\nlinux-arm64 = \"sd-v{version}-aarch64-unknown-linux-musl.tar.gz\"\n\n[commands]\nsd = \"sd\"\n\n[completions.sd]\nbash = \"completions/sd.bash\"\nzsh = \"completions/_sd\"\nfish = \"completions/sd.fish\"\n",
+      "description": "A simpler sed for find and replace",
       "releases": [
         {
           "version": "1.1.0",
@@ -16077,6 +16123,7 @@
     },
     "shellcheck": {
       "recipe": "man = [\"shellcheck.1\"]\n\n[github]\nrepo = \"koalaman/shellcheck\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"shellcheck-v{version}.darwin.aarch64.tar.gz\"\nlinux-x86_64 = \"shellcheck-v{version}.linux.x86_64.tar.gz\"\nlinux-arm64 = \"shellcheck-v{version}.linux.aarch64.tar.gz\"\n\n[commands]\nshellcheck = \"shellcheck\"\n",
+      "description": "Find mistakes in shell scripts",
       "releases": [
         {
           "version": "0.12.0",
@@ -16122,6 +16169,7 @@
     },
     "shfmt": {
       "recipe": "[github]\nrepo = \"mvdan/sh\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"shfmt_v{version}_darwin_arm64\"\nlinux-x86_64 = \"shfmt_v{version}_linux_amd64\"\nlinux-arm64 = \"shfmt_v{version}_linux_arm64\"\n",
+      "description": "Format shell scripts",
       "releases": [
         {
           "version": "3.15.0",
@@ -16547,6 +16595,7 @@
     },
     "sops": {
       "recipe": "[github]\nrepo = \"getsops/sops\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"sops-v{version}.darwin.arm64\"\nlinux-x86_64 = \"sops-v{version}.linux.amd64\"\nlinux-arm64 = \"sops-v{version}.linux.arm64\"\n\n[generate-completions]\nsops = [\"completion\", \"{shell}\"]\n\n# There are none for fish.\n[completion-shells]\nsops = [\"bash\", \"zsh\"]\n",
+      "description": "Edit encrypted files of secrets, with keys from age, PGP or the cloud",
       "releases": [
         {
           "version": "3.13.3",
@@ -16932,6 +16981,7 @@
     },
     "starship": {
       "recipe": "[github]\nrepo = \"starship/starship\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"starship-aarch64-apple-darwin.tar.gz\"\nlinux-x86_64 = \"starship-x86_64-unknown-linux-gnu.tar.gz\"\nlinux-arm64 = \"starship-aarch64-unknown-linux-musl.tar.gz\"\n\n[commands]\nstarship = \"starship\"\n\n[generate-completions]\nstarship = [\"completions\", \"{shell}\"]\n",
+      "description": "A prompt for any shell",
       "releases": [
         {
           "version": "1.28.1",
@@ -17352,6 +17402,7 @@
     },
     "tealdeer": {
       "recipe": "[github]\nrepo = \"tealdeer-rs/tealdeer\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"tealdeer-macos-aarch64\"\nlinux-x86_64 = \"tealdeer-linux-x86_64-musl\"\nlinux-arm64 = \"tealdeer-linux-aarch64-musl\"\n\n[extra-files]\n\"completions/bash\" = \"completions_bash\"\n\"completions/zsh\" = \"completions_zsh\"\n\"completions/fish\" = \"completions_fish\"\n\n[commands]\ntldr = \"tealdeer\"\n\n[completions.tldr]\nbash = \"completions/bash\"\nzsh = \"completions/zsh\"\nfish = \"completions/fish\"\n",
+      "description": "Short examples of how to use commands, tldr",
       "releases": [
         {
           "version": "1.9.1",
@@ -17697,6 +17748,7 @@
     },
     "trivy": {
       "recipe": "[github]\nrepo = \"aquasecurity/trivy\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"trivy_{version}_macOS-ARM64.tar.gz\"\nlinux-x86_64 = \"trivy_{version}_Linux-64bit.tar.gz\"\nlinux-arm64 = \"trivy_{version}_Linux-ARM64.tar.gz\"\n\n[commands]\ntrivy = \"trivy\"\n\n[generate-completions]\ntrivy = [\"completion\", \"{shell}\"]\n",
+      "description": "Find vulnerabilities and misconfigurations in images, files and clusters",
       "releases": [
         {
           "version": "0.77.0",
@@ -18102,6 +18154,7 @@
     },
     "typst": {
       "recipe": "[github]\nrepo = \"typst/typst\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"typst-aarch64-apple-darwin.tar.xz\"\nlinux-x86_64 = \"typst-x86_64-unknown-linux-musl.tar.xz\"\nlinux-arm64 = \"typst-aarch64-unknown-linux-musl.tar.xz\"\n\n[commands]\ntypst = \"typst\"\n\n[generate-completions]\ntypst = [\"completions\", \"{shell}\"]\n",
+      "description": "Typeset documents from markup",
       "releases": [
         {
           "version": "0.15.1",
@@ -18467,6 +18520,7 @@
     },
     "uv": {
       "recipe": "[github]\nrepo = \"astral-sh/uv\"\ntag = \"{version}\"\n\n[files]\nmacos-arm64 = \"uv-aarch64-apple-darwin.tar.gz\"\nlinux-x86_64 = \"uv-x86_64-unknown-linux-gnu.tar.gz\"\nlinux-arm64 = \"uv-aarch64-unknown-linux-gnu.tar.gz\"\n\n[commands]\nuv = \"uv\"\nuvx = \"uvx\"\n\n[generate-completions]\nuv = [\"generate-shell-completion\", \"{shell}\"]\nuvx = [\"--generate-shell-completion\", \"{shell}\"]\n",
+      "description": "Python packages and projects",
       "releases": [
         {
           "version": "0.14.0",
@@ -18872,6 +18926,7 @@
     },
     "vivid": {
       "recipe": "[github]\nrepo = \"sharkdp/vivid\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"vivid-v{version}-aarch64-apple-darwin.tar.gz\"\nlinux-x86_64 = \"vivid-v{version}-x86_64-unknown-linux-gnu.tar.gz\"\nlinux-arm64 = \"vivid-v{version}-aarch64-unknown-linux-gnu.tar.gz\"\n\n[commands]\nvivid = \"vivid\"\n",
+      "description": "Colour themes for file listings, through LS_COLORS",
       "releases": [
         {
           "version": "0.11.1",
@@ -19007,6 +19062,7 @@
     },
     "watchexec": {
       "recipe": "man = [\"watchexec.1\"]\n\n[github]\nrepo = \"watchexec/watchexec\"\ntag = \"v{version}\"\n\n# The gnu build for arm64 needs a newer glibc than Debian 12 and Ubuntu 22.04 have.\n[files]\nmacos-arm64 = \"watchexec-{version}-aarch64-apple-darwin.tar.xz\"\nlinux-x86_64 = \"watchexec-{version}-x86_64-unknown-linux-musl.tar.xz\"\nlinux-arm64 = \"watchexec-{version}-aarch64-unknown-linux-musl.tar.xz\"\n\n[commands]\nwatchexec = \"watchexec\"\n\n[completions.watchexec]\nbash = \"completions/bash\"\nzsh = \"completions/zsh\"\nfish = \"completions/fish\"\n",
+      "description": "Run a command when files change",
       "releases": [
         {
           "version": "2.9.1",
@@ -19432,6 +19488,7 @@
     },
     "xh": {
       "recipe": "man = [\"doc/xh.1\"]\n\n[github]\nrepo = \"ducaale/xh\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"xh-v{version}-aarch64-apple-darwin.tar.gz\"\nlinux-x86_64 = \"xh-v{version}-x86_64-unknown-linux-musl.tar.gz\"\nlinux-arm64 = \"xh-v{version}-aarch64-unknown-linux-musl.tar.gz\"\n\n# xhs is xh with HTTPS as the default. The program goes by the name it is started with.\n[commands]\nxh = \"xh\"\nxhs = \"xh\"\n\n[completions.xh]\nbash = \"completions/xh.bash\"\nzsh = \"completions/_xh\"\nfish = \"completions/xh.fish\"\n",
+      "description": "Send HTTP requests, with xhs for HTTPS",
       "releases": [
         {
           "version": "0.26.3",
@@ -19792,6 +19849,7 @@
     },
     "yazi": {
       "recipe": "[github]\nrepo = \"sxyazi/yazi\"\ntag = \"v{version}\"\n\n# The gnu builds need a newer glibc than Debian 12 and Ubuntu 22.04 have.\n[files]\nmacos-arm64 = \"yazi-aarch64-apple-darwin.zip\"\nlinux-x86_64 = \"yazi-x86_64-unknown-linux-musl.zip\"\nlinux-arm64 = \"yazi-aarch64-unknown-linux-musl.zip\"\n\n[commands]\nyazi = \"yazi\"\nya = \"ya\"\n\n[completions.yazi]\nbash = \"completions/yazi.bash\"\nzsh = \"completions/_yazi\"\nfish = \"completions/yazi.fish\"\n\n[completions.ya]\nbash = \"completions/ya.bash\"\nzsh = \"completions/_ya\"\nfish = \"completions/ya.fish\"\n",
+      "description": "File manager in a terminal interface",
       "releases": [
         {
           "version": "26.9.1",
@@ -20197,6 +20255,7 @@
     },
     "yq": {
       "recipe": "# These are the bare executables: in the archives, the command's name includes the\n# platform, which a Recipe cannot express.\nman = [\"man/yq.1\"]\n\n[github]\nrepo = \"mikefarah/yq\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"yq_darwin_arm64\"\nlinux-x86_64 = \"yq_linux_amd64\"\nlinux-arm64 = \"yq_linux_arm64\"\n\n[extra-files]\nman = \"yq_man_page_only.tar.gz\"\n\n[generate-completions]\nyq = [\"completion\", \"{shell}\"]\n",
+      "description": "Query and change YAML, and also JSON, XML and TOML",
       "releases": [
         {
           "version": "4.55.1",
@@ -20742,6 +20801,7 @@
     },
     "zellij": {
       "recipe": "[github]\nrepo = \"zellij-org/zellij\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"zellij-aarch64-apple-darwin.tar.gz\"\nlinux-x86_64 = \"zellij-x86_64-unknown-linux-musl.tar.gz\"\nlinux-arm64 = \"zellij-aarch64-unknown-linux-musl.tar.gz\"\n\n[commands]\nzellij = \"zellij\"\n\n[generate-completions]\nzellij = [\"setup\", \"--generate-completion\", \"{shell}\"]\n\n[generate-man]\nzellij = [\"setup\", \"--generate-man-pages\", \"{directory}\"]\n",
+      "description": "Terminal workspaces with panes and tabs",
       "releases": [
         {
           "version": "0.46.2",
@@ -21147,6 +21207,7 @@
     },
     "zig": {
       "recipe": "# Zig 0.14.0 and older are left out, since their files are named otherwise.\nsite = \"ziglang.org\"\n\n[files]\nmacos-arm64 = \"zig-aarch64-macos-{version}.tar.xz\"\nlinux-x86_64 = \"zig-x86_64-linux-{version}.tar.xz\"\nlinux-arm64 = \"zig-aarch64-linux-{version}.tar.xz\"\n\n[commands]\nzig = \"zig\"\n",
+      "description": "The Zig programming language, and a C compiler",
       "releases": [
         {
           "version": "0.17.1",
@@ -21272,6 +21333,7 @@
     },
     "zoxide": {
       "recipe": "man = [\"man/man1/*.1\"]\n\n[github]\nrepo = \"ajeetdsouza/zoxide\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"zoxide-{version}-aarch64-apple-darwin.tar.gz\"\nlinux-x86_64 = \"zoxide-{version}-x86_64-unknown-linux-musl.tar.gz\"\nlinux-arm64 = \"zoxide-{version}-aarch64-unknown-linux-musl.tar.gz\"\n\n[commands]\nzoxide = \"zoxide\"\n\n[completions.zoxide]\nbash = \"completions/zoxide.bash\"\nzsh = \"completions/_zoxide\"\nfish = \"completions/zoxide.fish\"\n",
+      "description": "A cd that remembers where you go",
       "releases": [
         {
           "version": "0.11.0",
