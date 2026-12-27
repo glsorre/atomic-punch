@@ -70,6 +70,12 @@ git show :hello.bin | grep '^oid sha256:'
 	"helix": `
 hx --health rust | grep 'Highlight queries:.*✓'
 `,
+	// msb --version works without its library too. doctor itself fails on a machine that
+	// cannot run virtual machines, as some runners cannot, so only its output, on
+	// stderr, counts.
+	"microsandbox": `
+msb doctor 2>&1 | grep '✓ libkrunfw'
+`,
 	// On macOS, nu looks for plugins next to the link that it was started through. It
 	// can only use one that was added before it started.
 	"nushell": `
