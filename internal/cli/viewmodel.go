@@ -26,10 +26,12 @@ type viewModel struct {
 	selected      int     // index of a row
 	top           int     // index of the first row on the screen
 	change        *change // the current or last one; nil if none, or dismissed
-	isReading     bool    // whether the change's report takes the place of the list
-	readFrom      int     // index of the first line of the report on the screen
-	toRemove      string  // name of the Package that the user is to confirm to remove, or ""
-	crash         string  // why the view had to quit, or ""
+	isReading     bool    // whether a page takes the place of the list: details, or else the change's report
+	readFrom      int     // index of the first line of the page on the screen
+	details       *details
+	newest        map[string]*newestFound // by Package name; nil for those being looked for
+	question      *question               // what the user is to confirm, or nil
+	crash         string                  // why the view had to quit, or ""
 }
 
 func newViewModel(installed []installedPackage, worker *viewWorker) viewModel {
@@ -38,6 +40,7 @@ func newViewModel(installed []installedPackage, worker *viewWorker) viewModel {
 		installed: installed,
 		checked:   map[string]packageChecked{},
 		checking:  map[string]installedPackage{},
+		newest:    map[string]*newestFound{},
 	}
 }
 
@@ -50,9 +53,17 @@ func (m viewModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	case cataloguesLoaded:
 		selected := m.selectedName()
 		m.catalogues = &msg
+		m.newest = map[string]*newestFound{}
 		m.search()
 		m.selectPackage(selected)
 		m.check()
+		m.updateDetails()
+	case infoGathered:
+		m.endGathering(msg)
+	case newestAnswered:
+		if msg.catalogues == m.catalogues {
+			m.newest[msg.name] = &msg.newest
+		}
 	case packageChecked:
 		if m.checking[msg.installed.Name] == msg.installed {
 			delete(m.checking, msg.installed.Name)
@@ -88,11 +99,11 @@ func (m *viewModel) press(key tea.KeyPressMsg) (quits bool) {
 	if key.String() == "ctrl+c" {
 		return true
 	}
-	if m.toRemove != "" {
+	if q := m.question; q != nil {
+		m.question = nil
 		if key.String() == "y" {
-			m.remove(m.toRemove)
+			m.startChange(q.doing, q.name, q.command)
 		}
-		m.toRemove = ""
 		return false
 	}
 	if m.isReading {
@@ -138,6 +149,8 @@ func (m *viewModel) press(key tea.KeyPressMsg) (quits bool) {
 			m.searchFor(m.searchText)
 		case "o":
 			m.isReading, m.readFrom = m.change != nil, 0
+		case "enter":
+			m.openDetails()
 		default:
 			m.pressChange(key)
 		}
@@ -204,11 +217,11 @@ func (m *viewModel) check() {
 	m.checked = checked
 }
 
-// scroll keeps the selected row within the list and on the screen, and the report
-// on the last change on the screen.
+// scroll keeps the selected row within the list and on the screen, and the page that
+// the user reads on the screen.
 func (m *viewModel) scroll() {
 	if m.isReading {
-		m.readFrom = max(0, min(m.readFrom, len(m.reportLines())-m.pageSize()))
+		m.readFrom = max(0, min(m.readFrom, len(m.page())-m.pageSize()))
 	}
 	m.selected = max(0, min(m.selected, len(m.rows())-1))
 	m.top = max(m.selected-m.pageSize()+1, min(m.top, m.selected))
@@ -228,8 +241,8 @@ var (
 func (m viewModel) View() tea.View {
 	lines := append([]string{m.titleLine()}, m.header()...)
 	if m.isReading {
-		report := m.reportLines()
-		lines = append(lines, report[m.readFrom:min(m.readFrom+m.pageSize(), len(report))]...)
+		page := m.page()
+		lines = append(lines, page[m.readFrom:min(m.readFrom+m.pageSize(), len(page))]...)
 	} else {
 		lines = append(lines, m.list()...)
 	}
@@ -479,9 +492,13 @@ func (m viewModel) footer() []string {
 	}
 	notes = notes[:min(len(notes), room)]
 	help := m.help()
-	if m.toRemove != "" {
-		question := noticed.Bold().Styled(fmt.Sprintf("Remove %s?", m.toRemove))
-		help = question + "   " + m.fit([]hint{{"y", "remove", 0}, {"any other key", "keep", 0}})
+	if q := m.question; q != nil {
+		hints := "   " + m.fit([]hint{{"y", q.confirms, 0}, {"any other key", "keep", 0}})
+		text := q.text
+		if ansi.StringWidth(text+hints) > m.width {
+			text = q.shortText
+		}
+		help = noticed.Bold().Styled(text) + hints
 	}
 	return append(append([]string{""}, notes...), help)
 }
@@ -495,16 +512,21 @@ type hint struct {
 }
 
 func (m viewModel) help() string {
-	search, move, quit := hint{"/", "search", 1}, hint{"↑↓", "move", 4}, hint{"q", "quit", 0}
+	search, move, quit := hint{"/", "search", 1}, hint{"↑↓", "move", 5}, hint{"q", "quit", 0}
+	hints := []hint{search, move}
+	if m.selectedName() != "" {
+		hints = append(hints, hint{"enter", "details", 4})
+	}
+	hints = append(hints, m.changeHints()...)
 	switch {
 	case m.isReading:
 		return m.fit([]hint{{"↑↓", "scroll", 1}, {"esc", "close", 0}, quit})
 	case m.isTyping:
 		return m.fit([]hint{{"type", "to search", 2}, {"↑↓", "move", 1}, {"enter", "done", 0}, {"esc", "installed Packages", 0}})
 	case m.isSearching:
-		return m.fit(slices.Concat([]hint{search, move}, m.changeHints(), []hint{{"esc", "back", 0}, quit}))
+		return m.fit(append(hints, hint{"esc", "back", 0}, quit))
 	}
-	return m.fit(slices.Concat([]hint{search, move}, m.changeHints(), []hint{quit}))
+	return m.fit(append(hints, quit))
 }
 
 // fit puts the hints on one line, without those that there is no room for.

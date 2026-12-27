@@ -50,6 +50,7 @@ func (m *viewModel) endChange(done changeDone) {
 		}
 	}
 	m.check()
+	m.updateDetails()
 }
 
 // selectPackage selects the Package called name if the list has it.
@@ -105,13 +106,21 @@ func (m *viewModel) pressChange(key tea.KeyPressMsg) {
 		}
 	case "x":
 		if m.canChangeSelected() {
-			m.toRemove = name
+			text := fmt.Sprintf("Remove %s?", name)
+			m.question = &question{text, text, "remove", "removing " + name, name,
+				func(_ context.Context, a App) error { return a.remove(name) }}
 		}
 	}
 }
 
-func (m *viewModel) remove(name string) {
-	m.startChange("removing "+name, name, func(_ context.Context, a App) error { return a.remove(name) })
+// question asks the user to confirm a change.
+type question struct {
+	text      string
+	shortText string // for a screen with no room for text
+	confirms  string // what "y" does
+	// These are what startChange takes.
+	doing, name string
+	command     func(context.Context, App) error
 }
 
 // changeHints explains the keys that pressChange now handles, and the one for the
@@ -136,14 +145,15 @@ func (m viewModel) changeHints() []hint {
 	return hints
 }
 
-// pressReading handles a key while the user reads the report on a change, and
-// reports whether it is one to quit with.
+// pressReading handles a key while the user reads a page, and reports whether it is one to quit with.
 func (m *viewModel) pressReading(key tea.KeyPressMsg) (quits bool) {
 	switch key.String() {
 	case "q":
 		return true
-	case "esc", "o":
-		m.isReading = false
+	case "esc":
+		m.isReading, m.details = false, nil
+	case "o":
+		m.isReading = m.details != nil // it opens only the report
 	case "up", "k":
 		m.readFrom--
 	case "down", "j":
@@ -151,7 +161,7 @@ func (m *viewModel) pressReading(key tea.KeyPressMsg) (quits bool) {
 	case "home":
 		m.readFrom = 0
 	case "end":
-		m.readFrom = len(m.reportLines())
+		m.readFrom = len(m.page())
 	case "pgup":
 		m.readFrom -= m.pageSize()
 	case "pgdown":

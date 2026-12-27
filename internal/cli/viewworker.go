@@ -2,6 +2,7 @@ package cli
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"io"
 	"sync"
@@ -36,6 +37,18 @@ type (
 		available    recipes
 		warnings     []string
 		err          error // set if there are none to use
+	}
+	// infoGathered answers startInfo.
+	infoGathered struct {
+		request int
+		info    packageInfo
+		err     error
+	}
+	// newestAnswered answers startFindNewest.
+	newestAnswered struct {
+		catalogues *cataloguesLoaded
+		name       string
+		newest     newestFound
 	}
 	// changePrinted is text that a command would have printed.
 	changePrinted string
@@ -85,6 +98,24 @@ func (w *viewWorker) openCatalogues(refresh catalogue.Refresh) cataloguesLoaded 
 // startCheck checks whether p is outdated.
 func (w *viewWorker) startCheck(available recipes, p installedPackage) {
 	w.start(func() { w.send(w.app.check(w.ctx, available, p)) })
+}
+
+// startInfo finds out about the Package called name, with the Catalogues in loaded,
+// which is nil if there are none yet. It does not ask the Package's Upstream.
+func (w *viewWorker) startInfo(loaded *cataloguesLoaded, name string, request int) {
+	w.start(func() {
+		gathered := infoGathered{request: request}
+		if loaded == nil {
+			loaded = &cataloguesLoaded{err: errors.New("the Catalogues are not loaded yet")}
+		}
+		gathered.info, gathered.err = w.app.gatherInfo(loaded.available, loaded.err, name)
+		w.send(gathered)
+	})
+}
+
+// startFindNewest finds the newest version of r, which is from the Catalogues in loaded.
+func (w *viewWorker) startFindNewest(loaded *cataloguesLoaded, r candidate) {
+	w.start(func() { w.send(newestAnswered{loaded, r.Name, w.app.findNewest(w.ctx, r)}) })
 }
 
 // startChange runs a command that changes Packages. The view gets what it prints
