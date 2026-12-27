@@ -49,6 +49,8 @@ Packages come from the Shared Catalogue. install, upgrade, outdated,
 sync, search and info refresh the local copy of it if that is over an hour old, or
 with --refresh.
 
+With --json, list, search, info and outdated print JSON for use in scripts.
+
 You can add a Personal Catalogue: a directory or git repository with a file
 <name>.toml for each Package. Its Recipes take precedence over the shared ones.
 Put its path or git URL in ~/.punch/punch.toml:
@@ -104,6 +106,7 @@ type App struct {
 	Rename             func(from, to string) error // replaces os.Rename for Packages, if not nil
 
 	refresh catalogue.Refresh // when to refresh the Catalogues
+	asJSON  bool              // whether to print results as JSON
 	// isView is whether this works for the full-screen view, which has the terminal
 	// to itself. onWarning then gets the warnings instead of Stderr.
 	isView    bool
@@ -124,6 +127,14 @@ func (a App) Run(ctx context.Context, args []string) int {
 	if i := slices.Index(args, refreshFlag); i > 0 && slices.Contains(refreshingCommands, command) {
 		a.refresh = catalogue.RefreshAlways
 		args = slices.Delete(slices.Clone(args), i, i+1)
+	}
+	if slices.Contains(args, jsonFlag) {
+		if !slices.Contains(jsonCommands, command) {
+			fmt.Fprint(a.Stderr, usage)
+			return 2
+		}
+		a.asJSON = true
+		args = slices.DeleteFunc(slices.Clone(args), func(arg string) bool { return arg == jsonFlag })
 	}
 	var err error
 	switch {
@@ -777,6 +788,9 @@ func (a App) list() error {
 	active, err := a.store().Active()
 	if err != nil {
 		return err
+	}
+	if a.asJSON {
+		return a.listJSON(active)
 	}
 	table := tabwriter.NewWriter(a.Stdout, 0, 0, 2, ' ', 0)
 	for _, p := range active {

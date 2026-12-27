@@ -219,8 +219,16 @@ func (a App) search(ctx context.Context, text string) error {
 	if err != nil {
 		return err
 	}
+	if a.asJSON {
+		if err := a.searchJSON(available, names); err != nil {
+			return err
+		}
+	}
 	if len(names) == 0 {
 		return noMatch(text)
+	}
+	if a.asJSON {
+		return nil
 	}
 	var rows [][]string
 	for _, name := range names {
