@@ -32,11 +32,12 @@ type cleanMachine struct {
 	github       *githubtest.Server
 	published    string // directory with the published Shared Catalogue
 	catalogueURL string
+	recipes      map[string]string // the Shared Catalogue's Recipes besides the one for punch
 }
 
 func newCleanMachine(t *testing.T) *cleanMachine {
 	t.Helper()
-	m := &cleanMachine{t: t, home: t.TempDir(), tools: t.TempDir(), published: t.TempDir(), github: githubtest.StartServer(t)}
+	m := &cleanMachine{t: t, home: t.TempDir(), tools: t.TempDir(), published: t.TempDir(), github: githubtest.StartServer(t), recipes: map[string]string{}}
 	server := httptest.NewServer(http.FileServer(http.Dir(m.published)))
 	t.Cleanup(server.Close)
 	m.catalogueURL = server.URL + "/catalogue.json"
@@ -76,7 +77,7 @@ func punchRelease(version, program string) githubtest.Release {
 }
 
 // release publishes these on GitHub and, with this repository's own Recipe for
-// punch, in the Shared Catalogue.
+// punch and those in recipes, in the Shared Catalogue.
 func (m *cleanMachine) release(releases ...githubtest.Release) {
 	m.t.Helper()
 	m.github.SetReleases(releases...)
@@ -87,6 +88,11 @@ func (m *cleanMachine) release(releases ...githubtest.Release) {
 	recipes := m.t.TempDir()
 	if err := os.WriteFile(filepath.Join(recipes, "punch.toml"), text, 0o644); err != nil {
 		m.t.Fatal(err)
+	}
+	for name, text := range m.recipes {
+		if err := os.WriteFile(filepath.Join(recipes, name+".toml"), []byte(text), 0o644); err != nil {
+			m.t.Fatal(err)
+		}
 	}
 	if err := catalogue.Publish(m.t.Context(), upstream.Client{GitHubURL: m.github.URL}, recipes, m.published); err != nil {
 		m.t.Fatal(err)
@@ -227,5 +233,28 @@ func TestInstallScriptRefusesUnsupportedPlatforms(t *testing.T) {
 				t.Errorf("%d files were downloaded", n)
 			}
 		})
+	}
+}
+
+func TestUpgradingPunchAsToldMakesARecipeUsable(t *testing.T) {
+	m := newCleanMachine(t)
+	name := "demo-" + string(recipe.CurrentPlatform())
+	demo := githubtest.Release{Repo: "acme/demo", Tag: "v1.0.0", Files: []githubtest.File{{Name: name, Content: "#!/bin/sh\necho works\n"}}}
+	m.recipes["demo"] = "minimum-punch = \"1.1.0\"\n[github]\nrepo = \"acme/demo\"\ntag = \"v{version}\"\n" +
+		"[files]\n" + string(recipe.CurrentPlatform()) + " = \"" + name + "\"\n"
+	first := punchRelease("1.0.0", m.build("1.0.0"))
+	m.release(first, demo)
+	m.mustRun("sh", installScript)
+
+	out, err := m.run(m.punch(), "install", "demo")
+	if want := "needs punch 1.1.0 or later, and this is 1.0.0. Run punch upgrade punch,"; err == nil || !strings.Contains(out, want) {
+		t.Fatalf("installing demo said %q (err %v), want %q", out, err, want)
+	}
+
+	m.release(punchRelease("1.1.0", m.build("1.1.0")), first, demo)
+	m.mustRun(m.punch(), "upgrade", "punch", "--refresh")
+	m.mustRun(m.punch(), "install", "demo")
+	if out := m.mustRun(filepath.Join(m.home, ".punch", "bin", "demo")); out != "works\n" {
+		t.Errorf("demo printed %q", out)
 	}
 }

@@ -5,6 +5,7 @@ package catalogue
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 
 	"github.com/glsorre/atomic-punch/internal/recipe"
@@ -50,8 +51,9 @@ func Parse(text []byte) (Shared, error) {
 	return shared, nil
 }
 
-// Recipe returns the Recipe of the Package called name.
-func (s Shared) Recipe(name string) (recipe.Recipe, error) {
+// Recipe returns the Recipe of the Package called name. Its punch is as for
+// recipe.Parse.
+func (s Shared) Recipe(name, punch string) (recipe.Recipe, error) {
 	if err := recipe.CheckName(name); err != nil {
 		return recipe.Recipe{}, err
 	}
@@ -59,7 +61,10 @@ func (s Shared) Recipe(name string) (recipe.Recipe, error) {
 	if !ok {
 		return recipe.Recipe{}, fmt.Errorf("no Recipe for %q in the Shared Catalogue", name)
 	}
-	r, err := recipe.Parse(name, p.Recipe)
+	r, err := recipe.Parse(name, p.Recipe, punch)
+	if _, ok := errors.AsType[recipe.NeedsPunch](err); ok {
+		return recipe.Recipe{}, err
+	}
 	if err != nil {
 		return recipe.Recipe{}, fmt.Errorf("this punch does not understand the Recipe for %s in the Shared Catalogue: %w", name, err)
 	}

@@ -31,6 +31,17 @@ which is handy if you use more than one machine. For tools whose command has ano
 name, or that come with man pages and completions, see the recipes in
 [`catalogue/`](../catalogue).
 
+If a recipe uses something that only a recent `punch` understands, and you share it or
+use several machines, name the oldest version that will do at the top of the file:
+
+```toml
+minimum-punch = "0.5.0"
+```
+
+An older `punch` then says which version it needs, and to run `punch upgrade punch`.
+Leave it out otherwise: a `punch` before 0.4.0 does not know this line and rejects the
+recipe, so the version cannot be lower than that.
+
 With a recipe of your own, the author may publish no checksum. `punch` then warns you,
 and remembers the one it saw.
 

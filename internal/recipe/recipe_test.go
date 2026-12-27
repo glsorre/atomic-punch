@@ -21,7 +21,7 @@ tag = "jq-{version}"
 [files]
 macos-arm64 = "jq-macos-arm64"
 linux-x86_64 = "jq-linux-amd64"
-`)
+`, recipe.NoRelease)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -51,7 +51,7 @@ linux-arm64 = "node-{version}.tar.gz"
 [commands]
 node = "bin/node"
 npm = "bin/npm"
-`)
+`, recipe.NoRelease)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -67,7 +67,7 @@ npm = "lib/node_modules/npm"
 
 [files]
 linux-arm64 = "node-v{version}-linux-arm64.tar.gz"
-`)
+`, recipe.NoRelease)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -81,6 +81,14 @@ func TestParseRejectsInvalidRecipes(t *testing.T) {
 	const files = "[files]\nlinux-arm64 = \"f\"\n"
 	tests := map[string]struct{ text, wantErr string }{
 		"malformed TOML":               {"[github", "toml"},
+		"minimum of two numbers":       {"minimum-punch = \"0.5\"\n" + github + files, "minimum-punch"},
+		"minimum with a v":             {"minimum-punch = \"v0.5.0\"\n" + github + files, "v0.5.0"},
+		"minimum with leading zeros":   {"minimum-punch = \"0.05.0\"\n" + github + files, "0.05.0"},
+		"empty minimum":                {"minimum-punch = \"\"\n" + github + files, "minimum-punch"},
+		"capitalized minimum":          {"Minimum-Punch = \"x\"\n" + github + files, "minimum-punch"},
+		"minimum that is no string":    {"minimum-punch = 1\n" + github + files, "minimum-punch"},
+		"minimum without the key":      {"minimum-punch = \"0.3.9\"\n" + github + files, "at least 0.4.0"},
+		"minimum and a misspelt key":   {"minimum-punch = \"0.4.0\"\nsitee = 1\n" + github + files, "sitee"},
 		"misspelt key":                 {github + "tagg = \"x\"\n" + files, "github.tagg"},
 		"missing repo":                 {"[github]\ntag = \"v{version}\"\n" + files, "github.repo"},
 		"repo without an owner":        {"[github]\nrepo = \"r\"\ntag = \"v{version}\"\n" + files, "github.repo"},
@@ -125,7 +133,7 @@ func TestParseRejectsInvalidRecipes(t *testing.T) {
 	}
 	for name, tt := range tests {
 		t.Run(name, func(t *testing.T) {
-			_, err := recipe.Parse("demo", tt.text)
+			_, err := recipe.Parse("demo", tt.text, "")
 			if err == nil {
 				t.Fatal("got no error")
 			}
@@ -144,7 +152,7 @@ func TestShippedRecipesCoverThisPlatform(t *testing.T) {
 	}
 	for _, path := range paths {
 		name := strings.TrimSuffix(filepath.Base(path), ".toml")
-		r, err := recipe.Load("../../catalogue", name)
+		r, err := recipe.Load("../../catalogue", name, "")
 		if err != nil {
 			t.Error(err)
 			continue
@@ -173,5 +181,38 @@ func TestReadmeListsEveryRecipe(t *testing.T) {
 	names = slices.DeleteFunc(names, func(name string) bool { return name == "punch" }) // the reader has it already
 	if !slices.Equal(listed, names) {
 		t.Errorf("the README's tables list %v, want each Recipe in catalogue once: %v", listed, names)
+	}
+}
+
+func TestParseTellsWhichPunchTheRecipeNeeds(t *testing.T) {
+	const minimum = "minimum-punch = \"0.10.0\"\n"
+	const usable = "[github]\nrepo = \"o/r\"\ntag = \"v{version}\"\n[files]\nlinux-arm64 = \"f\"\n"
+	for name, text := range map[string]string{
+		"otherwise usable":   minimum + usable,
+		"unknown key":        minimum + "new = 1\n" + usable,
+		"new type for a key": minimum + "files = 1\n",
+		"unknown site":       minimum + "site = \"example.com\"\n",
+	} {
+		_, err := recipe.Parse("demo", text, "0.9.1")
+		if want := (recipe.NeedsPunch{Minimum: "0.10.0", Running: "0.9.1"}); err != want {
+			t.Errorf("%s: got error %v, want %v", name, err, want)
+		}
+	}
+	for _, punch := range []string{"0.10.0", "0.10.1", "1.0.0", "dev", ""} {
+		r, err := recipe.Parse("demo", minimum+usable, punch)
+		if err != nil || r.MinimumPunch != "0.10.0" {
+			t.Errorf("punch %q: got minimum %q and error %v", punch, r.MinimumPunch, err)
+		}
+	}
+}
+
+// Otherwise a punch that is too old would tell the user to upgrade punch, and fail to.
+func TestPunchItselfNeedsNoMinimum(t *testing.T) {
+	r, err := recipe.Load("../../catalogue", "punch", "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if r.MinimumPunch != "" {
+		t.Errorf("the Recipe for punch needs punch %s, so an older one could not upgrade itself", r.MinimumPunch)
 	}
 }

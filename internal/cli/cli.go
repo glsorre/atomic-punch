@@ -187,6 +187,9 @@ func (a App) install(ctx context.Context, argument string) error {
 		return err
 	}
 	r, err := available.find(name)
+	if _, ok := errors.AsType[recipe.NeedsPunch](err); ok {
+		return cannotBringUpToDate(store.PackageVersion{Name: name}, err)
+	}
 	if err != nil {
 		return err
 	}
@@ -372,7 +375,11 @@ func (a App) checkWanted(available recipes, names []string) error {
 		if _, err := a.store().Track(name); err != nil {
 			return err
 		}
-		if _, err := available.find(name); err != nil {
+		_, err := available.find(name)
+		if _, ok := errors.AsType[recipe.NeedsPunch](err); ok {
+			return fmt.Errorf("%s: %w", name, err)
+		}
+		if err != nil {
 			return err
 		}
 	}

@@ -186,7 +186,7 @@ func Run(ctx context.Context, app cli.App, log io.Writer) error {
 				failures = append(failures, fmt.Errorf("%s: %s", name, strings.TrimSpace(line)))
 			}
 		}
-		r, err := recipe.Load(app.Catalogue, name)
+		r, err := recipe.Load(app.Catalogue, name, app.Version)
 		if err != nil {
 			return errors.Join(append(failures, err)...)
 		}

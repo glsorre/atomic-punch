@@ -2,6 +2,7 @@ package cli
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"maps"
 	"path/filepath"
@@ -25,6 +26,7 @@ type recipes struct {
 	// isOffline is whether a Catalogue was due to be refreshed but could not be.
 	isOffline bool
 	platform  recipe.Platform
+	punch     string // the version of the running punch
 }
 
 type personalState int
@@ -68,7 +70,7 @@ func (a App) openRecipes(ctx context.Context) (recipes, error) {
 	if a.loadRecipes != nil {
 		return a.loadRecipes(ctx)
 	}
-	available := recipes{dir: a.Catalogue, platform: a.Platform}
+	available := recipes{dir: a.Catalogue, platform: a.Platform, punch: a.Version}
 	if available.dir != "" {
 		return available, nil
 	}
@@ -99,6 +101,7 @@ func (a App) addPersonal(ctx context.Context, available *recipes) error {
 			Location: location,
 			Setting:  setting,
 			UserHome: a.UserHome,
+			Punch:    a.Version,
 			CopyPath: filepath.Join(a.Home, "personal-catalogue.json"),
 			Now:      a.Now,
 			Warn:     a.warn,
@@ -129,12 +132,15 @@ func (available recipes) find(name string) (candidate, error) {
 	var found candidate
 	var err error
 	personal, isPersonal := available.personal.Recipes[name]
+	tooNew, isTooNew := available.personal.TooNew[name]
 	_, inShared := available.shared.Packages[name]
 	switch {
 	case available.dir != "":
-		found.Recipe, err = recipe.Load(available.dir, name)
+		found.Recipe, err = recipe.Load(available.dir, name, available.punch)
 	case isPersonal:
 		found.Recipe, found.isPersonal, found.isOverride = personal, true, inShared
+	case isTooNew:
+		err = tooNew
 	case available.personal.IsInvalid(name):
 		err = fmt.Errorf("the Recipe for %s in your Personal Catalogue is invalid", name)
 	case !inShared && recipe.CheckName(name) == nil && available.personalState == personalReady:
@@ -144,7 +150,7 @@ func (available recipes) find(name string) (candidate, error) {
 	default:
 		found.isShared = true
 		found.history = available.shared.Packages[name].Releases
-		found.Recipe, err = available.shared.Recipe(name)
+		found.Recipe, err = available.shared.Recipe(name, available.punch)
 	}
 	if err != nil {
 		return candidate{}, err
@@ -207,7 +213,8 @@ func (available recipes) search(text string) ([]string, error) {
 
 // describe tells what install would pick for a Package: the newest version in
 // the Shared Catalogue, or the Personal Catalogue's Recipe. For the latter, the
-// version is unknown without asking the Upstream.
+// version is unknown without asking the Upstream. If the Recipe needs a newer punch,
+// it tells that instead.
 func (available recipes) describe(name string) string {
 	shared, inShared := available.shared.Packages[name]
 	if _, ok := available.personal.Recipes[name]; ok {
@@ -219,6 +226,13 @@ func (available recipes) describe(name string) string {
 	if available.personal.IsInvalid(name) {
 		return "invalid Recipe in the Personal Catalogue"
 	}
+	if tooNew, ok := available.personal.TooNew[name]; ok {
+		return describeTooNew(tooNew)
+	}
+	_, err := available.shared.Recipe(name, available.punch)
+	if tooNew, ok := errors.AsType[recipe.NeedsPunch](err); ok {
+		return describeTooNew(tooNew)
+	}
 	newest, ok := newestOf(shared.Releases, wanted.Latest, "")
 	if !ok {
 		return ""
@@ -227,4 +241,8 @@ func (available recipes) describe(name string) string {
 		return fmt.Sprintf("%s has no build for %s", newest.Version, available.platform)
 	}
 	return newest.Version
+}
+
+func describeTooNew(e recipe.NeedsPunch) string {
+	return fmt.Sprintf("needs punch %s or later", e.Minimum)
 }
