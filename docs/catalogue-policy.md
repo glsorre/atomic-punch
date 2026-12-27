@@ -8,7 +8,8 @@ Packages is a guide to the size, not a limit.
 Terms follow the [glossary](../GLOSSARY.md).
 
 A new Package also needs a row in one of the groups of the
-[README's list](../README.md#the-curated-list).
+[README's list](../README.md#the-curated-list), and the same description, without the
+Markdown, in [`descriptions.json`](../catalogue/descriptions.json), for `punch search`.
 
 ## To be included
 

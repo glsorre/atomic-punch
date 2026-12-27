@@ -311,18 +311,30 @@ func (m viewModel) list() []string {
 func (m viewModel) table() (headings string, rows []string) {
 	cells := [][]string{{"Package", "Version", "Track", ""}}
 	if m.isSearching {
-		cells[0] = []string{"Package", "Version", ""}
+		cells[0] = []string{"Package", "Version", "", "Description"}
 	}
 	cells = append(cells, m.rows()...)
 	lines := alignColumns(cells)
-	isTooWide := func(line string) bool { return ansi.StringWidth(line)+2 > m.width }
-	if !m.isSearching && slices.ContainsFunc(lines, isTooWide) {
+	if !m.isSearching && slices.ContainsFunc(lines, m.isTooWide) {
 		for i, row := range cells {
 			cells[i] = slices.Delete(row, 2, 3)
 		}
 		lines = alignColumns(cells)
 	}
 	return lines[0], lines[1:]
+}
+
+// isTooWide reports whether a line of the table does not fit on the screen.
+func (m viewModel) isTooWide(line string) bool { return ansi.StringWidth(line)+2 > m.width }
+
+// hiddenDescription is what the selected Package is, or "" if its row says so in full
+// or it is unknown.
+func (m viewModel) hiddenDescription() string {
+	_, rows := m.table()
+	if m.catalogues == nil || m.selected >= len(rows) || m.isSearching && !m.isTooWide(rows[m.selected]) {
+		return ""
+	}
+	return m.catalogues.available.description(m.selectedName())
 }
 
 // pageSize is how many rows fit on the screen. It is at least 1.
@@ -383,7 +395,7 @@ func (m viewModel) rows() [][]string {
 	var rows [][]string
 	if m.isSearching {
 		for _, name := range m.found {
-			row := []string{name, m.catalogues.available.describe(name), ""}
+			row := []string{name, m.catalogues.available.status(name), "", m.catalogues.available.description(name)}
 			if i := m.indexOfInstalled(name); i >= 0 {
 				row[2] = "installed " + m.installed[i].Version
 				if m.checked[name].installed == m.installed[i] && m.checked[name].isOutdated() {
@@ -431,7 +443,8 @@ func alignColumns(rows [][]string) []string {
 }
 
 // footer tells of the last change, explains the selected row and the keys, and
-// has any warnings.
+// has any warnings. The description goes last, since the rest matters more if there
+// is little room.
 func (m viewModel) footer() []string {
 	if m.isReading {
 		return []string{"", m.help()}
@@ -460,6 +473,9 @@ func (m viewModel) footer() []string {
 	}
 	if m.searchErr != nil {
 		notes = append(notes, m.wrap(m.searchErr.Error())...)
+	}
+	if description := m.hiddenDescription(); description != "" {
+		notes = append(notes, m.wrap(description)...)
 	}
 	notes = notes[:min(len(notes), room)]
 	help := m.help()

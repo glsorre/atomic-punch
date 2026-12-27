@@ -36,7 +36,8 @@ const usage = `Usage:
   punch sync [--prune]             Install and upgrade what the Wanted List asks for;
                                    --prune removes Packages that are not on it
   punch list                       List installed Packages
-  punch search <text>              List available Packages whose name contains text
+  punch search <word>...           List available Packages whose names or descriptions
+                                   match every word
   punch --version                  Show the version of punch itself
 
 The version sets the Package's Track. With none, it follows the newest release,
@@ -141,8 +142,8 @@ func (a App) Run(ctx context.Context, args []string) int {
 		err = a.sync(ctx, false)
 	case command == "sync" && len(args) == 2 && args[1] == "--prune":
 		err = a.sync(ctx, true)
-	case command == "search" && len(args) == 2:
-		err = a.search(ctx, args[1])
+	case command == "search" && len(args) >= 2:
+		err = a.search(ctx, strings.Join(args[1:], " "))
 	case command == "outdated" && len(args) == 1:
 		err = a.outdated(ctx)
 	case command == "list" && len(args) == 1:
