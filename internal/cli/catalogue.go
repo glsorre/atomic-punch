@@ -55,6 +55,14 @@ func (r candidate) origin() string {
 	return r.Upstream()
 }
 
+// catalogueName is what to call the Catalogue that r is from in messages.
+func (r candidate) catalogueName() string {
+	if r.isPersonal {
+		return "your Personal Catalogue"
+	}
+	return "the Shared Catalogue"
+}
+
 // source is the store.Release's Source for a version of r.
 func (r candidate) source(version string) string {
 	if r.Site != "" {

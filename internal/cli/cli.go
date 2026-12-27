@@ -31,6 +31,7 @@ const usage = `Usage:
   punch install <name>[@version]   Install a Package and add it to the Wanted List
   punch remove <name>              Remove a Package, also from the Wanted List
   punch upgrade [name]             Upgrade one or all Packages within their Tracks
+  punch outdated                   List what upgrade would change, without changing it
   punch rollback <name>            Return to the previously installed version
   punch sync [--prune]             Install and upgrade what the Wanted List asks for;
                                    --prune removes Packages that are not on it
@@ -42,8 +43,9 @@ The version sets the Package's Track. With none, it follows the newest release,
 which for Node is the newest LTS one;
 @22 stays within 22.x, @22.3 within 22.3.x, and @22.3.0 never moves.
 
-Packages come from the Shared Catalogue. install, upgrade, sync and search
-refresh the local copy of it if that is over an hour old, or with --refresh.
+Packages come from the Shared Catalogue. install, upgrade, outdated,
+sync and search refresh the local copy of it if that is over an hour old, or with
+--refresh.
 
 You can add a Personal Catalogue: a directory or git repository with a file
 <name>.toml for each Package. Its Recipes take precedence over the shared ones.
@@ -72,7 +74,7 @@ const shellSetup = `Man pages and shell completions are linked in %[1]s.
 // refreshFlag is accepted by refreshingCommands, which use a Catalogue.
 const refreshFlag = "--refresh"
 
-var refreshingCommands = []string{"install", "upgrade", "sync", "search"}
+var refreshingCommands = []string{"install", "upgrade", "outdated", "sync", "search"}
 
 // App is the punch command and its surroundings.
 type App struct {
@@ -141,6 +143,8 @@ func (a App) Run(ctx context.Context, args []string) int {
 		err = a.sync(ctx, true)
 	case command == "search" && len(args) == 2:
 		err = a.search(ctx, args[1])
+	case command == "outdated" && len(args) == 1:
+		err = a.outdated(ctx)
 	case command == "list" && len(args) == 1:
 		err = a.list()
 	case command == "--version" && len(args) == 1:
@@ -461,11 +465,7 @@ func (a App) bringUpToDate(ctx context.Context, available recipes, active store.
 	}
 	installed := active.Version != ""
 	if d.hasMoved {
-		from := "the Shared Catalogue"
-		if r.isPersonal {
-			from = "your Personal Catalogue"
-		}
-		fmt.Fprintf(a.Stdout, "Replaced %s %s by %s from %s\n", active.Name, active.Version, version, from)
+		fmt.Fprintf(a.Stdout, "Replaced %s %s by %s from %s\n", active.Name, active.Version, version, r.catalogueName())
 	} else if installed {
 		fmt.Fprintf(a.Stdout, "Upgraded %s from %s to %s\n", active.Name, active.Version, version)
 	} else {
@@ -536,6 +536,9 @@ func (a App) decide(ctx context.Context, available recipes, active store.Package
 	skipped, err := s.Skipped(active.Name)
 	if err != nil {
 		return fail(err)
+	}
+	if installed && skipped == active.Version {
+		skipped = "" // punch was killed before a Rollback's switch
 	}
 	// The user may have turned to a Track without the skipped version since.
 	skips := skipped != "" && track.Includes(skipped)
@@ -697,9 +700,19 @@ func (a App) withFiles(ctx context.Context, r candidate, release upstream.Releas
 		}
 	}
 	if !a.hasBuild(release) { // Rust's manifest may just have shown so
-		return upstream.Release{}, fmt.Errorf("%s %s has no build for %s", r.Name, release.Version, a.Platform)
+		return upstream.Release{}, noBuild{r.Name, release.Version, a.Platform}
 	}
 	return release, nil
+}
+
+// noBuild says that a release has no file for this platform.
+type noBuild struct {
+	name, version string
+	platform      recipe.Platform
+}
+
+func (e noBuild) Error() string {
+	return fmt.Sprintf("%s %s has no build for %s", e.name, e.version, e.platform)
 }
 
 func (a App) remove(name string) error { return a.removeWith(a.store().Remove, name) }

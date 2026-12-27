@@ -274,6 +274,7 @@ punch install node          # the newest release; for Node, Java and .NET, the n
 punch install node@22       # the newest 22.x
 punch install node@22.3.0   # exactly this version, never upgraded
 
+punch outdated              # what an upgrade would change
 punch upgrade               # all tools, or name one; punch itself is one of them
 punch rollback ripgrep      # back to the previous version, even offline
 punch remove ripgrep        # remove a tool

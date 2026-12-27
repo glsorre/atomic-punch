@@ -66,7 +66,7 @@ func reportCrash(send func(tea.Msg)) {
 	}
 }
 
-// installedPackage is an installed Package as the view first knows it.
+// installedPackage is an installed Package before it is checked.
 type installedPackage struct {
 	store.PackageVersion
 	track wanted.Track // "" if the Wanted List has none that is valid
@@ -94,7 +94,8 @@ const checkTimeout = 30 * time.Second
 type packageChecked struct {
 	installed installedPackage
 	decision
-	err error
+	lacksBuild bool // whether it stays only since what would replace it has no build
+	err        error
 }
 
 // check finds out what upgrade would do with an installed Package.
@@ -102,9 +103,18 @@ func (a App) check(ctx context.Context, available recipes, p installedPackage) p
 	ctx, cancel := context.WithTimeout(ctx, checkTimeout)
 	defer cancel()
 	d, err := a.decide(ctx, available, p.PackageVersion)
-	c := packageChecked{p, d, err}
-	if c.isOutdated() && !a.hasBuild(d.release) { // upgrade would fail
+	c := packageChecked{installed: p, decision: d, err: err}
+	if !c.isOutdated() {
+		return c
+	}
+	release, err := a.withFiles(ctx, d.recipe, d.release)
+	if _, ok := errors.AsType[noBuild](err); ok { // upgrade would fail
+		c.lacksBuild = true
 		c.stays = fmt.Sprintf("%s stays at %s: %s has no build for %s", p.Name, p.Version, d.release.Version, a.Platform)
+	} else if err != nil {
+		c.err = cannotBringUpToDate(p.PackageVersion, err)
+	} else {
+		c.release = release
 	}
 	return c
 }
