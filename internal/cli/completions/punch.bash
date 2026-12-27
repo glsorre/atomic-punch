@@ -8,7 +8,10 @@ _punch() {
 		if [[ $line == "$current"* ]]; then
 			COMPREPLY+=("$line")
 		fi
-	done < <(command punch __complete "${COMP_WORDS[@]:1:COMP_CWORD}" 2>/dev/null)
+	done < <(
+		unset -f command_not_found_handle # it may print to stdout
+		command punch __complete "${COMP_WORDS[@]:1:COMP_CWORD}" 2>/dev/null
+	)
 }
 
 complete -F _punch punch
