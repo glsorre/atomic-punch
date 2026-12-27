@@ -154,3 +154,40 @@ func TestViewWrapsAndScrollsDetailsOnASmallScreen(t *testing.T) {
 	v.Press(keyEnd)
 	v.WaitForText("Track:")
 }
+
+func TestViewRollsBackOnceConfirmed(t *testing.T) {
+	t.Parallel()
+	m := newSharedMachine(t, demoRelease("1.0.0"))
+	m.mustPunch("install", "demo")
+	m.release(demoRelease("2.0.0"), demoRelease("1.0.0"))
+	m.mustPunch("upgrade", "--refresh")
+	v := m.view()
+	v.WaitForText("r roll back")
+	v.Press("r")
+	v.WaitForText("Roll back demo from 2.0.0 to 1.0.0?   y roll back   any other key keep")
+	v.Press("r")
+	v.WaitForNoText("Roll back demo")
+	m.expectListed("demo", "2.0.0")
+
+	v.Press("ry")
+	v.waitForLine("demo 1.0.0 latest")
+	v.WaitForText("Rolled back demo from 2.0.0 to 1.0.0")
+	v.WaitForText("you rolled back from 2.0.0")
+	v.WaitForNoText("r roll back") // there is no other version left
+	v.Press("r")
+	v.Press(keyEnter)
+	v.WaitForText("Skipped:    2.0.0")
+	m.expectDemoPrints("demo 1.0.0")
+}
+
+func TestViewAsksBeforeARollbackOnANarrowScreen(t *testing.T) {
+	t.Parallel()
+	m := newMachine(t)
+	m.installThenUpgrade()
+	v := m.open(t.Context(), 50, 12)
+	v.waitForLine("demo 2.0.0 latest")
+	v.Press("r")
+	v.WaitForText("Roll back demo?   y roll back")
+	v.Press("n")
+	v.WaitForNoText("Roll back demo?")
+}

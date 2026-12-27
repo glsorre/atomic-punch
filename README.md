@@ -284,7 +284,8 @@ punch sync                  # install what your list asks for
 
 Upgrades keep to the version you asked for. In the full-screen view, press `/` to search
 the catalogue, then `enter` and `i` to install; `u` upgrades the selected tool, `U` all of
-them, and `x` removes one, after asking. `enter` shows all about the selected tool, and `o` all of what a change printed. `q` quits,
+them, `r` returns one to its previous version and `x` removes one, both after asking.
+`enter` shows all about the selected tool, and `o` all of what a change printed. `q` quits,
 safely at any time: an unfinished upgrade leaves you the version you had.
 
 **Moving to a new machine?** Install `punch`, copy `~/.punch/punch.toml` to the same
