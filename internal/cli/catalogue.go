@@ -8,7 +8,8 @@ import (
 	"path/filepath"
 	"slices"
 	"strings"
-	"text/tabwriter"
+	"unicode"
+	"unicode/utf8"
 
 	"github.com/glsorre/atomic-punch/internal/catalogue"
 	"github.com/glsorre/atomic-punch/internal/recipe"
@@ -176,8 +177,8 @@ func (a App) noteOverride(r candidate) {
 	}
 }
 
-// search lists the Packages whose name contains text, with the newest version
-// if the Shared Catalogue tells.
+// search lists the Packages that match text, with the newest version and the
+// description if the Shared Catalogue tells.
 func (a App) search(ctx context.Context, text string) error {
 	available, err := a.openRecipes(ctx)
 	if err != nil {
@@ -190,20 +191,26 @@ func (a App) search(ctx context.Context, text string) error {
 	if len(names) == 0 {
 		return noMatch(text)
 	}
-	table := tabwriter.NewWriter(a.Stdout, 0, 0, 2, ' ', 0)
+	var rows [][]string
 	for _, name := range names {
 		if available.dir != "" {
-			fmt.Fprintln(table, name)
+			rows = append(rows, []string{name})
 			continue
 		}
-		fmt.Fprintf(table, "%s\t%s\n", name, available.describe(name))
+		rows = append(rows, []string{name, available.status(name), available.description(name)})
 	}
-	return table.Flush()
+	for _, line := range alignColumns(rows) {
+		if _, err := fmt.Fprintln(a.Stdout, line); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 func noMatch(text string) error { return fmt.Errorf("no Package matches %q", text) }
 
-// search returns the names of the Packages whose name contains text.
+// search returns the names of the Packages that match every word of text, in their
+// name or description. Those that match by name alone come first.
 func (available recipes) search(text string) ([]string, error) {
 	names := slices.AppendSeq(available.personal.Names(), maps.Keys(available.shared.Packages))
 	slices.Sort(names)
@@ -214,16 +221,50 @@ func (available recipes) search(text string) ([]string, error) {
 			return nil, err
 		}
 	}
-	return slices.DeleteFunc(names, func(name string) bool {
-		return !strings.Contains(name, strings.ToLower(text))
-	}), nil
+	words := strings.Fields(strings.ToLower(text))
+	var byName, byDescription []string
+	for _, name := range names {
+		description := strings.ToLower(available.description(name))
+		inName, inEither := true, true
+		for _, word := range words {
+			isInName := strings.Contains(name, word)
+			inName = inName && isInName
+			inEither = inEither && (isInName || startsAWord(description, word))
+		}
+		if inName {
+			byName = append(byName, name)
+		} else if inEither {
+			byDescription = append(byDescription, name)
+		}
+	}
+	return append(byName, byDescription...), nil
 }
 
-// describe tells what install would pick for a Package: the newest version in
+// startsAWord reports whether prefix is in text other than in the middle of a word:
+// "rust" is not in "untrusted".
+func startsAWord(text, prefix string) bool {
+	isInWord := func(r rune) bool { return unicode.IsLetter(r) || unicode.IsDigit(r) }
+	first, _ := utf8.DecodeRuneInString(prefix)
+	for i := range text {
+		before, _ := utf8.DecodeLastRuneInString(text[:i])
+		if strings.HasPrefix(text[i:], prefix) && !(isInWord(before) && isInWord(first)) {
+			return true
+		}
+	}
+	return false
+}
+
+// description says what the Package called name is, or is "" if the Shared Catalogue
+// does not tell. An Override is of the same Package, so it has the same one.
+func (available recipes) description(name string) string {
+	return available.shared.Packages[name].Description
+}
+
+// status tells what install would pick for a Package: the newest version in
 // the Shared Catalogue, or the Personal Catalogue's Recipe. For the latter, the
 // version is unknown without asking the Upstream. If the Recipe needs a newer punch,
 // it tells that instead.
-func (available recipes) describe(name string) string {
+func (available recipes) status(name string) string {
 	shared, inShared := available.shared.Packages[name]
 	if _, ok := available.personal.Recipes[name]; ok {
 		if inShared {

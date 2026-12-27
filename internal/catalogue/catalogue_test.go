@@ -350,3 +350,57 @@ func TestRecipeForANewerPunchIsPublishedWithItsMinimum(t *testing.T) {
 		t.Errorf("published the Recipe %q, want %q", got, text)
 	}
 }
+
+func (j job) describe(text string) {
+	j.Helper()
+	if err := os.WriteFile(filepath.Join(j.recipes, "descriptions.json"), []byte(text), 0o644); err != nil {
+		j.Fatal(err)
+	}
+}
+
+func (j job) expectDescription(name, want string) {
+	j.Helper()
+	p, ok := j.published().Packages[name]
+	if !ok || p.Description != want {
+		j.Errorf("%s is published: %v, with description %q, want %q", name, ok, p.Description, want)
+	}
+}
+
+func TestDescriptionsArePublished(t *testing.T) {
+	j := newJob(t, release("v1.0.0", "hello"))
+	j.addRecipe("plain", demoRecipe)
+	j.describe(`{"demo": "Shows things", "nosuch": "Has no Recipe"}`)
+	j.mustRun()
+	j.expectDescription("demo", "Shows things")
+	j.expectDescription("plain", "")
+	if n := len(j.published().Packages); n != 2 {
+		t.Errorf("published %d Packages, want 2", n)
+	}
+}
+
+func TestDescriptionIsUpdatedEvenIfTheUpstreamFails(t *testing.T) {
+	j := newJob(t, release("v1.0.0", "hello"))
+	j.describe(`{"demo": "Shows things"}`)
+	j.mustRun()
+	j.github.SetReleases()
+	j.describe(`{"demo": "Shows more"}`)
+	if j.run() == nil {
+		t.Error("the job succeeded with no releases")
+	}
+	j.expectDescription("demo", "Shows more")
+}
+
+func TestUnreadableDescriptionsKeepTheLastOnes(t *testing.T) {
+	j := newJob(t, release("v1.0.0", "hello"))
+	j.describe(`{"demo": "Shows things"}`)
+	j.mustRun()
+	j.github.SetReleases(release("v2.0.0", "world"), release("v1.0.0", "hello"))
+	j.describe(`{"demo": `)
+	if err := j.run(); err == nil || !strings.Contains(err.Error(), "descriptions.json") {
+		t.Errorf("got error %v, want one about descriptions.json", err)
+	}
+	j.expectDescription("demo", "Shows things")
+	if got := j.versions(); !slices.Equal(got, []string{"2.0.0", "1.0.0"}) {
+		t.Errorf("published %v", got)
+	}
+}

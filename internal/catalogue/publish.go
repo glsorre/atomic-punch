@@ -23,6 +23,9 @@ const (
 	catalogueFile = "catalogue.json"
 	// checksumsFile is the job's own memory, a ledger.
 	checksumsFile = "checksums.json"
+	// descriptionsFile is in the directory of Recipes, and maps the names of
+	// Packages to their descriptions.
+	descriptionsFile = "descriptions.json"
 )
 
 // packageTimeout limits the time for one Package, so that an Upstream that
@@ -35,6 +38,10 @@ const packageTimeout = 5 * time.Minute
 // A Package that fails keeps its last published state, Recipe included, so that
 // the two still match. The others are updated and the files are written, but
 // Publish returns an error that names every failure.
+//
+// Descriptions do not depend on the Upstreams, so they are updated regardless. A
+// Package without one is published too. If descriptionsFile cannot be read, that is
+// also a failure, and the last published descriptions stay.
 //
 // A checksum that differs from the recorded one is such a failure, and stays
 // one until someone finds out why it changed. To accept the new checksum,
@@ -53,15 +60,24 @@ func Publish(ctx context.Context, client upstream.Client, recipes, published str
 	}
 	next := Shared{Format: Format, Packages: map[string]Package{}}
 	var failures []error
+	descriptions, err := readDescriptions(recipes)
+	if err != nil {
+		failures = append(failures, err)
+	}
 	for _, path := range paths {
 		name := strings.TrimSuffix(filepath.Base(path), ".toml")
 		p, known := last.Packages[name]
+		description := p.Description
+		if descriptions != nil {
+			description = descriptions[name]
+		}
 		if updated, err := resolve(ctx, client, path, name, checksums); err != nil {
 			failures = append(failures, fmt.Errorf("%s: %w", name, err))
 		} else {
 			p, known = updated, true
 		}
 		if known {
+			p.Description = description
 			next.Packages[name] = p
 		}
 	}
@@ -69,6 +85,23 @@ func Publish(ctx context.Context, client upstream.Client, recipes, published str
 		write(filepath.Join(published, checksumsFile), checksums),
 		write(filepath.Join(published, catalogueFile), next),
 	)...)
+}
+
+// readDescriptions returns the descriptions in the directory of Recipes, by Package
+// name. They are nil only if there is an error.
+func readDescriptions(recipes string) (map[string]string, error) {
+	descriptions := map[string]string{}
+	text, err := os.ReadFile(filepath.Join(recipes, descriptionsFile))
+	if errors.Is(err, fs.ErrNotExist) {
+		return descriptions, nil
+	}
+	if err == nil {
+		err = json.Unmarshal(text, &descriptions)
+	}
+	if err != nil {
+		return nil, fmt.Errorf("reading %s: %w", descriptionsFile, err)
+	}
+	return descriptions, nil
 }
 
 // readPublished reads what the last run wrote. There is nothing before the

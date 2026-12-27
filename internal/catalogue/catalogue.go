@@ -28,6 +28,9 @@ type Package struct {
 	// a client that does not understand a Recipe finds out, and can still use
 	// the others.
 	Recipe string `json:"recipe"`
+	// Description says in a few words what the Package is, as plain text. It may be
+	// "". It is not in the Recipe, since an older punch rejects a key it does not know.
+	Description string `json:"description,omitempty"`
 	// Releases are the known versions, newest first. Every file has a checksum.
 	Releases []upstream.Release `json:"releases"`
 }

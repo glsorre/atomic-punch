@@ -1,6 +1,8 @@
 package recipe_test
 
 import (
+	"encoding/json"
+	"maps"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -164,20 +166,41 @@ func TestShippedRecipesCoverThisPlatform(t *testing.T) {
 }
 
 // The README lists the tools by hand, in groups, with a link and a description for each.
-func TestReadmeListsEveryRecipe(t *testing.T) {
+// The published descriptions are those, without the Markdown.
+func TestReadmeAndDescriptionsCoverEveryRecipe(t *testing.T) {
 	readme, err := os.ReadFile("../../README.md")
 	if err != nil {
 		t.Fatal(err)
 	}
-	var listed []string
-	for _, row := range regexp.MustCompile("(?m)^\\| \\[`(.+?)`\\]").FindAllStringSubmatch(string(readme), -1) {
-		listed = append(listed, row[1])
+	text, err := os.ReadFile("../../catalogue/descriptions.json")
+	if err != nil {
+		t.Fatal(err)
 	}
-	slices.Sort(listed)
+	var descriptions map[string]string
+	if err := json.Unmarshal(text, &descriptions); err != nil {
+		t.Fatal(err)
+	}
 	names, err := recipe.Names("../../catalogue")
 	if err != nil {
 		t.Fatal(err)
 	}
+	if described := slices.Sorted(maps.Keys(descriptions)); !slices.Equal(described, names) {
+		t.Errorf("descriptions.json describes %v, want each Recipe in catalogue: %v", described, names)
+	}
+	for name, description := range descriptions {
+		if strings.TrimSpace(description) == "" {
+			t.Errorf("the description of %s is empty", name)
+		}
+	}
+	var listed []string
+	for _, row := range regexp.MustCompile("(?m)^\\| \\[`(.+?)`\\]\\(.+?\\) \\| (.+) \\|$").FindAllStringSubmatch(string(readme), -1) {
+		name, description := row[1], strings.ReplaceAll(row[2], "`", "")
+		listed = append(listed, name)
+		if descriptions[name] != description {
+			t.Errorf("descriptions.json says of %s %q, but the README %q", name, descriptions[name], description)
+		}
+	}
+	slices.Sort(listed)
 	names = slices.DeleteFunc(names, func(name string) bool { return name == "punch" }) // the reader has it already
 	if !slices.Equal(listed, names) {
 		t.Errorf("the README's tables list %v, want each Recipe in catalogue once: %v", listed, names)
