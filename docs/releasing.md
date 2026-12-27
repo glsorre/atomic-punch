@@ -21,4 +21,17 @@ the Shared Catalogue's workflow.
   push the Recipe to `master`.
 - An older `punch` cannot install or upgrade a Package whose Recipe has a key that it
   does not know. If a Recipe needs new code, release that first, and only then push
-  the Recipe to `master`. Say in the README which version it needs.
+  the Recipe to `master`, with that release at its top, before any `[table]`:
+
+  ```toml
+  minimum-punch = "0.5.0"
+  ```
+
+  An older `punch` then tells the user which version is needed and how to get it.
+  - Nothing checks that the release is out. If it is not, users are told to get a
+    version that does not exist.
+  - Give it only to a Recipe that needs `punch` 0.4.0 or later. Those before 0.4.0 do
+    not know the key, and reject a Recipe that they could otherwise use.
+  - Also say in the README which version the Recipe needs, for users whose `punch` is
+    older than 0.4.0.
+  - Never give it to `catalogue/punch.toml`: an older `punch` could not upgrade itself.

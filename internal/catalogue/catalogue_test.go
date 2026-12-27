@@ -107,7 +107,7 @@ func TestPublishedFileHoldsRecipesAndReleases(t *testing.T) {
 	j := newJob(t, release("v1.0.0", "hello"))
 	j.mustRun()
 	demo := j.published().Packages["demo"]
-	r, err := recipe.Parse("demo", demo.Recipe)
+	r, err := recipe.Parse("demo", demo.Recipe, "")
 	if err != nil || r.GitHub.Repo != "acme/demo" {
 		t.Errorf("got Recipe %+v, error %v", r, err)
 	}
@@ -338,5 +338,15 @@ func TestExtraFilesArePublishedWithChecksums(t *testing.T) {
 	expectError(t, j.run(), "demo/1.0.0/pages-1.0.0", "changed")
 	if got := j.published().Packages["demo"].Releases[0].Extra["man/demo.1"]; got != want {
 		t.Errorf("after the file was swapped, got %+v, want %+v", got, want)
+	}
+}
+
+func TestRecipeForANewerPunchIsPublishedWithItsMinimum(t *testing.T) {
+	const text = "minimum-punch = \"99.0.0\"\n" + demoRecipe
+	j := newJob(t, release("v1.0.0", "hello"))
+	j.addRecipe("demo", text)
+	j.mustRun()
+	if got := j.published().Packages["demo"].Recipe; got != text {
+		t.Errorf("published the Recipe %q, want %q", got, text)
 	}
 }

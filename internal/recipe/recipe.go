@@ -49,6 +49,9 @@ const VersionPlaceholder = "{version}"
 // each platform and which commands the Package provides.
 type Recipe struct {
 	Name string `toml:"-"`
+	// MinimumPunch is the oldest release of punch that can use the Recipe, such as
+	// "0.5.0", or "" if it does not say. Parse has checked it.
+	MinimumPunch string `toml:"minimum-punch"`
 	// A Recipe has either GitHub or Site.
 	GitHub GitHub `toml:"github"`
 	Site   Site   `toml:"site"`
@@ -166,8 +169,13 @@ var (
 // "demo.1" or "demo.1.gz".
 func IsManPage(name string) bool { return manPattern.MatchString(name) }
 
-// Parse reads the Recipe for the Package called name.
-func Parse(name, text string) (Recipe, error) {
+// Parse reads the Recipe for the Package called name. The version of the running
+// punch is punch, which may be that of a development build, or NoRelease. If the
+// Recipe needs a newer one, the error is a NeedsPunch, whatever else is in it.
+func Parse(name, text, punch string) (Recipe, error) {
+	if err := checkMinimumPunch(text, punch); err != nil {
+		return Recipe{}, err
+	}
 	r := Recipe{Name: name}
 	meta, err := toml.Decode(text, &r)
 	if err != nil {
@@ -363,8 +371,9 @@ func Names(catalogue string) ([]string, error) {
 	return names, nil
 }
 
-// Load reads the Recipe for the Package called name from a Catalogue directory.
-func Load(catalogue, name string) (Recipe, error) {
+// Load reads the Recipe for the Package called name from a Catalogue directory. Its
+// punch is as for Parse.
+func Load(catalogue, name, punch string) (Recipe, error) {
 	if err := CheckName(name); err != nil {
 		return Recipe{}, err
 	}
@@ -379,7 +388,10 @@ func Load(catalogue, name string) (Recipe, error) {
 	if err != nil {
 		return Recipe{}, err
 	}
-	r, err := Parse(name, string(text))
+	r, err := Parse(name, string(text), punch)
+	if _, ok := errors.AsType[NeedsPunch](err); ok {
+		return Recipe{}, err
+	}
 	if err != nil {
 		return Recipe{}, fmt.Errorf("invalid Recipe %s: %w", path, err)
 	}

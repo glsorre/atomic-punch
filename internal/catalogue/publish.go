@@ -121,7 +121,7 @@ func resolve(ctx context.Context, client upstream.Client, path, name string, che
 	if err != nil {
 		return Package{}, err
 	}
-	r, err := recipe.Parse(name, string(text))
+	r, err := recipe.Parse(name, string(text), recipe.NoRelease)
 	if err != nil {
 		return Package{}, fmt.Errorf("invalid Recipe: %w", err)
 	}

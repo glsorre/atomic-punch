@@ -22,12 +22,14 @@ import (
 type Personal struct {
 	Recipes map[string]recipe.Recipe // by Package name
 	Invalid map[string]error         // by file name
+	// TooNew has the Recipes that need a newer punch, by Package name.
+	TooNew map[string]recipe.NeedsPunch
 }
 
 // Names lists the Packages that the Catalogue has a Recipe for, even if it is
-// invalid.
+// invalid or too new.
 func (p Personal) Names() []string {
-	names := slices.Collect(maps.Keys(p.Recipes))
+	names := slices.AppendSeq(slices.Collect(maps.Keys(p.Recipes)), maps.Keys(p.TooNew))
 	for file := range p.Invalid {
 		if name := packageName(file); recipe.CheckName(name) == nil {
 			names = append(names, name)
@@ -73,20 +75,25 @@ func readRecipeFiles(dir string) (recipeFiles, error) {
 	return files, nil
 }
 
-func (files recipeFiles) parse() Personal {
-	p := Personal{map[string]recipe.Recipe{}, map[string]error{}}
+// parse reads the Recipes. Its punch is as for recipe.Parse.
+func (files recipeFiles) parse(punch string) Personal {
+	p := Personal{map[string]recipe.Recipe{}, map[string]error{}, map[string]recipe.NeedsPunch{}}
 	for file, reason := range files.Unreadable {
 		p.Invalid[file] = errors.New(reason)
 	}
 	for file, text := range files.Texts {
 		name := packageName(file)
 		err := recipe.CheckName(name)
+		var r recipe.Recipe
 		if err == nil {
-			p.Recipes[name], err = recipe.Parse(name, text)
+			r, err = recipe.Parse(name, text, punch)
 		}
-		if err != nil {
-			delete(p.Recipes, name)
+		if tooNew, ok := errors.AsType[recipe.NeedsPunch](err); ok {
+			p.TooNew[name] = tooNew
+		} else if err != nil {
 			p.Invalid[file] = err
+		} else {
+			p.Recipes[name] = r
 		}
 	}
 	return p
@@ -98,6 +105,7 @@ type PersonalSource struct {
 	Location string // as the user wrote it: a path or git URL
 	Setting  string // tells the user where they wrote it
 	UserHome string // what "~" stands for
+	Punch    string // the version of the running punch, as for recipe.Parse
 	// CopyPath is the local copy of a git repository's Recipes. Its
 	// modification time is when it was last known to be current.
 	CopyPath string
@@ -134,7 +142,7 @@ func (s PersonalSource) Load(ctx context.Context, refresh Refresh) (Personal, er
 	if err != nil {
 		return Personal{}, err
 	}
-	return files.parse(), nil
+	return files.parse(s.Punch), nil
 }
 
 // scpPattern is git's short form of an SSH URL, such as "git@host:path".
