@@ -26,10 +26,12 @@ type testedShell struct {
 	flags   []string
 }
 
+// Each has a handler for commands that are not found, as some systems do. It says so on
+// stdout, where the scripts read the candidates.
 var testedShells = []testedShell{
-	{name: "bash", startup: ".bashrc", after: "PS1='" + prompt + "'\n", flags: []string{"--noprofile", "-i"}},
-	{name: "zsh", startup: ".zshrc", after: "PS1='" + prompt + "'\n", flags: []string{"-i"}},
-	{name: "fish", startup: ".config/fish/config.fish", after: "set -g fish_greeting\nfunction fish_prompt; printf '" + prompt + "'; end\n", flags: []string{"-i"}},
+	{name: "bash", startup: ".bashrc", after: "PS1='" + prompt + "'\ncommand_not_found_handle() { echo unknown; }\n", flags: []string{"--noprofile", "-i"}},
+	{name: "zsh", startup: ".zshrc", after: "PS1='" + prompt + "'\ncommand_not_found_handler() { echo unknown; }\n", flags: []string{"-i"}},
+	{name: "fish", startup: ".config/fish/config.fish", after: "set -g fish_greeting\nfunction fish_command_not_found; echo unknown; end\nfunction fish_prompt; printf '" + prompt + "'; end\n", flags: []string{"-i"}},
 }
 
 // need skips the test if this machine lacks what it needs, unless it is for CI.
@@ -107,7 +109,11 @@ func (m *cleanMachine) openShell(shell testedShell) *ttytest.Terminal {
 	if err := os.WriteFile(startup, []byte(text), 0o644); err != nil {
 		m.t.Fatal(err)
 	}
-	path := os.Getenv("PATH")
+	// A punch that the developer has installed must not stand in for the one under test.
+	path := strings.Join(slices.DeleteFunc(filepath.SplitList(os.Getenv("PATH")), func(dir string) bool {
+		_, err := os.Stat(filepath.Join(dir, "punch"))
+		return err == nil
+	}), ":")
 	if shell.name == "fish" { // the README's line for PATH is not for its startup file
 		path = filepath.Dir(m.punch()) + ":" + path
 	}
