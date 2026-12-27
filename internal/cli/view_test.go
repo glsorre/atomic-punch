@@ -213,6 +213,24 @@ func TestViewScrollsThroughALongList(t *testing.T) {
 	v.WaitForText("no Package matches")
 }
 
+// Keys must not queue up, however many Packages the Shared Catalogue has. The limit
+// is how long WaitForText waits, which is far more than the view needs.
+func TestViewKeepsUpWithAHeldKeyInTheSharedCatalogue(t *testing.T) {
+	t.Parallel()
+	m := newSharedMachine(t, demoRelease("1.0.0"))
+	text := readFile(t, filepath.Join(m.recipes, "demo.toml"))
+	for i := range 100 {
+		writeFile(t, filepath.Join(m.recipes, fmt.Sprintf("other%02d.toml", i)), text)
+	}
+	m.runJob()
+	v := m.open(t.Context(), 120, 50)
+	v.Press("/other")
+	v.WaitForText("1 of 100")
+	v.Press(strings.Repeat(keyDown, 99))
+	v.WaitForText("100 of 100")
+	v.waitForLine("other99 1.0.0")
+}
+
 func TestViewIsUsableWhileTheCatalogueRefreshes(t *testing.T) {
 	t.Parallel()
 	m := newSharedMachine(t, demoRelease("1.0.0"))

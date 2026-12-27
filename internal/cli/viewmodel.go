@@ -127,7 +127,7 @@ func (m *viewModel) press(key tea.KeyPressMsg) (quits bool) {
 		m.selected = 0
 		return false
 	case "end":
-		m.selected = len(m.rows()) - 1
+		m.selected = m.rowCount() - 1
 		return false
 	case "esc":
 		if !m.isChanging() {
@@ -224,7 +224,7 @@ func (m *viewModel) scroll() {
 	if m.isReading {
 		m.readFrom = max(0, min(m.readFrom, len(m.page())-m.pageSize()))
 	}
-	m.selected = max(0, min(m.selected, len(m.rows())-1))
+	m.selected = max(0, min(m.selected, m.rowCount()-1))
 	m.top = max(m.selected-m.pageSize()+1, min(m.top, m.selected))
 }
 
@@ -274,7 +274,7 @@ func (m viewModel) titleLine() string {
 	if status := m.networkStatus(); status != "" {
 		line += "   " + status
 	}
-	if count := len(m.rows()); !m.isReading && count > m.pageSize() {
+	if count := m.rowCount(); !m.isReading && count > m.pageSize() {
 		position := fmt.Sprintf("%d of %d", m.selected+1, count)
 		if gap := m.width - ansi.StringWidth(line) - len(position); gap >= 3 {
 			line += strings.Repeat(" ", gap) + weak.Styled(position)
@@ -308,7 +308,8 @@ func (m viewModel) list() []string {
 		return []string{"Press / to search the Catalogues for a Package to install."}
 	}
 	var lines []string
-	for i := m.top; i < min(m.top+m.pageSize(), len(rows)); i++ {
+	end := min(m.top+m.pageSize(), len(rows))
+	for i := m.top; i < end; i++ {
 		if i == m.selected {
 			row := "> " + ansi.Strip(rows[i])
 			row += strings.Repeat(" ", max(0, m.width-ansi.StringWidth(row)))
@@ -404,12 +405,20 @@ func (m viewModel) networkStatus() string {
 	return ""
 }
 
+// rowCount is how many rows the list has.
+func (m viewModel) rowCount() int {
+	if m.isSearching {
+		return len(m.found)
+	}
+	return len(m.installed)
+}
+
 // rows has the columns of each row of the list. The first is a Package's name.
 func (m viewModel) rows() [][]string {
 	var rows [][]string
 	if m.isSearching {
 		for _, name := range m.found {
-			row := []string{name, m.catalogues.available.status(name), "", m.catalogues.available.description(name)}
+			row := []string{name, m.catalogues.statuses[name], "", m.catalogues.available.description(name)}
 			if i := m.indexOfInstalled(name); i >= 0 {
 				row[2] = "installed " + m.installed[i].Version
 				if m.checked[name].installed == m.installed[i] && m.checked[name].isOutdated() {
@@ -476,8 +485,8 @@ func (m viewModel) footer() []string {
 			notes = append(notes, styled(failed, m.wrap(err.Error()))...)
 		}
 	}
-	if rows := m.rows(); m.selected < len(rows) {
-		if c, ok := m.checked[rows[m.selected][0]]; ok && c.explanation() != "" && m.catalogues.err == nil {
+	if name := m.selectedName(); name != "" {
+		if c, ok := m.checked[name]; ok && c.explanation() != "" && m.catalogues.err == nil {
 			style := weak
 			if c.err != nil {
 				style = noticed // as its row is
