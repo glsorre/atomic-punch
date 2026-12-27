@@ -107,6 +107,7 @@ Rolled back ripgrep from 16.0.0 to 14.1.1
 | [`lazydocker`](https://github.com/jesseduffield/lazydocker) | Docker in a terminal interface |
 | [`lazygit`](https://github.com/jesseduffield/lazygit) | Git in a terminal interface |
 | [`lsd`](https://github.com/lsd-rs/lsd) | `ls` with colours and icons |
+| [`microsandbox`](https://github.com/superradcompany/microsandbox) | Run untrusted code in small virtual machines, `msb`; needs KVM on Linux |
 | [`neovim`](https://github.com/neovim/neovim) | The Neovim editor, `nvim` |
 | [`ninja`](https://github.com/ninja-build/ninja) | A small, fast build system |
 | [`node`](https://nodejs.org) | Node.js, with `npm` |

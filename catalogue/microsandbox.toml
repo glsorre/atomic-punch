@@ -1,0 +1,18 @@
+# msb self update does not change this Package. It installs another copy in
+# ~/.microsandbox, with links in ~/.local/bin that may come first on the PATH.
+[github]
+repo = "superradcompany/microsandbox"
+tag = "v{version}"
+
+[files]
+macos-arm64 = "microsandbox-darwin-aarch64.tar.gz"
+linux-x86_64 = "microsandbox-linux-x86_64.tar.gz"
+linux-arm64 = "microsandbox-linux-aarch64.tar.gz"
+
+# msb finds the libkrunfw library next to the file that these links lead to.
+[commands]
+msb = "msb"
+microsandbox = "msb"
+
+[generate-completions]
+msb = ["completion", "{shell}"]
