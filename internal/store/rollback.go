@@ -35,9 +35,12 @@ func (s Store) Rollback(name string) (from, to string, err error) {
 	if err != nil {
 		return "", "", err
 	}
-	to, err = s.previous(name, from, skippedBefore)
+	to, err = s.previous(name, func(version string) bool { return version != from && version != skippedBefore })
 	if err != nil {
 		return "", "", err
+	}
+	if to == "" {
+		return "", "", fmt.Errorf("%s has no previous version to roll back to", name)
 	}
 	fail := func(err error) (string, string, error) {
 		return "", "", fmt.Errorf("cannot roll back %s to %s: %w", name, to, err)
@@ -66,16 +69,45 @@ func (s Store) Rollback(name string) (from, to string, err error) {
 	return from, to, nil
 }
 
-// previous returns the one version on disk of the Package called name that is
-// neither active nor skipped. The skipped one is there only if deleting it failed.
-func (s Store) previous(name, active, skipped string) (string, error) {
+// Previous returns the version that Rollback would return to, or "" if there is
+// none. The Package called name must be installed. Unlike Rollback, it changes
+// nothing if punch was killed while switching the version, but allows for that.
+func (s Store) Previous(name string) (string, error) {
+	active, err := os.Readlink(s.currentLink(name))
+	if err != nil {
+		return "", err
+	}
+	skipped, err := s.Skipped(name)
+	if err != nil {
+		return "", err
+	}
+	earlier, err := os.Readlink(s.unfinishedLink(name))
+	isUnfinished := err == nil
+	incoming, _ := os.Readlink(s.incomingLink(name))
+	return s.previous(name, func(version string) bool {
+		switch {
+		case version == active || version == skipped:
+			return false
+		case isUnfinished && earlier != active: // finishSwitch keeps no other
+			return version == earlier
+		case isUnfinished: // the switch did not happen
+			return version != incoming
+		}
+		return true
+	})
+}
+
+// previous returns the one version on disk of the Package called name that counts, or
+// "" if there is none. The active version must not count, nor the skipped one, which
+// is there only if deleting it failed.
+func (s Store) previous(name string, counts func(version string) bool) (string, error) {
 	entries, err := os.ReadDir(s.packageDir(name))
 	if err != nil {
 		return "", err
 	}
 	var previous string
 	for _, entry := range entries {
-		if !entry.IsDir() || entry.Name() == active || entry.Name() == skipped {
+		if !entry.IsDir() || !counts(entry.Name()) {
 			continue
 		}
 		if previous != "" {
@@ -84,9 +116,6 @@ func (s Store) previous(name, active, skipped string) (string, error) {
 				name, previous, entry.Name(), s.packageDir(name))
 		}
 		previous = entry.Name()
-	}
-	if previous == "" {
-		return "", fmt.Errorf("%s has no previous version to roll back to", name)
 	}
 	return previous, nil
 }

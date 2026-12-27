@@ -28,6 +28,9 @@ type recipes struct {
 	isOffline bool
 	platform  recipe.Platform
 	punch     string // the version of the running punch
+	// fetched has all releases of Packages that the Upstream was already asked for,
+	// by name. It is only for those that are not from the Shared Catalogue.
+	fetched map[string][]upstream.Release
 }
 
 type personalState int
@@ -44,8 +47,10 @@ type candidate struct {
 	isShared   bool // whether it is from the Shared Catalogue
 	isPersonal bool // whether it is from the Personal Catalogue
 	isOverride bool // whether it also takes precedence over a shared Recipe
-	// history has the releases that the Shared Catalogue knows, newest first.
-	history []upstream.Release
+	// history has the releases that the Shared Catalogue knows, newest first. If
+	// isFetched is set, it has all those of the Upstream instead.
+	history   []upstream.Release
+	isFetched bool
 }
 
 // origin is the store.Release's Origin for any version of r.
@@ -135,9 +140,34 @@ func (a App) addPersonal(ctx context.Context, available *recipes) error {
 	return nil
 }
 
+// has reports whether a Catalogue has a Recipe for the Package called name, even one
+// that this punch cannot use.
+func (available recipes) has(name string) bool {
+	if available.dir != "" {
+		names, err := recipe.Names(available.dir)
+		return err == nil && slices.Contains(names, name)
+	}
+	_, inShared := available.shared.Packages[name]
+	return inShared || slices.Contains(available.personal.Names(), name)
+}
+
 // find returns the Package called name, which must have a build for this
 // platform.
 func (available recipes) find(name string) (candidate, error) {
+	found, err := available.lookUp(name)
+	if err != nil {
+		return candidate{}, err
+	}
+	if _, ok := found.Files[available.platform]; !ok {
+		return candidate{}, fmt.Errorf("%s has no build for %s", name, available.platform)
+	}
+	return found, nil
+}
+
+// lookUp returns the Package called name, whether or not it has a build for this
+// platform. If its Recipe cannot be used, the error says why, and the candidate has
+// everything but the Recipe.
+func (available recipes) lookUp(name string) (candidate, error) {
 	var found candidate
 	var err error
 	personal, isPersonal := available.personal.Recipes[name]
@@ -149,8 +179,10 @@ func (available recipes) find(name string) (candidate, error) {
 	case isPersonal:
 		found.Recipe, found.isPersonal, found.isOverride = personal, true, inShared
 	case isTooNew:
+		found.isPersonal, found.isOverride = true, inShared
 		err = tooNew
 	case available.personal.IsInvalid(name):
+		found.isPersonal, found.isOverride = true, inShared
 		err = fmt.Errorf("the Recipe for %s in your Personal Catalogue is invalid", name)
 	case !inShared && recipe.CheckName(name) == nil && available.personalState == personalReady:
 		err = fmt.Errorf("no Recipe for %q in the Shared Catalogue or your Personal Catalogue", name)
@@ -161,13 +193,11 @@ func (available recipes) find(name string) (candidate, error) {
 		found.history = available.shared.Packages[name].Releases
 		found.Recipe, err = available.shared.Recipe(name, available.punch)
 	}
-	if err != nil {
-		return candidate{}, err
+	if releases, ok := available.fetched[name]; ok && !found.isShared {
+		found.history, found.isFetched = releases, true
 	}
-	if _, ok := found.Files[available.platform]; !ok {
-		return candidate{}, fmt.Errorf("%s has no build for %s", name, available.platform)
-	}
-	return found, nil
+	found.Name = name
+	return found, err
 }
 
 // noteOverride tells the user if r is an Override.

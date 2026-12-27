@@ -38,6 +38,7 @@ const usage = `Usage:
   punch list                       List installed Packages
   punch search <word>...           List available Packages whose names or descriptions
                                    match every word
+  punch info <name>                Show what is known of a Package, installed or not
   punch --version                  Show the version of punch itself
 
 The version sets the Package's Track. With none, it follows the newest release,
@@ -45,8 +46,8 @@ which for Node is the newest LTS one;
 @22 stays within 22.x, @22.3 within 22.3.x, and @22.3.0 never moves.
 
 Packages come from the Shared Catalogue. install, upgrade, outdated,
-sync and search refresh the local copy of it if that is over an hour old, or with
---refresh.
+sync, search and info refresh the local copy of it if that is over an hour old, or
+with --refresh.
 
 You can add a Personal Catalogue: a directory or git repository with a file
 <name>.toml for each Package. Its Recipes take precedence over the shared ones.
@@ -75,7 +76,7 @@ const shellSetup = `Man pages and shell completions are linked in %[1]s.
 // refreshFlag is accepted by refreshingCommands, which use a Catalogue.
 const refreshFlag = "--refresh"
 
-var refreshingCommands = []string{"install", "upgrade", "outdated", "sync", "search"}
+var refreshingCommands = []string{"install", "upgrade", "outdated", "sync", "search", "info"}
 
 // App is the punch command and its surroundings.
 type App struct {
@@ -144,6 +145,8 @@ func (a App) Run(ctx context.Context, args []string) int {
 		err = a.sync(ctx, true)
 	case command == "search" && len(args) >= 2:
 		err = a.search(ctx, strings.Join(args[1:], " "))
+	case command == "info" && len(args) == 2:
+		err = a.info(ctx, args[1])
 	case command == "outdated" && len(args) == 1:
 		err = a.outdated(ctx)
 	case command == "list" && len(args) == 1:
@@ -491,6 +494,7 @@ func cannotBringUpToDate(active store.PackageVersion, err error) error {
 // decision is what is to be done to bring a Package up to date.
 type decision struct {
 	stays    string           // tells the user why the active version stays, or "" if release replaces it
+	isNewest bool             // whether it stays just because there is nothing newer
 	release  upstream.Release // what to install, if stays is ""
 	track    wanted.Track
 	hasMoved bool // whether the active version is from elsewhere than the Recipe now says
@@ -515,7 +519,10 @@ func (a App) decide(ctx context.Context, available recipes, active store.Package
 		d.stays = active.Name + " " + fmt.Sprintf(format, args...)
 		return d, nil
 	}
-	upToDate := func() (decision, error) { return stay("%s is up to date", active.Version) }
+	upToDate := func() (decision, error) {
+		d.isNewest = true
+		return stay("%s is up to date", active.Version)
+	}
 	fail := func(err error) (decision, error) { return d, cannotBringUpToDate(active, err) }
 	d.track, err = s.Track(active.Name)
 	if err != nil {
@@ -617,7 +624,7 @@ func exists(path string) bool {
 func (a App) newest(ctx context.Context, r candidate, track wanted.Track, avoid string) (upstream.Release, error) {
 	fail := func(err error) (upstream.Release, error) { return upstream.Release{}, err }
 	releases := r.history
-	if !r.isShared {
+	if !r.isShared && !r.isFetched {
 		var err error
 		if releases, err = a.client().Releases(ctx, r.Recipe); err != nil {
 			return fail(err)
@@ -677,7 +684,7 @@ func (a App) newestAnywhere(ctx context.Context, r candidate, track wanted.Track
 		}
 		return release, err
 	}
-	r.isShared = false
+	r.isShared, r.isFetched = false, false
 	return a.newest(ctx, r, track, "")
 }
 

@@ -69,7 +69,8 @@ func reportCrash(send func(tea.Msg)) {
 // installedPackage is an installed Package before it is checked.
 type installedPackage struct {
 	store.PackageVersion
-	track wanted.Track // "" if the Wanted List has none that is valid
+	track    wanted.Track // "" if the Wanted List has none that is valid
+	previous string       // the version that rollback would return to, or "" if there is none
 }
 
 func (a App) installedPackages() ([]installedPackage, error) {
@@ -81,7 +82,9 @@ func (a App) installedPackages() ([]installedPackage, error) {
 	for _, p := range active {
 		// Without a valid Track, decide tells what is wrong.
 		track, _ := a.store().Track(p.Name)
-		installed = append(installed, installedPackage{p, track})
+		// Without a clear one, rollback tells what is wrong.
+		previous, _ := a.store().Previous(p.Name)
+		installed = append(installed, installedPackage{p, track, previous})
 	}
 	return installed, nil
 }
