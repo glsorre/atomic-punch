@@ -14395,6 +14395,26 @@
       "description": "This package manager, which can upgrade itself",
       "releases": [
         {
+          "version": "0.4.1",
+          "files": {
+            "linux-arm64": {
+              "name": "punch-linux-arm64",
+              "url": "https://github.com/glsorre/atomic-punch/releases/download/v0.4.1/punch-linux-arm64",
+              "sha256": "1211d2e0bdc4d49948d8839bbaef9250ee9b1888d9e109954fe6bde2e253c5ee"
+            },
+            "linux-x86_64": {
+              "name": "punch-linux-x86_64",
+              "url": "https://github.com/glsorre/atomic-punch/releases/download/v0.4.1/punch-linux-x86_64",
+              "sha256": "558cbd89136a2c2fbee9c3607dceb8dcd6f05a8b2bcc356045186a6cf1d52d27"
+            },
+            "macos-arm64": {
+              "name": "punch-macos-arm64",
+              "url": "https://github.com/glsorre/atomic-punch/releases/download/v0.4.1/punch-macos-arm64",
+              "sha256": "828f39ff13bac977500dd3946d3e3ee6bfbbaaef2d8e3fa7076aac4a29a73c40"
+            }
+          }
+        },
+        {
           "version": "0.4.0",
           "files": {
             "linux-arm64": {
