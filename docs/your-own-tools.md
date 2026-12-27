@@ -1,0 +1,38 @@
+# Add your own tools
+
+The [curated list](../README.md#the-curated-list) is small on purpose, but `punch` can
+install much more. If a tool's author publishes ready-to-run builds on GitHub, a short
+file called a recipe is all `punch` needs. This one is for [hexyl](https://github.com/sharkdp/hexyl), a hex
+viewer. Save it as `~/recipes/hexyl.toml`:
+
+```toml
+[github]
+repo = "sharkdp/hexyl"
+tag = "v{version}"
+
+[files]
+macos-arm64 = "hexyl-v{version}-aarch64-apple-darwin.tar.gz"
+linux-x86_64 = "hexyl-v{version}-x86_64-unknown-linux-gnu.tar.gz"
+linux-arm64 = "hexyl-v{version}-aarch64-unknown-linux-gnu.tar.gz"
+```
+
+`tag` and `files` are what the author calls the release and its downloads, with
+`{version}` in place of the version number.
+
+Tell `punch` where your recipes are by adding this to `~/.punch/punch.toml`:
+
+```toml
+[catalogues]
+personal = "~/recipes"
+```
+
+Then `punch install hexyl` works. `personal` can also be the URL of a git repository,
+which is handy if you use more than one machine. For tools whose command has another
+name, or that come with man pages and completions, see the recipes in
+[`catalogue/`](../catalogue).
+
+With a recipe of your own, the author may publish no checksum. `punch` then warns you,
+and remembers the one it saw.
+
+Think everyone should have it? See [what goes in the shared
+catalogue](catalogue-policy.md).

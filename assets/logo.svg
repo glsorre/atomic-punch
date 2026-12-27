@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+  <title id="title">Atomic Punch: a robot's rocket fist in flight</title>
+  <g transform="rotate(-28 128 128)" fill="#000">
+    <rect x="188" y="70" width="46" height="26" rx="12"/>
+    <rect x="188" y="100" width="52" height="26" rx="12"/>
+    <rect x="188" y="130" width="52" height="26" rx="12"/>
+    <rect x="188" y="160" width="46" height="26" rx="12"/>
+    <path d="M146 72L182 70V186L146 184Z"/>
+    <path d="M136 82V174L60 188V68Z"/>
+    <path d="M50 92L4 128L50 164Z"/>
+  </g>
+</svg>

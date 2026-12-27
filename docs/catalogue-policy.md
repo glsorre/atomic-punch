@@ -2,10 +2,13 @@
 
 The Shared Catalogue is a curated, general set of Packages that a command-line developer
 setting up a new machine would recognise. It is not meant to have everything: a niche
-tool belongs in a [Personal Catalogue](../README.md#add-your-own-tools). About 60
+tool belongs in a [Personal Catalogue](your-own-tools.md). About 60
 Packages is a guide to the size, not a limit.
 
 Terms follow the [glossary](../GLOSSARY.md).
+
+A new Package also needs a row in one of the groups of the
+[README's list](../README.md#the-curated-list).
 
 ## To be included
 

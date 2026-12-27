@@ -155,7 +155,7 @@ func TestShippedRecipesCoverThisPlatform(t *testing.T) {
 	}
 }
 
-// The README lists the tools by hand, with a link and a description for each.
+// The README lists the tools by hand, in groups, with a link and a description for each.
 func TestReadmeListsEveryRecipe(t *testing.T) {
 	readme, err := os.ReadFile("../../README.md")
 	if err != nil {
@@ -165,12 +165,13 @@ func TestReadmeListsEveryRecipe(t *testing.T) {
 	for _, row := range regexp.MustCompile("(?m)^\\| \\[`(.+?)`\\]").FindAllStringSubmatch(string(readme), -1) {
 		listed = append(listed, row[1])
 	}
+	slices.Sort(listed)
 	names, err := recipe.Names("../../catalogue")
 	if err != nil {
 		t.Fatal(err)
 	}
 	names = slices.DeleteFunc(names, func(name string) bool { return name == "punch" }) // the reader has it already
 	if !slices.Equal(listed, names) {
-		t.Errorf("the README's table has %v, want the Recipes in catalogue, in order: %v", listed, names)
+		t.Errorf("the README's tables list %v, want each Recipe in catalogue once: %v", listed, names)
 	}
 }
