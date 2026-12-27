@@ -82,6 +82,10 @@ func (m viewModel) canInstall() bool {
 // canChangeSelected reports whether the selected Package can be upgraded or removed.
 func (m viewModel) canChangeSelected() bool { return !m.isChanging() && m.isSelectedInstalled() }
 
+func (m viewModel) canRollBack() bool {
+	return m.canChangeSelected() && m.installed[m.indexOfInstalled(m.selectedName())].previous != ""
+}
+
 func (m viewModel) canUpgradeAll() bool {
 	return !m.isChanging() && !m.isSearching && len(m.installed) > 0
 }
@@ -110,6 +114,13 @@ func (m *viewModel) pressChange(key tea.KeyPressMsg) {
 			m.question = &question{text, text, "remove", "removing " + name, name,
 				func(_ context.Context, a App) error { return a.remove(name) }}
 		}
+	case "r":
+		if m.canRollBack() {
+			p := m.installed[m.indexOfInstalled(name)]
+			m.question = &question{fmt.Sprintf("Roll back %s from %s to %s?", name, p.Version, p.previous),
+				fmt.Sprintf("Roll back %s?", name), "roll back", "rolling back " + name, name,
+				func(_ context.Context, a App) error { return a.rollback(name) }}
+		}
 	}
 }
 
@@ -135,6 +146,9 @@ func (m viewModel) changeHints() []hint {
 	}
 	if m.canUpgradeAll() {
 		hints = append(hints, hint{"U", "upgrade all", 3})
+	}
+	if m.canRollBack() {
+		hints = append(hints, hint{"r", "roll back", 2})
 	}
 	if m.canChangeSelected() {
 		hints = append(hints, hint{"x", "remove", 0})
