@@ -67,10 +67,13 @@ func (m viewModel) indexOfInstalled(name string) int {
 
 // selectedName is the name of the Package in the selected row, or "".
 func (m viewModel) selectedName() string {
-	if rows := m.rows(); m.selected < len(rows) {
-		return rows[m.selected][0]
+	switch {
+	case m.selected >= m.rowCount():
+		return ""
+	case m.isSearching:
+		return m.found[m.selected]
 	}
-	return ""
+	return m.installed[m.selected].Name
 }
 
 // These say which changes the user can now start.

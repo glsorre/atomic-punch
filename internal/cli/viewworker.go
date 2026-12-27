@@ -35,6 +35,7 @@ type (
 	cataloguesLoaded struct {
 		isRefreshing bool // whether these are the local copies, and newer ones follow
 		available    recipes
+		statuses     map[string]string // by Package name; the view needs them often, and each takes long
 		warnings     []string
 		err          error // set if there are none to use
 	}
@@ -92,6 +93,14 @@ func (w *viewWorker) openCatalogues(refresh catalogue.Refresh) cataloguesLoaded 
 	a.refresh = refresh
 	a.onWarning = func(message string) { loaded.warnings = append(loaded.warnings, message) }
 	loaded.available, loaded.err = a.openRecipes(w.ctx)
+	if loaded.err != nil {
+		return loaded
+	}
+	names, _ := loaded.available.search("") // the view's own search tells what is wrong
+	loaded.statuses = make(map[string]string, len(names))
+	for _, name := range names {
+		loaded.statuses[name] = loaded.available.status(name)
+	}
 	return loaded
 }
 
