@@ -13730,6 +13730,86 @@
     "url": "https://github.com/astral-sh/uv/releases/download/0.14.0/uv-x86_64-unknown-linux-gnu.tar.gz",
     "sha256": "5ef099434875a9c9178db4c6d058b829f9b0619aaf9258ee38dec848acc216b9"
   },
+  "vivid/0.10.0/vivid-v0.10.0-aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "vivid-v0.10.0-aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/sharkdp/vivid/releases/download/v0.10.0/vivid-v0.10.0-aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "df4c26d6732a5d6f7a0046c09fb65fc7887ce2022872bafdcedd6c205ffb8a1d"
+  },
+  "vivid/0.10.0/vivid-v0.10.0-x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "vivid-v0.10.0-x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/sharkdp/vivid/releases/download/v0.10.0/vivid-v0.10.0-x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "d862f5b6144b9627feff0a7ecdc17e2c147a22b0ca61c96184d0ad15a2d69931"
+  },
+  "vivid/0.10.1/vivid-v0.10.1-aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "vivid-v0.10.1-aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/sharkdp/vivid/releases/download/v0.10.1/vivid-v0.10.1-aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "a2863f7adf881c89ac42fb47387d3501e4159ed30b6e29150fd8f1eb10fce815"
+  },
+  "vivid/0.10.1/vivid-v0.10.1-x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "vivid-v0.10.1-x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/sharkdp/vivid/releases/download/v0.10.1/vivid-v0.10.1-x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "6e6315f60fcb9335741bb4f8c1790a135bcea3648ab980c08d44651e03843cb0"
+  },
+  "vivid/0.11.1/vivid-v0.11.1-aarch64-apple-darwin.tar.gz": {
+    "name": "vivid-v0.11.1-aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/sharkdp/vivid/releases/download/v0.11.1/vivid-v0.11.1-aarch64-apple-darwin.tar.gz",
+    "sha256": "82b23caf7c2fd0adeead0df197c76d5d997c57887a6265e7e63e729daec18570"
+  },
+  "vivid/0.11.1/vivid-v0.11.1-aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "vivid-v0.11.1-aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/sharkdp/vivid/releases/download/v0.11.1/vivid-v0.11.1-aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "99bf6438b3403bc9255a83363fe5ed49a0f8bd86377a561420836af14dc8e9ee"
+  },
+  "vivid/0.11.1/vivid-v0.11.1-x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "vivid-v0.11.1-x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/sharkdp/vivid/releases/download/v0.11.1/vivid-v0.11.1-x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "7060e45ba1fc5b25d521704e65d2e5d92c1b219c06b7183ec120a87e1fc376d7"
+  },
+  "vivid/0.3.0/vivid-v0.3.0-x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "vivid-v0.3.0-x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/sharkdp/vivid/releases/download/v0.3.0/vivid-v0.3.0-x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "f4d52aa45186abc651ed5733647f99cfa8bbfee43b03e695ab8c02d174d959e6"
+  },
+  "vivid/0.4.0/vivid-v0.4.0-x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "vivid-v0.4.0-x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/sharkdp/vivid/releases/download/v0.4.0/vivid-v0.4.0-x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "2f3d56e9bd1150ecd08dcbce0b979e8f474c42e4fc60b6c1ebd73d33662742ed"
+  },
+  "vivid/0.5.0/vivid-v0.5.0-x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "vivid-v0.5.0-x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/sharkdp/vivid/releases/download/v0.5.0/vivid-v0.5.0-x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "5276e05cd936eabaa1a49f0a0675c666a476eca955226820c8b0730ae46e64b5"
+  },
+  "vivid/0.6.0/vivid-v0.6.0-x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "vivid-v0.6.0-x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/sharkdp/vivid/releases/download/v0.6.0/vivid-v0.6.0-x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "91d18529d95f8410d9f187fb9fe875b1a0c66eb8d0a7ac3efbc01028d10c6b5c"
+  },
+  "vivid/0.7.0/vivid-v0.7.0-x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "vivid-v0.7.0-x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/sharkdp/vivid/releases/download/v0.7.0/vivid-v0.7.0-x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "ae9d92c50aa93543774f9f81fe02b8531aa8ede17922ccf10c85323e8d51a88f"
+  },
+  "vivid/0.8.0/vivid-v0.8.0-aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "vivid-v0.8.0-aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/sharkdp/vivid/releases/download/v0.8.0/vivid-v0.8.0-aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "cf3613a9a5cce2edcde085efedfeffc283d92984e61c0d2e5a4f02e9b9cfd5b1"
+  },
+  "vivid/0.8.0/vivid-v0.8.0-x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "vivid-v0.8.0-x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/sharkdp/vivid/releases/download/v0.8.0/vivid-v0.8.0-x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "64a6a1b8316a83ba531ed50112f71cda9b0710047c81f602de8f5ec00a470a6e"
+  },
+  "vivid/0.9.0/vivid-v0.9.0-aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "vivid-v0.9.0-aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/sharkdp/vivid/releases/download/v0.9.0/vivid-v0.9.0-aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "e99d5a3bd9b939b141c0c1796dd8cb0678c446b7954a16ec467397b5323e681c"
+  },
+  "vivid/0.9.0/vivid-v0.9.0-x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "vivid-v0.9.0-x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/sharkdp/vivid/releases/download/v0.9.0/vivid-v0.9.0-x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "31cdaad3d79649f7382b0a6dfe2f519ea2a10cebaeeba18458fda25a865e1aec"
+  },
   "watchexec/1.25.1/watchexec-1.25.1-aarch64-apple-darwin.tar.xz": {
     "name": "watchexec-1.25.1-aarch64-apple-darwin.tar.xz",
     "url": "https://github.com/watchexec/watchexec/releases/download/v1.25.1/watchexec-1.25.1-aarch64-apple-darwin.tar.xz",
