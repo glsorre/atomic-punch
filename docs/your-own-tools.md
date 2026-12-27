@@ -17,7 +17,9 @@ linux-arm64 = "hexyl-v{version}-aarch64-unknown-linux-gnu.tar.gz"
 ```
 
 `tag` and `files` are what the author calls the release and its downloads, with
-`{version}` in place of the version number.
+`{version}` in place of the version number. A download can be an archive (`.tar.gz`,
+`.tar.bz2`, `.tar.xz` or `.zip`) or the program itself. From `punch` 0.4.0 on, the program
+can also be compressed as `.gz` or `.bz2`; `.tar.bz2` needs that version too.
 
 Tell `punch` where your recipes are by adding this to `~/.punch/punch.toml`:
 

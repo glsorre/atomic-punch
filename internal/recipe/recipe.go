@@ -58,7 +58,8 @@ type Recipe struct {
 	// Files names each platform's file, which may contain VersionPlaceholder.
 	// For AdoptiumSite and PythonSite they are path.Match patterns, because their file
 	// names also have a build number or date, which is not part of the version.
-	// A .tar.gz, .tgz, .tar.xz or .zip is unpacked; anything else is a bare executable.
+	// A .tar.gz, .tgz, .tar.bz2, .tbz2, .tar.xz or .zip is unpacked. Anything else is a
+	// bare executable, which is decompressed if it is a .gz or .bz2.
 	Files map[Platform]string `toml:"files"`
 	// Roots names the directory in a platform's archive that is the Package, for
 	// an Upstream that lays out its archives differently for each. It leaves out
@@ -74,7 +75,8 @@ type Recipe struct {
 	// ExtraFiles adds other files of the release to the Package. It maps the path
 	// within the Package where each belongs to its name, which may contain
 	// VersionPlaceholder. An archive is unpacked as those in Files are, and the path
-	// is that of its directory. Only an Upstream on GitHub can have them. A release
+	// is that of its directory. Anything else is kept as it is, even if it is
+	// compressed, as man pages may be. Only an Upstream on GitHub can have them. A release
 	// that lacks one can be installed without it.
 	ExtraFiles map[string]string `toml:"extra-files"`
 	// Commands maps each command to its path within the Package. The path
