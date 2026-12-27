@@ -311,6 +311,7 @@ Everything stays in `~/.punch`, and `punch` never asks for administrator rights.
 
 - [Java, .NET, Rust, Python and Zig](docs/languages.md)
 - [Add your own tools](docs/your-own-tools.md)
+- [Use `punch` in a container image](docs/containers.md)
 - [Troubleshooting and uninstalling](docs/troubleshooting.md)
 - [What goes in the shared catalogue](docs/catalogue-policy.md)
 - To work on `punch` itself: the [glossary](GLOSSARY.md), the [design decisions](docs/adr)
