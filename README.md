@@ -317,7 +317,8 @@ you are trusting [Astral](https://astral.sh), who build it, too. Thanks go to th
 
 From 0.4.0 on, each build of `punch` itself is attested: GitHub records which workflow and
 commit built it. `install.sh` compares only checksums, since a new machine may not have
-[`gh`](https://cli.github.com). With `gh`, you can verify the `punch` you installed:
+[`gh`](https://cli.github.com). With `gh`, once you ran `gh auth login`, you can verify the
+`punch` you installed:
 
 ```sh
 gh attestation verify ~/.punch/bin/punch --repo glsorre/atomic-punch \

@@ -51,7 +51,7 @@ jobs:
   # Ties each file to this workflow and commit. It is a job of its own so that no code
   # of punch or its dependencies runs where a signing identity can be requested.
   attest:
-    needs: build
+    needs: [test, build]
     runs-on: ubuntu-24.04
     permissions:
       id-token: write
@@ -65,7 +65,7 @@ jobs:
           subject-path: punch-*
 
   publish:
-    needs: [test, build, attest]
+    needs: attest
     runs-on: ubuntu-24.04
     permissions:
       contents: write
