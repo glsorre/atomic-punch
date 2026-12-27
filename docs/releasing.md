@@ -20,8 +20,13 @@ release with its `SHA256SUMS`, and starts the Shared Catalogue's workflow.
 - If attesting or verifying fails, nothing is published. If the cause was temporary,
   re-run the failed jobs: attesting a file twice does no harm. If the workflow needs a
   fix, you may move the tag to it, since nothing was released.
-- Never move a tag that was released. The Shared Catalogue rejects a file whose
-  checksum changed, so release a new version instead.
+- If publishing fails while it uploads the files, it can leave a draft release behind.
+  Delete the draft before you re-run the job.
+- Releases after 0.4.1 are immutable: once one is published, GitHub does not let anyone
+  change its files or move its tag. Its title and notes can still be edited.
+- If a release is bad, release a new version. Deleting the bad one does not free its tag
+  name, which can never be used again. The Shared Catalogue also rejects a file whose
+  checksum changed.
 - A Recipe needs a release that has its files. If you rename the files in
   `catalogue/punch.toml`, publish a release with the new names first, and only then
   push the Recipe to `master`.
