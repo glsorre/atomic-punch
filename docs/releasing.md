@@ -35,3 +35,11 @@ the Shared Catalogue's workflow.
   - Also say in the README which version the Recipe needs, for users whose `punch` is
     older than 0.4.0.
   - Never give it to `catalogue/punch.toml`: an older `punch` could not upgrade itself.
+- `punch upgrade` does not reinstall a version because its Recipe changed. If a Recipe
+  starts to use something new in a release of `punch` itself, as `generate-completions` in
+  `catalogue/punch.toml` will, push it right after that release. Whoever upgraded in
+  between gets the change only with the release after it, or with `punch install punch`:
+  say so in the release notes.
+- Versions of `punch` without the `completions` command can still be installed with a
+  Recipe that generates completions. That prints a warning for each shell, which does no
+  harm.

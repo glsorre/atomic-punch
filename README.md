@@ -55,8 +55,8 @@ a new terminal:
 export PATH="$HOME/.punch/bin:$PATH"
 ```
 
-That's all `punch` needs. For tab completion of your tools' commands, also add the lines
-for your shell.
+That's all `punch` needs. For tab completion of `punch` itself and of your tools' commands,
+also add the lines for your shell.
 
 zsh, in `~/.zshrc`, before any other use of `compinit`:
 
@@ -65,7 +65,8 @@ fpath=("$HOME/.punch/share/zsh/site-functions" $fpath)
 autoload -Uz compinit && compinit
 ```
 
-bash, in `~/.bashrc`, with bash-completion 2 installed:
+bash, in `~/.bashrc`, with bash 4.2 or later and bash-completion 2 installed (the bash that
+comes with macOS is too old):
 
 ```sh
 export XDG_DATA_DIRS="$HOME/.punch/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"

@@ -39,6 +39,8 @@ const usage = `Usage:
   punch search <word>...           List available Packages whose names or descriptions
                                    match every word
   punch info <name>                Show what is known of a Package, installed or not
+  punch completions <shell>        Print the completions of punch itself for bash, zsh
+                                   or fish
   punch --version                  Show the version of punch itself
 
 The version sets the Package's Track. With none, it follows the newest release,
@@ -66,7 +68,7 @@ then used instead of both.
 // argument is the Store's share directory.
 const shellSetup = `Man pages and shell completions are linked in %[1]s.
   man:  finds them through your PATH; only if you set MANPATH, add %[1]s/man to it
-  bash: install bash-completion 2 and add this to ~/.bashrc:
+  bash: with bash 4.2 or later, install bash-completion 2 and add this to ~/.bashrc:
           export XDG_DATA_DIRS="%[1]s:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
   zsh:  add this to ~/.zshrc, before any other use of compinit:
           fpath=("%[1]s/zsh/site-functions" $fpath)
@@ -74,6 +76,9 @@ const shellSetup = `Man pages and shell completions are linked in %[1]s.
   fish: add this to ~/.config/fish/config.fish:
           set -a fish_complete_path "%[1]s/fish/vendor_completions.d"
 `
+
+// pruneFlag is accepted by sync.
+const pruneFlag = "--prune"
 
 // refreshFlag is accepted by refreshingCommands, which use a Catalogue.
 const refreshFlag = "--refresh"
@@ -124,6 +129,10 @@ func (a App) Run(ctx context.Context, args []string) int {
 	if len(args) > 0 {
 		command = args[0]
 	}
+	if command == completeCommand { // its arguments are not flags of its own
+		a.complete(ctx, args[1:])
+		return 0
+	}
 	if i := slices.Index(args, refreshFlag); i > 0 && slices.Contains(refreshingCommands, command) {
 		a.refresh = catalogue.RefreshAlways
 		args = slices.Delete(slices.Clone(args), i, i+1)
@@ -152,7 +161,7 @@ func (a App) Run(ctx context.Context, args []string) int {
 		err = a.rollback(args[1])
 	case command == "sync" && len(args) == 1:
 		err = a.sync(ctx, false)
-	case command == "sync" && len(args) == 2 && args[1] == "--prune":
+	case command == "sync" && len(args) == 2 && args[1] == pruneFlag:
 		err = a.sync(ctx, true)
 	case command == "search" && len(args) >= 2:
 		err = a.search(ctx, strings.Join(args[1:], " "))
@@ -162,6 +171,8 @@ func (a App) Run(ctx context.Context, args []string) int {
 		err = a.outdated(ctx)
 	case command == "list" && len(args) == 1:
 		err = a.list()
+	case command == "completions" && len(args) == 2:
+		err = a.printCompletions(args[1])
 	case command == "--version" && len(args) == 1:
 		fmt.Fprintf(a.Stdout, "punch %s\n", a.Version)
 	case command == "help" || command == "--help" || command == "-h":
