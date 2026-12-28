@@ -1,0 +1,11 @@
+[github]
+repo = "cloudflare/cloudflared"
+tag = "{version}"
+
+[files]
+macos-arm64 = "cloudflared-darwin-arm64.tgz"
+linux-x86_64 = "cloudflared-linux-amd64"
+linux-arm64 = "cloudflared-linux-arm64"
+
+[commands]
+cloudflared = "cloudflared"

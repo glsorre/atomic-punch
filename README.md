@@ -28,7 +28,7 @@ Rolled back ripgrep from 16.0.0 to 14.1.1
 
 ## Why `punch`
 
-- **Hand-picked, not everything.** About 60 tools, one for each job, chosen by
+- **Hand-picked, not everything.** About 70 tools, one for each job, chosen by
   [written rules](docs/catalogue-policy.md). Less to search through, less to weigh up.
 - **The real thing.** You get the exact build each author publishes, not a repackaged
   one. (Python's comes from Astral.)
@@ -111,6 +111,7 @@ declined and why.
 | [`fd`](https://github.com/sharkdp/fd) | A simpler `find` |
 | [`fzf`](https://github.com/junegunn/fzf) | Fuzzy finder for any list |
 | [`lsd`](https://github.com/lsd-rs/lsd) | `ls` with colours and icons |
+| [`rclone`](https://github.com/rclone/rclone) | Copy and sync files with cloud storage |
 | [`ripgrep`](https://github.com/BurntSushi/ripgrep) | Fast search in files, `rg` |
 | [`sd`](https://github.com/chmln/sd) | A simpler `sed` for find and replace |
 | [`yazi`](https://github.com/sxyazi/yazi) | File manager in a terminal interface |
@@ -122,6 +123,7 @@ declined and why.
 |---|---|
 | [`atuin`](https://github.com/atuinsh/atuin) | Searchable shell history |
 | [`bottom`](https://github.com/ClementTsang/bottom) | Processes and system usage in a terminal interface, `btm` |
+| [`chezmoi`](https://github.com/twpayne/chezmoi) | Keep your dotfiles in step across machines |
 | [`direnv`](https://github.com/direnv/direnv) | Environment variables for each directory |
 | [`nushell`](https://github.com/nushell/nushell) | A shell that works with structured data, `nu` |
 | [`starship`](https://github.com/starship/starship) | A prompt for any shell |
@@ -146,6 +148,7 @@ declined and why.
 | [`git-lfs`](https://github.com/git-lfs/git-lfs) | Large files in Git |
 | [`jj`](https://github.com/jj-vcs/jj) | Jujutsu, a version control system that works with Git |
 | [`lazygit`](https://github.com/jesseduffield/lazygit) | Git in a terminal interface |
+| [`prek`](https://github.com/j178/prek) | Run Git hooks, from the same settings as `pre-commit` |
 
 ### Data and documents
 
@@ -189,15 +192,19 @@ declined and why.
 | Name | What it is |
 |---|---|
 | [`actionlint`](https://github.com/rhysd/actionlint) | Find mistakes in GitHub Actions workflows |
+| [`ast-grep`](https://github.com/ast-grep/ast-grep) | Search and rewrite code by its structure |
 | [`biome`](https://github.com/biomejs/biome) | Format and lint JavaScript, TypeScript, CSS and more |
 | [`ruff`](https://github.com/astral-sh/ruff) | Lint and format Python |
 | [`shellcheck`](https://github.com/koalaman/shellcheck) | Find mistakes in shell scripts |
 | [`shfmt`](https://github.com/mvdan/sh) | Format shell scripts |
+| [`ty`](https://github.com/astral-sh/ty) | Check types in Python, with a language server |
+| [`zizmor`](https://github.com/zizmorcore/zizmor) | Find security problems in GitHub Actions workflows |
 
 ### Containers and network
 
 | Name | What it is |
 |---|---|
+| [`cloudflared`](https://github.com/cloudflare/cloudflared) | Reach local services through Cloudflare Tunnel |
 | [`k9s`](https://github.com/derailed/k9s) | Kubernetes clusters in a terminal interface |
 | [`kind`](https://github.com/kubernetes-sigs/kind) | Run local Kubernetes clusters in Docker or Podman |
 | [`lazydocker`](https://github.com/jesseduffield/lazydocker) | Docker in a terminal interface |

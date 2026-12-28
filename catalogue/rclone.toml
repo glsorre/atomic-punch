@@ -1,0 +1,16 @@
+man = ["rclone.1"]
+
+[github]
+repo = "rclone/rclone"
+tag = "v{version}"
+
+[files]
+macos-arm64 = "rclone-v{version}-osx-arm64.zip"
+linux-x86_64 = "rclone-v{version}-linux-amd64.zip"
+linux-arm64 = "rclone-v{version}-linux-arm64.zip"
+
+[commands]
+rclone = "rclone"
+
+[generate-completions]
+rclone = ["completion", "{shell}", "-"]

@@ -1,0 +1,16 @@
+[github]
+repo = "twpayne/chezmoi"
+tag = "v{version}"
+
+[files]
+macos-arm64 = "chezmoi_{version}_darwin_arm64.tar.gz"
+linux-x86_64 = "chezmoi_{version}_linux_amd64.tar.gz"
+linux-arm64 = "chezmoi_{version}_linux_arm64.tar.gz"
+
+[commands]
+chezmoi = "chezmoi"
+
+[completions.chezmoi]
+bash = "completions/chezmoi-completion.bash"
+zsh = "completions/chezmoi.zsh"
+fish = "completions/chezmoi.fish"

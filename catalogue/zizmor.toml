@@ -1,0 +1,14 @@
+[github]
+repo = "zizmorcore/zizmor"
+tag = "v{version}"
+
+[files]
+macos-arm64 = "zizmor-aarch64-apple-darwin.tar.gz"
+linux-x86_64 = "zizmor-x86_64-unknown-linux-gnu.tar.gz"
+linux-arm64 = "zizmor-aarch64-unknown-linux-gnu.tar.gz"
+
+[commands]
+zizmor = "zizmor"
+
+[generate-completions]
+zizmor = ["--completions", "{shell}"]
