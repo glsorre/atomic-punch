@@ -1,0 +1,14 @@
+[github]
+repo = "astral-sh/ty"
+tag = "{version}"
+
+[files]
+macos-arm64 = "ty-aarch64-apple-darwin.tar.gz"
+linux-x86_64 = "ty-x86_64-unknown-linux-gnu.tar.gz"
+linux-arm64 = "ty-aarch64-unknown-linux-gnu.tar.gz"
+
+[commands]
+ty = "ty"
+
+[generate-completions]
+ty = ["generate-shell-completion", "{shell}"]

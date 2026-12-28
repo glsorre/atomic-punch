@@ -1,0 +1,16 @@
+# The archives also have sg, a short name for ast-grep. It is left out because Linux
+# has a command of its own with that name.
+[github]
+repo = "ast-grep/ast-grep"
+tag = "{version}"
+
+[files]
+macos-arm64 = "app-aarch64-apple-darwin.zip"
+linux-x86_64 = "app-x86_64-unknown-linux-gnu.zip"
+linux-arm64 = "app-aarch64-unknown-linux-gnu.zip"
+
+[commands]
+ast-grep = "ast-grep"
+
+[generate-completions]
+ast-grep = ["completions", "{shell}"]

@@ -70,7 +70,7 @@ holds is grounds to look again.
 | `micro`, `fresh` | `neovim` and `helix` are enough editors |
 | `k3d` | `kind` does the same job |
 
-Left out as too niche for a general set: `act`, `ast-grep`, `bazelisk`, `cosign`,
-`doggo`, `fx`, `git-cliff`, `grpcurl`, `gum`, `hadolint`, `hexyl`, `kotlin`, `kubectx`,
-`kustomize`, `lefthook`, `miller`, `scc`, `sccache`, `stern`, `stylua`, `tflint`,
-`tokei`, `ty`, `vhs`, `viu` and `yt-dlp`.
+Left out as too niche for a general set: `act`, `bazelisk`, `cosign`, `doggo`, `fx`,
+`git-cliff`, `grpcurl`, `gum`, `hadolint`, `hexyl`, `kotlin`, `kubectx`, `kustomize`,
+`lefthook`, `miller`, `scc`, `sccache`, `stern`, `stylua`, `tflint`, `tokei`, `vhs`,
+`viu` and `yt-dlp`.
