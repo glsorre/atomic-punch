@@ -159,6 +159,7 @@ declined and why.
 | [`jq`](https://github.com/jqlang/jq) | Query and transform JSON |
 | [`pandoc`](https://github.com/jgm/pandoc) | Convert documents between formats |
 | [`typst`](https://github.com/typst/typst) | Typeset documents from markup |
+| [`xerj`](https://github.com/xerj-org/xerj) | Search engine for code, documents and logs, with an MCP server for AI agents |
 | [`yq`](https://github.com/mikefarah/yq) | Query and change YAML, and also JSON, XML and TOML |
 
 ### Languages and packages
@@ -222,6 +223,7 @@ declined and why.
 
 Some tools need a recent `punch`. Run `punch upgrade punch` first if yours is older than:
 
+- 0.5.0, for `xerj`
 - 0.3.0, for `bottom`, `cmake`, `fzf`, `jj`, `pandoc`, `sops`, `tealdeer`, `yq` and `zellij`
 - 0.2.0, for `helix`, `typst`, `watchexec` and the
   [languages with notes of their own](docs/languages.md)

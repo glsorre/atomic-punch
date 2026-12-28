@@ -1,0 +1,17 @@
+minimum-punch = "0.5.0"
+
+# So far, its normal releases are release candidates, such as 1.0.0-rc.107. The few
+# that it marks as prereleases on GitHub, such as 1.0.0-rc.103, are left out.
+[github]
+repo = "xerj-org/xerj"
+tag = "v{version}"
+prerelease-versions = true
+
+# As its own installer does, this takes the musl builds. The gnu ones need glibc 2.43.
+[files]
+macos-arm64 = "xerj-{version}-aarch64-apple-darwin.tar.gz"
+linux-x86_64 = "xerj-{version}-x86_64-unknown-linux-musl.tar.gz"
+linux-arm64 = "xerj-{version}-aarch64-unknown-linux-musl.tar.gz"
+
+[commands]
+xerj = "xerj"

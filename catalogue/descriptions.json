@@ -61,6 +61,7 @@
   "uv": "Python packages and projects",
   "vivid": "Colour themes for file listings, through LS_COLORS",
   "watchexec": "Run a command when files change",
+  "xerj": "Search engine for code, documents and logs, with an MCP server for AI agents",
   "xh": "Send HTTP requests, with xhs for HTTPS",
   "yazi": "File manager in a terminal interface",
   "yq": "Query and change YAML, and also JSON, XML and TOML",
