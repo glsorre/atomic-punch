@@ -593,6 +593,412 @@
         }
       ]
     },
+    "ast-grep": {
+      "recipe": "# The archives also have sg, a short name for ast-grep. It is left out because Linux\n# has a command of its own with that name.\n[github]\nrepo = \"ast-grep/ast-grep\"\ntag = \"{version}\"\n\n[files]\nmacos-arm64 = \"app-aarch64-apple-darwin.zip\"\nlinux-x86_64 = \"app-x86_64-unknown-linux-gnu.zip\"\nlinux-arm64 = \"app-aarch64-unknown-linux-gnu.zip\"\n\n[commands]\nast-grep = \"ast-grep\"\n\n[generate-completions]\nast-grep = [\"completions\", \"{shell}\"]\n",
+      "description": "Search and rewrite code by its structure",
+      "releases": [
+        {
+          "version": "0.51.4",
+          "files": {
+            "linux-arm64": {
+              "name": "app-aarch64-unknown-linux-gnu.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.51.4/app-aarch64-unknown-linux-gnu.zip",
+              "sha256": "f69f77886e2facaf1ef953566f2dc50cbdc8a6ee0f491d77bbb213443fc7113b"
+            },
+            "linux-x86_64": {
+              "name": "app-x86_64-unknown-linux-gnu.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.51.4/app-x86_64-unknown-linux-gnu.zip",
+              "sha256": "d45e3e09868fe7feda84a8d3ea507529c651b5a251e4a39b628a4030180b02e1"
+            },
+            "macos-arm64": {
+              "name": "app-aarch64-apple-darwin.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.51.4/app-aarch64-apple-darwin.zip",
+              "sha256": "84f40ecf1732d4c3adf62a1a5e4b4d02f825f05cf82acdfcd71a85e7100fea2c"
+            }
+          }
+        },
+        {
+          "version": "0.51.3",
+          "files": {
+            "linux-arm64": {
+              "name": "app-aarch64-unknown-linux-gnu.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.51.3/app-aarch64-unknown-linux-gnu.zip",
+              "sha256": "5b44fd68e78744934b359b07badce347d4197ed50b341d50f1f99d056ecedb08"
+            },
+            "linux-x86_64": {
+              "name": "app-x86_64-unknown-linux-gnu.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.51.3/app-x86_64-unknown-linux-gnu.zip",
+              "sha256": "22803eb0c5bf83164fb7fd76d4721d355ecf0c8466ef47342c1ec7d80897ca47"
+            },
+            "macos-arm64": {
+              "name": "app-aarch64-apple-darwin.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.51.3/app-aarch64-apple-darwin.zip",
+              "sha256": "7954eab1e2803d1485f263377be7f359db6d3915312b5d773cd575eb009330b1"
+            }
+          }
+        },
+        {
+          "version": "0.51.2",
+          "files": {
+            "linux-arm64": {
+              "name": "app-aarch64-unknown-linux-gnu.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.51.2/app-aarch64-unknown-linux-gnu.zip",
+              "sha256": "c3ab2bd43959db28621dc1551c13ea5fe5db4c1fc7b18086dade6b65042c78d0"
+            },
+            "linux-x86_64": {
+              "name": "app-x86_64-unknown-linux-gnu.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.51.2/app-x86_64-unknown-linux-gnu.zip",
+              "sha256": "40604c21c38d4c7581c56bdddeef277c56bf3c0113620aa96e78ae87e82366df"
+            },
+            "macos-arm64": {
+              "name": "app-aarch64-apple-darwin.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.51.2/app-aarch64-apple-darwin.zip",
+              "sha256": "ea4f4082d25e5f8e0450add6fd488dd008a373c90483cc2031759c8431f1dcfb"
+            }
+          }
+        },
+        {
+          "version": "0.51.1",
+          "files": {
+            "linux-arm64": {
+              "name": "app-aarch64-unknown-linux-gnu.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.51.1/app-aarch64-unknown-linux-gnu.zip",
+              "sha256": "db02fae2d8eace5fc40c55242068882452dd03eab38a1d950d5fd981cf112926"
+            },
+            "linux-x86_64": {
+              "name": "app-x86_64-unknown-linux-gnu.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.51.1/app-x86_64-unknown-linux-gnu.zip",
+              "sha256": "42514f77ae0c8a25d7d32154d31d3e7e16f3ab894f8ce76ce417de234ee49157"
+            },
+            "macos-arm64": {
+              "name": "app-aarch64-apple-darwin.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.51.1/app-aarch64-apple-darwin.zip",
+              "sha256": "a95772097b4d02bd9d45ed63b300c37041ae3c36632b3bf19250cc7c10187dc4"
+            }
+          }
+        },
+        {
+          "version": "0.51.0",
+          "files": {
+            "linux-arm64": {
+              "name": "app-aarch64-unknown-linux-gnu.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.51.0/app-aarch64-unknown-linux-gnu.zip",
+              "sha256": "73af0ebe5958acee012754a5b2826a186580ef83333092408a7a01096fc30b8b"
+            },
+            "linux-x86_64": {
+              "name": "app-x86_64-unknown-linux-gnu.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.51.0/app-x86_64-unknown-linux-gnu.zip",
+              "sha256": "a7eead5552d3a8daad70f5d50d935da44bd0c138e946b5b0a96b1d38169fa639"
+            },
+            "macos-arm64": {
+              "name": "app-aarch64-apple-darwin.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.51.0/app-aarch64-apple-darwin.zip",
+              "sha256": "e18e13c27ed6c4b3ec4de00745b0755dee9dc26c035e226f4dd5d147dca99cc8"
+            }
+          }
+        },
+        {
+          "version": "0.50.0",
+          "files": {
+            "linux-arm64": {
+              "name": "app-aarch64-unknown-linux-gnu.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.50.0/app-aarch64-unknown-linux-gnu.zip",
+              "sha256": "3a4ad22dd1dca7a4900a173de65885578617af57fa13dd93b8d345d6b352770e"
+            },
+            "linux-x86_64": {
+              "name": "app-x86_64-unknown-linux-gnu.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.50.0/app-x86_64-unknown-linux-gnu.zip",
+              "sha256": "0fd3f489639abb8465a914b74b8779171577582318d8a940d00399f59dba81c5"
+            },
+            "macos-arm64": {
+              "name": "app-aarch64-apple-darwin.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.50.0/app-aarch64-apple-darwin.zip",
+              "sha256": "b7de40f9c4a29b1c6e26619b776d02b432902550de9a79e4a71a416e86cc41f5"
+            }
+          }
+        },
+        {
+          "version": "0.45.3",
+          "files": {
+            "linux-arm64": {
+              "name": "app-aarch64-unknown-linux-gnu.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.45.3/app-aarch64-unknown-linux-gnu.zip",
+              "sha256": "b39cfbc58da4b869a88b8a4bc57bd5deb0d24541e704cf7c257da7b53ec81c8f"
+            },
+            "linux-x86_64": {
+              "name": "app-x86_64-unknown-linux-gnu.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.45.3/app-x86_64-unknown-linux-gnu.zip",
+              "sha256": "f8ac830881339d1edee6b2652f54798c0f4da5a827f2db38a08ee31117783ce8"
+            },
+            "macos-arm64": {
+              "name": "app-aarch64-apple-darwin.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.45.3/app-aarch64-apple-darwin.zip",
+              "sha256": "6d2279dea5bea2ad79c66ea93f5fe54ba926e398a8a26de76c56db68fe59eac6"
+            }
+          }
+        },
+        {
+          "version": "0.45.2",
+          "files": {
+            "linux-arm64": {
+              "name": "app-aarch64-unknown-linux-gnu.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.45.2/app-aarch64-unknown-linux-gnu.zip",
+              "sha256": "e67ee2f5928b4d77a472114edf6e227d90fefe22fa47e7a78db187c55d206564"
+            },
+            "linux-x86_64": {
+              "name": "app-x86_64-unknown-linux-gnu.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.45.2/app-x86_64-unknown-linux-gnu.zip",
+              "sha256": "67aff72dd2994bf152fcc3a8a09cf93b13193abe59f39393095167c729af2015"
+            },
+            "macos-arm64": {
+              "name": "app-aarch64-apple-darwin.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.45.2/app-aarch64-apple-darwin.zip",
+              "sha256": "1fc21214234bf6f5a3f841d5b2493a4fc4b6087f69b055c9ad5f94f77c0ab76e"
+            }
+          }
+        },
+        {
+          "version": "0.45.1",
+          "files": {
+            "linux-arm64": {
+              "name": "app-aarch64-unknown-linux-gnu.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.45.1/app-aarch64-unknown-linux-gnu.zip",
+              "sha256": "9ee7ec49aada3dc05135d21977af089a33fc3154ada25bab102daca90b5098f2"
+            },
+            "linux-x86_64": {
+              "name": "app-x86_64-unknown-linux-gnu.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.45.1/app-x86_64-unknown-linux-gnu.zip",
+              "sha256": "76fb6555be6734fb5057dba8d2fb756430f374bb9e1af694cf1ce00e13238d63"
+            },
+            "macos-arm64": {
+              "name": "app-aarch64-apple-darwin.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.45.1/app-aarch64-apple-darwin.zip",
+              "sha256": "6c761afbdc072a7a9006d0dc5c49b3247fef195b8bebe675b4aa385ff872d9c3"
+            }
+          }
+        },
+        {
+          "version": "0.45.0",
+          "files": {
+            "linux-arm64": {
+              "name": "app-aarch64-unknown-linux-gnu.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.45.0/app-aarch64-unknown-linux-gnu.zip",
+              "sha256": "62b60892dafacfa76d6de87157659f880bbf85ff38bdab52db12f1f14ec60f94"
+            },
+            "linux-x86_64": {
+              "name": "app-x86_64-unknown-linux-gnu.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.45.0/app-x86_64-unknown-linux-gnu.zip",
+              "sha256": "78931ae35ebac33d9a72b3aecea3e3d62d6e5b0b718ac8bbedfbe69d68421e41"
+            },
+            "macos-arm64": {
+              "name": "app-aarch64-apple-darwin.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.45.0/app-aarch64-apple-darwin.zip",
+              "sha256": "ec2e3680f4f84c68b48420bcca01d21389787c7318b52083dde6f46ac12ad946"
+            }
+          }
+        },
+        {
+          "version": "0.44.1",
+          "files": {
+            "linux-arm64": {
+              "name": "app-aarch64-unknown-linux-gnu.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.44.1/app-aarch64-unknown-linux-gnu.zip",
+              "sha256": "077a4ab0c628154ef3cb79fecaf11dabca7f8a41f2c7260c022f263a52c1b021"
+            },
+            "linux-x86_64": {
+              "name": "app-x86_64-unknown-linux-gnu.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.44.1/app-x86_64-unknown-linux-gnu.zip",
+              "sha256": "611f9e5e76f2611ecea1a35dd3468ceedf600641a11224b80341d79c6ee7b9dd"
+            },
+            "macos-arm64": {
+              "name": "app-aarch64-apple-darwin.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.44.1/app-aarch64-apple-darwin.zip",
+              "sha256": "0a2fef273b0ff1238b8307add911714f92021d25b919fa3ec9b6b2e046bb29cf"
+            }
+          }
+        },
+        {
+          "version": "0.44.0",
+          "files": {
+            "linux-arm64": {
+              "name": "app-aarch64-unknown-linux-gnu.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.44.0/app-aarch64-unknown-linux-gnu.zip",
+              "sha256": "86f4d5924b59fca4bbcb3fb2fb9a73b38a4f666c402886395c8bf18b6afc61f0"
+            },
+            "linux-x86_64": {
+              "name": "app-x86_64-unknown-linux-gnu.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.44.0/app-x86_64-unknown-linux-gnu.zip",
+              "sha256": "a074982c59a749371d225e6129faf5815f731f460aa080c004af9b7e79c55632"
+            },
+            "macos-arm64": {
+              "name": "app-aarch64-apple-darwin.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.44.0/app-aarch64-apple-darwin.zip",
+              "sha256": "80ad83ae28c56cbbaa2beaa391f564b073a99c2a0a20d49fd9ddc10aaafd6979"
+            }
+          }
+        },
+        {
+          "version": "0.43.0",
+          "files": {
+            "linux-arm64": {
+              "name": "app-aarch64-unknown-linux-gnu.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.43.0/app-aarch64-unknown-linux-gnu.zip",
+              "sha256": "e706846148493967f3ab8011334817edd86ce5acbec10718b2a7b40799c640ff"
+            },
+            "linux-x86_64": {
+              "name": "app-x86_64-unknown-linux-gnu.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.43.0/app-x86_64-unknown-linux-gnu.zip",
+              "sha256": "a26253a9c821d935f7e383e40f0de7c2ca62a4121de1f73a6d81ec32eae631e0"
+            },
+            "macos-arm64": {
+              "name": "app-aarch64-apple-darwin.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.43.0/app-aarch64-apple-darwin.zip",
+              "sha256": "8c847d0a29aa4b3101b3361e0b3ee7fb53c7e497adc9ed1afc9615538cd40782"
+            }
+          }
+        },
+        {
+          "version": "0.42.3",
+          "files": {
+            "linux-arm64": {
+              "name": "app-aarch64-unknown-linux-gnu.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.42.3/app-aarch64-unknown-linux-gnu.zip",
+              "sha256": "46f7ffedb5f770f58bf59bd8792009dc71ec34c94e0bd1b4575ba639f32a9889"
+            },
+            "linux-x86_64": {
+              "name": "app-x86_64-unknown-linux-gnu.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.42.3/app-x86_64-unknown-linux-gnu.zip",
+              "sha256": "4191ac4247d183c502778e740a68b7cf45fe477b6423c43b8b8d6e732ba3b333"
+            },
+            "macos-arm64": {
+              "name": "app-aarch64-apple-darwin.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.42.3/app-aarch64-apple-darwin.zip",
+              "sha256": "12a870c414c90208f338649b0b53d9659b724b680edaf9da9c151275dad3e41a"
+            }
+          }
+        },
+        {
+          "version": "0.42.2",
+          "files": {
+            "linux-arm64": {
+              "name": "app-aarch64-unknown-linux-gnu.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.42.2/app-aarch64-unknown-linux-gnu.zip",
+              "sha256": "a68d7645d49dbd97b423cc8a64f7839fe5541eedf0b4bb4ab79f4ba5d53f0376"
+            },
+            "linux-x86_64": {
+              "name": "app-x86_64-unknown-linux-gnu.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.42.2/app-x86_64-unknown-linux-gnu.zip",
+              "sha256": "52aef3ed330a5fb1d9f399b83285bfcf47d92401249803f62711573e83cb47ae"
+            },
+            "macos-arm64": {
+              "name": "app-aarch64-apple-darwin.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.42.2/app-aarch64-apple-darwin.zip",
+              "sha256": "9f1522db1f7174ab0cba5a6d1df1861f9b92803fac407988177c28f744bd0f94"
+            }
+          }
+        },
+        {
+          "version": "0.42.1",
+          "files": {
+            "linux-arm64": {
+              "name": "app-aarch64-unknown-linux-gnu.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.42.1/app-aarch64-unknown-linux-gnu.zip",
+              "sha256": "3ba383839044cf9817929435f5ce0027f91d06931e8efb32d942e58d73d92be5"
+            },
+            "linux-x86_64": {
+              "name": "app-x86_64-unknown-linux-gnu.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.42.1/app-x86_64-unknown-linux-gnu.zip",
+              "sha256": "5de8b87cba67fc8dc3e239d54b6484802ad745a7ae3de76be4fe89661dc52657"
+            },
+            "macos-arm64": {
+              "name": "app-aarch64-apple-darwin.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.42.1/app-aarch64-apple-darwin.zip",
+              "sha256": "c3961d8e8a4ee0ce2d0d98c7beeb168bb331cdc766b53630118a7b6c4fd39015"
+            }
+          }
+        },
+        {
+          "version": "0.42.0",
+          "files": {
+            "linux-arm64": {
+              "name": "app-aarch64-unknown-linux-gnu.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.42.0/app-aarch64-unknown-linux-gnu.zip",
+              "sha256": "5c830eae8456569e2f7212434ed9c238f58dca412d76045418ed6d394a755836"
+            },
+            "linux-x86_64": {
+              "name": "app-x86_64-unknown-linux-gnu.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.42.0/app-x86_64-unknown-linux-gnu.zip",
+              "sha256": "e825a05603f0bcc4cd9076c4cc8c9abd6d008b7cd07d9aa3cc323ba4b8606651"
+            },
+            "macos-arm64": {
+              "name": "app-aarch64-apple-darwin.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.42.0/app-aarch64-apple-darwin.zip",
+              "sha256": "fc300d5293b1c770a5aece03a8a193b92e71e87cec726c28096990691a582620"
+            }
+          }
+        },
+        {
+          "version": "0.41.1",
+          "files": {
+            "linux-arm64": {
+              "name": "app-aarch64-unknown-linux-gnu.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.41.1/app-aarch64-unknown-linux-gnu.zip",
+              "sha256": "4eeb610bdf846f68e81b3c3b74c1a02d50057e95a5e890c871771046af3bcc91"
+            },
+            "linux-x86_64": {
+              "name": "app-x86_64-unknown-linux-gnu.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.41.1/app-x86_64-unknown-linux-gnu.zip",
+              "sha256": "f9b56d9fc3763c11a65b50a0f4ec0343b662f6ac6264850f531f04dec93ebd6d"
+            },
+            "macos-arm64": {
+              "name": "app-aarch64-apple-darwin.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.41.1/app-aarch64-apple-darwin.zip",
+              "sha256": "ffd07706f1e0eb4a5844d00983bba010e8ec2d8480bf9a06db4422672d9820c5"
+            }
+          }
+        },
+        {
+          "version": "0.41.0",
+          "files": {
+            "linux-arm64": {
+              "name": "app-aarch64-unknown-linux-gnu.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.41.0/app-aarch64-unknown-linux-gnu.zip",
+              "sha256": "6f089d014d5fda8fed2e63e5095acf8ebec4c4cd2e721bd663f2284ace42b623"
+            },
+            "linux-x86_64": {
+              "name": "app-x86_64-unknown-linux-gnu.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.41.0/app-x86_64-unknown-linux-gnu.zip",
+              "sha256": "e71afdcbb2e79f7710a56d2f89662bdd0a6e9d639c4abecd5d5f129d80a38bac"
+            },
+            "macos-arm64": {
+              "name": "app-aarch64-apple-darwin.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.41.0/app-aarch64-apple-darwin.zip",
+              "sha256": "388f1f0bf8bf1d64232f6894c1f06034909ca80fa40719ecf3461c07fdd1c23c"
+            }
+          }
+        },
+        {
+          "version": "0.40.5",
+          "files": {
+            "linux-arm64": {
+              "name": "app-aarch64-unknown-linux-gnu.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.40.5/app-aarch64-unknown-linux-gnu.zip",
+              "sha256": "9596c2abfdf450203e5653e185d805133d5499f8c2cbb00b1aab54754ca70e13"
+            },
+            "linux-x86_64": {
+              "name": "app-x86_64-unknown-linux-gnu.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.40.5/app-x86_64-unknown-linux-gnu.zip",
+              "sha256": "9715cb5933a4d7fe9e4d8c2be870a9a82840c3f2ec4a57bdff7f15d0912cc676"
+            },
+            "macos-arm64": {
+              "name": "app-aarch64-apple-darwin.zip",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.40.5/app-aarch64-apple-darwin.zip",
+              "sha256": "55c3a471a483daab49b6413972c3655087f2ce47335ab019067ed1fbf6672107"
+            }
+          }
+        }
+      ]
+    },
     "atuin": {
       "recipe": "[github]\nrepo = \"atuinsh/atuin\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"atuin-aarch64-apple-darwin.tar.gz\"\nlinux-x86_64 = \"atuin-x86_64-unknown-linux-gnu.tar.gz\"\nlinux-arm64 = \"atuin-aarch64-unknown-linux-gnu.tar.gz\"\n\n[commands]\natuin = \"atuin\"\n\n[generate-completions]\natuin = [\"gen-completions\", \"--shell\", \"{shell}\"]\n",
       "description": "Searchable shell history",
@@ -2698,6 +3104,948 @@
               "name": "bun-darwin-aarch64.zip",
               "url": "https://github.com/oven-sh/bun/releases/download/bun-v0.8.1/bun-darwin-aarch64.zip",
               "sha256": "474fb631ebc113df1636c8c6b1f06b309caf7348da74b43d94922fa1e9068819"
+            }
+          }
+        }
+      ]
+    },
+    "chezmoi": {
+      "recipe": "[github]\nrepo = \"twpayne/chezmoi\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"chezmoi_{version}_darwin_arm64.tar.gz\"\nlinux-x86_64 = \"chezmoi_{version}_linux_amd64.tar.gz\"\nlinux-arm64 = \"chezmoi_{version}_linux_arm64.tar.gz\"\n\n[commands]\nchezmoi = \"chezmoi\"\n\n[completions.chezmoi]\nbash = \"completions/chezmoi-completion.bash\"\nzsh = \"completions/chezmoi.zsh\"\nfish = \"completions/chezmoi.fish\"\n",
+      "description": "Keep your dotfiles in step across machines",
+      "releases": [
+        {
+          "version": "2.75.0",
+          "files": {
+            "linux-arm64": {
+              "name": "chezmoi_2.75.0_linux_arm64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.75.0/chezmoi_2.75.0_linux_arm64.tar.gz",
+              "sha256": "e591b245c90a553ca7c5cdf124db4f91fecce93a7e1d8ebdb7bc9cca07143133"
+            },
+            "linux-x86_64": {
+              "name": "chezmoi_2.75.0_linux_amd64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.75.0/chezmoi_2.75.0_linux_amd64.tar.gz",
+              "sha256": "b98d9f3b398399417924a8f999b36a3bad6f970d0758897f7299abf437e18f84"
+            },
+            "macos-arm64": {
+              "name": "chezmoi_2.75.0_darwin_arm64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.75.0/chezmoi_2.75.0_darwin_arm64.tar.gz",
+              "sha256": "685845cb4018e9c99c6ab3aa8d14bef095f2d3eef74daf18bf88001bd69de013"
+            }
+          }
+        },
+        {
+          "version": "2.74.2",
+          "files": {
+            "linux-arm64": {
+              "name": "chezmoi_2.74.2_linux_arm64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.74.2/chezmoi_2.74.2_linux_arm64.tar.gz",
+              "sha256": "bb1521dd02aff3967d61937213110e79ddd6e181e0856cf51e80dba01fda245f"
+            },
+            "linux-x86_64": {
+              "name": "chezmoi_2.74.2_linux_amd64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.74.2/chezmoi_2.74.2_linux_amd64.tar.gz",
+              "sha256": "5f2024119a1860f18f2243b892dd43a79f0fefe2ebef9786ee143f4d5fd69ccb"
+            },
+            "macos-arm64": {
+              "name": "chezmoi_2.74.2_darwin_arm64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.74.2/chezmoi_2.74.2_darwin_arm64.tar.gz",
+              "sha256": "fa14debabd557a9bb88a35c2950be6f5a8adf12e1c8cc26a9e0ee62fe0bdef2b"
+            }
+          }
+        },
+        {
+          "version": "2.74.1",
+          "files": {
+            "linux-arm64": {
+              "name": "chezmoi_2.74.1_linux_arm64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.74.1/chezmoi_2.74.1_linux_arm64.tar.gz",
+              "sha256": "8c62619c4303770342e7c7e75d168b6cc6efee4ad5e4b994980de7cf794d68e2"
+            },
+            "linux-x86_64": {
+              "name": "chezmoi_2.74.1_linux_amd64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.74.1/chezmoi_2.74.1_linux_amd64.tar.gz",
+              "sha256": "ae01c66b1a6dbf563667c63fbbd9986b3cfa3c98dd266ddee732f63e8af2e9d1"
+            },
+            "macos-arm64": {
+              "name": "chezmoi_2.74.1_darwin_arm64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.74.1/chezmoi_2.74.1_darwin_arm64.tar.gz",
+              "sha256": "fbc7b86c7b36eb0448e2a99a616b6d32f022d1f3895076ad44f4c5d65a77fe60"
+            }
+          }
+        },
+        {
+          "version": "2.74.0",
+          "files": {
+            "linux-arm64": {
+              "name": "chezmoi_2.74.0_linux_arm64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.74.0/chezmoi_2.74.0_linux_arm64.tar.gz",
+              "sha256": "bf89495d1aab5e4fa0fc1ba9457837b34ee8dec9b787570f2de3e1c12a5835a5"
+            },
+            "linux-x86_64": {
+              "name": "chezmoi_2.74.0_linux_amd64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.74.0/chezmoi_2.74.0_linux_amd64.tar.gz",
+              "sha256": "1b98a567f726f41540414aea4caf912699d53e248b29ccf8369cf553657b2374"
+            },
+            "macos-arm64": {
+              "name": "chezmoi_2.74.0_darwin_arm64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.74.0/chezmoi_2.74.0_darwin_arm64.tar.gz",
+              "sha256": "9d89672a597a9333ab47ea5173fcececb85c04864205686a7aa5699c3d8bd98c"
+            }
+          }
+        },
+        {
+          "version": "2.73.3",
+          "files": {
+            "linux-arm64": {
+              "name": "chezmoi_2.73.3_linux_arm64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.73.3/chezmoi_2.73.3_linux_arm64.tar.gz",
+              "sha256": "c9e6a6e71eb5291018e161a8426d7c313cd2e8553c2ca4029511fec2a33bc28c"
+            },
+            "linux-x86_64": {
+              "name": "chezmoi_2.73.3_linux_amd64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.73.3/chezmoi_2.73.3_linux_amd64.tar.gz",
+              "sha256": "6e5827598cbfc02d132b04f95b5ea10efb5b79230e2a4a0e52df4af144a8ee9f"
+            },
+            "macos-arm64": {
+              "name": "chezmoi_2.73.3_darwin_arm64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.73.3/chezmoi_2.73.3_darwin_arm64.tar.gz",
+              "sha256": "ec2d0005f369c912ee9891a26c30d65dc0eda51708f06948e5f7a43db69e1aa7"
+            }
+          }
+        },
+        {
+          "version": "2.73.2",
+          "files": {
+            "linux-arm64": {
+              "name": "chezmoi_2.73.2_linux_arm64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.73.2/chezmoi_2.73.2_linux_arm64.tar.gz",
+              "sha256": "db92b343a32cade0b1d4ff5e30da54c5156f7a580349281e583a5402c57c7bcf"
+            },
+            "linux-x86_64": {
+              "name": "chezmoi_2.73.2_linux_amd64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.73.2/chezmoi_2.73.2_linux_amd64.tar.gz",
+              "sha256": "4d7bd8072f15373d5f5c801209bac218527452c8e54f9ae46ba6c5bd4a6eca41"
+            },
+            "macos-arm64": {
+              "name": "chezmoi_2.73.2_darwin_arm64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.73.2/chezmoi_2.73.2_darwin_arm64.tar.gz",
+              "sha256": "b41f5a51700a7dc0b7c2ae02652d42824ee112d3d97cb2f3c725d53e8d9f6b32"
+            }
+          }
+        },
+        {
+          "version": "2.73.1",
+          "files": {
+            "linux-arm64": {
+              "name": "chezmoi_2.73.1_linux_arm64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.73.1/chezmoi_2.73.1_linux_arm64.tar.gz",
+              "sha256": "e60275b27f505ae2086bfb87b144eacf7377a89803120f6bd933d1852a93b0c6"
+            },
+            "linux-x86_64": {
+              "name": "chezmoi_2.73.1_linux_amd64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.73.1/chezmoi_2.73.1_linux_amd64.tar.gz",
+              "sha256": "a3f958acb7d0e5d53fa43c2eec9bc8ae3b4fba8bcbfdce29a8881ca3ffc20a53"
+            },
+            "macos-arm64": {
+              "name": "chezmoi_2.73.1_darwin_arm64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.73.1/chezmoi_2.73.1_darwin_arm64.tar.gz",
+              "sha256": "19a8d9778d90476cc2f0463be69e9d82e2b91ba7b2361dbfc5348f243b1ba731"
+            }
+          }
+        },
+        {
+          "version": "2.73.0",
+          "files": {
+            "linux-arm64": {
+              "name": "chezmoi_2.73.0_linux_arm64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.73.0/chezmoi_2.73.0_linux_arm64.tar.gz",
+              "sha256": "abcb840401d3c1f2356e0f53f5d52aa10d10f572654d9626db9ad0ca4dc03355"
+            },
+            "linux-x86_64": {
+              "name": "chezmoi_2.73.0_linux_amd64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.73.0/chezmoi_2.73.0_linux_amd64.tar.gz",
+              "sha256": "b597729b687af4488a848240134cb633de8ca0f04e0d26d48f400ee2ac338ffa"
+            },
+            "macos-arm64": {
+              "name": "chezmoi_2.73.0_darwin_arm64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.73.0/chezmoi_2.73.0_darwin_arm64.tar.gz",
+              "sha256": "246679a0b200e7e8be4a951be3b95d37c33ecb87eaab5af6f4949f7d0317bcc1"
+            }
+          }
+        },
+        {
+          "version": "2.72.2",
+          "files": {
+            "linux-arm64": {
+              "name": "chezmoi_2.72.2_linux_arm64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.72.2/chezmoi_2.72.2_linux_arm64.tar.gz",
+              "sha256": "499925fd10804b7c1a5dc4b4a275c8935261d02a4be0c18bbd41b7747810de67"
+            },
+            "linux-x86_64": {
+              "name": "chezmoi_2.72.2_linux_amd64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.72.2/chezmoi_2.72.2_linux_amd64.tar.gz",
+              "sha256": "a2be1b8bcdf06c6f173e070bb3ddbcc52c50478fe9b57f6e6c63d15c7cff4f03"
+            },
+            "macos-arm64": {
+              "name": "chezmoi_2.72.2_darwin_arm64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.72.2/chezmoi_2.72.2_darwin_arm64.tar.gz",
+              "sha256": "2b0c7e57f3f2da44628fa9f6863b9bd41f0935cfd2416228aa9df6daab6690f5"
+            }
+          }
+        },
+        {
+          "version": "2.72.1",
+          "files": {
+            "linux-arm64": {
+              "name": "chezmoi_2.72.1_linux_arm64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.72.1/chezmoi_2.72.1_linux_arm64.tar.gz",
+              "sha256": "75508ef41216b6d64f3145986b751729d7f92d09c6bad77d51cf2895ab35a508"
+            },
+            "linux-x86_64": {
+              "name": "chezmoi_2.72.1_linux_amd64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.72.1/chezmoi_2.72.1_linux_amd64.tar.gz",
+              "sha256": "9f97d32caca166e5c92160ec3a9325519809c38963121cef38173142065c981f"
+            },
+            "macos-arm64": {
+              "name": "chezmoi_2.72.1_darwin_arm64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.72.1/chezmoi_2.72.1_darwin_arm64.tar.gz",
+              "sha256": "938d422091cc001e68fe3fd7efea9b923a36facbf2b8db67063639abbaf72de2"
+            }
+          }
+        },
+        {
+          "version": "2.72.0",
+          "files": {
+            "linux-arm64": {
+              "name": "chezmoi_2.72.0_linux_arm64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.72.0/chezmoi_2.72.0_linux_arm64.tar.gz",
+              "sha256": "e79a27621256390f03166d3965e6a1946f983a096c4d90f02c43d2aa5b563728"
+            },
+            "linux-x86_64": {
+              "name": "chezmoi_2.72.0_linux_amd64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.72.0/chezmoi_2.72.0_linux_amd64.tar.gz",
+              "sha256": "0d6665b96c527d57fdc562bf19e808f80f48c2d977062c03e3e65c6b09eafbce"
+            },
+            "macos-arm64": {
+              "name": "chezmoi_2.72.0_darwin_arm64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.72.0/chezmoi_2.72.0_darwin_arm64.tar.gz",
+              "sha256": "53e576042afba703290bbc320e64d0b6bdf1082a8fb9f0d13b97e68a6e6c059f"
+            }
+          }
+        },
+        {
+          "version": "2.71.1",
+          "files": {
+            "linux-arm64": {
+              "name": "chezmoi_2.71.1_linux_arm64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.71.1/chezmoi_2.71.1_linux_arm64.tar.gz",
+              "sha256": "6e88c8150d3d54533ba2f335a52c2ac7b67259c525ba0f19091fc078b6852154"
+            },
+            "linux-x86_64": {
+              "name": "chezmoi_2.71.1_linux_amd64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.71.1/chezmoi_2.71.1_linux_amd64.tar.gz",
+              "sha256": "e1fb16c962644d57f4d451c324aa86163d00faf5d035500f41fb48943a66dfed"
+            },
+            "macos-arm64": {
+              "name": "chezmoi_2.71.1_darwin_arm64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.71.1/chezmoi_2.71.1_darwin_arm64.tar.gz",
+              "sha256": "9fad1201c328428634b8a086f767df0dfe6dd3ea1128a2a7c45bc0b16641e294"
+            }
+          }
+        },
+        {
+          "version": "2.71.0",
+          "files": {
+            "linux-arm64": {
+              "name": "chezmoi_2.71.0_linux_arm64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.71.0/chezmoi_2.71.0_linux_arm64.tar.gz",
+              "sha256": "d8fb35f9d43237b4f6d022cad40e1094957b990cfaee5f3b131ded65422b0983"
+            },
+            "linux-x86_64": {
+              "name": "chezmoi_2.71.0_linux_amd64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.71.0/chezmoi_2.71.0_linux_amd64.tar.gz",
+              "sha256": "6ea2040ecc0e82d3dac604289e100b0157afefcd94ebb818e5f6e31655156d34"
+            },
+            "macos-arm64": {
+              "name": "chezmoi_2.71.0_darwin_arm64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.71.0/chezmoi_2.71.0_darwin_arm64.tar.gz",
+              "sha256": "8b03d7be6b5d500a503c712ae6da7dd6817b6c3328223b4ae8be7a8be5a2fa3a"
+            }
+          }
+        },
+        {
+          "version": "2.70.5",
+          "files": {
+            "linux-arm64": {
+              "name": "chezmoi_2.70.5_linux_arm64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.70.5/chezmoi_2.70.5_linux_arm64.tar.gz",
+              "sha256": "4f4f31d0a10ed3b955e814a5ae20075426e27c9d3a09f536bfa4a6c8718353f2"
+            },
+            "linux-x86_64": {
+              "name": "chezmoi_2.70.5_linux_amd64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.70.5/chezmoi_2.70.5_linux_amd64.tar.gz",
+              "sha256": "6a76a0ac3718f0d45b34b4b57067f9556f8f6042e3da710a3c496838362aca14"
+            },
+            "macos-arm64": {
+              "name": "chezmoi_2.70.5_darwin_arm64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.70.5/chezmoi_2.70.5_darwin_arm64.tar.gz",
+              "sha256": "c3531896769175089b9b2e9cf99b15a2357427f776289b66583a2432d69cd3cc"
+            }
+          }
+        },
+        {
+          "version": "2.70.4",
+          "files": {
+            "linux-arm64": {
+              "name": "chezmoi_2.70.4_linux_arm64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.70.4/chezmoi_2.70.4_linux_arm64.tar.gz",
+              "sha256": "b2dc1e0ddf8beff09ee14f212271dd9e943d1d97d5f17a3d070ce35a6ada9e14"
+            },
+            "linux-x86_64": {
+              "name": "chezmoi_2.70.4_linux_amd64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.70.4/chezmoi_2.70.4_linux_amd64.tar.gz",
+              "sha256": "7382f585d35647ebb492bd6345466e7f35564068b78285bb029cb2f35056ecf4"
+            },
+            "macos-arm64": {
+              "name": "chezmoi_2.70.4_darwin_arm64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.70.4/chezmoi_2.70.4_darwin_arm64.tar.gz",
+              "sha256": "0093fa436e9ccccf423323315c0146f6dc77985294bd845cee1f3cf3f63eeb0f"
+            }
+          }
+        },
+        {
+          "version": "2.70.3",
+          "files": {
+            "linux-arm64": {
+              "name": "chezmoi_2.70.3_linux_arm64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.70.3/chezmoi_2.70.3_linux_arm64.tar.gz",
+              "sha256": "f094f9baccbe1e5e9744fc70f74974ba1793f2cba550f8b4a9d0fe5310f4a38f"
+            },
+            "linux-x86_64": {
+              "name": "chezmoi_2.70.3_linux_amd64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.70.3/chezmoi_2.70.3_linux_amd64.tar.gz",
+              "sha256": "ed3a131a7e71798513255d8c05534a14a16d98839820708e839d3403be5b46b2"
+            },
+            "macos-arm64": {
+              "name": "chezmoi_2.70.3_darwin_arm64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.70.3/chezmoi_2.70.3_darwin_arm64.tar.gz",
+              "sha256": "2de26b4217795c2bcf2c5209739f8f0f4c8d687e9441f99e3ca9b51d2269caab"
+            }
+          }
+        },
+        {
+          "version": "2.70.2",
+          "files": {
+            "linux-arm64": {
+              "name": "chezmoi_2.70.2_linux_arm64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.70.2/chezmoi_2.70.2_linux_arm64.tar.gz",
+              "sha256": "99e402af70f457dbf3ad545f62f78892375f2d9361db1c9c354e6d924a3b4fae"
+            },
+            "linux-x86_64": {
+              "name": "chezmoi_2.70.2_linux_amd64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.70.2/chezmoi_2.70.2_linux_amd64.tar.gz",
+              "sha256": "dda79928bf8428c1bb3d48497be00237a6ecc95a2bef7ded573608436ec7270b"
+            },
+            "macos-arm64": {
+              "name": "chezmoi_2.70.2_darwin_arm64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.70.2/chezmoi_2.70.2_darwin_arm64.tar.gz",
+              "sha256": "30dd21291a9d623fd334d83d97313660beea86f0053f483a30dbbb7a0d5b78ba"
+            }
+          }
+        },
+        {
+          "version": "2.70.1",
+          "files": {
+            "linux-arm64": {
+              "name": "chezmoi_2.70.1_linux_arm64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.70.1/chezmoi_2.70.1_linux_arm64.tar.gz",
+              "sha256": "7f8307cef8aade159cdee372a10871a606a50c6239284c0860fb463a174faba0"
+            },
+            "linux-x86_64": {
+              "name": "chezmoi_2.70.1_linux_amd64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.70.1/chezmoi_2.70.1_linux_amd64.tar.gz",
+              "sha256": "3bd054238e2a95548eee62a6c5b4d9d1352f2c6c69c6d32f3d1964878398f91a"
+            },
+            "macos-arm64": {
+              "name": "chezmoi_2.70.1_darwin_arm64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.70.1/chezmoi_2.70.1_darwin_arm64.tar.gz",
+              "sha256": "814fd391b755046d9dbe17c1a7e93d7dd725b2842bf9663c08645771f4a92cf1"
+            }
+          }
+        },
+        {
+          "version": "2.70.0",
+          "files": {
+            "linux-arm64": {
+              "name": "chezmoi_2.70.0_linux_arm64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.70.0/chezmoi_2.70.0_linux_arm64.tar.gz",
+              "sha256": "c65fb55bee4fb2bc14362998e2ce0cf1b1688bce0abfd7dd48cbac6448d6fc75"
+            },
+            "linux-x86_64": {
+              "name": "chezmoi_2.70.0_linux_amd64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.70.0/chezmoi_2.70.0_linux_amd64.tar.gz",
+              "sha256": "32dbc87a4db7163d0f8c3156b631e3ee1cc6fed400f43ff467eca4211f2905e7"
+            },
+            "macos-arm64": {
+              "name": "chezmoi_2.70.0_darwin_arm64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.70.0/chezmoi_2.70.0_darwin_arm64.tar.gz",
+              "sha256": "87142ac0465e9b1cd04a71c06c5164867fded7778c3c098f8efbea3ee9df1ade"
+            }
+          }
+        },
+        {
+          "version": "2.69.4",
+          "files": {
+            "linux-arm64": {
+              "name": "chezmoi_2.69.4_linux_arm64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.69.4/chezmoi_2.69.4_linux_arm64.tar.gz",
+              "sha256": "560fb76182a3da7db7d445953cfa82fefbdc59284c8c673bb22363db9122ee4e"
+            },
+            "linux-x86_64": {
+              "name": "chezmoi_2.69.4_linux_amd64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.69.4/chezmoi_2.69.4_linux_amd64.tar.gz",
+              "sha256": "5054cf09cb2993725f525c8bb6ec3ff8625489ecfc061e019c17e737e7c7057b"
+            },
+            "macos-arm64": {
+              "name": "chezmoi_2.69.4_darwin_arm64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v2.69.4/chezmoi_2.69.4_darwin_arm64.tar.gz",
+              "sha256": "690ab2618e44e7a78b0ba2e541951ce3bde59c1cf9bc2d491850e8700607b9d4"
+            }
+          }
+        },
+        {
+          "version": "1.8.11",
+          "files": {
+            "linux-arm64": {
+              "name": "chezmoi_1.8.11_linux_arm64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v1.8.11/chezmoi_1.8.11_linux_arm64.tar.gz",
+              "sha256": "cff9a69bb35d7158fb92f76c880272bb69a2cacc4eabbf8e1061e567767a2a06"
+            },
+            "linux-x86_64": {
+              "name": "chezmoi_1.8.11_linux_amd64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v1.8.11/chezmoi_1.8.11_linux_amd64.tar.gz",
+              "sha256": "19c822e9f72b37c28d60e5ad78d203509d286d7ee0d4aaa0fc869a84944ed18a"
+            }
+          }
+        },
+        {
+          "version": "0.0.15",
+          "files": {
+            "linux-arm64": {
+              "name": "chezmoi_0.0.15_linux_arm64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v0.0.15/chezmoi_0.0.15_linux_arm64.tar.gz",
+              "sha256": "c92575dd8502cfa099f601ec32174e15dec21787356f2d9574ccfdb69e73cc16"
+            },
+            "linux-x86_64": {
+              "name": "chezmoi_0.0.15_linux_amd64.tar.gz",
+              "url": "https://github.com/twpayne/chezmoi/releases/download/v0.0.15/chezmoi_0.0.15_linux_amd64.tar.gz",
+              "sha256": "32a60e0eac38d4b830e6a86e5252f681e8d0645daa26ca9e365b466f7f31682a"
+            }
+          }
+        }
+      ]
+    },
+    "cloudflared": {
+      "recipe": "[github]\nrepo = \"cloudflare/cloudflared\"\ntag = \"{version}\"\n\n[files]\nmacos-arm64 = \"cloudflared-darwin-arm64.tgz\"\nlinux-x86_64 = \"cloudflared-linux-amd64\"\nlinux-arm64 = \"cloudflared-linux-arm64\"\n\n[commands]\ncloudflared = \"cloudflared\"\n",
+      "description": "Reach local services through Cloudflare Tunnel",
+      "releases": [
+        {
+          "version": "2026.12.2",
+          "files": {
+            "linux-arm64": {
+              "name": "cloudflared-linux-arm64",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.12.2/cloudflared-linux-arm64",
+              "sha256": "4dcab96c353485a9b7f3919c2762f2875560553469460c821a696b6f16e2d947"
+            },
+            "linux-x86_64": {
+              "name": "cloudflared-linux-amd64",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.12.2/cloudflared-linux-amd64",
+              "sha256": "758796d8fdea3c095a6899865e50a7a80b99d12d63a6e0e881ac14dcb1da51c2"
+            },
+            "macos-arm64": {
+              "name": "cloudflared-darwin-arm64.tgz",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.12.2/cloudflared-darwin-arm64.tgz",
+              "sha256": "9a01239dc2fbdb1af4b7ea7230db612069ae2e6a2ca4466ee70e18b04b7156e3"
+            }
+          }
+        },
+        {
+          "version": "2026.12.1",
+          "files": {
+            "linux-arm64": {
+              "name": "cloudflared-linux-arm64",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.12.1/cloudflared-linux-arm64",
+              "sha256": "b577984c074b37547753266775915340caf31b43893d26f62093bec172b89ae9"
+            },
+            "linux-x86_64": {
+              "name": "cloudflared-linux-amd64",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.12.1/cloudflared-linux-amd64",
+              "sha256": "0b11d07d65a43a66da5f9a883a8defe8aa5da0d69b4cfcf461601cd32cbf7657"
+            },
+            "macos-arm64": {
+              "name": "cloudflared-darwin-arm64.tgz",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.12.1/cloudflared-darwin-arm64.tgz",
+              "sha256": "9d632cca1a44988dc173a7de348589e5b0bdb67d37903f0474dfb0d62215aebb"
+            }
+          }
+        },
+        {
+          "version": "2026.12.0",
+          "files": {
+            "linux-arm64": {
+              "name": "cloudflared-linux-arm64",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.12.0/cloudflared-linux-arm64",
+              "sha256": "113022beb797eb4bb1fa4a32f451aac7ea013dbfad1a55ee22b59c424bf2d373"
+            },
+            "linux-x86_64": {
+              "name": "cloudflared-linux-amd64",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.12.0/cloudflared-linux-amd64",
+              "sha256": "55a73f40dfac9bee4a3bde83d8e8ff9364ba35816c4921adca949dc4fb9ba3ef"
+            },
+            "macos-arm64": {
+              "name": "cloudflared-darwin-arm64.tgz",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.12.0/cloudflared-darwin-arm64.tgz",
+              "sha256": "898c3fbb9660b56c1badc03e9cb978e9c503c206dc9ce611126da681de726d60"
+            }
+          }
+        },
+        {
+          "version": "2026.11.2",
+          "files": {
+            "linux-arm64": {
+              "name": "cloudflared-linux-arm64",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.11.2/cloudflared-linux-arm64",
+              "sha256": "04a7b7f08bce85d56b26ffe1fdbfbb21a074495a363d16f0783c40e25b5c5281"
+            },
+            "linux-x86_64": {
+              "name": "cloudflared-linux-amd64",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.11.2/cloudflared-linux-amd64",
+              "sha256": "56f13335143ec0e22772963290683a84a04114a35ec64cbc794a4d39ff9bb8cf"
+            },
+            "macos-arm64": {
+              "name": "cloudflared-darwin-arm64.tgz",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.11.2/cloudflared-darwin-arm64.tgz",
+              "sha256": "f6d58eeec91ad1ec5fd1f7e4a587303772929b2625be5d24068033851c36ff55"
+            }
+          }
+        },
+        {
+          "version": "2026.11.1",
+          "files": {
+            "linux-arm64": {
+              "name": "cloudflared-linux-arm64",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.11.1/cloudflared-linux-arm64",
+              "sha256": "b155cec3e48e489cfb8e5c602769fb8c771083018d8881d68b4d18a791567c5a"
+            },
+            "linux-x86_64": {
+              "name": "cloudflared-linux-amd64",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.11.1/cloudflared-linux-amd64",
+              "sha256": "97bb3b02d23a5980fc9c15a1a270e692da1923f103f920d5b16d4931d5ab55e7"
+            },
+            "macos-arm64": {
+              "name": "cloudflared-darwin-arm64.tgz",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.11.1/cloudflared-darwin-arm64.tgz",
+              "sha256": "02fe4bcf08f2c09699cff30658228a739a0c47fb75f3653d1b8772a27ade4462"
+            }
+          }
+        },
+        {
+          "version": "2026.11.0",
+          "files": {
+            "linux-arm64": {
+              "name": "cloudflared-linux-arm64",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.11.0/cloudflared-linux-arm64",
+              "sha256": "abe54a006acf9faf2d19ee9d953cb0d0804e92f59c5382a162e57b84d086f56f"
+            },
+            "linux-x86_64": {
+              "name": "cloudflared-linux-amd64",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.11.0/cloudflared-linux-amd64",
+              "sha256": "51f7c68b57ed7269164075d7e789efce5b59355982f06392deeb037d982a51fd"
+            },
+            "macos-arm64": {
+              "name": "cloudflared-darwin-arm64.tgz",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.11.0/cloudflared-darwin-arm64.tgz",
+              "sha256": "8c2f90277ef06a6080bb40b964d33f09f1188102f8798f2e344174b6cf41accf"
+            }
+          }
+        },
+        {
+          "version": "2026.10.7",
+          "files": {
+            "linux-arm64": {
+              "name": "cloudflared-linux-arm64",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.10.7/cloudflared-linux-arm64",
+              "sha256": "3df43aedc9ff291d1735b5cb576cb97e0b157488796db2e32b28aecabb445775"
+            },
+            "linux-x86_64": {
+              "name": "cloudflared-linux-amd64",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.10.7/cloudflared-linux-amd64",
+              "sha256": "1f99fb518b83dec2ba8d870a7cc991d82a77e6196295a3d2754ba17ab9f91872"
+            },
+            "macos-arm64": {
+              "name": "cloudflared-darwin-arm64.tgz",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.10.7/cloudflared-darwin-arm64.tgz",
+              "sha256": "3586ccf397e98e5f437e60e7c307ca6ac463e110580503af8bb8e6f9ebf831bd"
+            }
+          }
+        },
+        {
+          "version": "2026.10.6",
+          "files": {
+            "linux-arm64": {
+              "name": "cloudflared-linux-arm64",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.10.6/cloudflared-linux-arm64",
+              "sha256": "0ae0e179475b2c77651a718d2b376e0151f4fca5954702a84f02843a4d5fcac0"
+            },
+            "linux-x86_64": {
+              "name": "cloudflared-linux-amd64",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.10.6/cloudflared-linux-amd64",
+              "sha256": "1d356dac769d0dbf62ebe588c4034824bbff98d5790c2f844cc99e0e2f57462d"
+            },
+            "macos-arm64": {
+              "name": "cloudflared-darwin-arm64.tgz",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.10.6/cloudflared-darwin-arm64.tgz",
+              "sha256": "ea1e5105d35bbe16cee5b2f7b4742059ada341fbd35938ed827c24b85efa51c8"
+            }
+          }
+        },
+        {
+          "version": "2026.10.5",
+          "files": {
+            "linux-arm64": {
+              "name": "cloudflared-linux-arm64",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.10.5/cloudflared-linux-arm64",
+              "sha256": "72e0d05a67e09da87cf495e409a28c3cc5994dd23fc66a982eebea6a55923b7d"
+            },
+            "linux-x86_64": {
+              "name": "cloudflared-linux-amd64",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.10.5/cloudflared-linux-amd64",
+              "sha256": "e1bc0cf084fd9e590554fe769a86b1db46701c3f847a43d902f7b974a4e16298"
+            },
+            "macos-arm64": {
+              "name": "cloudflared-darwin-arm64.tgz",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.10.5/cloudflared-darwin-arm64.tgz",
+              "sha256": "184c7d4f5f977348243a6d7ca8f6cf6073b9b2746cfe8c1fe15aa59e9a522bf0"
+            }
+          }
+        },
+        {
+          "version": "2026.10.4",
+          "files": {
+            "linux-arm64": {
+              "name": "cloudflared-linux-arm64",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.10.4/cloudflared-linux-arm64",
+              "sha256": "2b7203b4fb0ba28a0c1e12f8855ce2c25f76d266a8d5edafac5540b6812acff6"
+            },
+            "linux-x86_64": {
+              "name": "cloudflared-linux-amd64",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.10.4/cloudflared-linux-amd64",
+              "sha256": "ae5e8add7884b0531d66bbca4570d1de491ff6da51e4ebe7eb160cdf241d9e42"
+            },
+            "macos-arm64": {
+              "name": "cloudflared-darwin-arm64.tgz",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.10.4/cloudflared-darwin-arm64.tgz",
+              "sha256": "68b6bc4080ac1330234db2a9002d07f98b000537a1bd531a687b660d4160fa7f"
+            }
+          }
+        },
+        {
+          "version": "2026.10.3",
+          "files": {
+            "linux-arm64": {
+              "name": "cloudflared-linux-arm64",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.10.3/cloudflared-linux-arm64",
+              "sha256": "89297ebfb9e8c99c0dc013a1140601453cf3798d8306c5591651f4a3f5210be8"
+            },
+            "linux-x86_64": {
+              "name": "cloudflared-linux-amd64",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.10.3/cloudflared-linux-amd64",
+              "sha256": "053b80b0a23031a038fdbf3c073f59f82b8f1f152aa67971d7383ffafc0dbab0"
+            },
+            "macos-arm64": {
+              "name": "cloudflared-darwin-arm64.tgz",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.10.3/cloudflared-darwin-arm64.tgz",
+              "sha256": "1165d14b6f6360a3b8c283d7d1100024d6ec7cd9bc9e32519e96150645f3ec55"
+            }
+          }
+        },
+        {
+          "version": "2026.10.2",
+          "files": {
+            "linux-arm64": {
+              "name": "cloudflared-linux-arm64",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.10.2/cloudflared-linux-arm64",
+              "sha256": "b7e55b4d9702c2ab5f8348f780bb1db044527fc555367714c78e0595750a4665"
+            },
+            "linux-x86_64": {
+              "name": "cloudflared-linux-amd64",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.10.2/cloudflared-linux-amd64",
+              "sha256": "35fbdd2beb378436c7da377d7358cea8e33f9c94a6705d1d8036bf9b0d6d8005"
+            },
+            "macos-arm64": {
+              "name": "cloudflared-darwin-arm64.tgz",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.10.2/cloudflared-darwin-arm64.tgz",
+              "sha256": "529a07089ac2d46762578389230fa148e5cb6ce2689200fc006956864042d17a"
+            }
+          }
+        },
+        {
+          "version": "2026.10.1",
+          "files": {
+            "linux-arm64": {
+              "name": "cloudflared-linux-arm64",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.10.1/cloudflared-linux-arm64",
+              "sha256": "2c65dfabf616c40efc7545d107d7a57ad5e21377e2964b7e88af19a238074a46"
+            },
+            "linux-x86_64": {
+              "name": "cloudflared-linux-amd64",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.10.1/cloudflared-linux-amd64",
+              "sha256": "3bfc539f45d2620c71debb7a86be0efa737ed5ccbad9eb85c787116900e5c586"
+            },
+            "macos-arm64": {
+              "name": "cloudflared-darwin-arm64.tgz",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.10.1/cloudflared-darwin-arm64.tgz",
+              "sha256": "647615df99d49cd179ea5e13ef760b9bbfb33630f6ae62f87e33dfadda60adcc"
+            }
+          }
+        },
+        {
+          "version": "2026.10.0",
+          "files": {
+            "linux-arm64": {
+              "name": "cloudflared-linux-arm64",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.10.0/cloudflared-linux-arm64",
+              "sha256": "e6422b9d4f72d3194bc5a38676f13667c06666523217b842a877d72a80b5ac08"
+            },
+            "linux-x86_64": {
+              "name": "cloudflared-linux-amd64",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.10.0/cloudflared-linux-amd64",
+              "sha256": "d33ff2d14475178d2012c2c56beba87389ac5ded27649519f198a7d3134a99db"
+            },
+            "macos-arm64": {
+              "name": "cloudflared-darwin-arm64.tgz",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.10.0/cloudflared-darwin-arm64.tgz",
+              "sha256": "a2f79ff7b9420aa537d74af239f376da170bbabeb529aec416002adac6a72e70"
+            }
+          }
+        },
+        {
+          "version": "2026.9.3",
+          "files": {
+            "linux-arm64": {
+              "name": "cloudflared-linux-arm64",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.9.3/cloudflared-linux-arm64",
+              "sha256": "aaeb2d7d0da3614634c7e03ab13487a1522c2e79165ed2929cfe23d5e95b326d"
+            },
+            "linux-x86_64": {
+              "name": "cloudflared-linux-amd64",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.9.3/cloudflared-linux-amd64",
+              "sha256": "77e26d8d900e0b8469f416239d14b5f296525fdf79fee6f511ef55609e3fbac2"
+            },
+            "macos-arm64": {
+              "name": "cloudflared-darwin-arm64.tgz",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.9.3/cloudflared-darwin-arm64.tgz",
+              "sha256": "587c2cfb1c230fe36c7fa7727da78be459dae028cabe8c001291999350f07095"
+            }
+          }
+        },
+        {
+          "version": "2026.9.2",
+          "files": {
+            "linux-arm64": {
+              "name": "cloudflared-linux-arm64",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.9.2/cloudflared-linux-arm64",
+              "sha256": "39f23e7c55ce2c2e502a0b3e070b978bf69135b19246b5b7581dadb94cf2144d"
+            },
+            "linux-x86_64": {
+              "name": "cloudflared-linux-amd64",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.9.2/cloudflared-linux-amd64",
+              "sha256": "ea2c9bb2d5017a796b64bf36e605d727accf76a5500014bb12952ce11ae1f932"
+            },
+            "macos-arm64": {
+              "name": "cloudflared-darwin-arm64.tgz",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.9.2/cloudflared-darwin-arm64.tgz",
+              "sha256": "42af1e89acf6dac40cf5908ef5a42c166ce07da270b9e0149581be543ec6c6fb"
+            }
+          }
+        },
+        {
+          "version": "2026.9.1",
+          "files": {
+            "linux-arm64": {
+              "name": "cloudflared-linux-arm64",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.9.1/cloudflared-linux-arm64",
+              "sha256": "3d97437c71848bd8df68041e12436b484a661d95073ea1937f01a845ce88faa3"
+            },
+            "linux-x86_64": {
+              "name": "cloudflared-linux-amd64",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.9.1/cloudflared-linux-amd64",
+              "sha256": "03f1f25d1cc93b9ad6c60569d44060bc4f17ed97075760ed8cfca4b12dcd68cc"
+            },
+            "macos-arm64": {
+              "name": "cloudflared-darwin-arm64.tgz",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.9.1/cloudflared-darwin-arm64.tgz",
+              "sha256": "c27ab8fd0aa489449e3d201eb02f957ef460a13b613662928b1b23394bf1bcfe"
+            }
+          }
+        },
+        {
+          "version": "2026.9.0",
+          "files": {
+            "linux-arm64": {
+              "name": "cloudflared-linux-arm64",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.9.0/cloudflared-linux-arm64",
+              "sha256": "98aca3173f73248fad6180fc75dade2d186a6e54fa807e088108cb4345de8efe"
+            },
+            "linux-x86_64": {
+              "name": "cloudflared-linux-amd64",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.9.0/cloudflared-linux-amd64",
+              "sha256": "53b7a7a5420d188758d24341294acb0d1bca54296548ac05e38811a694ac6134"
+            },
+            "macos-arm64": {
+              "name": "cloudflared-darwin-arm64.tgz",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.9.0/cloudflared-darwin-arm64.tgz",
+              "sha256": "c0eccb3758420d1f4e46cbf2b8ecde01d9802a154232a817f25133340009fcc7"
+            }
+          }
+        },
+        {
+          "version": "2026.8.3",
+          "files": {
+            "linux-arm64": {
+              "name": "cloudflared-linux-arm64",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.8.3/cloudflared-linux-arm64",
+              "sha256": "4bcfd35521a7cbc545ebfd5d57334a71ee180e2a64874981f374c81472118391"
+            },
+            "linux-x86_64": {
+              "name": "cloudflared-linux-amd64",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.8.3/cloudflared-linux-amd64",
+              "sha256": "f29324fe934d1e100617484c78deef803c4dc2cd351d645bbde42e96b4fccc5e"
+            },
+            "macos-arm64": {
+              "name": "cloudflared-darwin-arm64.tgz",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.8.3/cloudflared-darwin-arm64.tgz",
+              "sha256": "40c9144d86df8937c5b43293a1f7d2d2107029aa74725023dd46b1b27154352f"
+            }
+          }
+        },
+        {
+          "version": "2026.8.2",
+          "files": {
+            "linux-arm64": {
+              "name": "cloudflared-linux-arm64",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.8.2/cloudflared-linux-arm64",
+              "sha256": "7747d94570fb390cf47dcb4f9555c193c6355cda9793f0d878d9049e5d6a7790"
+            },
+            "linux-x86_64": {
+              "name": "cloudflared-linux-amd64",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.8.2/cloudflared-linux-amd64",
+              "sha256": "fcfb02b575a52ca1af2e3267af4e1517bcdeb30ac48c834c69abaed3c0576ad2"
+            },
+            "macos-arm64": {
+              "name": "cloudflared-darwin-arm64.tgz",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.8.2/cloudflared-darwin-arm64.tgz",
+              "sha256": "9042c2c5d8b2de78e60f313d5fb31b6c5c1cebde787a3caf1f2c9588084ac442"
+            }
+          }
+        },
+        {
+          "version": "2025.11.1",
+          "files": {
+            "linux-arm64": {
+              "name": "cloudflared-linux-arm64",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2025.11.1/cloudflared-linux-arm64",
+              "sha256": "9979dc152097a29b6de4d1ef13e2f1821c67a6f096f88cc18f0fd25106305d3a"
+            },
+            "linux-x86_64": {
+              "name": "cloudflared-linux-amd64",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2025.11.1/cloudflared-linux-amd64",
+              "sha256": "991dffd8889ee9f0147b6b48933da9e4407e68ea8c6d984f55fa2d3db4bb431d"
+            },
+            "macos-arm64": {
+              "name": "cloudflared-darwin-arm64.tgz",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2025.11.1/cloudflared-darwin-arm64.tgz",
+              "sha256": "45cfbb59a720f60b873906aa6469f8c4058f26be6d351c3e2920bc9cb4714273"
+            }
+          }
+        },
+        {
+          "version": "2024.12.2",
+          "files": {
+            "linux-arm64": {
+              "name": "cloudflared-linux-arm64",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2024.12.2/cloudflared-linux-arm64",
+              "sha256": "96e8f95e878c1d4154d91c42781749ab66ca8088f1f3e6e6bc78c25c921e6b64"
+            },
+            "linux-x86_64": {
+              "name": "cloudflared-linux-amd64",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2024.12.2/cloudflared-linux-amd64",
+              "sha256": "5237675a5e806120729acc78c5be02f9db5f406717699587abfa72b49b39fe40"
+            },
+            "macos-arm64": {
+              "name": "cloudflared-darwin-arm64.tgz",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2024.12.2/cloudflared-darwin-arm64.tgz",
+              "sha256": "30eb982ab6dda1e12dbc17b3a9d51c80362874544032930055354965b1930621"
+            }
+          }
+        },
+        {
+          "version": "2023.10.0",
+          "files": {
+            "linux-arm64": {
+              "name": "cloudflared-linux-arm64",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2023.10.0/cloudflared-linux-arm64",
+              "sha256": "5868fed5581f3fb186c94b6be63f8b056c571159edb65cc5dafb84553e888d39"
+            },
+            "linux-x86_64": {
+              "name": "cloudflared-linux-amd64",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2023.10.0/cloudflared-linux-amd64",
+              "sha256": "33e6876bd55c2db13a931cf812feb9cb17c071ab45d3b50c588642b022693cdc"
+            }
+          }
+        },
+        {
+          "version": "2022.12.1",
+          "files": {
+            "linux-arm64": {
+              "name": "cloudflared-linux-arm64",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2022.12.1/cloudflared-linux-arm64",
+              "sha256": "6fe86f58a76152884a01b1315dd3364e6f213204b4d778627b1360d25a333d95"
+            },
+            "linux-x86_64": {
+              "name": "cloudflared-linux-amd64",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2022.12.1/cloudflared-linux-amd64",
+              "sha256": "6206521d8f55748e87e876c045b4a27b740bb7f5c815b3c6e5528c689b03fb5d"
+            }
+          }
+        },
+        {
+          "version": "2021.12.4",
+          "files": {
+            "linux-arm64": {
+              "name": "cloudflared-linux-arm64",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2021.12.4/cloudflared-linux-arm64",
+              "sha256": "f047c4fba58f23565fc925ac9018051439efd7e0b1ec27ea480c78caf016c5da"
+            },
+            "linux-x86_64": {
+              "name": "cloudflared-linux-amd64",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2021.12.4/cloudflared-linux-amd64",
+              "sha256": "493bf074eca6ea8146b061d0f8c547d7eec2f17fd3221adddb75d7659dfeeca9"
+            }
+          }
+        },
+        {
+          "version": "2020.11.11",
+          "files": {
+            "linux-arm64": {
+              "name": "cloudflared-linux-arm64",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2020.11.11/cloudflared-linux-arm64",
+              "sha256": "7c4c406866ece359d2fae5e114c2fbb3e7a32b694611b400e6cf70f97ae9a5db"
+            },
+            "linux-x86_64": {
+              "name": "cloudflared-linux-amd64",
+              "url": "https://github.com/cloudflare/cloudflared/releases/download/2020.11.11/cloudflared-linux-amd64",
+              "sha256": "60744cb21eb5b47a38cec0646c624218b7b545507fe8d01baefcb683f29e286a"
             }
           }
         }
@@ -14390,6 +15738,412 @@
         }
       ]
     },
+    "prek": {
+      "recipe": "[github]\nrepo = \"j178/prek\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"prek-aarch64-apple-darwin.tar.gz\"\nlinux-x86_64 = \"prek-x86_64-unknown-linux-gnu.tar.gz\"\nlinux-arm64 = \"prek-aarch64-unknown-linux-gnu.tar.gz\"\n\n[commands]\nprek = \"prek\"\n\n[generate-completions]\nprek = [\"util\", \"generate-shell-completion\", \"{shell}\"]\n",
+      "description": "Run Git hooks, from the same settings as pre-commit",
+      "releases": [
+        {
+          "version": "0.6.2",
+          "files": {
+            "linux-arm64": {
+              "name": "prek-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.6.2/prek-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "1e26cae7fefd0055291923dd0b2492dad502696a7acc29d64bc9110218f61712"
+            },
+            "linux-x86_64": {
+              "name": "prek-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.6.2/prek-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "fb79ab5581e7aec52bb13c5e00903c71f8e2e7502af9d4b0a5428229cd735e00"
+            },
+            "macos-arm64": {
+              "name": "prek-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.6.2/prek-aarch64-apple-darwin.tar.gz",
+              "sha256": "81e19d8896b08786084373f37a85181df9972c7f0cc8ed4efd1f7034e3f64bc5"
+            }
+          }
+        },
+        {
+          "version": "0.6.1",
+          "files": {
+            "linux-arm64": {
+              "name": "prek-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.6.1/prek-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "482ae200b8da48dc75ce96cc139b70e67e3a0f8e3112c6e242cc0681906497ec"
+            },
+            "linux-x86_64": {
+              "name": "prek-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.6.1/prek-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "4b227c3b6c6d0cba663971b1e0ad5a9c10eae0cc40bf5690778201e08be5c9b5"
+            },
+            "macos-arm64": {
+              "name": "prek-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.6.1/prek-aarch64-apple-darwin.tar.gz",
+              "sha256": "eb5fbb30a3e66f0c574dc2aa2459151809a47c5263f9979f20a9a991036441e8"
+            }
+          }
+        },
+        {
+          "version": "0.6.0",
+          "files": {
+            "linux-arm64": {
+              "name": "prek-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.6.0/prek-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "892aa5b6ef288c82f5831a9433accdf936905a3aab51cd8302992b9cf7adc675"
+            },
+            "linux-x86_64": {
+              "name": "prek-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.6.0/prek-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "90306caeeb22da633a36fc4c4d9a1f7eda1fe52fc3f980c6697533ed608ec5b5"
+            },
+            "macos-arm64": {
+              "name": "prek-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.6.0/prek-aarch64-apple-darwin.tar.gz",
+              "sha256": "98c73ff610694fa979cce21e6d388f784109524644a6ba3f939dd7e20972d81f"
+            }
+          }
+        },
+        {
+          "version": "0.5.12",
+          "files": {
+            "linux-arm64": {
+              "name": "prek-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.5.12/prek-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "5080df033c90239233822268086e2e8fad122750f4aa57a38065de865805433f"
+            },
+            "linux-x86_64": {
+              "name": "prek-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.5.12/prek-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "646c2172a9c8e3b4b33ec803fd027d679ee3319db35a20b53dd2a206f8a15763"
+            },
+            "macos-arm64": {
+              "name": "prek-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.5.12/prek-aarch64-apple-darwin.tar.gz",
+              "sha256": "f155453347245a4e41c0142a689ab0ad8a2997d5747b4a5570254286d1a29807"
+            }
+          }
+        },
+        {
+          "version": "0.5.11",
+          "files": {
+            "linux-arm64": {
+              "name": "prek-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.5.11/prek-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "f5ce760188710a34f32cf7cc52a5f2150e5d0e90189e4328243f3ff5d4037164"
+            },
+            "linux-x86_64": {
+              "name": "prek-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.5.11/prek-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "a4ff4c70aef6f21925aa52b82d0746095fbd66893ac3b053e859f6d3454c16ae"
+            },
+            "macos-arm64": {
+              "name": "prek-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.5.11/prek-aarch64-apple-darwin.tar.gz",
+              "sha256": "9c5ddc45402468a7e29b0e8b01453285f0bcd89e6e2eb02cbbb18bd54d13ed7d"
+            }
+          }
+        },
+        {
+          "version": "0.5.10",
+          "files": {
+            "linux-arm64": {
+              "name": "prek-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.5.10/prek-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "6ee3e5696f0b76bb4c95708579a54714aabd9a20e89c998f69a1a5cc41dbbbee"
+            },
+            "linux-x86_64": {
+              "name": "prek-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.5.10/prek-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "5c832a9ccd0855b7c054320d8921d90165a37459d3ac175923bdf121ff1aa9b1"
+            },
+            "macos-arm64": {
+              "name": "prek-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.5.10/prek-aarch64-apple-darwin.tar.gz",
+              "sha256": "28186099374a3158e7b27e82fedb0bd20723658dc8ee24a841bdffe8a91b1ad9"
+            }
+          }
+        },
+        {
+          "version": "0.5.9",
+          "files": {
+            "linux-arm64": {
+              "name": "prek-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.5.9/prek-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "cf9cb3eeb5537064c9d73d78313a79ee707f3faa340ca0db1f5646d7897bc7dd"
+            },
+            "linux-x86_64": {
+              "name": "prek-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.5.9/prek-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "2fee13923018dd517c19dba032ddcae8010cadfb81bc47e742ad5e8981a3f126"
+            },
+            "macos-arm64": {
+              "name": "prek-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.5.9/prek-aarch64-apple-darwin.tar.gz",
+              "sha256": "cc9020726b7c86cce420b75d70f48b9ffa161bb5095a99678c0a87218f48d493"
+            }
+          }
+        },
+        {
+          "version": "0.5.7",
+          "files": {
+            "linux-arm64": {
+              "name": "prek-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.5.7/prek-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "98bdb31002ca42b61f4f6c746b2de351aee4e1f29c95f8dec8ec3b9a62929c1e"
+            },
+            "linux-x86_64": {
+              "name": "prek-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.5.7/prek-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "e238e5a6b4e384e8d18f33d3c3b1a329be0e1237f77ac6e021e641ddd3a2bab6"
+            },
+            "macos-arm64": {
+              "name": "prek-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.5.7/prek-aarch64-apple-darwin.tar.gz",
+              "sha256": "800c5b9c8239045bbdf4201957dd4175135e216e838c40a6ec1904ff18ebaf2c"
+            }
+          }
+        },
+        {
+          "version": "0.5.6",
+          "files": {
+            "linux-arm64": {
+              "name": "prek-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.5.6/prek-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "5c8ec3feaaf50e5c0c5e45da8601fc8064736c1bf2bbad40796dc51b1f69e7b2"
+            },
+            "linux-x86_64": {
+              "name": "prek-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.5.6/prek-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "b0c1a9fdaf0f379c1c2809481a1e1560a4a233777ecd3c38d3e7459d77a59398"
+            },
+            "macos-arm64": {
+              "name": "prek-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.5.6/prek-aarch64-apple-darwin.tar.gz",
+              "sha256": "c76d0798742ba199f0723ae790732fea78978bd88a7d6b9c6962b9cdcbc4f5b1"
+            }
+          }
+        },
+        {
+          "version": "0.5.5",
+          "files": {
+            "linux-arm64": {
+              "name": "prek-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.5.5/prek-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "420451a13aaf3de670dfe73b25e18dbca0d96bc3b153cc3924b9d01c3b7caa12"
+            },
+            "linux-x86_64": {
+              "name": "prek-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.5.5/prek-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "5470e4aa0fc0ad9d3de7dfaf088fb746d59c2eda3b173c06418e7c8861a520eb"
+            },
+            "macos-arm64": {
+              "name": "prek-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.5.5/prek-aarch64-apple-darwin.tar.gz",
+              "sha256": "e4bc3132023b50020e62b073bc3147082828bf250d8b9282850c6f2bed5471b6"
+            }
+          }
+        },
+        {
+          "version": "0.5.4",
+          "files": {
+            "linux-arm64": {
+              "name": "prek-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.5.4/prek-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "5478e436210b5226b8db3dccdd1a2e9094b1c63d81155d96bfa8b83f0398885c"
+            },
+            "linux-x86_64": {
+              "name": "prek-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.5.4/prek-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "6147dfe64051af590f4bfc2c073a0780fb5e2cc37d9eab8e47fe9fe26c7dfb80"
+            },
+            "macos-arm64": {
+              "name": "prek-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.5.4/prek-aarch64-apple-darwin.tar.gz",
+              "sha256": "88eec06dd10fd61a9b345223fafc9bedb6746ee4cc47377551239d89d752b365"
+            }
+          }
+        },
+        {
+          "version": "0.5.3",
+          "files": {
+            "linux-arm64": {
+              "name": "prek-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.5.3/prek-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "4cfc936895e8b4e1e2f92daca61bb7c8eb123bac14585ba9f706b599776cdcc8"
+            },
+            "linux-x86_64": {
+              "name": "prek-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.5.3/prek-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "c1475ddc56df0003c780557d9b52273d9eb19c9ef8d91143f3ce03511182a36e"
+            },
+            "macos-arm64": {
+              "name": "prek-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.5.3/prek-aarch64-apple-darwin.tar.gz",
+              "sha256": "6006cc4e69cfc86d55f4e407ca60ba960a521befa54fece94038639b1f4de381"
+            }
+          }
+        },
+        {
+          "version": "0.5.2",
+          "files": {
+            "linux-arm64": {
+              "name": "prek-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.5.2/prek-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "e9fb7d5e1ecab022c897ffdaa347a96a898c932584f03c8546c9965acb9d5a33"
+            },
+            "linux-x86_64": {
+              "name": "prek-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.5.2/prek-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "a4d51a463cb15ee2929368cc4884eec4ef33dce3ff5101b40e8ad7e1205b8f40"
+            },
+            "macos-arm64": {
+              "name": "prek-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.5.2/prek-aarch64-apple-darwin.tar.gz",
+              "sha256": "f3ef7692f8873c36d9437c77389833d3165fbe705ea66e53e169d83a89055f9b"
+            }
+          }
+        },
+        {
+          "version": "0.5.1",
+          "files": {
+            "linux-arm64": {
+              "name": "prek-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.5.1/prek-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "80f555f9b54c3d1bdefbdf6767e52839361fc5fe5520fd2fd9b9046b3d45ac7c"
+            },
+            "linux-x86_64": {
+              "name": "prek-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.5.1/prek-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "6506df452f0ad0111303d45e3a51ef27248a083e58d8fabf59c293781bec4f00"
+            },
+            "macos-arm64": {
+              "name": "prek-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.5.1/prek-aarch64-apple-darwin.tar.gz",
+              "sha256": "9e5384f128d8731203d7cdd683e2786c269ac5c9dc04d5962f7d078966b16177"
+            }
+          }
+        },
+        {
+          "version": "0.5.0",
+          "files": {
+            "linux-arm64": {
+              "name": "prek-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.5.0/prek-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "c8748e2e33b3bcf43713842565c51fc56b49c00b570f30c5cfbb7af428bfa780"
+            },
+            "linux-x86_64": {
+              "name": "prek-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.5.0/prek-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "b9b97fec40013d096a3a4f3914b8d7d467758eab923917cb43302c0219600997"
+            },
+            "macos-arm64": {
+              "name": "prek-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.5.0/prek-aarch64-apple-darwin.tar.gz",
+              "sha256": "73947efd142420dc1ad2856d155385b3fd54b88ba8bb769187dc8b359cc94681"
+            }
+          }
+        },
+        {
+          "version": "0.4.14",
+          "files": {
+            "linux-arm64": {
+              "name": "prek-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.4.14/prek-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "a0302d10599f40eb1b46bfe28cfe04c2638f0af858787d21c5904acc8047aaff"
+            },
+            "linux-x86_64": {
+              "name": "prek-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.4.14/prek-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "d1eacb826b9f71ce9098636d2c3e96df0ed1cf08c9c17c57bf358b401f5a995d"
+            },
+            "macos-arm64": {
+              "name": "prek-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.4.14/prek-aarch64-apple-darwin.tar.gz",
+              "sha256": "87f7fb2b99871820eb352d9a2327461d25affe354d6d48c4edf3a34f360c6be8"
+            }
+          }
+        },
+        {
+          "version": "0.4.13",
+          "files": {
+            "linux-arm64": {
+              "name": "prek-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.4.13/prek-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "08ee04c20f3738356a5c2631a09d1d370c94093f28b3ad0857d0757e34d51860"
+            },
+            "linux-x86_64": {
+              "name": "prek-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.4.13/prek-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "db31d0c5be937602002ab21e70ebf07c6566cc4428c9095f04fa546e12e7ccb0"
+            },
+            "macos-arm64": {
+              "name": "prek-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.4.13/prek-aarch64-apple-darwin.tar.gz",
+              "sha256": "776da7aa143b3cb11125f9c6f44ab5af157c176c992b7bfbafc1b155a44ac769"
+            }
+          }
+        },
+        {
+          "version": "0.4.12",
+          "files": {
+            "linux-arm64": {
+              "name": "prek-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.4.12/prek-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "a39af72adf09a8df4e1d96bd2daa5b537bf3204dee87457eaeece06cd23dda31"
+            },
+            "linux-x86_64": {
+              "name": "prek-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.4.12/prek-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "f2476eae75463f96dd26c78466c4e8f42031ff99214abf3d208f1cf04a0e4ddf"
+            },
+            "macos-arm64": {
+              "name": "prek-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.4.12/prek-aarch64-apple-darwin.tar.gz",
+              "sha256": "cef66b9641a1c9ac61518edb13c2a7b440f3f1748e4bd60f2514a82bc1f2bd30"
+            }
+          }
+        },
+        {
+          "version": "0.4.11",
+          "files": {
+            "linux-arm64": {
+              "name": "prek-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.4.11/prek-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "22edbb9353ca948b8260a904abedc352d0087944170785adab8d1fa1025534e7"
+            },
+            "linux-x86_64": {
+              "name": "prek-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.4.11/prek-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "038f67b69c1d1547e920532f975a0ec1a51453b962f1a2d9148abcb252a6d194"
+            },
+            "macos-arm64": {
+              "name": "prek-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.4.11/prek-aarch64-apple-darwin.tar.gz",
+              "sha256": "92f8133ba6ff1c16066d9af521f7a72db6235becc845021363238fa8539c1132"
+            }
+          }
+        },
+        {
+          "version": "0.4.10",
+          "files": {
+            "linux-arm64": {
+              "name": "prek-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.4.10/prek-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "f562f7d1cfebc4ffa5e119e2ff196c23785d3adfd400f18f744aa14c144aeefe"
+            },
+            "linux-x86_64": {
+              "name": "prek-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.4.10/prek-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "446a4471b9d3e651762ade734865ae092392f42a4e931fcebcb4a508928a6d8d"
+            },
+            "macos-arm64": {
+              "name": "prek-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/j178/prek/releases/download/v0.4.10/prek-aarch64-apple-darwin.tar.gz",
+              "sha256": "b2be74cd80bc86f679d92ae368d154ce391e4ef9891dc54447976b92df7951f1"
+            }
+          }
+        }
+      ]
+    },
     "punch": {
       "recipe": "[github]\nrepo = \"glsorre/atomic-punch\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"punch-macos-arm64\"\nlinux-x86_64 = \"punch-linux-x86_64\"\nlinux-arm64 = \"punch-linux-arm64\"\n\n[generate-completions]\npunch = [\"completions\", \"{shell}\"]\n",
       "description": "This package manager, which can upgrade itself",
@@ -15037,6 +16791,422 @@
               "name": "cpython-3.8.20+20241002-aarch64-apple-darwin-install_only_stripped.tar.gz",
               "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20241002/cpython-3.8.20%2B20241002-aarch64-apple-darwin-install_only_stripped.tar.gz",
               "sha256": "30ba44af64e599bde7307908393374bdcd99e185bf9b3c9de3f697f3fbe6bf8f"
+            }
+          }
+        }
+      ]
+    },
+    "rclone": {
+      "recipe": "man = [\"rclone.1\"]\n\n[github]\nrepo = \"rclone/rclone\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"rclone-v{version}-osx-arm64.zip\"\nlinux-x86_64 = \"rclone-v{version}-linux-amd64.zip\"\nlinux-arm64 = \"rclone-v{version}-linux-arm64.zip\"\n\n[commands]\nrclone = \"rclone\"\n\n[generate-completions]\nrclone = [\"completion\", \"{shell}\", \"-\"]\n",
+      "description": "Copy and sync files with cloud storage",
+      "releases": [
+        {
+          "version": "1.76.1",
+          "files": {
+            "linux-arm64": {
+              "name": "rclone-v1.76.1-linux-arm64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.76.1/rclone-v1.76.1-linux-arm64.zip",
+              "sha256": "3eef4b7ed3f71f9d8c37ab63939caafb35f61441819bb91c53b4ce5c1181c698"
+            },
+            "linux-x86_64": {
+              "name": "rclone-v1.76.1-linux-amd64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.76.1/rclone-v1.76.1-linux-amd64.zip",
+              "sha256": "76e009a1d5d9325eeec3f9e0f6140c48f7b06a8cc66cec4d8ce8f1024ffa6c31"
+            },
+            "macos-arm64": {
+              "name": "rclone-v1.76.1-osx-arm64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.76.1/rclone-v1.76.1-osx-arm64.zip",
+              "sha256": "f8a11796fca19cf93e8f2ea9975c63ce976b48975af3f3ccf734441479eac292"
+            }
+          }
+        },
+        {
+          "version": "1.76.0",
+          "files": {
+            "linux-arm64": {
+              "name": "rclone-v1.76.0-linux-arm64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.76.0/rclone-v1.76.0-linux-arm64.zip",
+              "sha256": "ee169016675e23a69d77240565133ff7dbc9b33d16fa8f7053d4af39f1eaeb78"
+            },
+            "linux-x86_64": {
+              "name": "rclone-v1.76.0-linux-amd64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.76.0/rclone-v1.76.0-linux-amd64.zip",
+              "sha256": "b00f00b3266c3764413afe599d3ec316f6f43b3e0ea8a0bc1d186d2133e46df7"
+            },
+            "macos-arm64": {
+              "name": "rclone-v1.76.0-osx-arm64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.76.0/rclone-v1.76.0-osx-arm64.zip",
+              "sha256": "e72dc90b70f4947a7b72b61bde4a4fbba5777b2874fb448951ffdde67ebd0ab7"
+            }
+          }
+        },
+        {
+          "version": "1.75.2",
+          "files": {
+            "linux-arm64": {
+              "name": "rclone-v1.75.2-linux-arm64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.75.2/rclone-v1.75.2-linux-arm64.zip",
+              "sha256": "7e1e8d69654941b7b7df84ee74c5f7fb09cce7d5496947fb7bf16b55ff427d10"
+            },
+            "linux-x86_64": {
+              "name": "rclone-v1.75.2-linux-amd64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.75.2/rclone-v1.75.2-linux-amd64.zip",
+              "sha256": "349ac8fba6ff65d6247043f1750cdcb518ec5d500ef91463a10d37c0ccdf3702"
+            },
+            "macos-arm64": {
+              "name": "rclone-v1.75.2-osx-arm64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.75.2/rclone-v1.75.2-osx-arm64.zip",
+              "sha256": "610ab7d48615135dfc60b763858b11a426a0d3d1160c1bb76fb0ae6011b02edd"
+            }
+          }
+        },
+        {
+          "version": "1.75.1",
+          "files": {
+            "linux-arm64": {
+              "name": "rclone-v1.75.1-linux-arm64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.75.1/rclone-v1.75.1-linux-arm64.zip",
+              "sha256": "03f2504174034b6d004152ed7369251c9a9ec1f7e0836eda420f5c7a5ec0dff9"
+            },
+            "linux-x86_64": {
+              "name": "rclone-v1.75.1-linux-amd64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.75.1/rclone-v1.75.1-linux-amd64.zip",
+              "sha256": "982b5aa772841168f8e380f139e9e787b2a105403e32b94da8676a0e1c0a13ab"
+            },
+            "macos-arm64": {
+              "name": "rclone-v1.75.1-osx-arm64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.75.1/rclone-v1.75.1-osx-arm64.zip",
+              "sha256": "c61d7a371c62bcbbe882c3423aa4b8bf63485c248dd0f692997b8f0c3f6d0c6f"
+            }
+          }
+        },
+        {
+          "version": "1.75.0",
+          "files": {
+            "linux-arm64": {
+              "name": "rclone-v1.75.0-linux-arm64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.75.0/rclone-v1.75.0-linux-arm64.zip",
+              "sha256": "d0ad88ba4c8e285b7c9efa591e0ab643280a91741e13c27f3a9c0957ccfa5203"
+            },
+            "linux-x86_64": {
+              "name": "rclone-v1.75.0-linux-amd64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.75.0/rclone-v1.75.0-linux-amd64.zip",
+              "sha256": "aa2804e08f48250e71009c727124b6341cd0288465804a9a09d14663cabafbaa"
+            },
+            "macos-arm64": {
+              "name": "rclone-v1.75.0-osx-arm64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.75.0/rclone-v1.75.0-osx-arm64.zip",
+              "sha256": "35e8f2a666ce789b29111db0dd843ddabc0d59c6b609d07bcaae5d1a07cba6f8"
+            }
+          }
+        },
+        {
+          "version": "1.74.4",
+          "files": {
+            "linux-arm64": {
+              "name": "rclone-v1.74.4-linux-arm64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.74.4/rclone-v1.74.4-linux-arm64.zip",
+              "sha256": "97685285c9ad6a0cf17d5844115d2a67245af6444db672187074bd9c358de419"
+            },
+            "linux-x86_64": {
+              "name": "rclone-v1.74.4-linux-amd64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.74.4/rclone-v1.74.4-linux-amd64.zip",
+              "sha256": "fe435e0c36228e7c2f116a8701f01127bb1f694005fc11d1f27186c8bca4115d"
+            },
+            "macos-arm64": {
+              "name": "rclone-v1.74.4-osx-arm64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.74.4/rclone-v1.74.4-osx-arm64.zip",
+              "sha256": "c2100e2d4a4b3be04c55cd45380cafe7647e1ad772bb055f52f00876ed701167"
+            }
+          }
+        },
+        {
+          "version": "1.74.3",
+          "files": {
+            "linux-arm64": {
+              "name": "rclone-v1.74.3-linux-arm64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.74.3/rclone-v1.74.3-linux-arm64.zip",
+              "sha256": "8f8d47446e061f80c3256659fe8e21f56d72d96aaefe1275d088ea5eb6b42aa7"
+            },
+            "linux-x86_64": {
+              "name": "rclone-v1.74.3-linux-amd64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.74.3/rclone-v1.74.3-linux-amd64.zip",
+              "sha256": "dbee7ccd7a5d617e4ed4cd4555c16669b511abfe8d31164f61be35ac9e999bd2"
+            },
+            "macos-arm64": {
+              "name": "rclone-v1.74.3-osx-arm64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.74.3/rclone-v1.74.3-osx-arm64.zip",
+              "sha256": "33a435ab17023b686918ce9a3975aceb75fe1796c694f38f1993024be1f063f5"
+            }
+          }
+        },
+        {
+          "version": "1.74.2",
+          "files": {
+            "linux-arm64": {
+              "name": "rclone-v1.74.2-linux-arm64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.74.2/rclone-v1.74.2-linux-arm64.zip",
+              "sha256": "bc2b2eb8269b743ed7bcea869f3782cfb4931e41efa53fc8befc6dc8308b7a50"
+            },
+            "linux-x86_64": {
+              "name": "rclone-v1.74.2-linux-amd64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.74.2/rclone-v1.74.2-linux-amd64.zip",
+              "sha256": "72a806370072015ccbe4d81bcd348cc5eaf3beca6c65ba693fd43fb31fcca5b1"
+            },
+            "macos-arm64": {
+              "name": "rclone-v1.74.2-osx-arm64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.74.2/rclone-v1.74.2-osx-arm64.zip",
+              "sha256": "e170fc4f225cbe3685695c4761259fe5883115a2b022a2f39b7298f946b8d898"
+            }
+          }
+        },
+        {
+          "version": "1.74.1",
+          "files": {
+            "linux-arm64": {
+              "name": "rclone-v1.74.1-linux-arm64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.74.1/rclone-v1.74.1-linux-arm64.zip",
+              "sha256": "c816ed0e568de4dd1bba1a4d0cd47523d3dd54337dd5fde73f1b068857ecf877"
+            },
+            "linux-x86_64": {
+              "name": "rclone-v1.74.1-linux-amd64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.74.1/rclone-v1.74.1-linux-amd64.zip",
+              "sha256": "67df3059a6233b6e32e604bcd637654bb294ff86291b65ede77123e94818d911"
+            },
+            "macos-arm64": {
+              "name": "rclone-v1.74.1-osx-arm64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.74.1/rclone-v1.74.1-osx-arm64.zip",
+              "sha256": "98c04f5f678fe87d435d6f4b1fe204103c5906b151357e631ba0111410691213"
+            }
+          }
+        },
+        {
+          "version": "1.74.0",
+          "files": {
+            "linux-arm64": {
+              "name": "rclone-v1.74.0-linux-arm64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.74.0/rclone-v1.74.0-linux-arm64.zip",
+              "sha256": "c28148f72e82e16953a9f7eedbe610736968240318ff33872f90bfdd689cc72f"
+            },
+            "linux-x86_64": {
+              "name": "rclone-v1.74.0-linux-amd64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.74.0/rclone-v1.74.0-linux-amd64.zip",
+              "sha256": "61de0a78d8776fe3e080f8385ebe96d817f2ee6a6003fe36b2d9f3b49d3e36ea"
+            },
+            "macos-arm64": {
+              "name": "rclone-v1.74.0-osx-arm64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.74.0/rclone-v1.74.0-osx-arm64.zip",
+              "sha256": "965b79b0bee24280a787e1f0f0a3e62347516e81cb6a40e5cc8ea4995b1ba917"
+            }
+          }
+        },
+        {
+          "version": "1.73.5",
+          "files": {
+            "linux-arm64": {
+              "name": "rclone-v1.73.5-linux-arm64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.73.5/rclone-v1.73.5-linux-arm64.zip",
+              "sha256": "8d465c921d95b2f54c5f2e79b24c97742ebc2082a0b8709a686361bed5ba7932"
+            },
+            "linux-x86_64": {
+              "name": "rclone-v1.73.5-linux-amd64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.73.5/rclone-v1.73.5-linux-amd64.zip",
+              "sha256": "932cf4b7484de74d82b4875488e0009469fd21f9904673385184520fe11a1bf0"
+            },
+            "macos-arm64": {
+              "name": "rclone-v1.73.5-osx-arm64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.73.5/rclone-v1.73.5-osx-arm64.zip",
+              "sha256": "b9e265eb7a098743d0726c05c73fe207d355950fb8481e0b226c0c00173da1e8"
+            }
+          }
+        },
+        {
+          "version": "1.73.4",
+          "files": {
+            "linux-arm64": {
+              "name": "rclone-v1.73.4-linux-arm64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.73.4/rclone-v1.73.4-linux-arm64.zip",
+              "sha256": "00c9e230f0004ab5e3b45c00edf7238ba5bff5fc7ea80f5a86a7da5568de6d1c"
+            },
+            "linux-x86_64": {
+              "name": "rclone-v1.73.4-linux-amd64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.73.4/rclone-v1.73.4-linux-amd64.zip",
+              "sha256": "abc0e6e0f275a469d94645f7ef92c7c7673eed20b6558acec5ff48b74641213c"
+            },
+            "macos-arm64": {
+              "name": "rclone-v1.73.4-osx-arm64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.73.4/rclone-v1.73.4-osx-arm64.zip",
+              "sha256": "8cfffacc3ce732b1960645a2f7d2ce97c2ac9ba4f2221c13af6378c199a078f9"
+            }
+          }
+        },
+        {
+          "version": "1.73.3",
+          "files": {
+            "linux-arm64": {
+              "name": "rclone-v1.73.3-linux-arm64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.73.3/rclone-v1.73.3-linux-arm64.zip",
+              "sha256": "ed2a638b4cb15abe4f01d6d9c015f3a1cb41aa7a17c96db2725542c61f353b8e"
+            },
+            "linux-x86_64": {
+              "name": "rclone-v1.73.3-linux-amd64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.73.3/rclone-v1.73.3-linux-amd64.zip",
+              "sha256": "70278c22b98c7d02aed01828b70053904dbce4c8a1a15d7781d836c6fdb036ea"
+            },
+            "macos-arm64": {
+              "name": "rclone-v1.73.3-osx-arm64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.73.3/rclone-v1.73.3-osx-arm64.zip",
+              "sha256": "ef046e9facd10d1fb39d0ef865d7fab9b5c6ca1597ac7c9167f3aa0c7747393f"
+            }
+          }
+        },
+        {
+          "version": "1.73.2",
+          "files": {
+            "linux-arm64": {
+              "name": "rclone-v1.73.2-linux-arm64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.73.2/rclone-v1.73.2-linux-arm64.zip",
+              "sha256": "2f7d8b807e6ea638855129052c834ca23aa538d3ad7786e30b8ad1e97c5db47b"
+            },
+            "linux-x86_64": {
+              "name": "rclone-v1.73.2-linux-amd64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.73.2/rclone-v1.73.2-linux-amd64.zip",
+              "sha256": "00a1d8cb85552b7b07bb0416559b2e78fcf9c6926662a52682d81b5f20c90535"
+            },
+            "macos-arm64": {
+              "name": "rclone-v1.73.2-osx-arm64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.73.2/rclone-v1.73.2-osx-arm64.zip",
+              "sha256": "879fd46e0338bf6244f55af6bde9f151a1711dd62abdc46117a4c11cfb0a601e"
+            }
+          }
+        },
+        {
+          "version": "1.73.1",
+          "files": {
+            "linux-arm64": {
+              "name": "rclone-v1.73.1-linux-arm64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.73.1/rclone-v1.73.1-linux-arm64.zip",
+              "sha256": "8d40785a789612301aa27e5c6eaf8b4c6e7b9af93b3993280f6aab6f42bc1955"
+            },
+            "linux-x86_64": {
+              "name": "rclone-v1.73.1-linux-amd64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.73.1/rclone-v1.73.1-linux-amd64.zip",
+              "sha256": "e9bad0be2ed85128e0d977bf36c165dd474a705ea950d18e1005cef98119407b"
+            },
+            "macos-arm64": {
+              "name": "rclone-v1.73.1-osx-arm64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.73.1/rclone-v1.73.1-osx-arm64.zip",
+              "sha256": "9fec9a1637f648ce20e9eaf8680fa87006496ccac9d5b034dfb4b8eb480776e3"
+            }
+          }
+        },
+        {
+          "version": "1.73.0",
+          "files": {
+            "linux-arm64": {
+              "name": "rclone-v1.73.0-linux-arm64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.73.0/rclone-v1.73.0-linux-arm64.zip",
+              "sha256": "4e361cc6a5bd29ce157bb60f3d4579d8b323c8c0e3643f226549cf0c050a5fa5"
+            },
+            "linux-x86_64": {
+              "name": "rclone-v1.73.0-linux-amd64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.73.0/rclone-v1.73.0-linux-amd64.zip",
+              "sha256": "2a69bf23b6e937b03f4b6f71e97154543d81610b2e5d209e9a2b96b1f9c2d803"
+            },
+            "macos-arm64": {
+              "name": "rclone-v1.73.0-osx-arm64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.73.0/rclone-v1.73.0-osx-arm64.zip",
+              "sha256": "9efe8f1c147be5150950956a087e44670407bbab1c71df9d7dc4e23d69a77e3e"
+            }
+          }
+        },
+        {
+          "version": "1.72.1",
+          "files": {
+            "linux-arm64": {
+              "name": "rclone-v1.72.1-linux-arm64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.72.1/rclone-v1.72.1-linux-arm64.zip",
+              "sha256": "66ce9c7fbdf6ba38991fa2ac193ed051bd6d04aeec693900c848154bf549484f"
+            },
+            "linux-x86_64": {
+              "name": "rclone-v1.72.1-linux-amd64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.72.1/rclone-v1.72.1-linux-amd64.zip",
+              "sha256": "b5c9b2fb6ada8a400c5fc5d48cd112dc1adea21a3b73b03857059374dd8a78d0"
+            },
+            "macos-arm64": {
+              "name": "rclone-v1.72.1-osx-arm64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.72.1/rclone-v1.72.1-osx-arm64.zip",
+              "sha256": "2a2fa94f66b90bfcdab8100011260dad7e1d59d67e6c2f80a251cd9e5f80ce05"
+            }
+          }
+        },
+        {
+          "version": "1.72.0",
+          "files": {
+            "linux-arm64": {
+              "name": "rclone-v1.72.0-linux-arm64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.72.0/rclone-v1.72.0-linux-arm64.zip",
+              "sha256": "c1669ef42d4ad65e3bb3f2cf0b2acf76cf0cbffefe463349a4f2244d8dbed701"
+            },
+            "linux-x86_64": {
+              "name": "rclone-v1.72.0-linux-amd64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.72.0/rclone-v1.72.0-linux-amd64.zip",
+              "sha256": "f3757aa829828c0f3359301bea25eef4d4fd62de735c47546ee6866c5b5545e2"
+            },
+            "macos-arm64": {
+              "name": "rclone-v1.72.0-osx-arm64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.72.0/rclone-v1.72.0-osx-arm64.zip",
+              "sha256": "8396a06f793668da6cf0d8cf2e6a2da4c971bcbc7584286ffda7e3bf87f40148"
+            }
+          }
+        },
+        {
+          "version": "1.71.2",
+          "files": {
+            "linux-arm64": {
+              "name": "rclone-v1.71.2-linux-arm64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.71.2/rclone-v1.71.2-linux-arm64.zip",
+              "sha256": "e2e2efc7ed143026352d60216ef0d46d3fa4fe9d647eff1bd929e6fea498e6f1"
+            },
+            "linux-x86_64": {
+              "name": "rclone-v1.71.2-linux-amd64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.71.2/rclone-v1.71.2-linux-amd64.zip",
+              "sha256": "ab9fa5877cee91c64fdfd61a27028a458cf618b39259e5c371dc2ec34a12e415"
+            },
+            "macos-arm64": {
+              "name": "rclone-v1.71.2-osx-arm64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.71.2/rclone-v1.71.2-osx-arm64.zip",
+              "sha256": "d1cea838b618f9b4f15984748502232684e92ff0b90e3c4c8bd91ac21f4d8695"
+            }
+          }
+        },
+        {
+          "version": "1.71.1",
+          "files": {
+            "linux-arm64": {
+              "name": "rclone-v1.71.1-linux-arm64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.71.1/rclone-v1.71.1-linux-arm64.zip",
+              "sha256": "cd0eb0d6faf1fdb697f191a316bbc6552770fafa097baf326ce61c04ab89f783"
+            },
+            "linux-x86_64": {
+              "name": "rclone-v1.71.1-linux-amd64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.71.1/rclone-v1.71.1-linux-amd64.zip",
+              "sha256": "417e3da236f3a12d292da4e7287d67b1df558b8c2b280d092e563958ed724be7"
+            },
+            "macos-arm64": {
+              "name": "rclone-v1.71.1-osx-arm64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v1.71.1/rclone-v1.71.1-osx-arm64.zip",
+              "sha256": "8b7a2c57680d769e33d8616cabc214831d3bddcdb4da0d40a263ede63b15acce"
+            }
+          }
+        },
+        {
+          "version": "0.99",
+          "files": {
+            "linux-x86_64": {
+              "name": "rclone-v0.99-linux-amd64.zip",
+              "url": "https://github.com/rclone/rclone/releases/download/v0.99/rclone-v0.99-linux-amd64.zip",
+              "sha256": "9b83027568545d293765a19172d8f0b32fe3a333fbf9c0750955ea16a610c0dc"
             }
           }
         }
@@ -18192,6 +20362,412 @@
         }
       ]
     },
+    "ty": {
+      "recipe": "[github]\nrepo = \"astral-sh/ty\"\ntag = \"{version}\"\n\n[files]\nmacos-arm64 = \"ty-aarch64-apple-darwin.tar.gz\"\nlinux-x86_64 = \"ty-x86_64-unknown-linux-gnu.tar.gz\"\nlinux-arm64 = \"ty-aarch64-unknown-linux-gnu.tar.gz\"\n\n[commands]\nty = \"ty\"\n\n[generate-completions]\nty = [\"generate-shell-completion\", \"{shell}\"]\n",
+      "description": "Check types in Python, with a language server",
+      "releases": [
+        {
+          "version": "1.5.0",
+          "files": {
+            "linux-arm64": {
+              "name": "ty-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/1.5.0/ty-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "c36bc9968dcc9dd8788bd220eef0b3d988e9e160cb4326ef43fb2796466eddd2"
+            },
+            "linux-x86_64": {
+              "name": "ty-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/1.5.0/ty-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "de0fbbcdecc1de7c6afc6f27719e342786113836ee1dc493c998b5a311e95e2e"
+            },
+            "macos-arm64": {
+              "name": "ty-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/1.5.0/ty-aarch64-apple-darwin.tar.gz",
+              "sha256": "96d7d389ffea673a1e5e2c4123a47eb59ea5726af0ffa120f9f7e3925afc2d0b"
+            }
+          }
+        },
+        {
+          "version": "1.4.0",
+          "files": {
+            "linux-arm64": {
+              "name": "ty-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/1.4.0/ty-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "b2185a4dff24defd8e21841d9767ccf6692649afcaaa5cc363c363cf7912de17"
+            },
+            "linux-x86_64": {
+              "name": "ty-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/1.4.0/ty-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "73f8cb4e670ea6467568dc3d2314b8180794b32fe8cfa61e983465df8598dc15"
+            },
+            "macos-arm64": {
+              "name": "ty-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/1.4.0/ty-aarch64-apple-darwin.tar.gz",
+              "sha256": "da95ca55f223889a881a1626369d627649fb89295bef5e9116ee866011f7e316"
+            }
+          }
+        },
+        {
+          "version": "1.3.0",
+          "files": {
+            "linux-arm64": {
+              "name": "ty-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/1.3.0/ty-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "e15c9a54dedf86faae94a324f1149489f7c7ee96a5ebd6d2f88a5ed1056ab0cc"
+            },
+            "linux-x86_64": {
+              "name": "ty-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/1.3.0/ty-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "34f62e8e200cbfd73b360b5ac499b6607afc3295e0edb451578f22161f5ef26e"
+            },
+            "macos-arm64": {
+              "name": "ty-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/1.3.0/ty-aarch64-apple-darwin.tar.gz",
+              "sha256": "19aa0440f0c143d710f49f9eaed76c2c595c91022f56f8322ef4906bea30dee1"
+            }
+          }
+        },
+        {
+          "version": "1.2.0",
+          "files": {
+            "linux-arm64": {
+              "name": "ty-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/1.2.0/ty-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "78410fd2079ecf64131714b997800c86916232697dd835f9d01f236d92781da8"
+            },
+            "linux-x86_64": {
+              "name": "ty-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/1.2.0/ty-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "0a87791fed72d42e92779072b89538cfe512cd0157c7078ca5dad9594fbcbe13"
+            },
+            "macos-arm64": {
+              "name": "ty-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/1.2.0/ty-aarch64-apple-darwin.tar.gz",
+              "sha256": "69872f78b5d4ec7c3dfe081108f03c1aeb3e53ca4f2a8c5225c2bc75d1eabf87"
+            }
+          }
+        },
+        {
+          "version": "1.1.0",
+          "files": {
+            "linux-arm64": {
+              "name": "ty-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/1.1.0/ty-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "ebd8c491a0eb784df65fe1d43fb0c1d111ea4d112e780c15b96bbe1edcc7a655"
+            },
+            "linux-x86_64": {
+              "name": "ty-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/1.1.0/ty-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "097a284d737e32e26cd7eed8b2677516edaa960a91a9dc961356af5cbc7bc4c1"
+            },
+            "macos-arm64": {
+              "name": "ty-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/1.1.0/ty-aarch64-apple-darwin.tar.gz",
+              "sha256": "851da936d2215a7337607d92bff755d54f31064c1aabd14493b09f520b00306b"
+            }
+          }
+        },
+        {
+          "version": "1.0.0",
+          "files": {
+            "linux-arm64": {
+              "name": "ty-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/1.0.0/ty-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "a3e860f226e423b5dcb2f44683cd11af965731cd520b27021949d1fb7d79889d"
+            },
+            "linux-x86_64": {
+              "name": "ty-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/1.0.0/ty-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "ad58868bf4a0bf9655d21a310f9e5970f92cb22ba3d3202cd63f2de61a3046b2"
+            },
+            "macos-arm64": {
+              "name": "ty-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/1.0.0/ty-aarch64-apple-darwin.tar.gz",
+              "sha256": "128f11704f9619b6db0521f8f848e88cdb0f17ad0d55b20351a0a8bbd54fbe8d"
+            }
+          }
+        },
+        {
+          "version": "0.0.115",
+          "files": {
+            "linux-arm64": {
+              "name": "ty-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/0.0.115/ty-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "a44f9340fe30a936e592b59a796c055fc3d73185aae873a3d3781efb95316b51"
+            },
+            "linux-x86_64": {
+              "name": "ty-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/0.0.115/ty-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "55fcdbfce635c78bf0a26e3b1a91aae449cbb2fb69f42d795cefa5cf0ae71cd3"
+            },
+            "macos-arm64": {
+              "name": "ty-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/0.0.115/ty-aarch64-apple-darwin.tar.gz",
+              "sha256": "f079c77308f52972380c5dced1acf0b3b8d4dcd258c5b51d1fd6711c4b1524f2"
+            }
+          }
+        },
+        {
+          "version": "0.0.114",
+          "files": {
+            "linux-arm64": {
+              "name": "ty-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/0.0.114/ty-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "36722450228b4ba8128711a1b925891de9b97cee65eea015fd227e139460ddcd"
+            },
+            "linux-x86_64": {
+              "name": "ty-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/0.0.114/ty-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "057ab374953bb3708421c6b0cf3087e40cbb6c224d6ffdb9fe8cce566590e8a4"
+            },
+            "macos-arm64": {
+              "name": "ty-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/0.0.114/ty-aarch64-apple-darwin.tar.gz",
+              "sha256": "c4cf525450b187fad09093f21c69d65656d69fd32df5a3cb0e493e8850faf5ee"
+            }
+          }
+        },
+        {
+          "version": "0.0.113",
+          "files": {
+            "linux-arm64": {
+              "name": "ty-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/0.0.113/ty-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "92bcf08ad48794c5762cddc6ca582fa6757363a40f4cb988019b49d85415d121"
+            },
+            "linux-x86_64": {
+              "name": "ty-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/0.0.113/ty-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "ab890fcfadd24410dc86192c5d83ce9336ff0ac24bb06a88f9d279c409ed7557"
+            },
+            "macos-arm64": {
+              "name": "ty-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/0.0.113/ty-aarch64-apple-darwin.tar.gz",
+              "sha256": "209a3a742a8cf8a02d5836f99c8e0f00c8465afa0721c01af4cecf3ed0802248"
+            }
+          }
+        },
+        {
+          "version": "0.0.112",
+          "files": {
+            "linux-arm64": {
+              "name": "ty-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/0.0.112/ty-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "ebf30609c29fdf1198fe86b99206ca1c469c3fbe17e1e42f06ddc2d77f7824eb"
+            },
+            "linux-x86_64": {
+              "name": "ty-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/0.0.112/ty-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "660b429933023f19f3c02516e58efbcc81745702a235a209030318e0629eaa25"
+            },
+            "macos-arm64": {
+              "name": "ty-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/0.0.112/ty-aarch64-apple-darwin.tar.gz",
+              "sha256": "f41132683a2ed9f05af9b8863578768e1aec2f57a61eb966aa48fb56b940634c"
+            }
+          }
+        },
+        {
+          "version": "0.0.111",
+          "files": {
+            "linux-arm64": {
+              "name": "ty-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/0.0.111/ty-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "79ae21fd425dcf4467cccf148429637ec72b0a3d7f3a9975184a7b13c5d3ad03"
+            },
+            "linux-x86_64": {
+              "name": "ty-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/0.0.111/ty-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "7d148bcb9445dce3414adbe9f22e7894b89a79ecac977df6aa6c4d2ee897df6e"
+            },
+            "macos-arm64": {
+              "name": "ty-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/0.0.111/ty-aarch64-apple-darwin.tar.gz",
+              "sha256": "eb0614a9d1b4cdc62ae8a00eb5b59c75abdaf2f1ea488819263681903e9a368b"
+            }
+          }
+        },
+        {
+          "version": "0.0.110",
+          "files": {
+            "linux-arm64": {
+              "name": "ty-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/0.0.110/ty-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "8665bae02d0fd3280b27efb8936ab86c8e3f5b81177a2ab9892e503cf3a7cebe"
+            },
+            "linux-x86_64": {
+              "name": "ty-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/0.0.110/ty-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "707ddd891f8d2d7e9760e3a64f5996efbfedeb0f7ebce0b3f4d2c88c749c69ef"
+            },
+            "macos-arm64": {
+              "name": "ty-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/0.0.110/ty-aarch64-apple-darwin.tar.gz",
+              "sha256": "f4a930410efa7acfe10ffd9ffdf8f754bc26be2a23a9e8d570c25be6dfb756d6"
+            }
+          }
+        },
+        {
+          "version": "0.0.109",
+          "files": {
+            "linux-arm64": {
+              "name": "ty-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/0.0.109/ty-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "81c89882e9aad4e57760dfb829bcdbef45144a82ffa5eeaa226889b7dfea223d"
+            },
+            "linux-x86_64": {
+              "name": "ty-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/0.0.109/ty-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "38bdf01712a99617af843c0d963ee10fa74d7b2ff91e545c1360909c79bad17b"
+            },
+            "macos-arm64": {
+              "name": "ty-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/0.0.109/ty-aarch64-apple-darwin.tar.gz",
+              "sha256": "c369560235777dadd7b6328248c5742a2ed9aa8cd693a6d61c86cec71f054195"
+            }
+          }
+        },
+        {
+          "version": "0.0.108",
+          "files": {
+            "linux-arm64": {
+              "name": "ty-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/0.0.108/ty-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "43a85f2f8230e97b428fcc9b65b0ef782ec643a3d6556a588e6039c89f6aaaf5"
+            },
+            "linux-x86_64": {
+              "name": "ty-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/0.0.108/ty-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "c0bb1e959f3b6bb8f3858b7b7ca35d4a10c46018fd7621c7f2a192fef109c927"
+            },
+            "macos-arm64": {
+              "name": "ty-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/0.0.108/ty-aarch64-apple-darwin.tar.gz",
+              "sha256": "647014d7cf95d9638bad99ce5fcb3a763679eba23a265134221b34da402724c6"
+            }
+          }
+        },
+        {
+          "version": "0.0.107",
+          "files": {
+            "linux-arm64": {
+              "name": "ty-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/0.0.107/ty-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "952097983ff6b6b3235b4b5ec8077c1b8bf5c485679fd794ee70ca2007a3cf7f"
+            },
+            "linux-x86_64": {
+              "name": "ty-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/0.0.107/ty-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "f93e1f3e45ec81b3ce21473d541eb94470546928499415fc263f2858d65f28af"
+            },
+            "macos-arm64": {
+              "name": "ty-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/0.0.107/ty-aarch64-apple-darwin.tar.gz",
+              "sha256": "5b514ec3271383263250481b139c2eb59021ca674866b267f37bb988dbea52c9"
+            }
+          }
+        },
+        {
+          "version": "0.0.106",
+          "files": {
+            "linux-arm64": {
+              "name": "ty-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/0.0.106/ty-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "0bd9317919b385a543b96ff69711e61404c6f4bbb4281652d3fb59bd866a2aa6"
+            },
+            "linux-x86_64": {
+              "name": "ty-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/0.0.106/ty-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "28e2346a296e58eacfc79ce168e1a2402c69d17d7a6e6ac652902fa5eb1e88ad"
+            },
+            "macos-arm64": {
+              "name": "ty-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/0.0.106/ty-aarch64-apple-darwin.tar.gz",
+              "sha256": "6cdf20ee9402ca07ab88ea5f2d4afc982aabba3123929c87699fae2a6932306f"
+            }
+          }
+        },
+        {
+          "version": "0.0.105",
+          "files": {
+            "linux-arm64": {
+              "name": "ty-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/0.0.105/ty-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "1546855765356e1f6f62828b5e1d046eeaeb21bc3e397efc73ee26521d4b2f75"
+            },
+            "linux-x86_64": {
+              "name": "ty-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/0.0.105/ty-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "aeb6f68d306e81e203e160a6ad22292f4cc66f2c9b294c06489528dd362be696"
+            },
+            "macos-arm64": {
+              "name": "ty-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/0.0.105/ty-aarch64-apple-darwin.tar.gz",
+              "sha256": "f7b022256c037fe3d71884a027bf43537a0bff5996798b7f27f5fc2e90a2e425"
+            }
+          }
+        },
+        {
+          "version": "0.0.104",
+          "files": {
+            "linux-arm64": {
+              "name": "ty-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/0.0.104/ty-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "47386ea5ae924841cbd54167fe571fa220219da271bb2bf0dc51c6e8212431c2"
+            },
+            "linux-x86_64": {
+              "name": "ty-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/0.0.104/ty-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "f4cd2dd31eb21382fd46bb5b7dcdc13a5990d0b31fa787dc0dd77030a98738c9"
+            },
+            "macos-arm64": {
+              "name": "ty-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/0.0.104/ty-aarch64-apple-darwin.tar.gz",
+              "sha256": "1547e776e35d53d592edffdce5c91403c0b27fd9e78183499a908b4da9be596c"
+            }
+          }
+        },
+        {
+          "version": "0.0.103",
+          "files": {
+            "linux-arm64": {
+              "name": "ty-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/0.0.103/ty-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "84bbe5123489d8177874f1d66f94bff66baf688eae34fb03362e4e8ae0a6309a"
+            },
+            "linux-x86_64": {
+              "name": "ty-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/0.0.103/ty-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "9c29e9e082fa87f1be1015c2bdadd77524cebd4793512c1ccf72bc019befb9e2"
+            },
+            "macos-arm64": {
+              "name": "ty-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/0.0.103/ty-aarch64-apple-darwin.tar.gz",
+              "sha256": "dab6a1ec6ca888c25988ab8e8928f03f6663e970ff68c9e99d26b1debc0ea68f"
+            }
+          }
+        },
+        {
+          "version": "0.0.102",
+          "files": {
+            "linux-arm64": {
+              "name": "ty-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/0.0.102/ty-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "c026cb215269f1c0f62e49afb722f1945cf0c868f54da1c94a8f7cf4c7365f9d"
+            },
+            "linux-x86_64": {
+              "name": "ty-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/0.0.102/ty-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "2ffb60d6b2f83cb02cfb183af86fefcb411dd5f6f710eac699dc25a19105b563"
+            },
+            "macos-arm64": {
+              "name": "ty-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/astral-sh/ty/releases/download/0.0.102/ty-aarch64-apple-darwin.tar.gz",
+              "sha256": "da0fead6652ab9e5b1837e0ed057123e478ffc022292fce041e6b4513a63b6b7"
+            }
+          }
+        }
+      ]
+    },
     "typst": {
       "recipe": "[github]\nrepo = \"typst/typst\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"typst-aarch64-apple-darwin.tar.xz\"\nlinux-x86_64 = \"typst-x86_64-unknown-linux-musl.tar.xz\"\nlinux-arm64 = \"typst-aarch64-unknown-linux-musl.tar.xz\"\n\n[commands]\ntypst = \"typst\"\n\n[generate-completions]\ntypst = [\"completions\", \"{shell}\"]\n",
       "description": "Typeset documents from markup",
@@ -19105,6 +21681,26 @@
       "description": "Run a command when files change",
       "releases": [
         {
+          "version": "2.10.0",
+          "files": {
+            "linux-arm64": {
+              "name": "watchexec-2.10.0-aarch64-unknown-linux-musl.tar.xz",
+              "url": "https://github.com/watchexec/watchexec/releases/download/v2.10.0/watchexec-2.10.0-aarch64-unknown-linux-musl.tar.xz",
+              "sha256": "ccf74e143802bb4a173d2c2a0b47e8ea1acea6759639c7f76c0fd0424099b0f7"
+            },
+            "linux-x86_64": {
+              "name": "watchexec-2.10.0-x86_64-unknown-linux-musl.tar.xz",
+              "url": "https://github.com/watchexec/watchexec/releases/download/v2.10.0/watchexec-2.10.0-x86_64-unknown-linux-musl.tar.xz",
+              "sha256": "95e205632a14ba97ed60b5de5079c1ff7234d902c5da8e9e64455d08b7490764"
+            },
+            "macos-arm64": {
+              "name": "watchexec-2.10.0-aarch64-apple-darwin.tar.xz",
+              "url": "https://github.com/watchexec/watchexec/releases/download/v2.10.0/watchexec-2.10.0-aarch64-apple-darwin.tar.xz",
+              "sha256": "c04a738dea9c9e622a894063a57dcf2a244af74fc4be783d447385902e5751b3"
+            }
+          }
+        },
+        {
           "version": "2.9.1",
           "files": {
             "linux-arm64": {
@@ -19481,26 +22077,6 @@
               "name": "watchexec-2.2.1-aarch64-apple-darwin.tar.xz",
               "url": "https://github.com/watchexec/watchexec/releases/download/v2.2.1/watchexec-2.2.1-aarch64-apple-darwin.tar.xz",
               "sha256": "ac9db54f84d76763709b5526c699c46e99286976341be2cd999ce4e2c98d9998"
-            }
-          }
-        },
-        {
-          "version": "2.2.0",
-          "files": {
-            "linux-arm64": {
-              "name": "watchexec-2.2.0-aarch64-unknown-linux-musl.tar.xz",
-              "url": "https://github.com/watchexec/watchexec/releases/download/v2.2.0/watchexec-2.2.0-aarch64-unknown-linux-musl.tar.xz",
-              "sha256": "cbd8b581da2d7f608298b58640405a2816610f5d7265b4b5474b362a2c7822b8"
-            },
-            "linux-x86_64": {
-              "name": "watchexec-2.2.0-x86_64-unknown-linux-musl.tar.xz",
-              "url": "https://github.com/watchexec/watchexec/releases/download/v2.2.0/watchexec-2.2.0-x86_64-unknown-linux-musl.tar.xz",
-              "sha256": "6a870fe0b0dd00758af30f4619edccecd7e5de9c3eac34815956477bce725e0f"
-            },
-            "macos-arm64": {
-              "name": "watchexec-2.2.0-aarch64-apple-darwin.tar.xz",
-              "url": "https://github.com/watchexec/watchexec/releases/download/v2.2.0/watchexec-2.2.0-aarch64-apple-darwin.tar.xz",
-              "sha256": "3df8aa464c7a12b1fde44f2c1d603eb1a0a3384d6e51cc9f1d2f02971f998f04"
             }
           }
         },
@@ -21366,6 +23942,412 @@
               "name": "zig-aarch64-macos-0.14.1.tar.xz",
               "url": "https://ziglang.org/download/0.14.1/zig-aarch64-macos-0.14.1.tar.xz",
               "sha256": "39f3dc5e79c22088ce878edc821dedb4ca5a1cd9f5ef915e9b3cc3053e8faefa"
+            }
+          }
+        }
+      ]
+    },
+    "zizmor": {
+      "recipe": "[github]\nrepo = \"zizmorcore/zizmor\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"zizmor-aarch64-apple-darwin.tar.gz\"\nlinux-x86_64 = \"zizmor-x86_64-unknown-linux-gnu.tar.gz\"\nlinux-arm64 = \"zizmor-aarch64-unknown-linux-gnu.tar.gz\"\n\n[commands]\nzizmor = \"zizmor\"\n\n[generate-completions]\nzizmor = [\"--completions\", \"{shell}\"]\n",
+      "description": "Find security problems in GitHub Actions workflows",
+      "releases": [
+        {
+          "version": "1.33.1",
+          "files": {
+            "linux-arm64": {
+              "name": "zizmor-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.33.1/zizmor-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "aa487c792a7cbbe86e4f8dccd3b66de33b3b51813c090aaa0842d7ea08a3fc35"
+            },
+            "linux-x86_64": {
+              "name": "zizmor-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.33.1/zizmor-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "3e6a301c7a820a2501915f5a9de8c0486da82bdec7965f068477538a98743d43"
+            },
+            "macos-arm64": {
+              "name": "zizmor-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.33.1/zizmor-aarch64-apple-darwin.tar.gz",
+              "sha256": "68516d45723aac36e9c87c47d56e8418009fcb919c6ceb44514d85b9d0c1c011"
+            }
+          }
+        },
+        {
+          "version": "1.33.0",
+          "files": {
+            "linux-arm64": {
+              "name": "zizmor-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.33.0/zizmor-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "8a0577fc0da395febe1f37194280b6169818eb8f6924318d0e941de277dbe8f5"
+            },
+            "linux-x86_64": {
+              "name": "zizmor-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.33.0/zizmor-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "d38ea7058985610f989e1798dba346962dbec479858d14306e1f2202116563ad"
+            },
+            "macos-arm64": {
+              "name": "zizmor-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.33.0/zizmor-aarch64-apple-darwin.tar.gz",
+              "sha256": "c04e784f78cc9c4d5fa751603e6abc1b32eae32233ca088688f40031fd31642b"
+            }
+          }
+        },
+        {
+          "version": "1.32.0",
+          "files": {
+            "linux-arm64": {
+              "name": "zizmor-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.32.0/zizmor-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "cb152b207f815116d7fa1c1ee4614f61578803351395052908095e79adfd9fd0"
+            },
+            "linux-x86_64": {
+              "name": "zizmor-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.32.0/zizmor-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "bb110cc765eca9cd7efb2e284a956be5974c60027b0970f16397d86208a9957b"
+            },
+            "macos-arm64": {
+              "name": "zizmor-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.32.0/zizmor-aarch64-apple-darwin.tar.gz",
+              "sha256": "6efed18c4539a663fd3c851a2be9533fd8456c4e646d9416206da059154a0d3c"
+            }
+          }
+        },
+        {
+          "version": "1.31.1",
+          "files": {
+            "linux-arm64": {
+              "name": "zizmor-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.31.1/zizmor-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "37eebbd5762a44f262d94875431b14a6d2402991e90a685113ea97b8b41be833"
+            },
+            "linux-x86_64": {
+              "name": "zizmor-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.31.1/zizmor-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "d185f726bdaf92df78273217dfdd24ebcd6b0ef48cf3ce776ff5762b6e138c99"
+            },
+            "macos-arm64": {
+              "name": "zizmor-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.31.1/zizmor-aarch64-apple-darwin.tar.gz",
+              "sha256": "ad5aa633cd56215b11e6c51d51f90c7e6b22904a75047d1215abbd422f61d698"
+            }
+          }
+        },
+        {
+          "version": "1.31.0",
+          "files": {
+            "linux-arm64": {
+              "name": "zizmor-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.31.0/zizmor-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "99b53699d8fd4f7891a2505d740a6e5b05cd6f3a329e31bad1b8ff24e35d9513"
+            },
+            "linux-x86_64": {
+              "name": "zizmor-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.31.0/zizmor-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "95776c59c2d4c0d6e10560647b4830762b8dbcca8d7d9b7469ff227c73a6fee6"
+            },
+            "macos-arm64": {
+              "name": "zizmor-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.31.0/zizmor-aarch64-apple-darwin.tar.gz",
+              "sha256": "59cbfffe055f7b605bcc9eae7631073f0c4322be8eb09c670d6a2c23108ba6b9"
+            }
+          }
+        },
+        {
+          "version": "1.30.1",
+          "files": {
+            "linux-arm64": {
+              "name": "zizmor-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.30.1/zizmor-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "7ff1dce33bdd18fd2a4affe63bdd47efcccca97b2cec1c1863ec26e9e2647540"
+            },
+            "linux-x86_64": {
+              "name": "zizmor-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.30.1/zizmor-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "e65324f4430c2717591937edcec90ccbefaf14c174f8ec9415e03ca875b46e1a"
+            },
+            "macos-arm64": {
+              "name": "zizmor-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.30.1/zizmor-aarch64-apple-darwin.tar.gz",
+              "sha256": "e28d22b087f9ebb8d99da6e740d348c930f559961c7c3f12badda54f882195a2"
+            }
+          }
+        },
+        {
+          "version": "1.30.0",
+          "files": {
+            "linux-arm64": {
+              "name": "zizmor-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.30.0/zizmor-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "018a024d6b6d09733b07f6ef42838d984c23ec04bc9b2acd55f7d67826aeafe5"
+            },
+            "linux-x86_64": {
+              "name": "zizmor-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.30.0/zizmor-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "ec8c95cd800845abb9bbc5f377ec7c57d2eb8e2386a00a201d3a74ee4092e5ed"
+            },
+            "macos-arm64": {
+              "name": "zizmor-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.30.0/zizmor-aarch64-apple-darwin.tar.gz",
+              "sha256": "c9c5d83730efb86f2cd71b487605c00a4d63903e4f9458485ed5eac3b1924ab1"
+            }
+          }
+        },
+        {
+          "version": "1.29.0",
+          "files": {
+            "linux-arm64": {
+              "name": "zizmor-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.29.0/zizmor-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "415eaa7c0a06479a701b8e44a3e812c1047decc848ec4bede7bd6bbf49f22d20"
+            },
+            "linux-x86_64": {
+              "name": "zizmor-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.29.0/zizmor-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "dd96df044a6e8538d5f423790f453bdd03d49e5b2bcc38214acc41a2f1297839"
+            },
+            "macos-arm64": {
+              "name": "zizmor-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.29.0/zizmor-aarch64-apple-darwin.tar.gz",
+              "sha256": "720322fade9e83a9c7953944c438f2ba942636b86b96a8f0e6b15ce94c8a6b6f"
+            }
+          }
+        },
+        {
+          "version": "1.28.0",
+          "files": {
+            "linux-arm64": {
+              "name": "zizmor-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.28.0/zizmor-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "324e43770cfacf4216f8aefb287263b5b5c733c85b03bf7583b5cc4a0460239e"
+            },
+            "linux-x86_64": {
+              "name": "zizmor-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.28.0/zizmor-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "e87b67160194884e375a46a12c57ccc904f762b53845f254fab7f17d98809c09"
+            },
+            "macos-arm64": {
+              "name": "zizmor-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.28.0/zizmor-aarch64-apple-darwin.tar.gz",
+              "sha256": "54949bbd6b4c8527046bb8990bac9e0dab3eec787640f4e6199ae121dd1040be"
+            }
+          }
+        },
+        {
+          "version": "1.27.0",
+          "files": {
+            "linux-arm64": {
+              "name": "zizmor-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.27.0/zizmor-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "46fceee9a8262dca0e61f8463204e1f0f3a63bf6c20fa3ef9a5c1b3cff7b17b0"
+            },
+            "linux-x86_64": {
+              "name": "zizmor-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.27.0/zizmor-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "277f2bd8fd37cf60c42ab7afca6faa884e65440fa31e02b44bdaae60f62a358f"
+            },
+            "macos-arm64": {
+              "name": "zizmor-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.27.0/zizmor-aarch64-apple-darwin.tar.gz",
+              "sha256": "81336423d1b280c5dd0cdd8644a1e5f3238ab3ceb8d6e4334dfd05dab95a8a86"
+            }
+          }
+        },
+        {
+          "version": "1.26.1",
+          "files": {
+            "linux-arm64": {
+              "name": "zizmor-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.26.1/zizmor-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "711f5af366b299128f9a04b1470e37d990b41fbd21f14a1a4148d25004a83762"
+            },
+            "linux-x86_64": {
+              "name": "zizmor-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.26.1/zizmor-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "8556289a64e7aaf2400cd516f61a471aa91c5902cc56ad96a82fd12f90c2ef73"
+            },
+            "macos-arm64": {
+              "name": "zizmor-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.26.1/zizmor-aarch64-apple-darwin.tar.gz",
+              "sha256": "68ab2b37836bbd44f6cfffcc102b9ffffbc20c5d67d84293dafb63bd2775a1da"
+            }
+          }
+        },
+        {
+          "version": "1.26.0",
+          "files": {
+            "linux-arm64": {
+              "name": "zizmor-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.26.0/zizmor-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "d6863a718c34ab7f3abe8006b892671271727a95937457828b911191334c66f1"
+            },
+            "linux-x86_64": {
+              "name": "zizmor-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.26.0/zizmor-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "b9dfe966a613ef7b7f06f06271cb4bd138021d59685a5eb9ed03d44c6cf50f8f"
+            },
+            "macos-arm64": {
+              "name": "zizmor-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.26.0/zizmor-aarch64-apple-darwin.tar.gz",
+              "sha256": "934d5f934975a84bca84963712aa9e326893bd394912339f39e4050e1d5a4634"
+            }
+          }
+        },
+        {
+          "version": "1.25.2",
+          "files": {
+            "linux-arm64": {
+              "name": "zizmor-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.25.2/zizmor-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "4b4b9491112c2a09b318101c0d3349b73af1c4f532e097dd6d0164f2abda760d"
+            },
+            "linux-x86_64": {
+              "name": "zizmor-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.25.2/zizmor-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "aa1facd105f0d83fe5c55b1adcd9d7417de5d83aa27471f91dc0b66cf3803577"
+            },
+            "macos-arm64": {
+              "name": "zizmor-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.25.2/zizmor-aarch64-apple-darwin.tar.gz",
+              "sha256": "624ef0e09521aecd862126be0f6d7754669af2646750d68ac48a114be33c3146"
+            }
+          }
+        },
+        {
+          "version": "1.25.1",
+          "files": {
+            "linux-arm64": {
+              "name": "zizmor-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.25.1/zizmor-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "6784343853c37957df70e305fcea00b47d38a02fc30320442c23561286f3a8fc"
+            },
+            "linux-x86_64": {
+              "name": "zizmor-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.25.1/zizmor-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "3f481529c684f20ff421fe0dcf3c874eeb23b0ba31c45e7ad3ddf34c8d165648"
+            },
+            "macos-arm64": {
+              "name": "zizmor-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.25.1/zizmor-aarch64-apple-darwin.tar.gz",
+              "sha256": "2f4d8a7a331f282e813feb5ffe133df498c57fe803ccd9ad17707f7a0dd203ed"
+            }
+          }
+        },
+        {
+          "version": "1.25.0",
+          "files": {
+            "linux-arm64": {
+              "name": "zizmor-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.25.0/zizmor-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "6214a8e291a07a3b33c652260ee5caa6501e192cf20ff3a06db7a350e93bad93"
+            },
+            "linux-x86_64": {
+              "name": "zizmor-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.25.0/zizmor-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "a16853f39c9e059aed04f3f7961acb75468af67b235ae36a9faff337d61e3d24"
+            },
+            "macos-arm64": {
+              "name": "zizmor-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.25.0/zizmor-aarch64-apple-darwin.tar.gz",
+              "sha256": "d57861fd237055b2730e6a008289ffd8e8107e7d348ca31564d25863b7c66e64"
+            }
+          }
+        },
+        {
+          "version": "1.24.1",
+          "files": {
+            "linux-arm64": {
+              "name": "zizmor-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.24.1/zizmor-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "d66e37ef8a375fb07939c630ebf9709a6e0f20242bdc3faf672a7ed97e0b768d"
+            },
+            "linux-x86_64": {
+              "name": "zizmor-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.24.1/zizmor-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "a8000f3c683319a523d3b20df0e75457ba591f049cfcbfa98966631b56733c03"
+            },
+            "macos-arm64": {
+              "name": "zizmor-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.24.1/zizmor-aarch64-apple-darwin.tar.gz",
+              "sha256": "fc4ea59e18bc028dddb5f710b16dbc361b01ff1e7a20c03b8e5778366ca9f4e1"
+            }
+          }
+        },
+        {
+          "version": "1.24.0",
+          "files": {
+            "linux-arm64": {
+              "name": "zizmor-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.24.0/zizmor-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "2739eeae98fdc2ea204cf56cf4dd7cbce7c4f3f00a54fc2960ab41c95fe83fbd"
+            },
+            "linux-x86_64": {
+              "name": "zizmor-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.24.0/zizmor-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "0626c578265cdd42724fa3f63447c336ede7d989f95b9ffa7a992eace82d68da"
+            },
+            "macos-arm64": {
+              "name": "zizmor-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.24.0/zizmor-aarch64-apple-darwin.tar.gz",
+              "sha256": "dfae80dfb23cf48778a80799809c971a1b0cb37f341a4044dcf844d7acdb0b10"
+            }
+          }
+        },
+        {
+          "version": "1.23.1",
+          "files": {
+            "linux-arm64": {
+              "name": "zizmor-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.23.1/zizmor-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "3725d7cd7102e4d70827186389f7d5930b6878232930d0a3eb058d7e5b47e658"
+            },
+            "linux-x86_64": {
+              "name": "zizmor-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.23.1/zizmor-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "67a8df0a14352dd81882e14876653d097b99b0f4f6b6fe798edc0320cff27aff"
+            },
+            "macos-arm64": {
+              "name": "zizmor-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.23.1/zizmor-aarch64-apple-darwin.tar.gz",
+              "sha256": "2632561b974c69f952258c1ab4b7432d5c7f92e555704155c3ac28a2910bd717"
+            }
+          }
+        },
+        {
+          "version": "1.23.0",
+          "files": {
+            "linux-arm64": {
+              "name": "zizmor-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.23.0/zizmor-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "e140f07a78e7c05ffc86273c4a4935cbe76bba24a322e0e6ee237a9c4662c65d"
+            },
+            "linux-x86_64": {
+              "name": "zizmor-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.23.0/zizmor-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "5c86c299a6f59e7b91e43fa6b3826add93edf3b1468d24775992604a5e41797b"
+            },
+            "macos-arm64": {
+              "name": "zizmor-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.23.0/zizmor-aarch64-apple-darwin.tar.gz",
+              "sha256": "2263ca6af1248539bfb2962a1966183709139e2e87bdf4023a913b06ebbde6c4"
+            }
+          }
+        },
+        {
+          "version": "1.22.0",
+          "files": {
+            "linux-arm64": {
+              "name": "zizmor-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.22.0/zizmor-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "afa6ea4ad183582adaf1610399ed9e697322a2374d377ccdb149216840f5171d"
+            },
+            "linux-x86_64": {
+              "name": "zizmor-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.22.0/zizmor-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "f7633bbf155cddebd3fdfdcbfaa777a4e89e4da1bc719b08dfa9ae50e5daae46"
+            },
+            "macos-arm64": {
+              "name": "zizmor-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.22.0/zizmor-aarch64-apple-darwin.tar.gz",
+              "sha256": "24bee9d58ac48639a3b10ca3cf5f797d52937ab2d7d2daf73c62bbfc0651a6ed"
             }
           }
         }
