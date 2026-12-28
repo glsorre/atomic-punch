@@ -21,6 +21,15 @@ linux-arm64 = "hexyl-v{version}-aarch64-unknown-linux-gnu.tar.gz"
 `.tar.bz2`, `.tar.xz` or `.zip`) or the program itself. From `punch` 0.4.0 on, the program
 can also be compressed as `.gz` or `.bz2`; `.tar.bz2` needs that version too.
 
+`punch` leaves out versions such as `1.0.0-rc.1`. If they are all that the author
+releases, add `prerelease-versions = true` under `[github]`. This needs `punch` 0.5.0.
+
+- What the author marks as a pre-release on GitHub is still left out.
+- `1.0.0` counts as newer than `1.0.0-rc.1`, but `1.1.0-rc.1` as newer than both. Remove
+  the line once the author has final releases, if you want only those.
+- The number needs a dot before it: `rc.10` is newer than `rc.9`, but `rc10` is older than
+  `rc9`. A version with a second hyphen, such as `1.0.0-rc-1`, is left out.
+
 Tell `punch` where your recipes are by adding this to `~/.punch/punch.toml`:
 
 ```toml

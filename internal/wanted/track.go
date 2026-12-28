@@ -10,15 +10,16 @@ import (
 
 // Track is the range of versions that a Package follows, as the user writes it:
 // Latest, a release line such as "22" or "22.3", or an exact version. Three or
-// more numbers make an exact version; fewer make a line, which includes a
-// version of just those numbers.
+// more numbers make an exact version, and so does a prerelease such as "22.3.0-rc.1";
+// fewer make a line, which includes a version of just those numbers and its
+// prereleases.
 type Track string
 
 // Latest is the Track of the newest release, or of the newest LTS one if the
 // Upstream has those. Includes cannot tell, so callers must see to that.
 const Latest Track = "latest"
 
-var versionPattern = regexp.MustCompile(`^\d+(\.\d+)*$`)
+var versionPattern = regexp.MustCompile(`^\d+(\.\d+)*(-[0-9A-Za-z]+(\.[0-9A-Za-z]+)*)?$`)
 
 // ParseTrack reads a Track as the user writes it.
 func ParseTrack(text string) (Track, error) {
@@ -29,7 +30,9 @@ func ParseTrack(text string) (Track, error) {
 }
 
 // IsExact reports whether the Track is one exact version.
-func (t Track) IsExact() bool { return strings.Count(string(t), ".") >= 2 }
+func (t Track) IsExact() bool {
+	return strings.Count(string(t), ".") >= 2 || strings.Contains(string(t), "-")
+}
 
 // Includes reports whether version is within the Track.
 func (t Track) Includes(version string) bool {
@@ -39,7 +42,7 @@ func (t Track) Includes(version string) bool {
 	case t.IsExact():
 		return false
 	default:
-		return strings.HasPrefix(version, string(t)+".")
+		return strings.HasPrefix(version, string(t)+".") || strings.HasPrefix(version, string(t)+"-")
 	}
 }
 

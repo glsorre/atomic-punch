@@ -159,6 +159,10 @@ var Shells = []Shell{Bash, Zsh, Fish}
 type GitHub struct {
 	Repo string `toml:"repo"` // "owner/name"
 	Tag  string `toml:"tag"`  // release tag, containing VersionPlaceholder
+	// PrereleaseVersions is for an Upstream whose normal releases have versions such as
+	// "1.0.0-rc.1", which are left out otherwise. What it marks as a prerelease on
+	// GitHub is left out regardless.
+	PrereleaseVersions bool `toml:"prerelease-versions"`
 }
 
 var (

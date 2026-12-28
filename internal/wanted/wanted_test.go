@@ -39,6 +39,35 @@ func commit(t *testing.T, change *wanted.Change, err error) {
 	}
 }
 
+func TestTracksWithPrereleases(t *testing.T) {
+	for text, want := range map[string]struct {
+		isExact            bool
+		includes, excludes string
+	}{
+		"latest":       {false, "1.0.0-rc.1", ""},
+		"1":            {false, "1.0.0-rc.1", "10.0.0-rc.1"},
+		"1.0":          {false, "1.0-rc.1", "1.1.0-rc.1"},
+		"1.0.0":        {true, "1.0.0", "1.0.0-rc.1"},
+		"1.0.0-rc.1":   {true, "1.0.0-rc.1", "1.0.0-rc.10"},
+		"2-rc1":        {true, "2-rc1", "2"},
+		"1.0.0-rc.107": {true, "1.0.0-rc.107", "1.0.0"},
+	} {
+		track, err := wanted.ParseTrack(text)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if track.IsExact() != want.isExact || !track.Includes(want.includes) || want.excludes != "" && track.Includes(want.excludes) {
+			t.Errorf("%s: got IsExact %v, Includes(%s) %v and Includes(%s) %v", text, track.IsExact(),
+				want.includes, track.Includes(want.includes), want.excludes, track.Includes(want.excludes))
+		}
+	}
+	for _, invalid := range []string{"-rc.1", "1.0.0-", "1.0.0-rc.", "1.0.0-../x", "1.0.0-rc/1", "v1.0.0-rc.1"} {
+		if _, err := wanted.ParseTrack(invalid); err == nil {
+			t.Errorf("accepted %q", invalid)
+		}
+	}
+}
+
 const handWritten = `# My tools
 note = """
 [packages]

@@ -1,6 +1,7 @@
 package upstream_test
 
 import (
+	"cmp"
 	"fmt"
 	"net/http"
 	"net/http/httptest"
@@ -101,6 +102,54 @@ func TestPrereleasesAreLeftOut(t *testing.T) {
 	// Upstreams sometimes forget to flag a prerelease.
 	got := versionsOf(t, flagged, release("v2.0.0-rc.1"), release("v2.0.0rc1"), release("v1.0.0"))
 	expectVersions(t, got, "1.0.0")
+}
+
+func TestPrereleaseVersionsCountIfTheRecipeSaysSo(t *testing.T) {
+	flagged := release("v1.0.0-rc.103")
+	flagged.Prerelease = true
+	r := demo
+	r.GitHub.PrereleaseVersions = true
+	client := upstream.Client{GitHubURL: githubtest.Start(t, release("v1.0.0-rc.99"), flagged, release("v0.9.0"),
+		release("v1.0.0-rc.107"), release("v1.0.0"), release("nightly"), release("v1.0.0-rc..1"), release("v1.0.0-rc/1"),
+		release("pack-v1.0.0-rc.108"))}
+	releases, err := client.Releases(t.Context(), r)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var got []string
+	for _, r := range releases {
+		got = append(got, r.Version)
+	}
+	expectVersions(t, got, "1.0.0", "1.0.0-rc.107", "1.0.0-rc.99", "0.9.0")
+
+	for version, want := range map[string]bool{"1.0.0-rc.107": true, "1.0.0-rc.103": false} {
+		if _, ok, err := client.Release(t.Context(), r, version); err != nil || ok != want {
+			t.Errorf("%s: got ok %v (err %v), want %v", version, ok, err, want)
+		}
+	}
+	if _, ok, err := client.Release(t.Context(), demo, "1.0.0-rc.107"); err != nil || ok {
+		t.Errorf("got ok %v (err %v) for a Recipe that does not say so", ok, err)
+	}
+}
+
+func TestVersionsAreInTheOrderOfSemanticVersioning(t *testing.T) {
+	ordered := []string{"0.9", "1.0.0-1", "1.0.0-alpha", "1.0.0-alpha.1", "1.0.0-alpha.beta", "1.0.0-beta.2",
+		"1.0.0-beta.11", "1.0.0-rc.1", "1.0.0", "1.0.1-rc.1", "1.0.1", "1.10.0"}
+	for i, a := range ordered {
+		for j, b := range ordered {
+			if got, want := upstream.CompareVersions(a, b), cmp.Compare(i, j); got != want {
+				t.Errorf("comparing %s with %s: got %d, want %d", a, b, got, want)
+			}
+		}
+	}
+}
+
+func TestLinesOfPrereleases(t *testing.T) {
+	for version, want := range map[string][2]string{"2-rc.1": {"2", "2."}, "2.1-rc.1": {"2", "2.1"}, "2.1.0-rc.1": {"2", "2.1"}} {
+		if got := [2]string{upstream.Major(version), upstream.Minor(version)}; got != want {
+			t.Errorf("%s: got lines %q, want %q", version, got, want)
+		}
+	}
 }
 
 func TestMovingTagsAreLeftOut(t *testing.T) {

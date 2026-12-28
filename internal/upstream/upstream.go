@@ -67,7 +67,8 @@ type File struct {
 
 // Releases returns every installable release, newest version first.
 // Prereleases, moving tags and releases with none of the Recipe's files are
-// left out. For RustSite, a file may turn out not to exist: see WithChecksums.
+// left out, except that a Recipe can have versions such as "2.0.0-rc.1" count: see
+// recipe.GitHub. For RustSite, a file may turn out not to exist: see WithChecksums.
 func (c Client) Releases(ctx context.Context, r recipe.Recipe) ([]Release, error) {
 	var releases []Release
 	var err error
@@ -311,7 +312,7 @@ func get(ctx context.Context, url string, header http.Header) (*http.Response, e
 // release returns l as a release of r's Package, or ok false if it is not an
 // installable one.
 func (l githubRelease) release(r recipe.Recipe) (release Release, ok bool) {
-	version, ok := versionFromTag(r.GitHub.Tag, l.Tag)
+	version, ok := versionFromTag(r.GitHub, l.Tag)
 	if !ok || l.Prerelease || l.Draft {
 		return Release{}, false
 	}
@@ -357,31 +358,72 @@ func (l githubRelease) file(name string) (file File, ok bool) {
 // safe to use as a directory name.
 var versionPattern = regexp.MustCompile(`^\d{1,18}(\.\d{1,18})*$`)
 
-func versionFromTag(pattern, tag string) (version string, ok bool) {
-	prefix, suffix, _ := strings.Cut(pattern, recipe.VersionPlaceholder)
+// prereleasePattern accepts a version such as "2.0.0-rc.1". Unlike Semantic Versioning,
+// it allows no second hyphen, as in "2.0.0-rc-1", since what follows one is often not
+// part of the version. It too makes a version safe to use as a directory name.
+var prereleasePattern = regexp.MustCompile(`^\d{1,18}(\.\d{1,18})*-[0-9A-Za-z]{1,18}(\.[0-9A-Za-z]{1,18})*$`)
+
+func versionFromTag(github recipe.GitHub, tag string) (version string, ok bool) {
+	prefix, suffix, _ := strings.Cut(github.Tag, recipe.VersionPlaceholder)
 	version, hasPrefix := strings.CutPrefix(tag, prefix)
 	version, hasSuffix := strings.CutSuffix(version, suffix)
-	return version, hasPrefix && hasSuffix && versionPattern.MatchString(version)
+	isVersion := versionPattern.MatchString(version) || github.PrereleaseVersions && prereleasePattern.MatchString(version)
+	return version, hasPrefix && hasSuffix && isVersion
 }
 
 // CompareVersions orders the versions of Releases: it is negative if a is older
-// than b, and positive if it is newer.
+// than b, and positive if it is newer. A prerelease, such as "2.0.0-rc.1", is older than
+// the version it leads to. Prereleases of the same version are in the order of Semantic
+// Versioning, so "rc.10" is newer than "rc.9", but "rc10" is older than "rc9".
 func CompareVersions(a, b string) int {
-	return slices.CompareFunc(strings.Split(a, "."), strings.Split(b, "."), func(x, y string) int {
+	a, prereleaseA, isPrereleaseA := strings.Cut(a, "-")
+	b, prereleaseB, isPrereleaseB := strings.Cut(b, "-")
+	byNumbers := slices.CompareFunc(strings.Split(a, "."), strings.Split(b, "."), func(x, y string) int {
 		m, _ := strconv.Atoi(x)
 		n, _ := strconv.Atoi(y)
 		return cmp.Compare(m, n)
 	})
+	switch {
+	case byNumbers != 0:
+		return byNumbers
+	case isPrereleaseA && isPrereleaseB:
+		return slices.CompareFunc(strings.Split(prereleaseA, "."), strings.Split(prereleaseB, "."), comparePrereleaseParts)
+	case isPrereleaseA:
+		return -1
+	case isPrereleaseB:
+		return 1
+	default:
+		return 0
+	}
+}
+
+// comparePrereleaseParts orders numbers by value and before words, which are in
+// alphabetical order.
+func comparePrereleaseParts(x, y string) int {
+	m, errX := strconv.Atoi(x)
+	n, errY := strconv.Atoi(y)
+	switch {
+	case errX == nil && errY == nil:
+		return cmp.Compare(m, n)
+	case errX == nil:
+		return -1
+	case errY == nil:
+		return 1
+	default:
+		return cmp.Compare(x, y)
+	}
 }
 
 // Major returns the first number of a version, which names its major line.
 func Major(version string) string {
+	version, _, _ = strings.Cut(version, "-")
 	major, _, _ := strings.Cut(version, ".")
 	return major
 }
 
 // Minor returns the first two numbers of a version, which name its minor line.
 func Minor(version string) string {
+	version, _, _ = strings.Cut(version, "-")
 	major, rest, _ := strings.Cut(version, ".")
 	minor, _, _ := strings.Cut(rest, ".")
 	return major + "." + minor
