@@ -24393,6 +24393,26 @@
       "description": "Find security problems in GitHub Actions workflows",
       "releases": [
         {
+          "version": "1.34.0",
+          "files": {
+            "linux-arm64": {
+              "name": "zizmor-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.34.0/zizmor-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "c150b694fae62a0e7f543dfac0ddb3d2662a2016d3948e5fb7c15ac28212f75f"
+            },
+            "linux-x86_64": {
+              "name": "zizmor-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.34.0/zizmor-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "00033f081cb32597a3b65c1eb127d463fa2ea3a568ff3f0c0a0b7eeb4c0fed50"
+            },
+            "macos-arm64": {
+              "name": "zizmor-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.34.0/zizmor-aarch64-apple-darwin.tar.gz",
+              "sha256": "11900d0d5422481b8991367e94ae4951f351060948e3ba8cd5d7436c6bc8ae0d"
+            }
+          }
+        },
+        {
           "version": "1.33.1",
           "files": {
             "linux-arm64": {
@@ -24769,26 +24789,6 @@
               "name": "zizmor-aarch64-apple-darwin.tar.gz",
               "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.23.0/zizmor-aarch64-apple-darwin.tar.gz",
               "sha256": "2263ca6af1248539bfb2962a1966183709139e2e87bdf4023a913b06ebbde6c4"
-            }
-          }
-        },
-        {
-          "version": "1.22.0",
-          "files": {
-            "linux-arm64": {
-              "name": "zizmor-aarch64-unknown-linux-gnu.tar.gz",
-              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.22.0/zizmor-aarch64-unknown-linux-gnu.tar.gz",
-              "sha256": "afa6ea4ad183582adaf1610399ed9e697322a2374d377ccdb149216840f5171d"
-            },
-            "linux-x86_64": {
-              "name": "zizmor-x86_64-unknown-linux-gnu.tar.gz",
-              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.22.0/zizmor-x86_64-unknown-linux-gnu.tar.gz",
-              "sha256": "f7633bbf155cddebd3fdfdcbfaa777a4e89e4da1bc719b08dfa9ae50e5daae46"
-            },
-            "macos-arm64": {
-              "name": "zizmor-aarch64-apple-darwin.tar.gz",
-              "url": "https://github.com/zizmorcore/zizmor/releases/download/v1.22.0/zizmor-aarch64-apple-darwin.tar.gz",
-              "sha256": "24bee9d58ac48639a3b10ca3cf5f797d52937ab2d7d2daf73c62bbfc0651a6ed"
             }
           }
         }
