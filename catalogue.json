@@ -8191,6 +8191,26 @@
       "description": "Read Markdown in the terminal",
       "releases": [
         {
+          "version": "3.1.1",
+          "files": {
+            "linux-arm64": {
+              "name": "glow_3.1.1_Linux_arm64.tar.gz",
+              "url": "https://github.com/charmbracelet/glow/releases/download/v3.1.1/glow_3.1.1_Linux_arm64.tar.gz",
+              "sha256": "d3d0bccc7de6790e5e8d0257e30b383e3c5601e785ef69b7174cae88cb78b0b2"
+            },
+            "linux-x86_64": {
+              "name": "glow_3.1.1_Linux_x86_64.tar.gz",
+              "url": "https://github.com/charmbracelet/glow/releases/download/v3.1.1/glow_3.1.1_Linux_x86_64.tar.gz",
+              "sha256": "0eafdea6f82368a37e988c55c27def515bc04665c83192d1099a9029a879525d"
+            },
+            "macos-arm64": {
+              "name": "glow_3.1.1_Darwin_arm64.tar.gz",
+              "url": "https://github.com/charmbracelet/glow/releases/download/v3.1.1/glow_3.1.1_Darwin_arm64.tar.gz",
+              "sha256": "d6c77529f9622dc914e8408592e6ef316fe0baaa657be2faa0caa60529a7ffe9"
+            }
+          }
+        },
+        {
           "version": "3.1.0",
           "files": {
             "linux-arm64": {
