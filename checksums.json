@@ -1034,6 +1034,21 @@
     "url": "https://github.com/atuinsh/atuin/releases/download/v18.29.0/atuin-x86_64-unknown-linux-gnu.tar.gz",
     "sha256": "5cfb3fdd75cbc5ca17c3d709381d67fc2dcc83f34234c957264dad0a15d3cca6"
   },
+  "atuin/18.30.0/atuin-aarch64-apple-darwin.tar.gz": {
+    "name": "atuin-aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/atuinsh/atuin/releases/download/v18.30.0/atuin-aarch64-apple-darwin.tar.gz",
+    "sha256": "85d0a9c0466fc7c143e9614bd01648791489c35caff23b7528474369805e4480"
+  },
+  "atuin/18.30.0/atuin-aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "atuin-aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/atuinsh/atuin/releases/download/v18.30.0/atuin-aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "8a18180251a8fdef5b7a5b63beda2f0810dc9ab2d5af2b011b2667c50b6da2fc"
+  },
+  "atuin/18.30.0/atuin-x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "atuin-x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/atuinsh/atuin/releases/download/v18.30.0/atuin-x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "79817f26dffaa48e3048582273ad7a3036178a99c22a714e16c2fd716d4941b8"
+  },
   "bat/0.15.3/bat-v0.15.3-aarch64-unknown-linux-gnu.tar.gz": {
     "name": "bat-v0.15.3-aarch64-unknown-linux-gnu.tar.gz",
     "url": "https://github.com/sharkdp/bat/releases/download/v0.15.3/bat-v0.15.3-aarch64-unknown-linux-gnu.tar.gz",
@@ -11199,6 +11214,21 @@
     "name": "pnpm-linux-x64.tar.gz",
     "url": "https://github.com/pnpm/pnpm/releases/download/v11.29.1/pnpm-linux-x64.tar.gz",
     "sha256": "03ef20107ae3738cfad4c3cc32e54c3c1ba145d1b28c51ad6043515674aa87dc"
+  },
+  "pnpm/11.29.2/pnpm-darwin-arm64.tar.gz": {
+    "name": "pnpm-darwin-arm64.tar.gz",
+    "url": "https://github.com/pnpm/pnpm/releases/download/v11.29.2/pnpm-darwin-arm64.tar.gz",
+    "sha256": "2be72d9cd65e0e1a6f13996d1e93bddd6098cf37e9dc83a00d3ce26d2068ff46"
+  },
+  "pnpm/11.29.2/pnpm-linux-arm64.tar.gz": {
+    "name": "pnpm-linux-arm64.tar.gz",
+    "url": "https://github.com/pnpm/pnpm/releases/download/v11.29.2/pnpm-linux-arm64.tar.gz",
+    "sha256": "4477bc7f3ab3a35035759376803c70f36acf99e251dffe78eb7a9434ae913c78"
+  },
+  "pnpm/11.29.2/pnpm-linux-x64.tar.gz": {
+    "name": "pnpm-linux-x64.tar.gz",
+    "url": "https://github.com/pnpm/pnpm/releases/download/v11.29.2/pnpm-linux-x64.tar.gz",
+    "sha256": "43efa929aa4ca712c59212df67ef74521986f4f3ce09f48f7e691d371b9be852"
   },
   "pnpm/12.15.0/pnpm-darwin-arm64.tar.gz": {
     "name": "pnpm-darwin-arm64.tar.gz",
