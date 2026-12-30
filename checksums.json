@@ -2589,6 +2589,21 @@
     "url": "https://github.com/twpayne/chezmoi/releases/download/v2.75.0/chezmoi_2.75.0_linux_arm64.tar.gz",
     "sha256": "e591b245c90a553ca7c5cdf124db4f91fecce93a7e1d8ebdb7bc9cca07143133"
   },
+  "chezmoi/2.75.1/chezmoi_2.75.1_darwin_arm64.tar.gz": {
+    "name": "chezmoi_2.75.1_darwin_arm64.tar.gz",
+    "url": "https://github.com/twpayne/chezmoi/releases/download/v2.75.1/chezmoi_2.75.1_darwin_arm64.tar.gz",
+    "sha256": "11f3ba2fadba9165a75e864e6410d503df5416a1a499fd18223e7c6d19613b0e"
+  },
+  "chezmoi/2.75.1/chezmoi_2.75.1_linux_amd64.tar.gz": {
+    "name": "chezmoi_2.75.1_linux_amd64.tar.gz",
+    "url": "https://github.com/twpayne/chezmoi/releases/download/v2.75.1/chezmoi_2.75.1_linux_amd64.tar.gz",
+    "sha256": "f7bd1fc238c8d5d21f7f1e9de4b9c81408f45f4b7856e001fa5185b19cf5ef26"
+  },
+  "chezmoi/2.75.1/chezmoi_2.75.1_linux_arm64.tar.gz": {
+    "name": "chezmoi_2.75.1_linux_arm64.tar.gz",
+    "url": "https://github.com/twpayne/chezmoi/releases/download/v2.75.1/chezmoi_2.75.1_linux_arm64.tar.gz",
+    "sha256": "12364d570ae31725b9591baa7c8381ca099e98c2f40a28d519f394795cd9843a"
+  },
   "cloudflared/2020.11.11/cloudflared-linux-amd64": {
     "name": "cloudflared-linux-amd64",
     "url": "https://github.com/cloudflare/cloudflared/releases/download/2020.11.11/cloudflared-linux-amd64",
@@ -3553,6 +3568,51 @@
     "name": "delta-0.25.0-x86_64-unknown-linux-gnu.tar.gz",
     "url": "https://github.com/dandavison/delta/releases/download/0.25.0/delta-0.25.0-x86_64-unknown-linux-gnu.tar.gz",
     "sha256": "a2d476b8091d655b8d4b5097935a01849938d16864548ac2cfd4191ebe240752"
+  },
+  "delta/0.26.1/delta-0.26.1-aarch64-apple-darwin.tar.gz": {
+    "name": "delta-0.26.1-aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/dandavison/delta/releases/download/0.26.1/delta-0.26.1-aarch64-apple-darwin.tar.gz",
+    "sha256": "c98f2a5c5e71e18a1180eb895c42df21832b6a0e46931d8b760f1b816b47dc6d"
+  },
+  "delta/0.26.1/delta-0.26.1-aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "delta-0.26.1-aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/dandavison/delta/releases/download/0.26.1/delta-0.26.1-aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "ad411523ac88c51a139bd7ee599101fda3001f63505a460938ebfb82dfdbc566"
+  },
+  "delta/0.26.1/delta-0.26.1-x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "delta-0.26.1-x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/dandavison/delta/releases/download/0.26.1/delta-0.26.1-x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "b49224e1d303a407f318ec5fbe042dd9a4c951fc152e2fc0a1574ef8fd3817f2"
+  },
+  "delta/0.26.2/delta-0.26.2-aarch64-apple-darwin.tar.gz": {
+    "name": "delta-0.26.2-aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/dandavison/delta/releases/download/0.26.2/delta-0.26.2-aarch64-apple-darwin.tar.gz",
+    "sha256": "12d904dea46e03a7e096dd22a4cf7ef6d872a5e83e5fe48d14bec9c38d4df14c"
+  },
+  "delta/0.26.2/delta-0.26.2-aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "delta-0.26.2-aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/dandavison/delta/releases/download/0.26.2/delta-0.26.2-aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "505a95239df7a6fd958d22d4da9849b6873dcb64a73ee7bdec856535d30b5cca"
+  },
+  "delta/0.26.2/delta-0.26.2-x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "delta-0.26.2-x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/dandavison/delta/releases/download/0.26.2/delta-0.26.2-x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "4a2ed92dcf59d1a067517b2089b18f7c9c03f969c6f2c91649d88448a3fee8fc"
+  },
+  "delta/0.26.3/delta-0.26.3-aarch64-apple-darwin.tar.gz": {
+    "name": "delta-0.26.3-aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/dandavison/delta/releases/download/0.26.3/delta-0.26.3-aarch64-apple-darwin.tar.gz",
+    "sha256": "1b054def8f4fd734720751810576e6f283e8160d352ba12a620ced87c608eecd"
+  },
+  "delta/0.26.3/delta-0.26.3-aarch64-unknown-linux-gnu.tar.gz": {
+    "name": "delta-0.26.3-aarch64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/dandavison/delta/releases/download/0.26.3/delta-0.26.3-aarch64-unknown-linux-gnu.tar.gz",
+    "sha256": "55cb094e98d559d1449475dd9309d92e5f24abc1762dcf6e7cc8ea718ec96da1"
+  },
+  "delta/0.26.3/delta-0.26.3-x86_64-unknown-linux-gnu.tar.gz": {
+    "name": "delta-0.26.3-x86_64-unknown-linux-gnu.tar.gz",
+    "url": "https://github.com/dandavison/delta/releases/download/0.26.3/delta-0.26.3-x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "ed6731aac082ff1007f884aba210a71a846bd2b94e31ddba6d2f7ead9008b916"
   },
   "deno/0.42.0/deno-x86_64-unknown-linux-gnu.zip": {
     "name": "deno-x86_64-unknown-linux-gnu.zip",
