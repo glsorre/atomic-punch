@@ -40,6 +40,22 @@ func TestARootAppliesOnlyToItsPlatform(t *testing.T) {
 	m.expectDemoPrints("demo 1.0.0")
 }
 
+func TestACommandCanBeElsewhereOnAPlatform(t *testing.T) {
+	for platform, path := range map[recipe.Platform]string{recipe.MacOSARM64: "Demo.app/demo", recipe.LinuxARM64: "demo"} {
+		t.Run(string(platform), func(t *testing.T) {
+			m := newMachine(t)
+			m.app.Platform = platform
+			m.addRecipe("demo", strings.Replace(archiveRecipe(".tar.gz", "demo = \"demo\"\n"), "[files]",
+				"[files]\nlinux-arm64 = \"demo-{version}.tar.gz\"", 1)+"[platform-commands.macos-arm64]\ndemo = \"Demo.app/demo\"\n")
+			m.publish(archiveRelease("1.0.0", ".tar.gz", tarball(t,
+				entry{name: "demo-1/README", mode: 0o644, content: "beside the app"},
+				entry{name: "demo-1/" + path, mode: 0o755, content: script("demo 1.0.0")})))
+			m.mustPunch("install", "demo")
+			m.expectDemoPrints("demo 1.0.0")
+		})
+	}
+}
+
 func TestAnUnusableRootIsRejected(t *testing.T) {
 	demo := entry{name: "demo-1/real/bin/demo", mode: 0o755, content: script("demo 1.0.0")}
 	tests := map[string]struct {

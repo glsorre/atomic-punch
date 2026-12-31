@@ -289,7 +289,7 @@ func storeRelease(r candidate, release upstream.Release, platform recipe.Platfor
 		Root:                r.Roots[platform],
 		Merge:               r.Merge,
 		Extra:               extra,
-		Commands:            r.Commands,
+		Commands:            r.CommandsOn(platform),
 		Man:                 slices.Concat(r.Man, r.PlatformMan[platform]),
 		Completions:         r.Completions,
 		GenerateCompletions: r.GenerateCompletions,

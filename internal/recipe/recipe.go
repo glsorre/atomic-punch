@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"io/fs"
+	"maps"
 	"os"
 	"path"
 	"path/filepath"
@@ -84,6 +85,9 @@ type Recipe struct {
 	// and a bare executable's path is the Package's name. If a Recipe has no
 	// commands, the Package provides one with its own name at that path.
 	Commands map[string]string `toml:"commands"`
+	// PlatformCommands has the paths of those Commands that a platform's file has
+	// elsewhere than Commands says.
+	PlatformCommands map[Platform]map[string]string `toml:"platform-commands"`
 	// Man holds the man pages' paths within the Package, as path.Match
 	// patterns. Each ends in the manual section, such as "doc/*.1".
 	Man []string `toml:"man"`
@@ -115,6 +119,13 @@ func (r Recipe) Upstream() string {
 		return string(r.Site)
 	}
 	return "github.com/" + r.GitHub.Repo
+}
+
+// CommandsOn maps each command to its path within the Package on platform.
+func (r Recipe) CommandsOn(platform Platform) map[string]string {
+	commands := maps.Clone(r.Commands)
+	maps.Copy(commands, r.PlatformCommands[platform])
+	return commands
 }
 
 // Site names an Upstream whose versions come from an index in its own format,
@@ -253,6 +264,19 @@ func (r Recipe) validate() error {
 		}
 		if !isWithinPackage(path) {
 			return fmt.Errorf("commands.%s must be a path within the Package, got %q", command, path)
+		}
+	}
+	for platform, commands := range r.PlatformCommands {
+		if _, ok := r.Files[platform]; !ok {
+			return fmt.Errorf("platform-commands.%s is not for one of the Recipe's files", platform)
+		}
+		for command, path := range commands {
+			if _, ok := r.Commands[command]; !ok {
+				return fmt.Errorf("platform-commands.%s.%s is not one of the Recipe's commands", platform, command)
+			}
+			if !isWithinPackage(path) {
+				return fmt.Errorf("platform-commands.%s.%s must be a path within the Package, got %q", platform, command, path)
+			}
 		}
 	}
 	if err := validateMan("man", r.Man); err != nil {
