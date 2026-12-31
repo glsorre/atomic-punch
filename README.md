@@ -209,7 +209,7 @@ declined and why.
 | [`k9s`](https://github.com/derailed/k9s) | Kubernetes clusters in a terminal interface |
 | [`kind`](https://github.com/kubernetes-sigs/kind) | Run local Kubernetes clusters in Docker or Podman |
 | [`lazydocker`](https://github.com/jesseduffield/lazydocker) | Docker in a terminal interface |
-| [`microsandbox`](https://github.com/superradcompany/microsandbox) | Run untrusted code in small virtual machines, `msb`; needs KVM on Linux |
+| [`sbx`](https://github.com/docker/sbx-releases) | Run AI coding agents in small virtual machines, by Docker; proprietary, needs a Docker account, and KVM on Linux |
 | [`xh`](https://github.com/ducaale/xh) | Send HTTP requests, with `xhs` for HTTPS |
 
 ### Security
@@ -223,6 +223,7 @@ declined and why.
 
 Some tools need a recent `punch`. Run `punch upgrade punch` first if yours is older than:
 
+- 0.6.0, for `sbx`
 - 0.5.0, for `xerj`
 - 0.3.0, for `bottom`, `cmake`, `fzf`, `jj`, `pandoc`, `sops`, `tealdeer`, `yq` and `zellij`
 - 0.2.0, for `helix`, `typst`, `watchexec` and the

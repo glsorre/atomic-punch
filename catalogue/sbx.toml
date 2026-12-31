@@ -1,0 +1,21 @@
+minimum-punch = "0.6.0"
+
+[github]
+repo = "docker/sbx-releases"
+tag = "v{version}"
+
+[files]
+macos-arm64 = "DockerSandboxes-darwin.tar.gz"
+linux-x86_64 = "DockerSandboxes-linux-amd64.tar.gz"
+linux-arm64 = "DockerSandboxes-linux-arm64.tar.gz"
+
+# sbx finds its helpers next to the file that this link leads to, or on macOS elsewhere
+# in the app, outside of which macOS kills it.
+[commands]
+sbx = "sbx"
+
+[platform-commands.macos-arm64]
+sbx = "Sbx.app/Contents/MacOS/sbx"
+
+[generate-completions]
+sbx = ["completion", "{shell}"]

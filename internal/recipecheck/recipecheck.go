@@ -70,17 +70,18 @@ git show :hello.bin | grep '^oid sha256:'
 	"helix": `
 hx --health rust | grep 'Highlight queries:.*✓'
 `,
-	// msb --version works without its library too. doctor itself fails on a machine that
-	// cannot run virtual machines, as some runners cannot, so only its output, on
-	// stderr, counts.
-	"microsandbox": `
-msb doctor 2>&1 | grep '✓ libkrunfw'
-`,
 	// On macOS, nu looks for plugins next to the link that it was started through. It
 	// can only use one that was added before it started.
 	"nushell": `
 nu --plugin-config "$PWD/plugins" -c 'plugin add nu_plugin_inc'
 test "$(nu --plugin-config "$PWD/plugins" -c '"1.2.3" | inc --patch')" = 1.2.4
+`,
+	// sbx --version works without its helpers too. diagnose itself fails as nothing has
+	// started the daemon, so only its output counts.
+	"sbx": `
+sbx --no-input diagnose > diagnosis || true
+grep '✓ mkfs.erofs' diagnosis
+grep '✓ mkfs.ext4' diagnosis
 `,
 	// cmake does nothing without its data files, and needs more of them to find out
 	// about the system's C compiler.
