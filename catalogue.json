@@ -1004,6 +1004,26 @@
       "description": "Searchable shell history",
       "releases": [
         {
+          "version": "18.30.1",
+          "files": {
+            "linux-arm64": {
+              "name": "atuin-aarch64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/atuinsh/atuin/releases/download/v18.30.1/atuin-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "c25e2dda8f94cfa69a1d062402dc749c352d9b0c66937299343eb869c762aa28"
+            },
+            "linux-x86_64": {
+              "name": "atuin-x86_64-unknown-linux-gnu.tar.gz",
+              "url": "https://github.com/atuinsh/atuin/releases/download/v18.30.1/atuin-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "b6b56072e619bac890e3b133d971e9bd0093f6ad393251ffe0d403bc12d01b94"
+            },
+            "macos-arm64": {
+              "name": "atuin-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/atuinsh/atuin/releases/download/v18.30.1/atuin-aarch64-apple-darwin.tar.gz",
+              "sha256": "b551aa79827cde6935feebc3b55d57a9b71dabd472f128685d8065899f7a5088"
+            }
+          }
+        },
+        {
           "version": "18.30.0",
           "files": {
             "linux-arm64": {
@@ -1380,26 +1400,6 @@
               "name": "atuin-aarch64-apple-darwin.tar.gz",
               "url": "https://github.com/atuinsh/atuin/releases/download/v18.20.1/atuin-aarch64-apple-darwin.tar.gz",
               "sha256": "690281d1b907973856ddc4430461f880530cc3f52398a331c284b2f9371f5025"
-            }
-          }
-        },
-        {
-          "version": "18.20.0",
-          "files": {
-            "linux-arm64": {
-              "name": "atuin-aarch64-unknown-linux-gnu.tar.gz",
-              "url": "https://github.com/atuinsh/atuin/releases/download/v18.20.0/atuin-aarch64-unknown-linux-gnu.tar.gz",
-              "sha256": "a26c626ab37394aab996dbe14f2919c9c6e3da4561c2dc34ce60c6541ea74787"
-            },
-            "linux-x86_64": {
-              "name": "atuin-x86_64-unknown-linux-gnu.tar.gz",
-              "url": "https://github.com/atuinsh/atuin/releases/download/v18.20.0/atuin-x86_64-unknown-linux-gnu.tar.gz",
-              "sha256": "b9be626dd25c25ee1f7e836cc1224a173f4844ff9d6545b7624d59f087b08fa9"
-            },
-            "macos-arm64": {
-              "name": "atuin-aarch64-apple-darwin.tar.gz",
-              "url": "https://github.com/atuinsh/atuin/releases/download/v18.20.0/atuin-aarch64-apple-darwin.tar.gz",
-              "sha256": "402b5b78fb5e16f8232ee32e6f0f9551a43052e1c7047a14f696812d804ad6b2"
             }
           }
         }
