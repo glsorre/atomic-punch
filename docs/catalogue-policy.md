@@ -69,6 +69,7 @@ holds is grounds to look again.
 | `task` | `just` does the same job |
 | `micro`, `fresh` | `neovim` and `helix` are enough editors |
 | `k3d` | `kind` does the same job |
+| `microsandbox` | `sbx` does the same job, and replaced it |
 
 Left out as too niche for a general set: `act`, `bazelisk`, `cosign`, `doggo`, `fx`,
 `git-cliff`, `grpcurl`, `gum`, `hadolint`, `hexyl`, `kotlin`, `kubectx`, `kustomize`,
