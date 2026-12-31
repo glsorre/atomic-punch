@@ -13415,6 +13415,306 @@
     "url": "https://static.rust-lang.org/dist/2026-10-15/rust-1.99.1-x86_64-unknown-linux-gnu.tar.xz",
     "sha256": "231fcae47ee950621374725b5fc3b5441d2fbda2955ac45dd7dc816d8876cfe7"
   },
+  "sbx/0.42.0/DockerSandboxes-darwin.tar.gz": {
+    "name": "DockerSandboxes-darwin.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.42.0/DockerSandboxes-darwin.tar.gz",
+    "sha256": "1780e195ef7bb3cfaad31773f35933b317c9034fd46ae2fe5442f1117e9cc842"
+  },
+  "sbx/0.42.0/DockerSandboxes-linux-amd64.tar.gz": {
+    "name": "DockerSandboxes-linux-amd64.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.42.0/DockerSandboxes-linux-amd64.tar.gz",
+    "sha256": "a88c56f02435974145a86d983beab4458b412c2133d5da0df7f12e117d8152e7"
+  },
+  "sbx/0.42.0/DockerSandboxes-linux-arm64.tar.gz": {
+    "name": "DockerSandboxes-linux-arm64.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.42.0/DockerSandboxes-linux-arm64.tar.gz",
+    "sha256": "5f16183d26f90dc98014c2abac83e4a1d13aa04390a9512b54867096ef87db89"
+  },
+  "sbx/0.42.1/DockerSandboxes-darwin.tar.gz": {
+    "name": "DockerSandboxes-darwin.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.42.1/DockerSandboxes-darwin.tar.gz",
+    "sha256": "3c5738c489fbeac8f6c85533101c7229f4ce39106f823afde66d70469b758df1"
+  },
+  "sbx/0.42.1/DockerSandboxes-linux-amd64.tar.gz": {
+    "name": "DockerSandboxes-linux-amd64.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.42.1/DockerSandboxes-linux-amd64.tar.gz",
+    "sha256": "fe46facba420d1cb8b1dad57d5b182d6df9dadd46c324c2ca3ef574fb7eada6f"
+  },
+  "sbx/0.42.1/DockerSandboxes-linux-arm64.tar.gz": {
+    "name": "DockerSandboxes-linux-arm64.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.42.1/DockerSandboxes-linux-arm64.tar.gz",
+    "sha256": "285b36cdb46ce65f792f006869698f2664fcde8adc1e8524357f150f9368dd4c"
+  },
+  "sbx/0.43.0/DockerSandboxes-darwin.tar.gz": {
+    "name": "DockerSandboxes-darwin.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.43.0/DockerSandboxes-darwin.tar.gz",
+    "sha256": "e9fc9b3bae9c5728a5726f49b9b3609328519da576f3c99fd8e7e5d137008a7c"
+  },
+  "sbx/0.43.0/DockerSandboxes-linux-amd64.tar.gz": {
+    "name": "DockerSandboxes-linux-amd64.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.43.0/DockerSandboxes-linux-amd64.tar.gz",
+    "sha256": "3eb15b8444e969aaa8d637250bef0f2bf90cb030aba0a7016a56b8e5fcdd25fe"
+  },
+  "sbx/0.43.0/DockerSandboxes-linux-arm64.tar.gz": {
+    "name": "DockerSandboxes-linux-arm64.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.43.0/DockerSandboxes-linux-arm64.tar.gz",
+    "sha256": "31ae3a88cc083743e59569fedd6a1f527b3bdd6c567d58e5bc60c6c0af19a540"
+  },
+  "sbx/0.45.0/DockerSandboxes-darwin.tar.gz": {
+    "name": "DockerSandboxes-darwin.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.45.0/DockerSandboxes-darwin.tar.gz",
+    "sha256": "8d4892f6e778fba0ea478a0ed1bf93ba2e7cc1b2028d3b357374d8e29ae08f2b"
+  },
+  "sbx/0.45.0/DockerSandboxes-linux-amd64.tar.gz": {
+    "name": "DockerSandboxes-linux-amd64.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.45.0/DockerSandboxes-linux-amd64.tar.gz",
+    "sha256": "77f3c36e63a60a034fa53b5a9e49c20c52c350a91b380ebd96281460a5270341"
+  },
+  "sbx/0.45.0/DockerSandboxes-linux-arm64.tar.gz": {
+    "name": "DockerSandboxes-linux-arm64.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.45.0/DockerSandboxes-linux-arm64.tar.gz",
+    "sha256": "cbaf3746cbf0ac84f899a03fc9a281d6b011c73b1ebb1155893f13f49203f140"
+  },
+  "sbx/0.45.1/DockerSandboxes-darwin.tar.gz": {
+    "name": "DockerSandboxes-darwin.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.45.1/DockerSandboxes-darwin.tar.gz",
+    "sha256": "0a7207d1736ef9d109b722cf3d21e2b9ed5840d7667fcbcb7596075265b22023"
+  },
+  "sbx/0.45.1/DockerSandboxes-linux-amd64.tar.gz": {
+    "name": "DockerSandboxes-linux-amd64.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.45.1/DockerSandboxes-linux-amd64.tar.gz",
+    "sha256": "a5470cabe32d25d242e05a10d1a2feb67a33e1e668e0e8c2488e0e02712e74f7"
+  },
+  "sbx/0.45.1/DockerSandboxes-linux-arm64.tar.gz": {
+    "name": "DockerSandboxes-linux-arm64.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.45.1/DockerSandboxes-linux-arm64.tar.gz",
+    "sha256": "ede2c8a6f8eff34fa20820ad445ee1e874e8c9928c76491cb496b5ff488ab065"
+  },
+  "sbx/0.46.0/DockerSandboxes-darwin.tar.gz": {
+    "name": "DockerSandboxes-darwin.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.46.0/DockerSandboxes-darwin.tar.gz",
+    "sha256": "1daa077a793bc048ef69acb33cb89d27ce0696efadf44df6466463f2a79d8adc"
+  },
+  "sbx/0.46.0/DockerSandboxes-linux-amd64.tar.gz": {
+    "name": "DockerSandboxes-linux-amd64.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.46.0/DockerSandboxes-linux-amd64.tar.gz",
+    "sha256": "edd86e2f21559e190723fd884c3a1dced161a555afdff85c5921ed45e7d6d56e"
+  },
+  "sbx/0.46.0/DockerSandboxes-linux-arm64.tar.gz": {
+    "name": "DockerSandboxes-linux-arm64.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.46.0/DockerSandboxes-linux-arm64.tar.gz",
+    "sha256": "b20da2e5e2ba7a67151a19821960c657c08d8fa8dcfdf5e9751f284d6e55ffa8"
+  },
+  "sbx/0.47.0/DockerSandboxes-darwin.tar.gz": {
+    "name": "DockerSandboxes-darwin.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.47.0/DockerSandboxes-darwin.tar.gz",
+    "sha256": "947e68826c62b12de2fa0ba5b0a67a953911a2321203c04f7c0982ccfc0f1694"
+  },
+  "sbx/0.47.0/DockerSandboxes-linux-amd64.tar.gz": {
+    "name": "DockerSandboxes-linux-amd64.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.47.0/DockerSandboxes-linux-amd64.tar.gz",
+    "sha256": "a89cb4380075ebb20938103bc98ec63327fbeabe43a71f0575ddb285a051eab4"
+  },
+  "sbx/0.47.0/DockerSandboxes-linux-arm64.tar.gz": {
+    "name": "DockerSandboxes-linux-arm64.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.47.0/DockerSandboxes-linux-arm64.tar.gz",
+    "sha256": "6a3c45df52ff32722bb33e4d2c66f9920e284b9a3adeba17afcfcea3ad346eff"
+  },
+  "sbx/0.48.0/DockerSandboxes-darwin.tar.gz": {
+    "name": "DockerSandboxes-darwin.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.48.0/DockerSandboxes-darwin.tar.gz",
+    "sha256": "4036e2c1a9d8b3fd188e06df6e0631d7e63040df5b1447322209cd7673a501bc"
+  },
+  "sbx/0.48.0/DockerSandboxes-linux-amd64.tar.gz": {
+    "name": "DockerSandboxes-linux-amd64.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.48.0/DockerSandboxes-linux-amd64.tar.gz",
+    "sha256": "609a2e4b881ba9a7fd21543077e53d3b863a6b99eebee1f208e51a097ab56a05"
+  },
+  "sbx/0.48.0/DockerSandboxes-linux-arm64.tar.gz": {
+    "name": "DockerSandboxes-linux-arm64.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.48.0/DockerSandboxes-linux-arm64.tar.gz",
+    "sha256": "83eb3a2cdebf28b1b8e3e8f5d8e964c60d8bb8323c52447ac947864fdca0fd15"
+  },
+  "sbx/0.49.1/DockerSandboxes-darwin.tar.gz": {
+    "name": "DockerSandboxes-darwin.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.49.1/DockerSandboxes-darwin.tar.gz",
+    "sha256": "e797bd6ed882cdfbd415318f44f2569d7238d14763fe2c445773099e2e613385"
+  },
+  "sbx/0.49.1/DockerSandboxes-linux-amd64.tar.gz": {
+    "name": "DockerSandboxes-linux-amd64.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.49.1/DockerSandboxes-linux-amd64.tar.gz",
+    "sha256": "4f2aa3dc6404e3700925e6baeda72ca26d8a36768d2bfe8056f1e8ecdfd4540e"
+  },
+  "sbx/0.49.1/DockerSandboxes-linux-arm64.tar.gz": {
+    "name": "DockerSandboxes-linux-arm64.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.49.1/DockerSandboxes-linux-arm64.tar.gz",
+    "sha256": "3a3feaf4832ffc070c76e5eddd99fb32aa29a9e686ae9c8ac8117c9ecd49920e"
+  },
+  "sbx/0.49.2/DockerSandboxes-darwin.tar.gz": {
+    "name": "DockerSandboxes-darwin.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.49.2/DockerSandboxes-darwin.tar.gz",
+    "sha256": "31bec0afb6b0d04cf3121a8262c0732ac5e6645dff09b9d6528c0e53c5ff928c"
+  },
+  "sbx/0.49.2/DockerSandboxes-linux-amd64.tar.gz": {
+    "name": "DockerSandboxes-linux-amd64.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.49.2/DockerSandboxes-linux-amd64.tar.gz",
+    "sha256": "a3f363998cd9f6caa7b02323a5d671987a9887a278fb888aca20fa9f80851e87"
+  },
+  "sbx/0.49.2/DockerSandboxes-linux-arm64.tar.gz": {
+    "name": "DockerSandboxes-linux-arm64.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.49.2/DockerSandboxes-linux-arm64.tar.gz",
+    "sha256": "53c5250c480b8ef671d89413d824af62e08575c3b0051570dc5efa9f48a94eb6"
+  },
+  "sbx/0.50.0/DockerSandboxes-darwin.tar.gz": {
+    "name": "DockerSandboxes-darwin.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.50.0/DockerSandboxes-darwin.tar.gz",
+    "sha256": "fcf36791f36b92190b44ce444b0c39fc4b7faa63c453df7bc472043c517acce9"
+  },
+  "sbx/0.50.0/DockerSandboxes-linux-amd64.tar.gz": {
+    "name": "DockerSandboxes-linux-amd64.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.50.0/DockerSandboxes-linux-amd64.tar.gz",
+    "sha256": "bca9f2ff2bd9cab845d05d057964905da93990e68661efb6c46267e96c794949"
+  },
+  "sbx/0.50.0/DockerSandboxes-linux-arm64.tar.gz": {
+    "name": "DockerSandboxes-linux-arm64.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.50.0/DockerSandboxes-linux-arm64.tar.gz",
+    "sha256": "3ab96329ca8dba52335ebdc95e740d7ae50b31f5154ace70a4db5b652b4e61d6"
+  },
+  "sbx/0.50.1/DockerSandboxes-darwin.tar.gz": {
+    "name": "DockerSandboxes-darwin.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.50.1/DockerSandboxes-darwin.tar.gz",
+    "sha256": "dc5f001c42698f5e18d274843ddb81c911ab2eee92000b1ddd722bfbf5028992"
+  },
+  "sbx/0.50.1/DockerSandboxes-linux-amd64.tar.gz": {
+    "name": "DockerSandboxes-linux-amd64.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.50.1/DockerSandboxes-linux-amd64.tar.gz",
+    "sha256": "7acd87b5795119b24efbabb7641b714690683f044924c710ac9b4babe74cd546"
+  },
+  "sbx/0.50.1/DockerSandboxes-linux-arm64.tar.gz": {
+    "name": "DockerSandboxes-linux-arm64.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.50.1/DockerSandboxes-linux-arm64.tar.gz",
+    "sha256": "2bccab5812d5728e96ff860389ff4ed150c0a81dc7d188d8b95136c6de8b64bd"
+  },
+  "sbx/0.51.0/DockerSandboxes-darwin.tar.gz": {
+    "name": "DockerSandboxes-darwin.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.51.0/DockerSandboxes-darwin.tar.gz",
+    "sha256": "1ab45fd1c93d30ceec6fdb228da7698b8b1eebc25cf969027b83a437cef415f9"
+  },
+  "sbx/0.51.0/DockerSandboxes-linux-amd64.tar.gz": {
+    "name": "DockerSandboxes-linux-amd64.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.51.0/DockerSandboxes-linux-amd64.tar.gz",
+    "sha256": "5d605d94dd297a796188aad4095a4a2f22368c8f270f2dac49f2ede453d4d3ec"
+  },
+  "sbx/0.51.0/DockerSandboxes-linux-arm64.tar.gz": {
+    "name": "DockerSandboxes-linux-arm64.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.51.0/DockerSandboxes-linux-arm64.tar.gz",
+    "sha256": "4060eca122503e5b49681f0d6ba2cf740345f732b4beab2fe21937b2b00ba66e"
+  },
+  "sbx/0.53.0/DockerSandboxes-darwin.tar.gz": {
+    "name": "DockerSandboxes-darwin.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.53.0/DockerSandboxes-darwin.tar.gz",
+    "sha256": "51f75c7d3d90b754f22b2cfb06b76e56e8eb97c79a45047543d5f2791893e64a"
+  },
+  "sbx/0.53.0/DockerSandboxes-linux-amd64.tar.gz": {
+    "name": "DockerSandboxes-linux-amd64.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.53.0/DockerSandboxes-linux-amd64.tar.gz",
+    "sha256": "a8e171ed331e2485ff8d46978d7bf9e74929769acacb6759c15a0a665a3b7bb2"
+  },
+  "sbx/0.53.0/DockerSandboxes-linux-arm64.tar.gz": {
+    "name": "DockerSandboxes-linux-arm64.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.53.0/DockerSandboxes-linux-arm64.tar.gz",
+    "sha256": "615a8045fe4d9860d5d1bb30df0189e33b5e3deb22aef820b2947d4b0697438b"
+  },
+  "sbx/0.54.0/DockerSandboxes-darwin.tar.gz": {
+    "name": "DockerSandboxes-darwin.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.54.0/DockerSandboxes-darwin.tar.gz",
+    "sha256": "e9112415d8945c2dad2cb2ee269e1ad2e9fed36f6465c3046bac626c8a5249c4"
+  },
+  "sbx/0.54.0/DockerSandboxes-linux-amd64.tar.gz": {
+    "name": "DockerSandboxes-linux-amd64.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.54.0/DockerSandboxes-linux-amd64.tar.gz",
+    "sha256": "eded29017121a857c98d4a91cad593f6a9e00f4010e830679bd385f4a5edba4d"
+  },
+  "sbx/0.54.0/DockerSandboxes-linux-arm64.tar.gz": {
+    "name": "DockerSandboxes-linux-arm64.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.54.0/DockerSandboxes-linux-arm64.tar.gz",
+    "sha256": "40498341fd6b7f67d8f6ff4b1a17c73f516811fc6184a3bd554f9b3442a91115"
+  },
+  "sbx/0.54.1/DockerSandboxes-darwin.tar.gz": {
+    "name": "DockerSandboxes-darwin.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.54.1/DockerSandboxes-darwin.tar.gz",
+    "sha256": "0427308faacebf36c32bc7deb3d658e535ce82af818f8f39a7544284f604db52"
+  },
+  "sbx/0.54.1/DockerSandboxes-linux-amd64.tar.gz": {
+    "name": "DockerSandboxes-linux-amd64.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.54.1/DockerSandboxes-linux-amd64.tar.gz",
+    "sha256": "98ebf37efac8def632439ae54a90a8cb76bd602ec470e839779487828857aeae"
+  },
+  "sbx/0.54.1/DockerSandboxes-linux-arm64.tar.gz": {
+    "name": "DockerSandboxes-linux-arm64.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.54.1/DockerSandboxes-linux-arm64.tar.gz",
+    "sha256": "9b7e4788a8ef8304a2bf5c781adb0aa5b6542c6f9d6318a53bd476e1e0998bf2"
+  },
+  "sbx/0.55.0/DockerSandboxes-darwin.tar.gz": {
+    "name": "DockerSandboxes-darwin.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.55.0/DockerSandboxes-darwin.tar.gz",
+    "sha256": "36fb820b732aed2d1c462e3e1b8480c61a20579ea6eca62cd64d71eb8b0472f6"
+  },
+  "sbx/0.55.0/DockerSandboxes-linux-amd64.tar.gz": {
+    "name": "DockerSandboxes-linux-amd64.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.55.0/DockerSandboxes-linux-amd64.tar.gz",
+    "sha256": "82ba500e0da1c139bcef077f16a31840e04b19a0e29e32de50b0fc8e55fcec04"
+  },
+  "sbx/0.55.0/DockerSandboxes-linux-arm64.tar.gz": {
+    "name": "DockerSandboxes-linux-arm64.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.55.0/DockerSandboxes-linux-arm64.tar.gz",
+    "sha256": "ac105f946256bc9cf3ae321962c403e120ae3d1840468d504f26d522961cd1ae"
+  },
+  "sbx/0.55.2/DockerSandboxes-darwin.tar.gz": {
+    "name": "DockerSandboxes-darwin.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.55.2/DockerSandboxes-darwin.tar.gz",
+    "sha256": "02a74b2c4996fdce4e7e1311088a95ced885b61d705fa658c649158b23e003f4"
+  },
+  "sbx/0.55.2/DockerSandboxes-linux-amd64.tar.gz": {
+    "name": "DockerSandboxes-linux-amd64.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.55.2/DockerSandboxes-linux-amd64.tar.gz",
+    "sha256": "aee3d107789227ad57377ee80c512008dcd79448e74ab126bdff7d9b5e233f49"
+  },
+  "sbx/0.55.2/DockerSandboxes-linux-arm64.tar.gz": {
+    "name": "DockerSandboxes-linux-arm64.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.55.2/DockerSandboxes-linux-arm64.tar.gz",
+    "sha256": "1a442066968d6c9c8dfe93934fc0c51acc098d2d8cbbd2e635237b5270d312af"
+  },
+  "sbx/0.56.0/DockerSandboxes-darwin.tar.gz": {
+    "name": "DockerSandboxes-darwin.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.56.0/DockerSandboxes-darwin.tar.gz",
+    "sha256": "a120cb9284fa08b0151bf1b25fe6ef9badeed3e43f3051c28e3516e79bf2fba4"
+  },
+  "sbx/0.56.0/DockerSandboxes-linux-amd64.tar.gz": {
+    "name": "DockerSandboxes-linux-amd64.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.56.0/DockerSandboxes-linux-amd64.tar.gz",
+    "sha256": "4fae2e0517af832b9a202ca1d26fa59292ee58be312559cc9b2225e29b455ed8"
+  },
+  "sbx/0.56.0/DockerSandboxes-linux-arm64.tar.gz": {
+    "name": "DockerSandboxes-linux-arm64.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.56.0/DockerSandboxes-linux-arm64.tar.gz",
+    "sha256": "a4d4bd73f543b4e1a31804f3c48569c51311aebeec94eb72096d98fc68ff6985"
+  },
+  "sbx/0.57.0/DockerSandboxes-darwin.tar.gz": {
+    "name": "DockerSandboxes-darwin.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.57.0/DockerSandboxes-darwin.tar.gz",
+    "sha256": "5db7df0d8d98ffe55ed8538c2351c73fa9fa7a941fced58e94325e7f2b109954"
+  },
+  "sbx/0.57.0/DockerSandboxes-linux-amd64.tar.gz": {
+    "name": "DockerSandboxes-linux-amd64.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.57.0/DockerSandboxes-linux-amd64.tar.gz",
+    "sha256": "115ff8ba8d12d5fab74e82191ca21219acb34f203674c11f6eef71ed745c6089"
+  },
+  "sbx/0.57.0/DockerSandboxes-linux-arm64.tar.gz": {
+    "name": "DockerSandboxes-linux-arm64.tar.gz",
+    "url": "https://github.com/docker/sbx-releases/releases/download/v0.57.0/DockerSandboxes-linux-arm64.tar.gz",
+    "sha256": "1de54a3b0beb65ab00305b995ac11255e50f9b761a23ee542f18e97319575e1c"
+  },
   "sd/1.0.0/sd-v1.0.0-aarch64-apple-darwin.tar.gz": {
     "name": "sd-v1.0.0-aarch64-apple-darwin.tar.gz",
     "url": "https://github.com/chmln/sd/releases/download/v1.0.0/sd-v1.0.0-aarch64-apple-darwin.tar.gz",

@@ -12605,412 +12605,6 @@
         }
       ]
     },
-    "microsandbox": {
-      "recipe": "# msb self update does not change this Package. It installs another copy in\n# ~/.microsandbox, with links in ~/.local/bin that may come first on the PATH.\n[github]\nrepo = \"superradcompany/microsandbox\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"microsandbox-darwin-aarch64.tar.gz\"\nlinux-x86_64 = \"microsandbox-linux-x86_64.tar.gz\"\nlinux-arm64 = \"microsandbox-linux-aarch64.tar.gz\"\n\n# msb finds the libkrunfw library next to the file that these links lead to.\n[commands]\nmsb = \"msb\"\nmicrosandbox = \"msb\"\n\n[generate-completions]\nmsb = [\"completion\", \"{shell}\"]\n",
-      "description": "Run untrusted code in small virtual machines, msb; needs KVM on Linux",
-      "releases": [
-        {
-          "version": "0.8.7",
-          "files": {
-            "linux-arm64": {
-              "name": "microsandbox-linux-aarch64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.8.7/microsandbox-linux-aarch64.tar.gz",
-              "sha256": "32df073f60645ba4be28b10beac30b47b6ea2d1511d42064efc9a49cdf7ead6d"
-            },
-            "linux-x86_64": {
-              "name": "microsandbox-linux-x86_64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.8.7/microsandbox-linux-x86_64.tar.gz",
-              "sha256": "7a7b6914f58bc0806585b128ce99b26088b2572a42be87531ef4424281b42572"
-            },
-            "macos-arm64": {
-              "name": "microsandbox-darwin-aarch64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.8.7/microsandbox-darwin-aarch64.tar.gz",
-              "sha256": "1956b5435c507b37953a03042d4ef9b82a9874a7016432a893552cd927f8a37f"
-            }
-          }
-        },
-        {
-          "version": "0.8.6",
-          "files": {
-            "linux-arm64": {
-              "name": "microsandbox-linux-aarch64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.8.6/microsandbox-linux-aarch64.tar.gz",
-              "sha256": "3fe6a7b7330f87ba09d1010207a5ec9a1280c9629c4062950c1de2b310f92091"
-            },
-            "linux-x86_64": {
-              "name": "microsandbox-linux-x86_64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.8.6/microsandbox-linux-x86_64.tar.gz",
-              "sha256": "10e2fcf3b43a873d002d2aecb30c3ed1fe9a595ff3968df99598f04d7aa6fb76"
-            },
-            "macos-arm64": {
-              "name": "microsandbox-darwin-aarch64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.8.6/microsandbox-darwin-aarch64.tar.gz",
-              "sha256": "a90bae3a2708dc8cd0c400bccbaa0d701dddfd878658489c6e18c11991e223c9"
-            }
-          }
-        },
-        {
-          "version": "0.8.5",
-          "files": {
-            "linux-arm64": {
-              "name": "microsandbox-linux-aarch64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.8.5/microsandbox-linux-aarch64.tar.gz",
-              "sha256": "ecdaee4176898c22770769d346ad8710eb9b0b68afd643df1bd6a29b1cea281d"
-            },
-            "linux-x86_64": {
-              "name": "microsandbox-linux-x86_64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.8.5/microsandbox-linux-x86_64.tar.gz",
-              "sha256": "2c1148cdc22d158a12e825fa597dda43234cce50d86134ed1f6d6ab23f630a2b"
-            },
-            "macos-arm64": {
-              "name": "microsandbox-darwin-aarch64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.8.5/microsandbox-darwin-aarch64.tar.gz",
-              "sha256": "5dc0644162ea8793f9e6e37c5162315d7b727f0adbf4019147f7734d191fdbe9"
-            }
-          }
-        },
-        {
-          "version": "0.8.4",
-          "files": {
-            "linux-arm64": {
-              "name": "microsandbox-linux-aarch64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.8.4/microsandbox-linux-aarch64.tar.gz",
-              "sha256": "f5fde4a34c49e47aa4261787aab103fcb091023eec2c8992afb1bf8f36918472"
-            },
-            "linux-x86_64": {
-              "name": "microsandbox-linux-x86_64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.8.4/microsandbox-linux-x86_64.tar.gz",
-              "sha256": "1061fdaff3012ce365ba9bbaf2efeb065d2f0eb9666e4e91253412f9b18533c0"
-            },
-            "macos-arm64": {
-              "name": "microsandbox-darwin-aarch64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.8.4/microsandbox-darwin-aarch64.tar.gz",
-              "sha256": "2fb3b4ef8f7b5564f9558f2e93a647f3aee23ed20eb63558717bd0509ee8f569"
-            }
-          }
-        },
-        {
-          "version": "0.8.3",
-          "files": {
-            "linux-arm64": {
-              "name": "microsandbox-linux-aarch64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.8.3/microsandbox-linux-aarch64.tar.gz",
-              "sha256": "6331b29e613b381b618d7969e24bd3fcc3d137ebaf2f95b029d38b97ef3027b9"
-            },
-            "linux-x86_64": {
-              "name": "microsandbox-linux-x86_64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.8.3/microsandbox-linux-x86_64.tar.gz",
-              "sha256": "aae2bec648890ee8a278fe060981c2b2dad313302529860b0d924ec487add12d"
-            },
-            "macos-arm64": {
-              "name": "microsandbox-darwin-aarch64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.8.3/microsandbox-darwin-aarch64.tar.gz",
-              "sha256": "79dfef79d9933f029896bb961a2ea8f587f5315e3d40dc743435d8507a04d930"
-            }
-          }
-        },
-        {
-          "version": "0.8.2",
-          "files": {
-            "linux-arm64": {
-              "name": "microsandbox-linux-aarch64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.8.2/microsandbox-linux-aarch64.tar.gz",
-              "sha256": "6fa71bbacc7d2dbc6e975355b5165baee830a0ecfafd6a6dad46d9085650133d"
-            },
-            "linux-x86_64": {
-              "name": "microsandbox-linux-x86_64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.8.2/microsandbox-linux-x86_64.tar.gz",
-              "sha256": "581672ca8981e2a5732df0b215fb540ef7d5d4d708d7c9bcfb650ab413bd6836"
-            },
-            "macos-arm64": {
-              "name": "microsandbox-darwin-aarch64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.8.2/microsandbox-darwin-aarch64.tar.gz",
-              "sha256": "f7f70fe925c1d2d8146dc40565706c3bb07514d76852562135400a95664babaa"
-            }
-          }
-        },
-        {
-          "version": "0.8.1",
-          "files": {
-            "linux-arm64": {
-              "name": "microsandbox-linux-aarch64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.8.1/microsandbox-linux-aarch64.tar.gz",
-              "sha256": "4ebdbecb7bc737d7e2e0c58d60af9b8866f1c9a3164971367b77ca4efaf0cc49"
-            },
-            "linux-x86_64": {
-              "name": "microsandbox-linux-x86_64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.8.1/microsandbox-linux-x86_64.tar.gz",
-              "sha256": "51f1969bb2f6ff648941b11c345fba5a9e83ab7f7259c63170f59cd0b74c3cb4"
-            },
-            "macos-arm64": {
-              "name": "microsandbox-darwin-aarch64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.8.1/microsandbox-darwin-aarch64.tar.gz",
-              "sha256": "2a313e1e6b9866b6ddb4605b33bedf1d72876d8ba5aa749729eba41b76787f19"
-            }
-          }
-        },
-        {
-          "version": "0.7.16",
-          "files": {
-            "linux-arm64": {
-              "name": "microsandbox-linux-aarch64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.16/microsandbox-linux-aarch64.tar.gz",
-              "sha256": "47e2e3238f31d914eba2a7e7ce328848da4673a1457ef2222f71589fe1da6f83"
-            },
-            "linux-x86_64": {
-              "name": "microsandbox-linux-x86_64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.16/microsandbox-linux-x86_64.tar.gz",
-              "sha256": "1f09ec7057bfcccb70e1713eb61061f15fa759b45e147759eb0b30aa7f5cb3bd"
-            },
-            "macos-arm64": {
-              "name": "microsandbox-darwin-aarch64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.16/microsandbox-darwin-aarch64.tar.gz",
-              "sha256": "b9341df7cc9a197fb1788c5b3dd7b32cf7036615f7f1a0f7d31685fd9e385ad1"
-            }
-          }
-        },
-        {
-          "version": "0.7.15",
-          "files": {
-            "linux-arm64": {
-              "name": "microsandbox-linux-aarch64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.15/microsandbox-linux-aarch64.tar.gz",
-              "sha256": "1ace5e63bb5793034f0e8afe7d73c6af3e4a2b05cb5b9287cb2da42520a293d5"
-            },
-            "linux-x86_64": {
-              "name": "microsandbox-linux-x86_64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.15/microsandbox-linux-x86_64.tar.gz",
-              "sha256": "37ffc7bf7b2b977ab004f620f47ae4466f021a9b880c94f46f697c56cf6932b7"
-            },
-            "macos-arm64": {
-              "name": "microsandbox-darwin-aarch64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.15/microsandbox-darwin-aarch64.tar.gz",
-              "sha256": "99b1b0e1d5a30a30e12b4371a339e1683e57f7d12a57be32e63198c8809e1f3d"
-            }
-          }
-        },
-        {
-          "version": "0.7.14",
-          "files": {
-            "linux-arm64": {
-              "name": "microsandbox-linux-aarch64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.14/microsandbox-linux-aarch64.tar.gz",
-              "sha256": "a0c54cd06bea4d2a5bd3fc291063f8f2f5e073232db78f6860c527922ec71906"
-            },
-            "linux-x86_64": {
-              "name": "microsandbox-linux-x86_64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.14/microsandbox-linux-x86_64.tar.gz",
-              "sha256": "34d49a7388685f0ea24bfbeecf6864a44718959b57087f1d7481775672db9585"
-            },
-            "macos-arm64": {
-              "name": "microsandbox-darwin-aarch64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.14/microsandbox-darwin-aarch64.tar.gz",
-              "sha256": "9cc2bd2874cc1aa98cb139429a9482830b1e64b48255aa9f40a25b8979a23a9f"
-            }
-          }
-        },
-        {
-          "version": "0.7.13",
-          "files": {
-            "linux-arm64": {
-              "name": "microsandbox-linux-aarch64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.13/microsandbox-linux-aarch64.tar.gz",
-              "sha256": "bd95fbc51954c2c20077c782262157bf5aed17b3717c5d4494d9d34035f3432c"
-            },
-            "linux-x86_64": {
-              "name": "microsandbox-linux-x86_64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.13/microsandbox-linux-x86_64.tar.gz",
-              "sha256": "c41aeefc050e97f42cd55ce55cc139efc13c6ee2dc371e8d30c325a305a5c3b1"
-            },
-            "macos-arm64": {
-              "name": "microsandbox-darwin-aarch64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.13/microsandbox-darwin-aarch64.tar.gz",
-              "sha256": "5eb53ca1d6beb36caa64d19602284b9ce37872eff340a8db0542ab91b5808c96"
-            }
-          }
-        },
-        {
-          "version": "0.7.12",
-          "files": {
-            "linux-arm64": {
-              "name": "microsandbox-linux-aarch64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.12/microsandbox-linux-aarch64.tar.gz",
-              "sha256": "a45e9b4a375d90cc6ace084576ac35929ad28ffaa4256bf248ce6998b6880c3b"
-            },
-            "linux-x86_64": {
-              "name": "microsandbox-linux-x86_64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.12/microsandbox-linux-x86_64.tar.gz",
-              "sha256": "cf977489fa0e6c317af96ec720358baef564fa791362d8de41534a90fff53ad1"
-            },
-            "macos-arm64": {
-              "name": "microsandbox-darwin-aarch64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.12/microsandbox-darwin-aarch64.tar.gz",
-              "sha256": "6631f9f80f14c89cc82da201e6c082d2587590e27ba65560c97936971110b0e2"
-            }
-          }
-        },
-        {
-          "version": "0.7.11",
-          "files": {
-            "linux-arm64": {
-              "name": "microsandbox-linux-aarch64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.11/microsandbox-linux-aarch64.tar.gz",
-              "sha256": "ab1c371e85ff101581b7cf092dbaad6f5b720736ca042aa0d6d4b950f57d6709"
-            },
-            "linux-x86_64": {
-              "name": "microsandbox-linux-x86_64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.11/microsandbox-linux-x86_64.tar.gz",
-              "sha256": "5fc2206fbe35b471743bd5af15e3931cd2439a0c8b8e6ef08a493ddabcdc1b4c"
-            },
-            "macos-arm64": {
-              "name": "microsandbox-darwin-aarch64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.11/microsandbox-darwin-aarch64.tar.gz",
-              "sha256": "4669f08a31d115cc728ff216a0e5a5f8b8928a599a446b667120ab9ac52be46d"
-            }
-          }
-        },
-        {
-          "version": "0.7.10",
-          "files": {
-            "linux-arm64": {
-              "name": "microsandbox-linux-aarch64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.10/microsandbox-linux-aarch64.tar.gz",
-              "sha256": "b971075c143bbe1eb0c19970a0a305a8f1bd662446f01efd5a8870c9b203e3e1"
-            },
-            "linux-x86_64": {
-              "name": "microsandbox-linux-x86_64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.10/microsandbox-linux-x86_64.tar.gz",
-              "sha256": "b56b173ed9b4074a226763d8237aaf3942603949584011dd33bdcf1d439abb18"
-            },
-            "macos-arm64": {
-              "name": "microsandbox-darwin-aarch64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.10/microsandbox-darwin-aarch64.tar.gz",
-              "sha256": "454551fd968a0dbaab771a0cb629081fbc285017183874754b0c8a42c12528f8"
-            }
-          }
-        },
-        {
-          "version": "0.7.9",
-          "files": {
-            "linux-arm64": {
-              "name": "microsandbox-linux-aarch64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.9/microsandbox-linux-aarch64.tar.gz",
-              "sha256": "3361f289c124a722124e8d8b326e62cb1f8ce7a54e5f23e423626622e6a123fa"
-            },
-            "linux-x86_64": {
-              "name": "microsandbox-linux-x86_64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.9/microsandbox-linux-x86_64.tar.gz",
-              "sha256": "04a6a3bb809cfc3bf900dbe9f0ac23f04890b42ba59f1256ef7f35b6fabf90f9"
-            },
-            "macos-arm64": {
-              "name": "microsandbox-darwin-aarch64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.9/microsandbox-darwin-aarch64.tar.gz",
-              "sha256": "ba71b8726763ce247dd51d1b2585923f6f0f5ee73c012fd931dfb2f8001ada6a"
-            }
-          }
-        },
-        {
-          "version": "0.7.8",
-          "files": {
-            "linux-arm64": {
-              "name": "microsandbox-linux-aarch64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.8/microsandbox-linux-aarch64.tar.gz",
-              "sha256": "6a9905fe80a7e4e3ff554896ef733a3cc6ed653924135631c28dece65a011cfd"
-            },
-            "linux-x86_64": {
-              "name": "microsandbox-linux-x86_64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.8/microsandbox-linux-x86_64.tar.gz",
-              "sha256": "86f9f72dc3e639c7175bc07909b4b63ce412517c1ef8a2e1921171af5682fded"
-            },
-            "macos-arm64": {
-              "name": "microsandbox-darwin-aarch64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.8/microsandbox-darwin-aarch64.tar.gz",
-              "sha256": "5dbe0d921c6b6f807d2c59f87e0a3c3a648424871b6bee513b837a8c600a2493"
-            }
-          }
-        },
-        {
-          "version": "0.7.7",
-          "files": {
-            "linux-arm64": {
-              "name": "microsandbox-linux-aarch64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.7/microsandbox-linux-aarch64.tar.gz",
-              "sha256": "8997b1ea76de58689fb6d0fa7b32af6fbe8cbc24612da40b168a5b433c7d8318"
-            },
-            "linux-x86_64": {
-              "name": "microsandbox-linux-x86_64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.7/microsandbox-linux-x86_64.tar.gz",
-              "sha256": "b3cc4a5e3f52dfdd938a6f67ac4a9a959ddfe304bab56de4964044b8613f01bb"
-            },
-            "macos-arm64": {
-              "name": "microsandbox-darwin-aarch64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.7/microsandbox-darwin-aarch64.tar.gz",
-              "sha256": "eed5faa16217ad375ad9a4eb5e819656baeab8ccde0d3ab7e79c4af49319d403"
-            }
-          }
-        },
-        {
-          "version": "0.7.6",
-          "files": {
-            "linux-arm64": {
-              "name": "microsandbox-linux-aarch64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.6/microsandbox-linux-aarch64.tar.gz",
-              "sha256": "47e4787423b12f56f24119f657c54974b1869c0853b3d7a0873157668d29aa03"
-            },
-            "linux-x86_64": {
-              "name": "microsandbox-linux-x86_64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.6/microsandbox-linux-x86_64.tar.gz",
-              "sha256": "daa69c6a644289bbb7ef889bd862ffba7acddf934d45e724fa160edcd9a540e0"
-            },
-            "macos-arm64": {
-              "name": "microsandbox-darwin-aarch64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.6/microsandbox-darwin-aarch64.tar.gz",
-              "sha256": "a4f1722fee6460d4e2813e62b60dae4c092021d8120b7aaa9c2f4b5679d97d89"
-            }
-          }
-        },
-        {
-          "version": "0.7.5",
-          "files": {
-            "linux-arm64": {
-              "name": "microsandbox-linux-aarch64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.5/microsandbox-linux-aarch64.tar.gz",
-              "sha256": "32af97aef72d18b5efbeaf1ec7bad7c7529639243f10f4909abd13a6dc5a1fa8"
-            },
-            "linux-x86_64": {
-              "name": "microsandbox-linux-x86_64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.5/microsandbox-linux-x86_64.tar.gz",
-              "sha256": "8e062be41817615601476d1d230ced1e58daafc47670fdc34dd1e104178f17ad"
-            },
-            "macos-arm64": {
-              "name": "microsandbox-darwin-aarch64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.5/microsandbox-darwin-aarch64.tar.gz",
-              "sha256": "3ac1f0c67691c0e23dfeed147357498a1bc05347d295480fe0b9d2e5b29864ca"
-            }
-          }
-        },
-        {
-          "version": "0.7.4",
-          "files": {
-            "linux-arm64": {
-              "name": "microsandbox-linux-aarch64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.4/microsandbox-linux-aarch64.tar.gz",
-              "sha256": "514fb65495feda12ef65fccaf4af040ed9046b22fd1e0cee2cdc1f69321260f9"
-            },
-            "linux-x86_64": {
-              "name": "microsandbox-linux-x86_64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.4/microsandbox-linux-x86_64.tar.gz",
-              "sha256": "a3689a2fb4cc9dd88e36f7c11883bb2bdf98b1c1ffd2f41a414224e4cd89bf59"
-            },
-            "macos-arm64": {
-              "name": "microsandbox-darwin-aarch64.tar.gz",
-              "url": "https://github.com/superradcompany/microsandbox/releases/download/v0.7.4/microsandbox-darwin-aarch64.tar.gz",
-              "sha256": "f61cc7ca635a311fdada5a6b8a1d4a8d93342b924edefed90c27a4574f4bfdc0"
-            }
-          }
-        }
-      ]
-    },
     "neovim": {
       "recipe": "man = [\"share/man/man1/nvim.1\"]\n\n[github]\nrepo = \"neovim/neovim\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"nvim-macos-arm64.tar.gz\"\nlinux-x86_64 = \"nvim-linux-x86_64.tar.gz\"\nlinux-arm64 = \"nvim-linux-arm64.tar.gz\"\n\n[commands]\nnvim = \"bin/nvim\"\n",
       "description": "The Neovim editor, nvim",
@@ -18345,6 +17939,412 @@
               "name": "rust-1.90.0-aarch64-apple-darwin.tar.xz",
               "url": "https://static.rust-lang.org/dist/2025-09-18/rust-1.90.0-aarch64-apple-darwin.tar.xz",
               "sha256": "9772d20d5cd736079a0ee84d00e6697cf2084f0fc4621b011e24e6f2d08d2d7f"
+            }
+          }
+        }
+      ]
+    },
+    "sbx": {
+      "recipe": "minimum-punch = \"0.6.0\"\n\n[github]\nrepo = \"docker/sbx-releases\"\ntag = \"v{version}\"\n\n[files]\nmacos-arm64 = \"DockerSandboxes-darwin.tar.gz\"\nlinux-x86_64 = \"DockerSandboxes-linux-amd64.tar.gz\"\nlinux-arm64 = \"DockerSandboxes-linux-arm64.tar.gz\"\n\n# sbx finds its helpers next to the file that this link leads to, or on macOS elsewhere\n# in the app, outside of which macOS kills it.\n[commands]\nsbx = \"sbx\"\n\n[platform-commands.macos-arm64]\nsbx = \"Sbx.app/Contents/MacOS/sbx\"\n\n[generate-completions]\nsbx = [\"completion\", \"{shell}\"]\n",
+      "description": "Run AI coding agents in small virtual machines, by Docker; proprietary, needs a Docker account, and KVM on Linux",
+      "releases": [
+        {
+          "version": "0.57.0",
+          "files": {
+            "linux-arm64": {
+              "name": "DockerSandboxes-linux-arm64.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.57.0/DockerSandboxes-linux-arm64.tar.gz",
+              "sha256": "1de54a3b0beb65ab00305b995ac11255e50f9b761a23ee542f18e97319575e1c"
+            },
+            "linux-x86_64": {
+              "name": "DockerSandboxes-linux-amd64.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.57.0/DockerSandboxes-linux-amd64.tar.gz",
+              "sha256": "115ff8ba8d12d5fab74e82191ca21219acb34f203674c11f6eef71ed745c6089"
+            },
+            "macos-arm64": {
+              "name": "DockerSandboxes-darwin.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.57.0/DockerSandboxes-darwin.tar.gz",
+              "sha256": "5db7df0d8d98ffe55ed8538c2351c73fa9fa7a941fced58e94325e7f2b109954"
+            }
+          }
+        },
+        {
+          "version": "0.56.0",
+          "files": {
+            "linux-arm64": {
+              "name": "DockerSandboxes-linux-arm64.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.56.0/DockerSandboxes-linux-arm64.tar.gz",
+              "sha256": "a4d4bd73f543b4e1a31804f3c48569c51311aebeec94eb72096d98fc68ff6985"
+            },
+            "linux-x86_64": {
+              "name": "DockerSandboxes-linux-amd64.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.56.0/DockerSandboxes-linux-amd64.tar.gz",
+              "sha256": "4fae2e0517af832b9a202ca1d26fa59292ee58be312559cc9b2225e29b455ed8"
+            },
+            "macos-arm64": {
+              "name": "DockerSandboxes-darwin.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.56.0/DockerSandboxes-darwin.tar.gz",
+              "sha256": "a120cb9284fa08b0151bf1b25fe6ef9badeed3e43f3051c28e3516e79bf2fba4"
+            }
+          }
+        },
+        {
+          "version": "0.55.2",
+          "files": {
+            "linux-arm64": {
+              "name": "DockerSandboxes-linux-arm64.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.55.2/DockerSandboxes-linux-arm64.tar.gz",
+              "sha256": "1a442066968d6c9c8dfe93934fc0c51acc098d2d8cbbd2e635237b5270d312af"
+            },
+            "linux-x86_64": {
+              "name": "DockerSandboxes-linux-amd64.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.55.2/DockerSandboxes-linux-amd64.tar.gz",
+              "sha256": "aee3d107789227ad57377ee80c512008dcd79448e74ab126bdff7d9b5e233f49"
+            },
+            "macos-arm64": {
+              "name": "DockerSandboxes-darwin.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.55.2/DockerSandboxes-darwin.tar.gz",
+              "sha256": "02a74b2c4996fdce4e7e1311088a95ced885b61d705fa658c649158b23e003f4"
+            }
+          }
+        },
+        {
+          "version": "0.55.0",
+          "files": {
+            "linux-arm64": {
+              "name": "DockerSandboxes-linux-arm64.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.55.0/DockerSandboxes-linux-arm64.tar.gz",
+              "sha256": "ac105f946256bc9cf3ae321962c403e120ae3d1840468d504f26d522961cd1ae"
+            },
+            "linux-x86_64": {
+              "name": "DockerSandboxes-linux-amd64.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.55.0/DockerSandboxes-linux-amd64.tar.gz",
+              "sha256": "82ba500e0da1c139bcef077f16a31840e04b19a0e29e32de50b0fc8e55fcec04"
+            },
+            "macos-arm64": {
+              "name": "DockerSandboxes-darwin.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.55.0/DockerSandboxes-darwin.tar.gz",
+              "sha256": "36fb820b732aed2d1c462e3e1b8480c61a20579ea6eca62cd64d71eb8b0472f6"
+            }
+          }
+        },
+        {
+          "version": "0.54.1",
+          "files": {
+            "linux-arm64": {
+              "name": "DockerSandboxes-linux-arm64.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.54.1/DockerSandboxes-linux-arm64.tar.gz",
+              "sha256": "9b7e4788a8ef8304a2bf5c781adb0aa5b6542c6f9d6318a53bd476e1e0998bf2"
+            },
+            "linux-x86_64": {
+              "name": "DockerSandboxes-linux-amd64.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.54.1/DockerSandboxes-linux-amd64.tar.gz",
+              "sha256": "98ebf37efac8def632439ae54a90a8cb76bd602ec470e839779487828857aeae"
+            },
+            "macos-arm64": {
+              "name": "DockerSandboxes-darwin.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.54.1/DockerSandboxes-darwin.tar.gz",
+              "sha256": "0427308faacebf36c32bc7deb3d658e535ce82af818f8f39a7544284f604db52"
+            }
+          }
+        },
+        {
+          "version": "0.54.0",
+          "files": {
+            "linux-arm64": {
+              "name": "DockerSandboxes-linux-arm64.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.54.0/DockerSandboxes-linux-arm64.tar.gz",
+              "sha256": "40498341fd6b7f67d8f6ff4b1a17c73f516811fc6184a3bd554f9b3442a91115"
+            },
+            "linux-x86_64": {
+              "name": "DockerSandboxes-linux-amd64.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.54.0/DockerSandboxes-linux-amd64.tar.gz",
+              "sha256": "eded29017121a857c98d4a91cad593f6a9e00f4010e830679bd385f4a5edba4d"
+            },
+            "macos-arm64": {
+              "name": "DockerSandboxes-darwin.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.54.0/DockerSandboxes-darwin.tar.gz",
+              "sha256": "e9112415d8945c2dad2cb2ee269e1ad2e9fed36f6465c3046bac626c8a5249c4"
+            }
+          }
+        },
+        {
+          "version": "0.53.0",
+          "files": {
+            "linux-arm64": {
+              "name": "DockerSandboxes-linux-arm64.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.53.0/DockerSandboxes-linux-arm64.tar.gz",
+              "sha256": "615a8045fe4d9860d5d1bb30df0189e33b5e3deb22aef820b2947d4b0697438b"
+            },
+            "linux-x86_64": {
+              "name": "DockerSandboxes-linux-amd64.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.53.0/DockerSandboxes-linux-amd64.tar.gz",
+              "sha256": "a8e171ed331e2485ff8d46978d7bf9e74929769acacb6759c15a0a665a3b7bb2"
+            },
+            "macos-arm64": {
+              "name": "DockerSandboxes-darwin.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.53.0/DockerSandboxes-darwin.tar.gz",
+              "sha256": "51f75c7d3d90b754f22b2cfb06b76e56e8eb97c79a45047543d5f2791893e64a"
+            }
+          }
+        },
+        {
+          "version": "0.51.0",
+          "files": {
+            "linux-arm64": {
+              "name": "DockerSandboxes-linux-arm64.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.51.0/DockerSandboxes-linux-arm64.tar.gz",
+              "sha256": "4060eca122503e5b49681f0d6ba2cf740345f732b4beab2fe21937b2b00ba66e"
+            },
+            "linux-x86_64": {
+              "name": "DockerSandboxes-linux-amd64.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.51.0/DockerSandboxes-linux-amd64.tar.gz",
+              "sha256": "5d605d94dd297a796188aad4095a4a2f22368c8f270f2dac49f2ede453d4d3ec"
+            },
+            "macos-arm64": {
+              "name": "DockerSandboxes-darwin.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.51.0/DockerSandboxes-darwin.tar.gz",
+              "sha256": "1ab45fd1c93d30ceec6fdb228da7698b8b1eebc25cf969027b83a437cef415f9"
+            }
+          }
+        },
+        {
+          "version": "0.50.1",
+          "files": {
+            "linux-arm64": {
+              "name": "DockerSandboxes-linux-arm64.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.50.1/DockerSandboxes-linux-arm64.tar.gz",
+              "sha256": "2bccab5812d5728e96ff860389ff4ed150c0a81dc7d188d8b95136c6de8b64bd"
+            },
+            "linux-x86_64": {
+              "name": "DockerSandboxes-linux-amd64.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.50.1/DockerSandboxes-linux-amd64.tar.gz",
+              "sha256": "7acd87b5795119b24efbabb7641b714690683f044924c710ac9b4babe74cd546"
+            },
+            "macos-arm64": {
+              "name": "DockerSandboxes-darwin.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.50.1/DockerSandboxes-darwin.tar.gz",
+              "sha256": "dc5f001c42698f5e18d274843ddb81c911ab2eee92000b1ddd722bfbf5028992"
+            }
+          }
+        },
+        {
+          "version": "0.50.0",
+          "files": {
+            "linux-arm64": {
+              "name": "DockerSandboxes-linux-arm64.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.50.0/DockerSandboxes-linux-arm64.tar.gz",
+              "sha256": "3ab96329ca8dba52335ebdc95e740d7ae50b31f5154ace70a4db5b652b4e61d6"
+            },
+            "linux-x86_64": {
+              "name": "DockerSandboxes-linux-amd64.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.50.0/DockerSandboxes-linux-amd64.tar.gz",
+              "sha256": "bca9f2ff2bd9cab845d05d057964905da93990e68661efb6c46267e96c794949"
+            },
+            "macos-arm64": {
+              "name": "DockerSandboxes-darwin.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.50.0/DockerSandboxes-darwin.tar.gz",
+              "sha256": "fcf36791f36b92190b44ce444b0c39fc4b7faa63c453df7bc472043c517acce9"
+            }
+          }
+        },
+        {
+          "version": "0.49.2",
+          "files": {
+            "linux-arm64": {
+              "name": "DockerSandboxes-linux-arm64.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.49.2/DockerSandboxes-linux-arm64.tar.gz",
+              "sha256": "53c5250c480b8ef671d89413d824af62e08575c3b0051570dc5efa9f48a94eb6"
+            },
+            "linux-x86_64": {
+              "name": "DockerSandboxes-linux-amd64.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.49.2/DockerSandboxes-linux-amd64.tar.gz",
+              "sha256": "a3f363998cd9f6caa7b02323a5d671987a9887a278fb888aca20fa9f80851e87"
+            },
+            "macos-arm64": {
+              "name": "DockerSandboxes-darwin.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.49.2/DockerSandboxes-darwin.tar.gz",
+              "sha256": "31bec0afb6b0d04cf3121a8262c0732ac5e6645dff09b9d6528c0e53c5ff928c"
+            }
+          }
+        },
+        {
+          "version": "0.49.1",
+          "files": {
+            "linux-arm64": {
+              "name": "DockerSandboxes-linux-arm64.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.49.1/DockerSandboxes-linux-arm64.tar.gz",
+              "sha256": "3a3feaf4832ffc070c76e5eddd99fb32aa29a9e686ae9c8ac8117c9ecd49920e"
+            },
+            "linux-x86_64": {
+              "name": "DockerSandboxes-linux-amd64.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.49.1/DockerSandboxes-linux-amd64.tar.gz",
+              "sha256": "4f2aa3dc6404e3700925e6baeda72ca26d8a36768d2bfe8056f1e8ecdfd4540e"
+            },
+            "macos-arm64": {
+              "name": "DockerSandboxes-darwin.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.49.1/DockerSandboxes-darwin.tar.gz",
+              "sha256": "e797bd6ed882cdfbd415318f44f2569d7238d14763fe2c445773099e2e613385"
+            }
+          }
+        },
+        {
+          "version": "0.48.0",
+          "files": {
+            "linux-arm64": {
+              "name": "DockerSandboxes-linux-arm64.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.48.0/DockerSandboxes-linux-arm64.tar.gz",
+              "sha256": "83eb3a2cdebf28b1b8e3e8f5d8e964c60d8bb8323c52447ac947864fdca0fd15"
+            },
+            "linux-x86_64": {
+              "name": "DockerSandboxes-linux-amd64.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.48.0/DockerSandboxes-linux-amd64.tar.gz",
+              "sha256": "609a2e4b881ba9a7fd21543077e53d3b863a6b99eebee1f208e51a097ab56a05"
+            },
+            "macos-arm64": {
+              "name": "DockerSandboxes-darwin.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.48.0/DockerSandboxes-darwin.tar.gz",
+              "sha256": "4036e2c1a9d8b3fd188e06df6e0631d7e63040df5b1447322209cd7673a501bc"
+            }
+          }
+        },
+        {
+          "version": "0.47.0",
+          "files": {
+            "linux-arm64": {
+              "name": "DockerSandboxes-linux-arm64.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.47.0/DockerSandboxes-linux-arm64.tar.gz",
+              "sha256": "6a3c45df52ff32722bb33e4d2c66f9920e284b9a3adeba17afcfcea3ad346eff"
+            },
+            "linux-x86_64": {
+              "name": "DockerSandboxes-linux-amd64.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.47.0/DockerSandboxes-linux-amd64.tar.gz",
+              "sha256": "a89cb4380075ebb20938103bc98ec63327fbeabe43a71f0575ddb285a051eab4"
+            },
+            "macos-arm64": {
+              "name": "DockerSandboxes-darwin.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.47.0/DockerSandboxes-darwin.tar.gz",
+              "sha256": "947e68826c62b12de2fa0ba5b0a67a953911a2321203c04f7c0982ccfc0f1694"
+            }
+          }
+        },
+        {
+          "version": "0.46.0",
+          "files": {
+            "linux-arm64": {
+              "name": "DockerSandboxes-linux-arm64.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.46.0/DockerSandboxes-linux-arm64.tar.gz",
+              "sha256": "b20da2e5e2ba7a67151a19821960c657c08d8fa8dcfdf5e9751f284d6e55ffa8"
+            },
+            "linux-x86_64": {
+              "name": "DockerSandboxes-linux-amd64.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.46.0/DockerSandboxes-linux-amd64.tar.gz",
+              "sha256": "edd86e2f21559e190723fd884c3a1dced161a555afdff85c5921ed45e7d6d56e"
+            },
+            "macos-arm64": {
+              "name": "DockerSandboxes-darwin.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.46.0/DockerSandboxes-darwin.tar.gz",
+              "sha256": "1daa077a793bc048ef69acb33cb89d27ce0696efadf44df6466463f2a79d8adc"
+            }
+          }
+        },
+        {
+          "version": "0.45.1",
+          "files": {
+            "linux-arm64": {
+              "name": "DockerSandboxes-linux-arm64.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.45.1/DockerSandboxes-linux-arm64.tar.gz",
+              "sha256": "ede2c8a6f8eff34fa20820ad445ee1e874e8c9928c76491cb496b5ff488ab065"
+            },
+            "linux-x86_64": {
+              "name": "DockerSandboxes-linux-amd64.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.45.1/DockerSandboxes-linux-amd64.tar.gz",
+              "sha256": "a5470cabe32d25d242e05a10d1a2feb67a33e1e668e0e8c2488e0e02712e74f7"
+            },
+            "macos-arm64": {
+              "name": "DockerSandboxes-darwin.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.45.1/DockerSandboxes-darwin.tar.gz",
+              "sha256": "0a7207d1736ef9d109b722cf3d21e2b9ed5840d7667fcbcb7596075265b22023"
+            }
+          }
+        },
+        {
+          "version": "0.45.0",
+          "files": {
+            "linux-arm64": {
+              "name": "DockerSandboxes-linux-arm64.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.45.0/DockerSandboxes-linux-arm64.tar.gz",
+              "sha256": "cbaf3746cbf0ac84f899a03fc9a281d6b011c73b1ebb1155893f13f49203f140"
+            },
+            "linux-x86_64": {
+              "name": "DockerSandboxes-linux-amd64.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.45.0/DockerSandboxes-linux-amd64.tar.gz",
+              "sha256": "77f3c36e63a60a034fa53b5a9e49c20c52c350a91b380ebd96281460a5270341"
+            },
+            "macos-arm64": {
+              "name": "DockerSandboxes-darwin.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.45.0/DockerSandboxes-darwin.tar.gz",
+              "sha256": "8d4892f6e778fba0ea478a0ed1bf93ba2e7cc1b2028d3b357374d8e29ae08f2b"
+            }
+          }
+        },
+        {
+          "version": "0.43.0",
+          "files": {
+            "linux-arm64": {
+              "name": "DockerSandboxes-linux-arm64.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.43.0/DockerSandboxes-linux-arm64.tar.gz",
+              "sha256": "31ae3a88cc083743e59569fedd6a1f527b3bdd6c567d58e5bc60c6c0af19a540"
+            },
+            "linux-x86_64": {
+              "name": "DockerSandboxes-linux-amd64.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.43.0/DockerSandboxes-linux-amd64.tar.gz",
+              "sha256": "3eb15b8444e969aaa8d637250bef0f2bf90cb030aba0a7016a56b8e5fcdd25fe"
+            },
+            "macos-arm64": {
+              "name": "DockerSandboxes-darwin.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.43.0/DockerSandboxes-darwin.tar.gz",
+              "sha256": "e9fc9b3bae9c5728a5726f49b9b3609328519da576f3c99fd8e7e5d137008a7c"
+            }
+          }
+        },
+        {
+          "version": "0.42.1",
+          "files": {
+            "linux-arm64": {
+              "name": "DockerSandboxes-linux-arm64.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.42.1/DockerSandboxes-linux-arm64.tar.gz",
+              "sha256": "285b36cdb46ce65f792f006869698f2664fcde8adc1e8524357f150f9368dd4c"
+            },
+            "linux-x86_64": {
+              "name": "DockerSandboxes-linux-amd64.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.42.1/DockerSandboxes-linux-amd64.tar.gz",
+              "sha256": "fe46facba420d1cb8b1dad57d5b182d6df9dadd46c324c2ca3ef574fb7eada6f"
+            },
+            "macos-arm64": {
+              "name": "DockerSandboxes-darwin.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.42.1/DockerSandboxes-darwin.tar.gz",
+              "sha256": "3c5738c489fbeac8f6c85533101c7229f4ce39106f823afde66d70469b758df1"
+            }
+          }
+        },
+        {
+          "version": "0.42.0",
+          "files": {
+            "linux-arm64": {
+              "name": "DockerSandboxes-linux-arm64.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.42.0/DockerSandboxes-linux-arm64.tar.gz",
+              "sha256": "5f16183d26f90dc98014c2abac83e4a1d13aa04390a9512b54867096ef87db89"
+            },
+            "linux-x86_64": {
+              "name": "DockerSandboxes-linux-amd64.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.42.0/DockerSandboxes-linux-amd64.tar.gz",
+              "sha256": "a88c56f02435974145a86d983beab4458b412c2133d5da0df7f12e117d8152e7"
+            },
+            "macos-arm64": {
+              "name": "DockerSandboxes-darwin.tar.gz",
+              "url": "https://github.com/docker/sbx-releases/releases/download/v0.42.0/DockerSandboxes-darwin.tar.gz",
+              "sha256": "1780e195ef7bb3cfaad31773f35933b317c9034fd46ae2fe5442f1117e9cc842"
             }
           }
         }
