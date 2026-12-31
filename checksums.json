@@ -17080,6 +17080,21 @@
     "url": "https://github.com/ducaale/xh/releases/download/v0.26.3/xh-v0.26.3-x86_64-unknown-linux-musl.tar.gz",
     "sha256": "cbbf53bd76007d57d95e4bed8ba7fb3b7fcec22af4bdfc1ff119cd5de351e74f"
   },
+  "xh/0.26.4/xh-v0.26.4-aarch64-apple-darwin.tar.gz": {
+    "name": "xh-v0.26.4-aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/ducaale/xh/releases/download/v0.26.4/xh-v0.26.4-aarch64-apple-darwin.tar.gz",
+    "sha256": "1547ec794126a1a81f17eeb3210026a4f01c31c1605cd180b0c6964568869d68"
+  },
+  "xh/0.26.4/xh-v0.26.4-aarch64-unknown-linux-musl.tar.gz": {
+    "name": "xh-v0.26.4-aarch64-unknown-linux-musl.tar.gz",
+    "url": "https://github.com/ducaale/xh/releases/download/v0.26.4/xh-v0.26.4-aarch64-unknown-linux-musl.tar.gz",
+    "sha256": "e6f00c36412c53e41d066a334751b62ff74a63801ca0afa451423d52e4e2dd01"
+  },
+  "xh/0.26.4/xh-v0.26.4-x86_64-unknown-linux-musl.tar.gz": {
+    "name": "xh-v0.26.4-x86_64-unknown-linux-musl.tar.gz",
+    "url": "https://github.com/ducaale/xh/releases/download/v0.26.4/xh-v0.26.4-x86_64-unknown-linux-musl.tar.gz",
+    "sha256": "9c5a7e80b07585c74a4447f6729946c14cabcc23acdcf7106ca305e812b56bc9"
+  },
   "yazi/0.3.0/yazi-aarch64-apple-darwin.zip": {
     "name": "yazi-aarch64-apple-darwin.zip",
     "url": "https://github.com/sxyazi/yazi/releases/download/v0.3.0/yazi-aarch64-apple-darwin.zip",
