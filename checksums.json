@@ -16630,6 +16630,21 @@
     "url": "https://github.com/xerj-org/xerj/releases/download/v1.0.0-rc.107/xerj-1.0.0-rc.107-x86_64-unknown-linux-musl.tar.gz",
     "sha256": "9db2b69303c52b6a08475633fefa42b286f311280fd3a45c0e7aef91dd840c02"
   },
+  "xerj/1.0.0-rc.108/xerj-1.0.0-rc.108-aarch64-apple-darwin.tar.gz": {
+    "name": "xerj-1.0.0-rc.108-aarch64-apple-darwin.tar.gz",
+    "url": "https://github.com/xerj-org/xerj/releases/download/v1.0.0-rc.108/xerj-1.0.0-rc.108-aarch64-apple-darwin.tar.gz",
+    "sha256": "69840e9b497cc7be05b52e07b66340bb6407e339eb9b3d8607e7e886bc189c3a"
+  },
+  "xerj/1.0.0-rc.108/xerj-1.0.0-rc.108-aarch64-unknown-linux-musl.tar.gz": {
+    "name": "xerj-1.0.0-rc.108-aarch64-unknown-linux-musl.tar.gz",
+    "url": "https://github.com/xerj-org/xerj/releases/download/v1.0.0-rc.108/xerj-1.0.0-rc.108-aarch64-unknown-linux-musl.tar.gz",
+    "sha256": "5c60a8a871bb301e0f6262da98d8c98303ceab19013df20e3e384df485a06c5d"
+  },
+  "xerj/1.0.0-rc.108/xerj-1.0.0-rc.108-x86_64-unknown-linux-musl.tar.gz": {
+    "name": "xerj-1.0.0-rc.108-x86_64-unknown-linux-musl.tar.gz",
+    "url": "https://github.com/xerj-org/xerj/releases/download/v1.0.0-rc.108/xerj-1.0.0-rc.108-x86_64-unknown-linux-musl.tar.gz",
+    "sha256": "2a936333dec1e4037640dcb3ea3baa49d04b7b2c62c1075dfeb27840655a97fc"
+  },
   "xerj/1.0.0-rc.87/xerj-1.0.0-rc.87-aarch64-apple-darwin.tar.gz": {
     "name": "xerj-1.0.0-rc.87-aarch64-apple-darwin.tar.gz",
     "url": "https://github.com/xerj-org/xerj/releases/download/v1.0.0-rc.87/xerj-1.0.0-rc.87-aarch64-apple-darwin.tar.gz",

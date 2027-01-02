@@ -22172,6 +22172,26 @@
       "description": "Search engine for code, documents and logs, with an MCP server for AI agents",
       "releases": [
         {
+          "version": "1.0.0-rc.108",
+          "files": {
+            "linux-arm64": {
+              "name": "xerj-1.0.0-rc.108-aarch64-unknown-linux-musl.tar.gz",
+              "url": "https://github.com/xerj-org/xerj/releases/download/v1.0.0-rc.108/xerj-1.0.0-rc.108-aarch64-unknown-linux-musl.tar.gz",
+              "sha256": "5c60a8a871bb301e0f6262da98d8c98303ceab19013df20e3e384df485a06c5d"
+            },
+            "linux-x86_64": {
+              "name": "xerj-1.0.0-rc.108-x86_64-unknown-linux-musl.tar.gz",
+              "url": "https://github.com/xerj-org/xerj/releases/download/v1.0.0-rc.108/xerj-1.0.0-rc.108-x86_64-unknown-linux-musl.tar.gz",
+              "sha256": "2a936333dec1e4037640dcb3ea3baa49d04b7b2c62c1075dfeb27840655a97fc"
+            },
+            "macos-arm64": {
+              "name": "xerj-1.0.0-rc.108-aarch64-apple-darwin.tar.gz",
+              "url": "https://github.com/xerj-org/xerj/releases/download/v1.0.0-rc.108/xerj-1.0.0-rc.108-aarch64-apple-darwin.tar.gz",
+              "sha256": "69840e9b497cc7be05b52e07b66340bb6407e339eb9b3d8607e7e886bc189c3a"
+            }
+          }
+        },
+        {
           "version": "1.0.0-rc.107",
           "files": {
             "linux-arm64": {
@@ -22543,26 +22563,6 @@
               "name": "xerj-1.0.0-rc.88-aarch64-apple-darwin.tar.gz",
               "url": "https://github.com/xerj-org/xerj/releases/download/v1.0.0-rc.88/xerj-1.0.0-rc.88-aarch64-apple-darwin.tar.gz",
               "sha256": "edf301bd7f7133682ab4e1f2c5f7393d8e58663dcfc0f75957dbd77b046bcbf7"
-            }
-          }
-        },
-        {
-          "version": "1.0.0-rc.87",
-          "files": {
-            "linux-arm64": {
-              "name": "xerj-1.0.0-rc.87-aarch64-unknown-linux-musl.tar.gz",
-              "url": "https://github.com/xerj-org/xerj/releases/download/v1.0.0-rc.87/xerj-1.0.0-rc.87-aarch64-unknown-linux-musl.tar.gz",
-              "sha256": "9e21199fbb4ebd2f78cca5738cdc7ee96faccddfbb1ecf88b08de54c6c0bb297"
-            },
-            "linux-x86_64": {
-              "name": "xerj-1.0.0-rc.87-x86_64-unknown-linux-musl.tar.gz",
-              "url": "https://github.com/xerj-org/xerj/releases/download/v1.0.0-rc.87/xerj-1.0.0-rc.87-x86_64-unknown-linux-musl.tar.gz",
-              "sha256": "780ed96968bcdb42604fcedacf89f28d2988232f4c773408b734cbac128536b7"
-            },
-            "macos-arm64": {
-              "name": "xerj-1.0.0-rc.87-aarch64-apple-darwin.tar.gz",
-              "url": "https://github.com/xerj-org/xerj/releases/download/v1.0.0-rc.87/xerj-1.0.0-rc.87-aarch64-apple-darwin.tar.gz",
-              "sha256": "71eaf7039068c9c84b070326ee3483cdc464db608f91deaec40b8bd868dda494"
             }
           }
         }
